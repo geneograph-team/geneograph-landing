@@ -1,18 +1,28 @@
-# Build and retain the landing artifact only; this workflow does not deploy.
+# Pushes validate only. Initial Cloudflare deployment requires explicit founder approval and manual dispatch.
 name: Validate landing build
 on:
     push:
         branches: [default]
+    workflow_dispatch:
+        inputs:
+            deploy:
+                description: Deploy the validated default revision to the unrouted Cloudflare Worker
+                type: boolean
+                required: true
+                default: false
 permissions:
     contents: read
 jobs:
     build:
         runs-on: ubuntu-24.04
+        outputs:
+            artifact-id: ${{ steps.artifact.outputs.artifact-id }}
         steps:
             - name: Checkout full history
               uses: actions/checkout@v7
               with:
                   fetch-depth: 0
+                  persist-credentials: false
             - name: Set up Node.js
               uses: actions/setup-node@v5
               with:
@@ -34,9 +44,97 @@ jobs:
                   tar -cf release/landing.tar -C bin .
                   (cd release && sha256sum landing.tar > landing.tar.sha256)
             - name: Retain immutable build artifact
+              id: artifact
               uses: actions/upload-artifact@v7
               with:
                   name: landing-build-${{ github.run_id }}-${{ github.run_attempt }}
                   path: release/
                   if-no-files-found: error
                   retention-days: 90
+    deploy:
+        if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/default' && inputs.deploy == true }}
+        needs: build
+        runs-on: ubuntu-24.04
+        environment: cloudflare-production
+        concurrency:
+            group: cloudflare-landing-production
+            cancel-in-progress: false
+        steps:
+            - name: Checkout the validated revision
+              uses: actions/checkout@v7
+              with:
+                  ref: ${{ github.sha }}
+                  persist-credentials: false
+            - name: Set up Node.js
+              uses: actions/setup-node@v5
+              with:
+                  node-version-file: .node-version
+                  cache: npm
+            - name: Install pinned deployment dependency
+              run: npm ci
+            - name: Download this run's immutable build artifact
+              uses: actions/download-artifact@v8
+              with:
+                  artifact-ids: ${{ needs.build.outputs.artifact-id }}
+                  path: release/
+                  digest-mismatch: error
+            - name: Verify artifact and reconstruct output
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+                  node --input-type=module -e 'import assert from "node:assert/strict"; import fs from "node:fs"; assert.equal(JSON.parse(fs.readFileSync("release/build-info.json", "utf8")).revision, process.env.GITHUB_SHA)'
+                  (cd release && sha256sum --strict -c landing.tar.sha256)
+                  rm -rf bin
+                  mkdir bin
+                  tar -xf release/landing.tar -C bin
+            - name: Verify initial deployment has no public routes
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  node --input-type=module -e 'import assert from "node:assert/strict"; import fs from "node:fs"; const config = JSON.parse(fs.readFileSync("wrangler.jsonc", "utf8")); assert.equal(config.name, "geneograph-landing"); assert.equal(config.workers_dev, false); assert.equal(config.preview_urls, false); assert.equal(config.assets.directory, "./bin"); for (const key of ["route", "routes", "main", "env", "previews"]) assert.ok(!Object.hasOwn(config, key), "Unexpected deployment setting: " + key)'
+                  WRANGLER_SEND_METRICS=false ./node_modules/.bin/wrangler deploy --dry-run
+            - name: Reject stale default revision
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  current="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/default" --jq '.object.sha')"
+                  test "$current" = "$GITHUB_SHA" || { echo 'Default advanced; skipping stale deployment.'; exit 1; }
+            - name: Deploy validated artifact
+              env:
+                  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+                  WRANGLER_SEND_METRICS: 'false'
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  test -n "$CLOUDFLARE_API_TOKEN"
+                  test -n "$CLOUDFLARE_ACCOUNT_ID"
+                  ./node_modules/.bin/wrangler deploy
+            - name: Record deployment metadata
+              env:
+                  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+                  WRANGLER_SEND_METRICS: 'false'
+              run: ./node_modules/.bin/wrangler deployments list --json > release/deployments.json
+            - name: Retain deployment evidence
+              uses: actions/upload-artifact@v7
+              with:
+                  name: landing-deployment-${{ github.run_id }}-${{ github.run_attempt }}
+                  path: |
+                      release/build-info.json
+                      release/landing.tar.sha256
+                      release/deployments.json
+                  if-no-files-found: error
+                  retention-days: 90
+            - name: Detect default advancing during deployment
+              if: ${{ always() }}
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  current="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/default" --jq '.object.sha')"
+                  test "$current" = "$GITHUB_SHA" || { echo 'Default advanced; inspect the deployment state and manually dispatch the current revision after approval.'; exit 1; }

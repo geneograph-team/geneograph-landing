@@ -1,6 +1,6 @@
 # Cloudflare deployment and rollback runbook
 
-Status: the apex custom domain is attached to the production Worker, and the founder confirmed the live page checklist. The final workflow changes enable automatic Cloudflare deployment on `default` and make the Pages workflow manual-only. Verify the first automatic run before removing the old Pages binding or retiring the fallback. No prototype, email or shared Zero Trust migration. Hosted previews were retired; [historical investigation](historical-preview-investigation.md) records the evidence.
+Status: the apex custom domain is attached to the production Worker, and the founder confirmed the live page checklist. PR #25 configured automatic Cloudflare deployment on `default` and made the Pages workflow manual-only. The first deployment with that configuration passed when manually dispatched; the automatic push trigger remains unverified. Keep the old Pages binding and fallback until the retirement gate below is satisfied. No prototype, email or shared Zero Trust migration. Hosted previews were retired; [historical investigation](historical-preview-investigation.md) records the evidence.
 
 ## Historical inventory before cutover — 2 December 2026
 
@@ -23,10 +23,27 @@ A normalized DNS-only import file was prepared locally at `tests/temp/geneograph
 
 - Build-only commit `e265a013d85a06b097981266e93e8e9b93b0e9ab`: [validation run 46933061798](https://github.com/geneograph-team/geneograph-landing/actions/runs/46933061798) and both GitHub Pages jobs succeeded. PR #24 merged at `0e5351f3904059fac5e2fb4e4e6c9bb1db4299bf`; push CI passed and the manual deployment job was skipped.
 - [Initial manual deployment run 46940162546](https://github.com/geneograph-team/geneograph-landing/actions/runs/46940162546) passed build and deploy; checksum verified. [Build artifact 15638352408](https://github.com/geneograph-team/geneograph-landing/actions/runs/46940162546/artifacts/15638352408), ZIP digest `sha256:5b95ee9fd487f51932e05a96042db6bfd064fa360669822d7bc15d970643b651`; [deployment evidence 15639196965](https://github.com/geneograph-team/geneograph-landing/actions/runs/46940162546/artifacts/15639196965). These are finite-retention artifacts; download and keep them and the inner tar checksum in a durable protected location. No independent extraction or long-term backup confirmation yet.
-- Known-good Worker version `cb61a8a1-7794-4b21-a4c8-80dc45031c30`, deployment `ee59abb5-6387-4db5-96fb-a9d4573b354c`, 100% traffic. The dedicated deployment token worked for the initial upload.
+- Initial known-good Worker version `cb61a8a1-7794-4b21-a4c8-80dc45031c30`, deployment `ee59abb5-6387-4db5-96fb-a9d4573b354c`, initially at 100% traffic. The dedicated deployment token worked for the initial upload.
 - Founder migrated nameservers and reported landing, prototype and email checks passed. Cloudflare connector verified active Free zone, `hal.ns.cloudflare.com` and `keira.ns.cloudflare.com`, DNSSEC disabled, and the exact original 12 records before the apex cutover.
 - On founder approval, attached apex `geneograph.com` to `geneograph-landing` after removing the eight conflicting GitHub Pages apex A/AAAA records. Cloudflare domain ID `e1fb97ea98b3c4ee085e3306072f817be7a6cbfc` enabled, previews disabled; generated proxied AAAA `100::` with automatic TTL. Universal SSL certificate pack active for apex and wildcard. Demo CNAME and MX/TXT values, priority, IDs, TTL and proxy settings verified unchanged. Nameservers and DNSSEC unchanged.
 - Founder confirmed live English and Russian homepages, Contact, legacy Privacy, Legal and prototype browser checks passed. This is founder-reported HTTP/browser evidence, not an independently retrieved HTTP response. Real form delivery, missing-page status, exact browser fragments, mail after cutover and rollback rehearsal remain to be verified separately.
+
+## Current release and trigger verification
+
+- PR #25 was merged and manually deployed in [run 46945732898](https://github.com/geneograph-team/geneograph-landing/actions/runs/46945732898) at revision `1512610edfbde2c77cb2288009b1ee04e946b0bc`. Both jobs passed, including the inner tar checksum. Cloudflare confirmed version `d87c37b7-1c3b-4b9e-9bea-43700da0fe79`, deployment `100549f5-3f19-49c4-a4ce-d0597f937c43`, at 100% traffic, with the existing custom domain preserved and preview endpoints disabled.
+- The founder subsequently linearized history; default was `caed5afc6db806f89b8306a880e42a8f88f60a4f`. Its Git tree `d2327e811654285c4382681edb51b338a681da90` is identical to the manually deployed revision's tree. Preserve the artifact's original revision metadata; do not relabel it as a different commit.
+- No push-triggered run was found for the PR #25 merge or the history-rewrite push. The push branch filter is unchanged from the successful earlier workflow, and manual dispatch works. Root cause unconfirmed. Verify a normal reviewed push/merge using this documentation-only update; require an actual run with event `push`, both jobs successful, and a matching new Cloudflare version and intact custom domain. Do not treat manual dispatch as evidence of automatic triggering.
+
+## Preserve release artifacts
+
+Download both ZIPs from the verified manual run and retain in protected long-term project storage outside the checkout:
+
+| Artifact | ZIP SHA-256 |
+| --- | --- |
+| [Build 15640981895](https://github.com/geneograph-team/geneograph-landing/actions/runs/46945732898/artifacts/15640981895) | `4e3f73d8508ef479545ff1cae0a63afea64b7fa57c0878e3925f20d8fc896a79` |
+| [Deployment evidence 15641741493](https://github.com/geneograph-team/geneograph-landing/actions/runs/46945732898/artifacts/15641741493) | `2fbf1584641d47fae3511ebe2c433f4f3668d173adab9ba266af945d829f6201` |
+
+Both expire on 2 March 2027 at 18:57:54 UTC. Check each original ZIP's SHA-256, extract into a disposable local directory, verify the inner `landing.tar` against `landing.tar.sha256`, and match the build-info revision to the successful run. Retain the deployment metadata and original ZIPs alongside the original DNS export. Repeat for the first verified automatic run. Long-term storage and independent archive extraction have not yet been confirmed.
 
 ## Routine deployment
 
@@ -36,7 +53,7 @@ Check the first automatic run after merge, including build, artifact verificatio
 
 ## Final retirement gate
 
-The former Pages workflow remains available for manual fallback only; automatic Pages builds cease when this change merges. Retain the old Pages deployment and domain binding until the first automatic Cloudflare deployment, live verification and rollback/retention checks pass. Inspect the landing repository's Settings → Pages before retiring; the prototype repository and demo custom domain must not change. Unpublish the old landing site/remove its old domain binding only with explicit founder confirmation and after recording restoration steps. Verify source access, and update any references to the retired landing URL where needed. Keep the known-good archive beyond CI expiry. Check consumers of obsolete preview credentials before revoking them; never revoke the active production token. No live rollback or form submission is authorized by this runbook.
+The former Pages workflow remains available for manual fallback only; automatic Pages builds ceased when PR #25 merged. Retain the old Pages deployment and domain binding until the first automatic Cloudflare deployment, live verification and rollback/retention checks pass. Inspect the landing repository's Settings → Pages before retiring; the prototype repository and demo custom domain must not change. Unpublish the old landing site/remove its old domain binding only with explicit founder confirmation and after recording restoration steps. Verify source access, and update any references to the retired landing URL where needed. Keep the known-good archive beyond CI expiry. The current tree contains only the Cloudflare deployment workflow and the manual Pages fallback; neither consumes the obsolete preview environment. This does not prove that the token has no external consumers. Inspect GitHub environment settings and Cloudflare token usage in the account before deleting the preview-only environment or revoking its exact obsolete token; never revoke the active production token. After the retirement gate passes, remove the landing-only Pages workflow in a focused PR and update README, AGENTS and architecture to remove fallback references. Record Pages settings and preserve domain ownership verification before unpublishing. Do not delete the prototype's Pages settings or shared environment/identity resources. No live rollback or form submission is authorized by this runbook.
 
 ## Cloudflare limits and retention
 

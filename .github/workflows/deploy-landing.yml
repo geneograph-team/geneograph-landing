@@ -1,17 +1,9 @@
 # yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
 
-name: "Deploy landing"
+name: "Restore landing on GitHub Pages (manual fallback)"
 
 on:
-    push:
-        branches:
-            - "default"
-        paths:
-            - ".github/workflows/**"
-            - "src/**"
-            - "*.html"
-            - "*.css"
-            - "*.js"
+    workflow_dispatch:
 
 permissions:
     contents: read
@@ -29,6 +21,7 @@ defaults:
 jobs:
     build-landing:
         name: "Build landing"
+        if: ${{ github.ref == 'refs/heads/default' }}
 
         strategy:
             matrix:

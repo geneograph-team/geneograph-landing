@@ -1,19 +1,17 @@
-# Pushes validate only. Initial Cloudflare deployment requires explicit founder approval and manual dispatch.
-name: Validate landing build
+# Deploy only the validated default revision; domain routing is managed separately.
+name: Deploy landing to Cloudflare
 on:
     push:
         branches: [default]
     workflow_dispatch:
-        inputs:
-            deploy:
-                description: Deploy the validated default revision to the unrouted Cloudflare Worker
-                type: boolean
-                required: true
-                default: false
 permissions:
     contents: read
+concurrency:
+    group: cloudflare-landing-${{ github.ref }}
+    cancel-in-progress: false
 jobs:
     build:
+        if: ${{ github.ref == 'refs/heads/default' }}
         runs-on: ubuntu-24.04
         outputs:
             artifact-id: ${{ steps.artifact.outputs.artifact-id }}
@@ -52,13 +50,10 @@ jobs:
                   if-no-files-found: error
                   retention-days: 90
     deploy:
-        if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/default' && inputs.deploy == true }}
+        if: ${{ github.ref == 'refs/heads/default' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
         needs: build
         runs-on: ubuntu-24.04
         environment: cloudflare-production
-        concurrency:
-            group: cloudflare-landing-production
-            cancel-in-progress: false
         steps:
             - name: Checkout the validated revision
               uses: actions/checkout@v7
@@ -88,7 +83,7 @@ jobs:
                   rm -rf bin
                   mkdir bin
                   tar -xf release/landing.tar -C bin
-            - name: Verify initial deployment has no public routes
+            - name: Verify deployment does not manage public routes
               shell: bash
               run: |
                   set -euo pipefail
@@ -137,4 +132,4 @@ jobs:
               run: |
                   set -euo pipefail
                   current="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/default" --jq '.object.sha')"
-                  test "$current" = "$GITHUB_SHA" || { echo 'Default advanced; inspect the deployment state and manually dispatch the current revision after approval.'; exit 1; }
+                  test "$current" = "$GITHUB_SHA" || { echo 'Default advanced; inspect the active deployment and confirm that the newest default run succeeds. Dispatch current default if needed.'; exit 1; }

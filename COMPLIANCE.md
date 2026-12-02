@@ -1,7 +1,7 @@
 # Landing compliance handoff — issue #2
 
 This is a technical implementation record, not legal certification.
-The public repository retains GPL-3.0. The landing now uses Cloudflare Workers Static Assets; the separate prototype remains on GitHub Pages. See [deployment and rollback runbook](doc/cloudflare-cutover-draft.md). Review actual Cloudflare request processing, applicable privacy disclosures and retention before marking hosting compliance verification complete. Historical findings below describe the earlier GitHub Pages deployment.
+The public repository retains GPL-3.0. The landing now uses Cloudflare Workers Static Assets; the separate prototype remains on GitHub Pages. See [deployment and rollback runbook](doc/cloudflare-cutover-draft.md). The hosting-specific transparency review is recorded below. This is not a certification of GDPR compliance; verify account-specific contractual arrangements and retention separately. Historical findings below describe the earlier GitHub Pages deployment.
 Ongoing requirements are tracked in [landing issue #4](https://github.com/geneograph-team/geneograph-landing/issues/4).
 Keep personal information, account-specific evidence, contracts, internal
 decisions and confidential legal assessments in restricted records.
@@ -81,6 +81,14 @@ its localized sections. Publish landing changes before dependent demo updates.
 - Landing source contains no analytics or tracking cookie/storage code. Actual
   browser and hosting behavior still needs verification. No cookie banner added
   absent a demonstrated requirement.
+
+## Hosting transparency review (2 Dec 2026)
+
+- GDPR [Articles 6, 12, 13, 28 and 44–49](https://eur-lex.europa.eu/eli/reg/2016/679/oj) require a lawful basis, intelligible disclosure of recipients or sufficiently specific categories, retention criteria and applicable third-country transfer safeguards, and appropriate processor arrangements. Article 13 does not categorically require naming every recipient. Naming the two known hosting providers is a proportionate way to improve transparency following the migration.
+- Reviewed Cloudflare's [Privacy Policy](https://www.cloudflare.com/privacypolicy/), [customer DPA](https://www.cloudflare.com/cloudflare-customer-dpa/), [GDPR information](https://www.cloudflare.com/trust-hub/gdpr/) and [security cookie documentation](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/). These describe end-user request metadata, service/security purposes, retention criteria and international transfer mechanisms. The published DPA references the EU–U.S. Data Privacy Framework and standard contractual clauses. Do not promise EU-only processing or a fixed hosting-log retention period without verified evidence.
+- Account configuration checked via Cloudflare: no Web Analytics sites configured; Bot Fight Mode and JavaScript bot detection disabled; Worker Logpush disabled, no tail consumers, no runtime bindings. Managed firewall/DDoS rulesets are present. These settings do not exclude every possible security challenge or security cookie, nor establish the absence of all provider logs. No new analytics, cookies or security settings enabled by this change.
+- EN/RU notices identify Cloudflare Workers Static Assets for the website and GitHub Pages for the demo, state the website operator's legitimate interest in service delivery/security, explain technical metadata and retention criteria, distinguish optional tracking from potential security cookies, and describe published transfer safeguards. Form handling and all existing rights/consent notices are unchanged.
+- Verify the actual applicable Cloudflare contract/DPA and transfer arrangements in restricted account records, confirm controller identity disclosures, and confirm observed live cookie/header/network behavior before asserting full legal compliance. No account-specific agreements, personal information or private legal assessment are published. Existing nonessential tracking remains prohibited; if new features use nonessential terminal storage, assess consent requirements before enabling them.
 
 ## Ongoing requirements
 

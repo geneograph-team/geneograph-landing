@@ -6,8 +6,11 @@ Guidelines for AI agents working on the GeneoGraph landing repository.
 
 GeneoGraph landing is a static multi-page site (English + Russian) for the GeneoGraph genealogy research workspace. It has no build tooling, no package manager and no framework: plain HTML, CSS and vanilla JavaScript in `src/` are deployed as-is to GitHub Pages by `.github/workflows/deploy-landing.yml` (the workflow just copies `src/` to `dist/`). The primary conversion is the "Try Demo" CTA pointing to `https://geneograph-team.github.io/geneograph-prototype/`.
 
+The founder has approved a staged build and hosting migration; see [doc/architecture.md](doc/architecture.md). The description above is current implementation, not the target architecture. The approved target permits Node/npm, Eleventy, Nunjucks, i18next and Wrangler only within separately authorized migration work (#21, #11). Retain the current deployment and source layout until the relevant changes are implemented and verified.
+
 Before making content or design changes, read:
 
+- `doc/architecture.md` — approved target architecture, toolchain alignment, rollout boundaries and documentation ownership.
 - `PRODUCT.md` — product positioning, audience, capabilities and constraints, brand commitments.
 - `DESIGN.md` — design system: colors, typography, layout, components, do's and don'ts.
 - `.impeccable/design.json` — machine-readable design tokens (color ramps, shadows, motion, breakpoints).
@@ -25,6 +28,13 @@ Before making content or design changes, read:
 - `.github/workflows/deploy-landing.yml` — GitHub Pages deployment on pushes to the `default` branch.
 - `DESIGN.md`, `PRODUCT.md`, `.impeccable/design.json` — design and product sources of truth.
 
+## Engineering workflow
+
+- Review-only and planning tasks do not authorize implementation. Keep authorized assignments focused; verify current source and relevant issues, and finish all in-scope work before handoff. Preserve unrelated edits and report blockers and unverified checks.
+- Connected GitHub implementation uses focused `feature/<short-name>` or `fix/<short-name>` branches from `default`, lowercase hyphenated names (maximum 30 characters), one commit per logical change with a capitalized imperative subject (maximum 72 characters, no conventional-commit prefix), and a reviewed PR. Batch related file changes; do not commit directly to `default`, force-push or merge without explicit authorization. Local workspace Git mutations require the founder's authorization.
+- Follow [doc/architecture.md](doc/architecture.md) for prototype-aligned build conventions and documentation ownership. Maintain one authoritative home per topic; update affected docs with the change and distinguish current implementation from planned requirements. Do not mark checks complete without evidence.
+- After build tooling is introduced, validate the generated `bin/` artifact and use pipeline checks in `scripts/`, reusable regression tests in `tests/`, and ignored disposable investigations in `tests/temp/`. Use proportionate checks and Node built-ins; do not add frameworks without a demonstrated need. Retain existing formatting conventions.
+
 ## File Format Rules (from `.gitattributes` / `.editorconfig`)
 
 - Encoding is UTF-8 for all text files.
@@ -36,7 +46,7 @@ Before making content or design changes, read:
 
 ## Coding Conventions
 
-- No build step, no dependencies, no transpilation. Keep it that way; write plain, standards-based HTML/CSS/JS.
+- Current site has no build dependencies. Keep runtime plain, standards-based HTML/CSS/JS. Build-time dependencies and source restructuring are allowed only within the approved, separately assigned migration stages documented in `doc/architecture.md`.
 - JavaScript: Allman-style braces (opening brace on its own line), single quotes for strings, no semicolons omitted inconsistently (follow existing style in `ResearchGroup.js`).
 - CSS: custom properties in `:root` for tokens (`--bg`, `--green`, `--max`, etc.); reuse tokens instead of hard-coded values.
 - HTML: semantic elements (`section`, `figure`, `article`, `nav`), explicit `width`/`height` on images, `loading="lazy"`/`decoding="async"` for non-hero images, `fetchpriority="high"` only for the hero image.
@@ -48,8 +58,8 @@ The project must stay a decomposed static site at all times — during refactors
 
 - **No inline CSS or JavaScript in HTML.** All styles live in `.css` files and all behavior lives in `.js` files, linked via `<link rel="stylesheet">` and `<script src="..." defer>`. Do not add `<style>` blocks, inline `style="..."` attributes, or `onclick`/inline event handlers in markup. If styling or behavior is needed, put it in the appropriate external file.
 - **Keep markup structural.** HTML carries content and semantics only; presentation belongs in CSS, logic in JS.
-- **Keep the project static.** No build tooling, bundling, package manager, client-side framework or server runtime may be introduced. The deployed output is exactly the files in `src/`.
-- Preserve the existing file layout (`src/*.html`, `src/Main.css`, `src/ResearchGroup.js`, `src/ru/`); extend it rather than restructuring it unless the user explicitly asks.
+- **Keep the project static.** No client-side framework or server runtime. Current deployed output is the contents of `src/`; the approved target is generated static `bin/` from the scoped Node/npm build. No unnecessary bundler or runtime dependency.
+- Preserve the existing file layout (`src/*.html`, `src/Main.css`, `src/ResearchGroup.js`, `src/ru/`) until the assigned migration implements shared templates, catalogs and assets. Do not move unrelated files merely for consistency.
 
 ## Content and Design Rules
 
@@ -76,7 +86,7 @@ Maintain on every change:
 ## Deployment
 
 - Pushes to the `default` branch that touch `.github/workflows/**`, `src/**` or top-level `*.html`/`*.css`/`*.js` trigger the deploy workflow.
-- The site is served from `src/` contents; verify pages locally by opening `src/index.html` in a browser before pushing.
+- Current site is served from `src/` contents; verify pages locally by opening `src/index.html` in a browser before pushing. When the scoped hosting/build migration is implemented, verify served `bin/` and update this current-state guidance. Protected previews, automatic production deployment, cutover and rollback requirements are in `doc/architecture.md` and #21/#22.
 - The non-deployed `design-backups/` directory (if present) holds prior illustrative designs; do not link it into the live site.
 
 ## License

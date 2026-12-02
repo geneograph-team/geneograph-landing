@@ -1,0 +1,226 @@
+# Landing architecture
+
+## Status and scope
+
+Approved architecture and prototype-alignment decisions, 2 December 2026.
+This is the target architecture, not a description of a completed migration.
+The current landing still deploys its English and Russian source pages through
+GitHub Pages. Implementation, domain cutover and public relaunch are separately
+authorized operations.
+
+The landing remains a static, framework-free, multi-page website for the
+GeneoGraph prototype. The interactive prototype remains a separate static
+application with its own releases, Rollup build and direct-file compatibility.
+
+## Architecture decisions
+
+| Concern | Landing target | Prototype alignment |
+| --- | --- | --- |
+| Source and output | `src/` → `bin/` | Same source/artifact boundary |
+| Build engine | Eleventy + Nunjucks | Prototype retains Rollup |
+| Localization | Build-time i18next; generated runtime messages | Common i18next conventions; separate catalogs and runtime |
+| Browser runtime | Semantic HTML, CSS, vanilla JS | No framework or unnecessary bundler |
+| Content | JSON resources and curated Markdown | No CMS, database or external feed |
+| Toolchain | Node.js, npm, ES-module build tooling | Common version and package conventions |
+| CI/CD | GitHub Actions + Wrangler | Common build/validation approach; provider-specific deployment |
+| Hosting | Cloudflare Workers Static Assets | Prototype stays on GitHub Pages |
+| Preview | Native Worker Previews, protected by Cloudflare Access | Independent hosting and release permissions |
+| Production | Automatic validated deployment from `default` after cutover | Same release-ready default-branch principle |
+
+Use asset-only Workers; no application Worker script, server runtime, new paid
+service, analytics or new data collection is implied. Do not introduce a shared
+npm package or monorepo merely to align conventions.
+
+## Source and build organization
+
+The following is the target structure. Adopt it in the relevant migration
+stage rather than moving files simply to match names.
+
+```text
+src/
+    _includes/
+        layouts/
+        components/
+    _data/
+    pages/
+    localization/
+        en/
+        ru/
+    content/
+        updates/
+    assets/
+        css/
+        js/
+        images/
+        fonts/
+build/
+scripts/
+tests/
+    temp/                 # Ignored disposable investigations
+doc/
+bin/                      # Generated, ignored
+.github/workflows/
+eleventy.config.js
+wrangler.jsonc
+package.json
+package-lock.json
+.node-version
+.nvmrc
+.npmrc
+```
+
+The existing GitHub Pages workflow still copies `src/` to `dist/`. Converge
+on `bin/` in the scoped hosting migration; do not break a retained
+deployment or rollback workflow by renaming its output prematurely.
+
+### Toolchain and commands
+
+- Match prototype `.node-version` and `.nvmrc` (both `26.13` at review), subject
+  to verified compatibility with Eleventy, Wrangler and CI. Keep both files
+  synchronized. If an incompatible dependency requires a different supported
+  version, document the reason and review the change before adoption.
+- Use `package.json` with `"type": "module"`, exact dependency versions,
+  committed `package-lock.json`, `npm ci` and the prototype's applicable
+  `.npmrc` registry, cache and exact-save conventions. Use `.cjs` for explicitly
+  CommonJS helpers where necessary. Keep build dependencies out of browser
+  delivery unless a runtime need is established.
+- Standardize `npm run build`, `npm run build:watch` and `npm run serve:bin`
+  across the completed foundation. Make `npm test` execute meaningful checks;
+  the prototype's placeholder test script is not a pattern to copy.
+- Put build helpers in `build/`, pipeline-critical tools in `scripts/`, and
+  reusable regression checks in domain-organized `tests/`. Use Node built-in
+  assertions or test facilities. Avoid a new mandatory framework without a
+  demonstrated need. Ignore generated output, `node_modules/`, `.npm/`,
+  `.wrangler/` and disposable/local secret artifacts.
+- Clean the output on full builds and prune stale files on watch rebuilds.
+  Verify the generated artifact: local links/assets, locale completeness,
+  no `node_modules` references, no draft/private/preview-only files, and
+  no unintended production form behavior in preview. Preserve byte-identical
+  GPL text and applicable notices for distributed dependencies and assets.
+  Build-time dependencies are not automatically distributed browser libraries.
+- Match applicable GitHub Actions runner, Node setup, cache and validation
+  conventions; verify current versions rather than copy old workflow pins.
+  Build and validate before privileged deployment. Deploy the validated,
+  immutable artifact, not an independently rebuilt source tree.
+
+### Build identity and provenance
+
+Follow the prototype's build identity convention: full Git revision, nearest
+reachable semantic-version tag (`vMAJOR.MINOR.PATCH`) and commit distance
+when such a tag exists. Reuse its selection algorithm where appropriate;
+full Git history is required for tag-distance calculations. Missing tags are
+valid and must not invent a version. Record build mode, artifact identity,
+deployment or preview identifier and revision for rollback and verification.
+Public UI does not need to expose these operational details. Never embed
+deployment credentials or private configuration in static assets.
+
+## Localization and routing
+
+Eleventy renders complete localized HTML using one i18next resolver and
+explicit locale-bound translation functions, shared templates and semantic
+keys. Avoid mutating global locale state across concurrent builds. Use a
+registry for supported locale IDs, native language labels, directions and
+routes. Keep website and prototype catalogs independent, sharing terminology,
+key/namespace, fallback, pluralization and placeholder validation conventions.
+
+English stays at `/`, Russian at `/ru/`. Use clean directory routes, with
+tested compatibility redirects for old HTML paths and legal anchors. A
+browser-language suggestion may be offered, but never override an explicitly
+selected locale or localized URL. Generate canonical metadata, language
+alternates and sitemap from the production origin; preview URLs are not
+indexable public destinations. Use generated locale-specific interactive
+messages from the same catalogs rather than a second translation engine.
+Validate missing/empty keys, plural categories, interpolation placeholders,
+escaping and links without fallback masking missing EN/RU content.
+
+The current prototype accepts `?lang=en` and `?lang=ru`; a supported explicit
+request takes priority and persists the selection before the parameter is
+removed. Preserve this handoff in demo links. Do not rely on cross-origin
+local storage to share language or appearance. Coordinate future i18next
+conventions with the prototype's independent migration issue #555.
+
+Curate development updates as repository Markdown with stable IDs, dates,
+localized metadata/body and optional credited screenshots. Validate locale
+coverage, draft exclusion and safe rendered markup; finalize the schema and
+article routes during the localized build implementation. The first-release
+page scope is owned by landing issue #12.
+
+## Design synchronization
+
+Share semantic design roles and product terminology, not a runtime asset
+dependency. The prototype's `src/core/palette/geneograph-v3.json` and matching
+CSS both identify v3.3.0 at the reviewed revision. Verify their current
+version and approval status before design implementation; pin the source
+commit/version and validate the local role mapping. Keep website editorial
+colors separate from product UI/status semantics. Prototype issue #557 is an
+experimental accent proposal, not production palette approval.
+The existing landing design files continue to describe the current website
+until the scoped design-system migration.
+
+## Deployment and rollout boundaries
+
+Use short-lived feature branches and reviewed PRs targeting `default`.
+Protect native preview environments with Cloudflare Access, verify anonymous
+denial and authorized access separately from public production, and keep
+privileged credentials away from untrusted PRs. Preview builds must not
+submit real contact or Research Group forms or contain production form
+configuration. Verify preview lifecycle, current CLI support and account
+permissions before enabling this deployment path.
+
+1. Hosting migration (#21): deploy unchanged landing output, verify protected
+   previews and parity, inventory DNS and domain configuration, then obtain
+   separate approval for cutover. Retain a tested rollback path.
+2. Localization foundation (#11): introduce Eleventy, Nunjucks and i18next
+   without redesigning the public site. Verify current content, forms, legal
+   redirects and both locales.
+3. Design system and content (#10, #12–#20): implement approved design and
+   page scope in focused PRs.
+4. Integration and relaunch (#22): keep legacy public output until a reviewed
+   build-time switch is authorized. Preview/production deployment target and
+   legacy/redesign content mode are distinct. Build each from clean output
+   and exclude the other mode's unpublished files. Verify both modes as
+   applicable, then approve release, deploy and perform live smoke checks.
+   Revert both hosted version and repository release state when rolling back.
+
+DNS/registrar/account inventory, plan limits, package compatibility, Access
+behavior, actual redirect handling, controlled form checks and deployment
+verification are still pending. No prototype hosting or code change is
+required for the landing migration.
+
+## Documentation ownership and verification
+
+Follow the prototype's single-authoritative-home principle.
+
+| Document | Owns |
+| --- | --- |
+| [README.md](../README.md) | Repository introduction, run instructions and navigation |
+| [AGENTS.md](../AGENTS.md) | Agent permissions, engineering and verification rules |
+| This document | Approved architecture, durable toolchain and cross-repository conventions |
+| [PRODUCT.md](../PRODUCT.md) | Product positioning and capability boundaries |
+| [DESIGN.md](../DESIGN.md) and `.impeccable/design.json` | Design guidance and machine-readable tokens |
+| [COMPLIANCE.md](../COMPLIANCE.md) | License and compliance review |
+| `tests/README.md` (once introduced) | Test ownership and commands |
+| GitHub issues | Scoped implementation tasks, acceptance and progress |
+
+Maintain the current implementation truth separately from approved target
+decisions. Update affected documentation with the change; keep issue bodies
+focused, link to durable requirements rather than repeating them, and do not
+mark unverified tests or planned behavior as complete.
+
+## References
+
+The prototype was reviewed at
+[`98781e7`](https://github.com/geneograph-team/geneograph-prototype/tree/98781e7517d1e86081af89db9bdb00e4b1d71906):
+its `AGENTS.md`, `package.json`, version files, `.npmrc`,
+`rollup.config.js`, deployment workflow, localization validation and runtime,
+build identity script, palette sources, tests README and documentation
+architecture.
+
+- [Programme #8](https://github.com/geneograph-team/geneograph-landing/issues/8)
+- [Design system #10](https://github.com/geneograph-team/geneograph-landing/issues/10)
+- [Static localization #11](https://github.com/geneograph-team/geneograph-landing/issues/11)
+- [Content scope #12](https://github.com/geneograph-team/geneograph-landing/issues/12)
+- [Hosting migration #21](https://github.com/geneograph-team/geneograph-landing/issues/21)
+- [Controlled relaunch #22](https://github.com/geneograph-team/geneograph-landing/issues/22)
+- [Prototype localization #555](https://github.com/geneograph-team/geneograph-prototype/issues/555)
+- [Prototype palette experiment #557](https://github.com/geneograph-team/geneograph-prototype/issues/557)

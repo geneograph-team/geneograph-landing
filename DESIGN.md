@@ -38,6 +38,8 @@ components:
 
 ## Overview
 
+This document and its front matter describe the currently implemented landing. The approved target architecture calls for version-pinned semantic palette synchronization with the prototype and a separate editorial presentation layer; see [doc/architecture.md](doc/architecture.md) and [design-system issue #10](https://github.com/geneograph-team/geneograph-landing/issues/10). The prototype CSS and JSON identified v3.3.0 at review. Verify the approved source again during design implementation; no token changes are made by this documentation update.
+
 The creative north star is **"Different research spaces, one connected project."**
 
 The page feels like a calm, capable genealogy workspace. Its first product view is a real prototype capture of Family Tree and connected person information together; later sections give People, Archive, Albums, Notes and Geneograph distinct space. The established charcoal and green identity remains intact.

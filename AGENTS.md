@@ -26,7 +26,7 @@ Before making content or design changes, read:
   - `prototype-*.png` / `prototype-*.webp` — optimized captures of the Whiskerfield sample project from the separate prototype. Treat as binary assets; do not edit.
   - `logo.svg` — brand mark.
 - `.github/workflows/deploy-landing.yml` — GitHub Pages deployment on pushes to the `default` branch.
-- `.github/workflows/validate-landing.yml` — build-only validation and artifact retention on pushes to `default`; no Cloudflare credentials or deployment.
+- `.github/workflows/validate-landing.yml` — validation and artifact retention on pushes to `default`; separate manual, explicitly selected Cloudflare deployment from `default` through `cloudflare-production` before cutover. No automatic Cloudflare deployment until separately authorized.
 - `DESIGN.md`, `PRODUCT.md`, `.impeccable/design.json` — design and product sources of truth.
 
 ## Engineering workflow

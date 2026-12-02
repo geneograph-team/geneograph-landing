@@ -1,0 +1,13 @@
+{
+    "name": "geneograph-landing",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "node build/build.js production",
+        "build:local": "node build/build.js local-test",
+        "test": "node tests/landing/build.test.js && node tests/landing/build-info.test.cjs"
+    },
+    "devDependencies": {
+        "wrangler": "4.170.0"
+    }
+}

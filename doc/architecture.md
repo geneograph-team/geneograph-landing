@@ -24,7 +24,7 @@ application with its own releases, Rollup build and direct-file compatibility.
 | Toolchain | Node.js, npm, ES-module build tooling | Common version and package conventions |
 | CI/CD | GitHub Actions + Wrangler | Common build/validation approach; provider-specific deployment |
 | Hosting | Cloudflare Workers Static Assets | Prototype stays on GitHub Pages |
-| Preview | Native Worker Previews, protected by Cloudflare Access | Independent hosting and release permissions |
+| Review | Founder-led local testing; no hosted previews | Independent release permissions |
 | Production | Automatic validated deployment from `default` after cutover | Same release-ready default-branch principle |
 
 Use asset-only Workers; no application Worker script, server runtime, new paid
@@ -94,8 +94,8 @@ deployment or rollback workflow by renaming its output prematurely.
   `.wrangler/` and disposable/local secret artifacts.
 - Clean the output on full builds and prune stale files on watch rebuilds.
   Verify the generated artifact: local links/assets, locale completeness,
-  no `node_modules` references, no draft/private/preview-only files, and
-  no unintended production form behavior in preview. Preserve byte-identical
+  no `node_modules` references or draft/private files, and
+  no live form endpoint or key in local-test output. Preserve byte-identical
   GPL text and applicable notices for distributed dependencies and assets.
   Build-time dependencies are not automatically distributed browser libraries.
 - Match applicable GitHub Actions runner, Node setup, cache and validation
@@ -110,7 +110,7 @@ reachable semantic-version tag (`vMAJOR.MINOR.PATCH`) and commit distance
 when such a tag exists. Reuse its selection algorithm where appropriate;
 full Git history is required for tag-distance calculations. Missing tags are
 valid and must not invent a version. Record build mode, artifact identity,
-deployment or preview identifier and revision for rollback and verification.
+deployment identifier and revision for rollback and verification.
 Public UI does not need to expose these operational details. Never embed
 deployment credentials or private configuration in static assets.
 
@@ -127,8 +127,8 @@ English stays at `/`, Russian at `/ru/`. Use clean directory routes, with
 tested compatibility redirects for old HTML paths and legal anchors. A
 browser-language suggestion may be offered, but never override an explicitly
 selected locale or localized URL. Generate canonical metadata, language
-alternates and sitemap from the production origin; preview URLs are not
-indexable public destinations. Use generated locale-specific interactive
+alternates and sitemap from the production origin; local-test output is not
+published or indexed. Use generated locale-specific interactive
 messages from the same catalogs rather than a second translation engine.
 Validate missing/empty keys, plural categories, interpolation placeholders,
 escaping and links without fallback masking missing EN/RU content.
@@ -159,34 +159,16 @@ until the scoped design-system migration.
 
 ## Deployment and rollout boundaries
 
-Use short-lived feature branches and reviewed PRs targeting `default`.
-Protect native preview environments with Cloudflare Access, verify anonymous
-denial and authorized access separately from public production, and keep
-privileged credentials away from untrusted PRs. Preview builds must not
-submit real contact or Research Group forms or contain production form
-configuration. Verify preview lifecycle, current CLI support and account
-permissions before enabling this deployment path.
+Use founder-led local review and short-lived branches. Local-test output must not submit forms or contain live endpoints or keys; use a local HTTP server or Wrangler dev for routing checks. There are no hosted previews or privileged PR deployments. Historical feasibility evidence is in [the superseded investigation](historical-preview-investigation.md).
 
-1. Hosting migration (#21): deploy unchanged landing output, verify protected
-   previews and parity, inventory DNS and domain configuration, then obtain
-   separate approval for cutover. Retain a tested rollback path.
-2. Localization foundation (#11): introduce Eleventy, Nunjucks and i18next
-   without redesigning the public site. Verify current content, forms, legal
-   redirects and both locales.
-3. Design system and content (#10, #12–#20): implement approved design and
-   page scope in focused PRs.
-4. Integration and relaunch (#22): keep legacy public output until a reviewed
-   build-time switch is authorized. Preview/production deployment target and
-   legacy/redesign content mode are distinct. Build each from clean output
-   and exclude the other mode's unpublished files. Verify both modes as
-   applicable, then approve release, deploy and perform live smoke checks.
-   Revert both hosted version and repository release state when rolling back.
+The proposed production flow is a push to `default`, followed by GitHub Actions validation, an immutable artifact and Wrangler deployment through the `cloudflare-production` environment. Production deployment remains disabled until specific initial cutover approval. The environment and API token must be restricted to the intended Worker and `default`; do not store credentials in source or logs. GitHub Pages stays operational through the controlled migration and rollback period.
 
-DNS/registrar/account inventory, plan limits, package compatibility, Access
-behavior, actual redirect handling, controlled form checks and deployment
-verification are still pending. No prototype hosting or code change is
-required for the landing migration.
+1. Hosting migration (#21): verify unchanged output locally, inventory DNS and domain configuration, prepare an artifact and rollback plan, and obtain separate approval for production activation and cutover.
+2. Localization foundation (#11): introduce Eleventy, Nunjucks and i18next without redesigning the public site.
+3. Design system and content (#10, #12–#20): implement approved design and page scope in focused changes.
+4. Integration and relaunch (#22): keep legacy public output until a separately approved build-time content switch. Local-test versus production and legacy versus redesign are independent build choices. Build from clean output and exclude unpublished files.
 
+DNS ownership, complete zone and DNSSEC inventory, production token scope, hosting disclosures, actual domain routing, controlled form checks and rollback verification remain pending.
 ## Documentation ownership and verification
 
 Follow the prototype's single-authoritative-home principle.

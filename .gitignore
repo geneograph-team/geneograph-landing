@@ -3,3 +3,11 @@
 # System cache
 .DS_Store
 Thumbs.db
+
+bin/
+node_modules/
+.npm/
+.wrangler/
+.dev.vars*
+.env*
+tests/temp/

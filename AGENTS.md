@@ -4,7 +4,7 @@ Guidelines for AI agents working on the GeneoGraph landing repository.
 
 ## Project Overview
 
-GeneoGraph landing is a static multi-page site (English + Russian) for the GeneoGraph genealogy research workspace. It has no build tooling, no package manager and no framework: plain HTML, CSS and vanilla JavaScript in `src/` are deployed as-is to GitHub Pages by `.github/workflows/deploy-landing.yml` (the workflow just copies `src/` to `dist/`). The primary conversion is the "Try Demo" CTA pointing to `https://geneograph-team.github.io/geneograph-prototype/`.
+GeneoGraph landing is a static multi-page site (English + Russian) for the GeneoGraph genealogy research workspace. It uses Node/npm build tooling and plain HTML, CSS and vanilla JavaScript. GitHub Pages still deploys `src/` through `.github/workflows/deploy-landing.yml` (which copies it to `dist/`); the new local build produces `bin/` for the Cloudflare migration. The primary conversion is the "Try Demo" CTA pointing to `https://geneograph-team.github.io/geneograph-prototype/`.
 
 The founder has approved a staged build and hosting migration; see [doc/architecture.md](doc/architecture.md). The description above is current implementation, not the target architecture. The approved target permits Node/npm, Eleventy, Nunjucks, i18next and Wrangler only within separately authorized migration work (#21, #11). Retain the current deployment and source layout until the relevant changes are implemented and verified.
 
@@ -26,6 +26,7 @@ Before making content or design changes, read:
   - `prototype-*.png` / `prototype-*.webp` — optimized captures of the Whiskerfield sample project from the separate prototype. Treat as binary assets; do not edit.
   - `logo.svg` — brand mark.
 - `.github/workflows/deploy-landing.yml` — GitHub Pages deployment on pushes to the `default` branch.
+- `.github/workflows/validate-landing.yml` — build-only validation and artifact retention on pushes to `default`; no Cloudflare credentials or deployment.
 - `DESIGN.md`, `PRODUCT.md`, `.impeccable/design.json` — design and product sources of truth.
 
 ## Engineering workflow
@@ -46,7 +47,7 @@ Before making content or design changes, read:
 
 ## Coding Conventions
 
-- Current site has no build dependencies. Keep runtime plain, standards-based HTML/CSS/JS. Build-time dependencies and source restructuring are allowed only within the approved, separately assigned migration stages documented in `doc/architecture.md`.
+- Keep runtime plain, standards-based HTML/CSS/JS; Wrangler is a pinned build and deployment dependency. Build-time dependencies and source restructuring are allowed only within the approved, separately assigned migration stages documented in `doc/architecture.md`.
 - JavaScript: Allman-style braces (opening brace on its own line), single quotes for strings, no semicolons omitted inconsistently (follow existing style in `ResearchGroup.js`).
 - CSS: custom properties in `:root` for tokens (`--bg`, `--green`, `--max`, etc.); reuse tokens instead of hard-coded values.
 - HTML: semantic elements (`section`, `figure`, `article`, `nav`), explicit `width`/`height` on images, `loading="lazy"`/`decoding="async"` for non-hero images, `fetchpriority="high"` only for the hero image.
@@ -86,7 +87,7 @@ Maintain on every change:
 ## Deployment
 
 - Pushes to the `default` branch that touch `.github/workflows/**`, `src/**` or top-level `*.html`/`*.css`/`*.js` trigger the deploy workflow.
-- Current site is served from `src/` contents; verify pages locally by opening `src/index.html` in a browser before pushing. When the scoped hosting/build migration is implemented, verify served `bin/` and update this current-state guidance. Protected previews, automatic production deployment, cutover and rollback requirements are in `doc/architecture.md` and #21/#22.
+- GitHub Pages currently serves `src/` contents. Run `npm run build:local` and open `bin/index.html` for non-submitting local review; use local HTTP/Wrangler dev for routing checks. The production build contains the live form configuration and requires controlled, authorized submission tests. Hosted previews are retired. Production deployment, cutover and rollback requirements are in `doc/architecture.md` and #21/#22.
 - The non-deployed `design-backups/` directory (if present) holds prior illustrative designs; do not link it into the live site.
 
 ## License

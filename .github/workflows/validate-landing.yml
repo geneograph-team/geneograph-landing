@@ -1,0 +1,42 @@
+# Build and retain the landing artifact only; this workflow does not deploy.
+name: Validate landing build
+on:
+    push:
+        branches: [default]
+permissions:
+    contents: read
+jobs:
+    build:
+        runs-on: ubuntu-24.04
+        steps:
+            - name: Checkout full history
+              uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+            - name: Set up Node.js
+              uses: actions/setup-node@v5
+              with:
+                  node-version-file: .node-version
+                  cache: npm
+            - name: Install dependencies
+              run: npm ci
+            - name: Validate production and local-test builds
+              run: npm test
+            - name: Build production artifact
+              run: npm run build
+            - name: Record identity and package artifact
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+                  mkdir -p release
+                  node scripts/generate-build-info.cjs release/build-info.json
+                  tar -cf release/landing.tar -C bin .
+                  (cd release && sha256sum landing.tar > landing.tar.sha256)
+            - name: Retain immutable build artifact
+              uses: actions/upload-artifact@v7
+              with:
+                  name: landing-build-${{ github.run_id }}-${{ github.run_attempt }}
+                  path: release/
+                  if-no-files-found: error
+                  retention-days: 90

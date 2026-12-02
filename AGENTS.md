@@ -4,7 +4,7 @@ Guidelines for AI agents working on the GeneoGraph landing repository.
 
 ## Project Overview
 
-GeneoGraph landing is a static multi-page site (English + Russian) for the GeneoGraph genealogy research workspace. It uses Node/npm build tooling and plain HTML, CSS and vanilla JavaScript. The public landing uses Cloudflare Workers Static Assets and the local build produces `bin/`; GitHub Pages is retained only as a manual migration fallback. The primary conversion is the "Try Demo" CTA pointing to `https://geneograph-team.github.io/geneograph-prototype/`.
+GeneoGraph landing is a static multi-page site (English + Russian) for the GeneoGraph genealogy research workspace. It uses Node/npm build tooling and plain HTML, CSS and vanilla JavaScript. The public landing uses Cloudflare Workers Static Assets and the local build produces `bin/`. The primary conversion is the "Try Demo" CTA pointing to `https://geneograph-team.github.io/geneograph-prototype/`.
 
 The founder has approved a staged build and hosting migration; see [doc/architecture.md](doc/architecture.md). The description above is current implementation, not the target architecture. The approved target permits Node/npm, Eleventy, Nunjucks, i18next and Wrangler only within separately authorized migration work (#21, #11). Retain the current deployment and source layout until the relevant changes are implemented and verified.
 
@@ -25,7 +25,6 @@ Before making content or design changes, read:
   - `ResearchGroup.js` — form handling for the Research Group and contact forms; localizes messages via `document.documentElement.lang === 'ru'`.
   - `prototype-*.png` / `prototype-*.webp` — optimized captures of the Whiskerfield sample project from the separate prototype. Treat as binary assets; do not edit.
   - `logo.svg` — brand mark.
-- `.github/workflows/deploy-landing.yml` — manual-only GitHub Pages migration fallback; do not invoke without rollback authorization.
 - `.github/workflows/validate-landing.yml` — validation, immutable artifact retention and automatic Cloudflare deployment from `default` through `cloudflare-production`, with a manual retry on `default`.
 - `DESIGN.md`, `PRODUCT.md`, `.impeccable/design.json` — design and product sources of truth.
 
@@ -59,7 +58,7 @@ The project must stay a decomposed static site at all times — during refactors
 
 - **No inline CSS or JavaScript in HTML.** All styles live in `.css` files and all behavior lives in `.js` files, linked via `<link rel="stylesheet">` and `<script src="..." defer>`. Do not add `<style>` blocks, inline `style="..."` attributes, or `onclick`/inline event handlers in markup. If styling or behavior is needed, put it in the appropriate external file.
 - **Keep markup structural.** HTML carries content and semantics only; presentation belongs in CSS, logic in JS.
-- **Keep the project static.** No client-side framework or server runtime. Current deployed output is the contents of `src/`; the approved target is generated static `bin/` from the scoped Node/npm build. No unnecessary bundler or runtime dependency.
+- **Keep the project static.** No client-side framework or server runtime. Current deployed output is generated static `bin/` from the scoped Node/npm build. No unnecessary bundler or runtime dependency.
 - Preserve the existing file layout (`src/*.html`, `src/Main.css`, `src/ResearchGroup.js`, `src/ru/`) until the assigned migration implements shared templates, catalogs and assets. Do not move unrelated files merely for consistency.
 
 ## Content and Design Rules
@@ -86,7 +85,7 @@ Maintain on every change:
 
 ## Deployment
 
-- Pushes to `default` trigger Cloudflare build, validation and deployment. Keep `default` release-ready. The manual-only Pages fallback must not be used without approval; the prototype deployment is independent. Keep `route` and `routes` absent from Wrangler configuration; domain bindings are managed separately, and routine CI must not edit DNS or routes.
+- Pushes to `default` trigger Cloudflare build, validation and deployment. Keep `default` release-ready. Cloudflare is the only landing deployment workflow; the prototype's GitHub Pages deployment is independent. Keep `route` and `routes` absent from Wrangler configuration; domain bindings are managed separately, and routine CI must not edit DNS or routes.
 - Cloudflare serves the production `bin/` artifact. Run `npm run build:local` and open `bin/index.html` for non-submitting local review; use local HTTP/Wrangler dev for routing checks. The production build contains the live form configuration and requires controlled, authorized submission tests. Hosted previews are retired. Production deployment, cutover and rollback requirements are in `doc/architecture.md` and #21/#22.
 - The non-deployed `design-backups/` directory (if present) holds prior illustrative designs; do not link it into the live site.
 

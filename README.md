@@ -15,7 +15,7 @@ See [product positioning](PRODUCT.md), [design guidance](DESIGN.md) and
 
 Use Node 26.13 and run `npm ci`. Run `npm run build:local`, then open `bin/index.html` for non-submitting visual review. Use `npx wrangler dev --local` for production-equivalent routing and headers. A test email ending in `@example.invalid` exercises the mock error state. `npm test` checks production parity, local form isolation, local links and build identity. `npm run build` produces the production artifact with live form configuration; do not submit real forms without separate authorization.
 
-Pushes to `default` validate and deploy the immutable production artifact through `cloudflare-production`; a manual dispatch from `default` retries deployment. The GitHub Pages workflow is retained only as a manual rollback fallback until explicitly retired after verification. See the [deployment and rollback runbook](doc/cloudflare-cutover-draft.md) for operational instructions and current evidence. The first automatic deployment must be verified before closing the migration.
+Pushes to `default` validate and deploy the immutable production artifact through `cloudflare-production`; a manual dispatch from `default` retries deployment. Cloudflare is the sole routine landing deployment pipeline. The former GitHub Pages workflow has been removed; keep the version and archived artifact as the primary recovery path. See the [deployment and rollback runbook](doc/cloudflare-cutover-draft.md) for operational instructions, evidence and remaining migration checks.
 
 ## License
 

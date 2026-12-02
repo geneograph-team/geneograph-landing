@@ -3,10 +3,10 @@
 ## Status and scope
 
 Approved architecture and prototype-alignment decisions, 2 December 2026.
-This is the target architecture, not a description of a completed migration.
-The current landing still deploys its English and Russian source pages through
-GitHub Pages. Implementation, domain cutover and public relaunch are separately
-authorized operations.
+The hosting foundation is implemented and the founder verified the public
+Cloudflare landing after the custom-domain cutover. Localization and redesign
+remain target architecture. Verify the first automatic deployment and retire the
+Pages fallback separately; public relaunch remains separately authorized.
 
 The landing remains a static, framework-free, multi-page website for the
 GeneoGraph prototype. The interactive prototype remains a separate static
@@ -69,9 +69,8 @@ package-lock.json
 .npmrc
 ```
 
-The existing GitHub Pages workflow still copies `src/` to `dist/`. Converge
-on `bin/` in the scoped hosting migration; do not break a retained
-deployment or rollback workflow by renaming its output prematurely.
+Production deploys generated `bin/`. The retained manual-only GitHub Pages
+fallback still copies `src/` to `dist/` until migration verification is complete.
 
 ### Toolchain and commands
 
@@ -161,14 +160,14 @@ until the scoped design-system migration.
 
 Use founder-led local review and short-lived branches. Local-test output must not submit forms or contain live endpoints or keys; use a local HTTP server or Wrangler dev for routing checks. There are no hosted previews or privileged PR deployments. Historical feasibility evidence is in [the superseded investigation](historical-preview-investigation.md).
 
-The target production flow after cutover is a push to `default`, followed by GitHub Actions validation, an immutable artifact and Wrangler deployment through the `cloudflare-production` environment. During migration, pushes only validate. The initial unrouted Worker deployment is a manually dispatched run of the same workflow on `default`, with an explicit boolean deployment input (false by default), after separate founder approval. The deployment job consumes the build's immutable artifact by ID, checks its digest and Git revision, and serializes deployments. `workers.dev` and version URLs stay disabled; routing and automatic deployment require separately approved changes. The environment and API token must be restricted to the intended Worker and `default`; do not store credentials in source or logs. GitHub Pages stays operational through the controlled migration and rollback period.
+Production deployment is a push to `default`, followed by GitHub Actions validation, an immutable artifact and Wrangler deployment through the `cloudflare-production` environment. A manual dispatch on `default` retries the same flow. Serialize workflow runs, reject stale revisions before upload and check again afterward. The deploy job consumes the build's immutable artifact by ID and checks digest and Git revision. `workers.dev` and version URLs stay disabled. The apex custom domain is managed in Cloudflare independently of the workflow; omit `route` and `routes` rather than manage the binding through Wrangler. The environment and API token must be restricted to the intended Worker and `default`; do not store credentials in source or logs. Keep GitHub Pages available only as an explicitly authorized manual fallback until the first automatic deployment and rollback preparation are verified. See [the deployment runbook](cloudflare-cutover-draft.md).
 
 1. Hosting migration (#21): verify unchanged output locally, inventory DNS and domain configuration, prepare an artifact and rollback plan, and obtain separate approval for production activation and cutover.
 2. Localization foundation (#11): introduce Eleventy, Nunjucks and i18next without redesigning the public site.
 3. Design system and content (#10, #12–#20): implement approved design and page scope in focused changes.
 4. Integration and relaunch (#22): keep legacy public output until a separately approved build-time content switch. Local-test versus production and legacy versus redesign are independent build choices. Build from clean output and exclude unpublished files.
 
-DNS ownership, complete zone and DNSSEC inventory, production token scope, hosting disclosures, actual domain routing, controlled form checks and rollback verification remain pending.
+The Cloudflare zone, intended Worker deployment, DNS preservation and domain binding were verified through Cloudflare; the founder confirmed live page checks. First automatic deployment, permanent artifact retention, controlled live form checks, hosting disclosure review and rollback rehearsal remain outstanding. Do not claim these checks passed until evidence exists.
 ## Documentation ownership and verification
 
 Follow the prototype's single-authoritative-home principle.

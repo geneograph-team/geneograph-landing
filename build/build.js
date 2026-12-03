@@ -190,7 +190,7 @@ try
                 .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
             html = html.replace('type="submit"', 'type="submit" disabled');
             // The redesigned homepage omits the visual testing notice; isolation is unchanged.
-            if (edition !== 'redesign' || page !== locale.prefix + 'index.html')
+            if (siteEdition !== 'redesign' || page !== locale.prefix + 'index.html')
                 html = html.replace('</form>', `<p role="status">${notice}</p></form>`);
             await writeFile(filename, html);
         }

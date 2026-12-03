@@ -1,26 +1,8 @@
-.concept-invitation { padding: clamp(4rem,8vw,8rem) max(1.5rem,calc((100vw - 1320px)/2)); }
-.concept-invitation h2 { font: 400 clamp(3rem,5vw,5.5rem)/1 'EB Garamond',Georgia,serif; letter-spacing: -.025em; }
-.concept-invitation h2 em { display: block; font-weight: 400; }
-.concept-invitation p { max-width: 35rem; line-height: 1.65; }
 
-.concept-invitation { background: var(--editorial-cover); color: var(--editorial-ivory); display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
-.concept-invitation h2, .concept-invitation h3 { color: inherit; }
-.concept-invitation a { display: inline-flex; margin-top: 1.5rem; }
-@media (max-width: 800px) { .concept-invitation { grid-template-columns: 1fr; gap: 2rem; } }
-.concept-invitation__group { grid-column: 2; border-top: 1px solid var(--editorial-sand); padding-top: 2rem; }
-.concept-invitation__group .research-form-row input { background: var(--editorial-cover); color: var(--editorial-ivory); border-color: var(--editorial-ivory); }
-.concept-invitation__group .research-form-row input::placeholder { color: var(--editorial-ivory); }
-.concept-invitation__group .research-privacy, .concept-invitation__group .research-privacy a { color: var(--editorial-ivory); }
-.concept-invitation__group :is(input,button,a):focus-visible { outline: 3px solid var(--editorial-ivory); outline-offset: 3px; }
-@media (max-width: 800px) { .concept-invitation__group { grid-column: auto; } }
 
-.concept-invitation__portrait { width: 64px; height: 64px; object-fit: cover; border-radius: 50%; float: left; margin: 0 1rem 1rem 0; }
 .editorial-footer__directory { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
 @media (max-width: 700px) { .editorial-footer__directory { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-.concept-invitation__group .research-submit { background: var(--editorial-ivory); color: var(--editorial-cover); }
-.concept-invitation__group .research-status:not(:empty) { background: var(--gg-status-success-container); color: var(--gg-status-success-on-container); padding: .75rem; }
-.concept-invitation__group .research-error:not([hidden]) { background: var(--gg-status-error-container); color: var(--gg-status-error-on-container); padding: .75rem; }
 /* Product spread follows the concept's horizontal outcome index. */
 .editorial-footer__brand p em { display: block; }
 .editorial-footer__copyright { margin-inline-end: auto; font-size: .8rem; }
@@ -280,4 +262,116 @@ body.capture-viewer-open { overflow: hidden; }
     .concept-practice h2 { font-size: clamp(36px, 8.5vw, 52px); margin-bottom: 18px; }
     .concept-practice__figure img { aspect-ratio: 1.55; }
     .concept-practice p { max-width: 45ch; }
+}
+
+/* Closing invitation: shared editorial grid, demo-first hierarchy and readable consent. */
+.concept-invitation {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--editorial-cover);
+    color: var(--editorial-ivory);
+    padding: clamp(54px, 6.4vw, 96px) 0 clamp(52px, 6vw, 88px);
+    font: 16px/1.6 system-ui, sans-serif;
+}
+.concept-invitation__art { position: absolute; right: 0; top: 0; width: min(28vw, 360px); opacity: .72; pointer-events: none; z-index: -1; }
+.concept-invitation__art svg { display: block; width: 100%; height: auto; }
+.concept-invitation__inner { box-sizing: border-box; position: relative; width: 100%; max-width: 1320px; padding-inline: 28px; margin-inline: auto; }
+.concept-invitation__heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr);
+    align-items: end;
+    gap: 40px;
+    padding-bottom: 34px;
+    border-bottom: 1px solid #F3E9D74D;
+    margin-bottom: 36px;
+}
+.concept-invitation h2, .concept-invitation h3, .concept-invitation p { color: inherit; margin: 0; }
+.concept-invitation h2 { font: 400 clamp(44px, 5.6vw, 82px)/.98 Georgia, serif; letter-spacing: -.048em; max-width: none; overflow-wrap: break-word; }
+.concept-invitation h2 em, .concept-invitation__group h3 em { display: block; font-weight: 400; }
+.concept-invitation__heading > p { font-size: clamp(16px, 1.3vw, 18px); max-width: 33ch; line-height: 1.55; margin: 0 0 5px; }
+.concept-invitation__paths { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr); gap: clamp(32px, 5.5vw, 78px); align-items: start; }
+.concept-invitation__demo, .concept-invitation__group { min-width: 0; }
+.concept-invitation__group { border-inline-start: 1px solid #F3E9D74D; padding-inline-start: clamp(30px, 4.2vw, 60px); }
+.concept-invitation__welcome { display: flex; align-items: flex-start; gap: 20px; margin-bottom: 24px; }
+.concept-invitation__welcome > div { min-width: 0; }
+.concept-invitation__welcome figure { margin: 2px 0 0; flex: 0 0 73px; padding: 4px 4px 2px; background: var(--editorial-ivory); transform: rotate(-4deg); box-shadow: 0 5px 16px #0A1B164D; }
+.concept-invitation__welcome img { width: 65px; height: 65px; object-fit: cover; display: block; }
+.concept-invitation__welcome figcaption { font: italic 13px/1.3 Georgia, serif; text-align: center; color: var(--editorial-forest); padding: 3px 0; overflow-wrap: anywhere; }
+.concept-invitation h3 { font: 400 clamp(28px, 2.7vw, 39px)/1.08 Georgia, serif; letter-spacing: -.025em; max-width: none; margin: 0 0 12px; overflow-wrap: break-word; }
+.concept-invitation__welcome p, .concept-invitation__group > p { line-height: 1.65; font-size: 16px; max-width: 46ch; }
+.concept-invitation .invite-primary, .concept-invitation .research-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 50px;
+    padding: 12px 20px;
+    border-radius: 4px;
+    font: 650 15px/1.4 system-ui, sans-serif;
+    text-align: start;
+    text-decoration: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.concept-invitation .invite-primary { background: var(--editorial-ivory); color: var(--editorial-forest); }
+.concept-invitation .invite-primary:hover { background: #FFF8EB; }
+.concept-invitation__expectations { border-top: 1px solid #F3E9D733; padding-top: 18px; margin-top: 24px; max-width: 53ch; }
+.concept-invitation__expectations p { font-size: 14px; line-height: 1.65; color: #E3E5D7; margin: 0 0 10px; }
+.concept-invitation__expectations p:last-child { margin-bottom: 0; }
+.concept-invitation__expectations strong { color: var(--editorial-ivory); font-weight: 650; }
+.concept-invitation .research-form { max-width: 520px; margin-top: 24px; }
+.concept-invitation .research-form > label { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+.concept-invitation .research-form-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.concept-invitation .research-form-row input {
+    width: 100%;
+    min-height: 50px;
+    min-width: 0;
+    border: 1px solid var(--editorial-sand);
+    border-radius: 4px;
+    color: var(--editorial-ivory);
+    background: var(--editorial-forest);
+    font: 16px/1.4 system-ui, sans-serif;
+    padding: 12px 14px;
+    box-shadow: none;
+}
+.concept-invitation .research-form-row input::placeholder { color: #D7E5D7; opacity: 1; }
+.concept-invitation .research-submit { width: 100%; border: 1px solid var(--editorial-ivory); background: transparent; color: var(--editorial-ivory); }
+.concept-invitation .research-submit::after { content: '↗' / ''; flex: 0 0 auto; }
+.concept-invitation .research-submit:hover:not(:disabled) { background: var(--editorial-ivory); color: var(--editorial-forest); }
+.concept-invitation .research-form .research-privacy { margin-top: 12px; font-size: 14px; line-height: 1.6; color: #E3E5D7; }
+.concept-invitation .research-privacy a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.concept-invitation .research-form .research-status, .concept-invitation .research-form .research-error { font-size: 14px; line-height: 1.6; }
+.concept-invitation .research-status:empty { display: none; }
+.concept-invitation .research-status:not(:empty) { background: var(--gg-status-success-container); color: var(--gg-status-success-on-container); padding: .75rem; }
+.concept-invitation .research-error:not([hidden]) { background: var(--gg-status-error-container); color: var(--gg-status-error-on-container); padding: .75rem; }
+.concept-invitation .research-error a { color: inherit; text-decoration: underline; text-decoration-color: currentColor; }
+.concept-invitation :is(a, button, input):focus-visible { outline: 3px solid #FFF8EB; outline-offset: 4px; }
+/* The existing build-injected local-test status is not a concept preview label. */
+.concept-invitation .research-form > p[role="status"]:not(.research-status) { font-size: 14px; line-height: 1.6; margin-top: 10px; }
+.concept-invitation::after { content: ''; position: absolute; bottom: 0; inset-inline: max(28px, calc((100% - 1264px) / 2)); border-top: 1px solid #F3E9D74D; }
+body:has(.concept-invitation) .editorial-footer { padding-inline: 0; }
+body:has(.concept-invitation) .editorial-footer__inner { box-sizing: border-box; width: 100%; padding-inline: 28px; }
+@media (max-width: 1120px) {
+    .concept-invitation__inner, body:has(.concept-invitation) .editorial-footer__inner { padding-inline: 18px; }
+    .concept-invitation::after { inset-inline: 18px; }
+}
+@media (max-width: 850px) {
+    .concept-invitation__heading { grid-template-columns: 1fr; gap: 16px; padding-bottom: 26px; margin-bottom: 27px; }
+    .concept-invitation__heading > p { max-width: 50ch; }
+    .concept-invitation__paths { grid-template-columns: 1fr; gap: 28px; }
+    .concept-invitation__group { padding-inline-start: 0; border-inline-start: 0; border-top: 1px solid #F3E9D74D; padding-top: 27px; }
+    .concept-invitation__art { width: 24vw; }
+    .concept-invitation__welcome p, .concept-invitation__group > p { max-width: 60ch; }
+}
+@media (max-width: 480px) {
+    .concept-invitation { padding-block: 46px; }
+    .concept-invitation__art { opacity: .42; width: 30vw; }
+    .concept-invitation h2 { font-size: clamp(37px, 10.5vw, 54px); }
+    .concept-invitation__welcome { gap: 14px; }
+    .concept-invitation__welcome figure { flex-basis: 65px; }
+    .concept-invitation__welcome img { width: 57px; height: 57px; }
+    .concept-invitation h3 { font-size: 30px; }
+    .concept-invitation .invite-primary { width: 100%; }
+    .concept-invitation__expectations { margin-top: 20px; }
 }

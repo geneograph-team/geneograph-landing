@@ -215,6 +215,23 @@ founder. Keep the approved short bilingual message and italic second
 headline; no CTA, sample invitation or prototype instructions. Those belong
 to the final invitation. Both themes retain the fixed editorial colors.
 
-The existing Research Group form keeps production submission and
-local simulation behavior. Extracted artwork came from the supplied concept; its
+## Closing invitation
+
+Reuse the reference's Cover Green field, geometric corner art, shared 1320px
+grid, wide heading with italic second line and two unequal invitation paths.
+The small tilted Silver portrait welcomes visitors to the fictional sample;
+the filled ivory demo action is primary, and the Research Group form is
+secondary with a full-width outlined submit action. Set body text to 16px,
+demo expectations and privacy/consent to 14px with generous line height,
+input text to 16px and action labels to 15px. The form stacks email and submit
+in both desktop and mobile layouts. Below 850px the two paths stack.
+Preserve existing field names, notice version, consent, localized status/error
+and direct-contact fallback, no-JS production behavior, and non-submitting
+local-test simulation. Do not copy the concept's design-preview notice;
+the existing build-generated local-test-only safety notice remains.
+A fine divider at the invitation/footer boundary uses the same content
+gutters. Retain the prototype's verified no-account sample exploration and
+temporary session expectations, advising against using private records.
+The small Silver crop remains interim; replace with a reviewed optimized
+original under #19. Extracted artwork came from the supplied concept; its
 underlying rights require verification before public release.

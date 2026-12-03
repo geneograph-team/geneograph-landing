@@ -207,9 +207,21 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
                 assert.ok(practice);
                 assert.match(practice, /id="practice"/);
                 assert.match(practice, /class="concept-practice__figure"/);
-                assert.match(practice, /<img[^>]*src="\/redesign\/concept-practice\.webp"[^>]*alt="[^"]+"/);
+                assert.match(practice, /<img[^>]*src="(?:\.\.\/)*\/?redesign\/concept-practice\.webp"[^>]*alt="[^"]+"/);
                 assert.match(practice, /id="concept-practice-title"[^>]*>[^<]+<em>[^<]+<\/em>/);
                 assert.doesNotMatch(practice, /<figcaption|<a\b|<button\b/);
+                const invitation = html.match(/<section class="concept-invitation"[^>]*>[\s\S]*?<\/section>/)?.[0];
+                assert.ok(invitation);
+                assert.match(invitation, /class="concept-invitation__art"/);
+                assert.match(invitation, /class="concept-invitation__heading"/);
+                assert.match(invitation, /class="concept-invitation__paths"/);
+                assert.match(invitation, /class="concept-invitation__expectations"/);
+                assert.match(invitation, /class="invite-primary" href="https:\/\/geneograph-team\.github\.io\/geneograph-prototype\/\?lang=/);
+                assert.match(invitation, /class="concept-invitation__group" id="research-group"/);
+                assert.equal((invitation.match(/<form\b/g) || []).length, 1);
+                assert.match(invitation, /id="research-email"[^>]*aria-describedby="research-privacy"/);
+                assert.match(invitation, /id="research-privacy"/);
+                assert.doesNotMatch(invitation, /Design preview|closing-preview-note|invite-preview/);
                 assert.match(html, /class="exhibit-number">01</);
                 assert.match(html, /class="exhibit-number">04</);
             }

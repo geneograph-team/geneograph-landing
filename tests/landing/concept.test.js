@@ -132,3 +132,9 @@ assert.match(exhibitionStyles, /\.concept-practice\s*\{\s*background: var\(--edi
 assert.match(exhibitionStyles, /grid-template-columns: minmax\(0, 1\.22fr\) minmax\(0, \.82fr\)/);
 assert.match(exhibitionStyles, /aspect-ratio: 1\.55;\s*object-fit: cover;\s*object-position: 49% 52%;/);
 assert.match(exhibitionStyles, /@media \(max-width: 700px\)\s*\{\s*\.concept-practice__inner \{ grid-template-columns: 1fr;/);
+
+assert.match(exhibitionStyles, /\.concept-invitation\s*\{[^}]*font: 16px\/1\.6 system-ui/);
+assert.match(exhibitionStyles, /\.concept-invitation__expectations p \{ font-size: 14px; line-height: 1\.65;/);
+assert.match(exhibitionStyles, /\.concept-invitation \.research-form \.research-privacy \{[^}]*font-size: 14px;/);
+assert.match(exhibitionStyles, /\.concept-invitation \.research-form-row \{ grid-template-columns: minmax\(0, 1fr\);/);
+assert.match(exhibitionStyles, /\.concept-invitation::after \{[^}]*border-top:/);

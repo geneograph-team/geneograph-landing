@@ -137,7 +137,7 @@
         "inviteText": "Discover what a more connected way of researching can mean for you.",
         "sample": "Meet the Whiskerfields.",
         "sampleText": "Step into a fictional family’s research project. Browse generations, explore documents and photos, or follow your own ideas on the Geneograph board.",
-        "groupTitle": "Help shape what comes next.",
+        "groupTitle": "Help shape",
         "groupText": "GeneoGraph grew from real family-history research. Join our Research Group to follow development, test new features when available and share what matters in your own research.",
         "buildText": "See generations in context, then explore the individual and the evidence behind each name.",
         "organizeText": "Give records, photographs and research notes a connected home.",
@@ -167,7 +167,13 @@
         "placeType": "Place",
         "boardLabel": "Fictional research board with five clues",
         "notePaper": "Compare the portrait inscription with the marriage entry.",
-        "practiceAlt": "Sculptural installation of archival portraits, letters and maps in layered burgundy, ivory and blue forms."
+        "practiceAlt": "Sculptural installation of archival portraits, letters and maps in layered burgundy, ivory and blue forms.",
+        "silverName": "Silver",
+        "groupEmphasis": "what comes next.",
+        "prototypeStart": "Interactive prototype.",
+        "prototypeText": "No account required. A desktop or laptop is recommended.",
+        "exploreStart": "Make yourself at home.",
+        "exploreText": "Open the sample project and choose any view to explore. Changes are temporary and reset when you reload. Use sample data rather than private family records."
     },
     "exhibition": {
         "outcomes": "Research outcomes",

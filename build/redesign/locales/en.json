@@ -4,9 +4,7 @@
         "system": "System",
         "light": "Light",
         "dark": "Dark",
-        "motion": "Motion",
-        "reduce": "Reduced",
-        "privacyNotice": "If you choose an appearance or motion setting, this browser saves that choice until you clear its site data. These settings are not used for tracking.",
+        "privacyNotice": "If you choose an appearance setting, this browser saves that choice until you clear its site data. This setting is not used for tracking.",
         "fontCredit": "EB Garamond — copyright © 2017 The EB Garamond Project Authors. Licensed under the",
         "fontLicense": "SIL Open Font License 1.1"
     },
@@ -60,5 +58,19 @@
         "connectDescription": "Follow people, places and evidence",
         "visualizeDescription": "Arrange research on a board",
         "demoInvitation": "Explore the sample in the demo"
+    },
+    "footer": {
+        "tagline": "A new perspective on the past.",
+        "product": "Product",
+        "about": "About",
+        "project": "Project",
+        "workspace": "Workspace",
+        "researchGroup": "Research Group",
+        "contact": "Contact",
+        "source": "Source code",
+        "privacy": "Privacy",
+        "licenses": "Licenses",
+        "top": "Back to top",
+        "language": "Language"
     }
 }

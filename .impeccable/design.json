@@ -110,7 +110,7 @@
       "The shared redesign header exposes only available localized destinations; the cover boundary is interim until the homepage cover is implemented."
     ],
     "dos": [
-      "Keep theme and motion preferences independent of language.",
+      "Keep appearance preference independent of language.",
       "Use genuine Whiskerfield sample records and maintain semantic status colors."
     ],
     "donts": [

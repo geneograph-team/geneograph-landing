@@ -302,9 +302,9 @@ permalink: "{{ locale.prefix }}index.html"
             </section>
         </main>
 
-        <footer class="site-footer">
+{% if siteEdition == 'redesign' %}{% set footerPage = 'index' %}{% include 'components/footer.njk' %}{% else %}        <footer class="site-footer">
             <div class="wrap footer-inner"><a class="brand" href="#top"><img src="{{ 'links.index.logo_svg_368b0b' | link(locale.id) }}" alt="" width="28" height="28"><span>GeneoGraph</span></a>
                 <nav aria-label="{{ 'shared.footerNavigation' | tr(locale.id) }}"><a href="#workspace">{{ 'shared.workspaceNavigation' | tr(locale.id) }}</a><a href="#geneograph">{{ 'shared.geneograph' | tr(locale.id) }}</a><a href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_e5ef75' | link(locale.id) }}">{{ 'shared.demo' | tr(locale.id) }}</a><a href="#research-group">{{ 'home.overview.researchGroup' | tr(locale.id) }}</a><a href="contact.html">{{ 'shared.contact' | tr(locale.id) }}</a><a href="legal.html#privacy">{{ 'shared.privacy' | tr(locale.id) }}</a><a href="legal.html#licenses">{{ 'shared.licenses' | tr(locale.id) }}</a></nav>
             </div>
-        </footer>
+        </footer>{% endif %}
     {% endblock %}

@@ -18,5 +18,5 @@ permalink: "{{ locale.prefix }}404.html"
         <h1>{{ 'notFound.title' | tr(locale.id) }}</h1>
         <p>{{ 'notFound.message' | tr(locale.id) }}</p>
         <a href="/{{ locale.prefix }}">{{ 'notFound.home' | tr(locale.id) }}</a>
-    </main>
+    </main>{% if siteEdition == "redesign" %}{% set footerPage = "404" %}{% include "components/footer.njk" %}{% endif %}
 {% endblock %}

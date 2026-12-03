@@ -114,7 +114,7 @@ distributes its SIL OFL 1.1 notice alongside the existing Manrope notice.
 The redesign Legal pages provide the font credit and license link. Build-only
 tools are not distributed as browser libraries.
 
-Only an explicit appearance or motion selection writes persistent browser
+Only an explicit appearance selection writes persistent browser
 localStorage; the redesign privacy notices disclose this and the absence of
 tracking. The earlier language-suggestion setting remains session-only.
 Determine applicable consent requirements with qualified counsel for the

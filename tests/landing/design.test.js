@@ -121,8 +121,8 @@ function scenario(initial={}, dark=false, reduced=false, unavailable=false)
 {
     const values=new Map(Object.entries(initial)), listeners={}, storage={getItem:k=>{if(unavailable)throw Error('blocked');return values.get(k)||null;},setItem:(k,v)=>{if(unavailable)throw Error('blocked');values.set(k,v);}};
     const queries={ dark:{matches:dark,addEventListener:(name,fn)=>{listeners.dark=fn;}}, motion:{matches:reduced,addEventListener:(name,fn)=>{listeners.motion=fn;}} };
-    const controls={appearance:{value:'',addEventListener:(name,fn)=>{listeners.appearance=fn;}},motion:{value:'',addEventListener:(name,fn)=>{listeners.controlMotion=fn;}}};
-    const meta={content:''}, root={dataset:{}}, document={documentElement:root,querySelectorAll:s=>s.includes('theme-color')?[meta]:s.includes('appearance')?[controls.appearance]:[controls.motion],addEventListener:(name,fn)=>{listeners.ready=fn;}};
+    const controls={appearance:{value:'',addEventListener:(name,fn)=>{listeners.appearance=fn;}},footer:{value:'',addEventListener:(name,fn)=>{listeners.footer=fn;}},motion:{value:'',addEventListener:(name,fn)=>{listeners.controlMotion=fn;}}};
+    const meta={content:''}, root={dataset:{}}, document={documentElement:root,querySelectorAll:s=>s.includes('theme-color')?[meta]:s.includes('appearance')?[controls.appearance,controls.footer]:[controls.motion],addEventListener:(name,fn)=>{listeners.ready=fn;}};
     vm.runInNewContext(source,{document,localStorage:storage,matchMedia:q=>q.includes('color-scheme')?queries.dark:queries.motion});
     listeners.ready();
     return {root,meta,controls,queries,listeners,values};
@@ -135,10 +135,13 @@ assert.equal(system.meta.content,'#0D1112');
 system.controls.appearance.value='light';system.listeners.appearance();assert.equal(system.root.dataset.theme,'light');
 assert.equal(system.meta.content,'#F2F3F4');
 assert.equal(system.values.get('geneograph-landing-appearance'),'light');
+assert.equal(system.controls.footer.value,'light');
+system.controls.footer.value='dark';system.listeners.footer();assert.equal(system.controls.appearance.value,'dark');
+system.controls.appearance.value='light';system.listeners.appearance();
 system.queries.dark.matches=false;system.listeners.dark();assert.equal(system.root.dataset.theme,'light');
 assert.equal(system.meta.content,'#F2F3F4');
-system.controls.motion.value='reduce';system.listeners.controlMotion();assert.equal(system.root.dataset.motion,'reduce');
-assert.equal(scenario(Object.fromEntries(system.values)).root.dataset.motion,'reduce');
+assert.equal(scenario({'geneograph-landing-motion':'reduce'}).root.dataset.motion,'system');
+assert.doesNotMatch(source, /geneograph-landing-motion|data-motion-control/);
 const osMotion=scenario();osMotion.queries.motion.matches=true;osMotion.listeners.motion();assert.equal(osMotion.root.dataset.motion,'reduce');
 assert.equal(scenario({'geneograph-landing-appearance':'dark'},false).root.dataset.theme,'dark');
 assert.equal(scenario({},false,true).root.dataset.motion,'reduce');

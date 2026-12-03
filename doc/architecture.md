@@ -172,9 +172,9 @@ showcases use the same semantic roles and controls and are excluded from both
 production editions, legacy output, public navigation and sitemap. No new
 hosting or analytics is involved.
 
-Appearance and motion preferences are separate from locale. The early local
-script applies System/Light/Dark and System/Reduced; reduced OS motion always
-wins. With no script or unavailable storage, System applies. The prototype
+Appearance preferences are separate from locale. The early local script applies
+System/Light/Dark; motion follows the operating system without a stored manual
+preference. With no script or unavailable storage, System appearance applies. The prototype
 uses its own origin-local preference and has no supported theme URL handoff;
 locale handoff remains supported. Capture status is recorded in
 [the capture brief](redesign-capture-brief.md).

@@ -62,10 +62,9 @@ The initial appearance is System. Light and Dark are explicit overrides saved
 independently of language and shared across landing pages. System follows changes
 to the operating-system preference. An early external script applies the
 preference; CSS media queries provide a System fallback without JavaScript.
-Unavailable browser storage falls back to System. Motion may follow System or be
-reduced explicitly; an operating-system reduced-motion preference always wins.
-Controls use native labeled selects and the public redesign privacy notice
-discloses persistent appearance and motion settings.
+Unavailable browser storage falls back to System. Motion follows the operating
+system reduced-motion preference; no manual motion setting is stored. Controls use
+native labeled selects and the privacy notice discloses persistent appearance.
 
 Appearance preferences cannot be handed to the separately hosted prototype:
 the two origins do not share local storage and the prototype exposes no theme
@@ -103,3 +102,11 @@ with the existing hero. #15 replaces that boundary with the real integrated cove
 Supporting pages and the header after the hero use semantic theme-aware chrome.
 The text-only dropdown uses no unverified artwork. The mobile menu restores focus
 and background interaction on dismissal; no-JavaScript navigation remains visible.
+
+## Shared redesign footer
+
+The shared footer continues the future #19 invitation in Cover Green with an
+ivory mark and type. Product, About and Project columns expose only existing
+destinations; Discover (#17) and Resources (#12) remain omitted until available.
+The footer uses the header navigation definition, the language registry and the
+same appearance engine. Its compact mobile directory retains visible links.

@@ -114,7 +114,7 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
         {
             const showcase = await readFile('bin/' + locale + 'design-system/index.html', 'utf8');
             assert.match(showcase, /data-appearance-control/);
-            assert.match(showcase, /data-motion-control/);
+            assert.doesNotMatch(showcase, /data-motion-control/);
             assert.doesNotMatch(showcase, /<form\b|api\.web3forms\.com|name="access_key"/);
         }
     }
@@ -148,7 +148,8 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
             assert.match(html, /redesign\/appearance\.js/);
             assert.match(html, /redesign\/palette\.css/);
             assert.match(html, /data-appearance-control/);
-            assert.match(html, /data-motion-control/);
+            assert.doesNotMatch(html, /data-motion-control/);
+            assert.match(html, /class="editorial-footer"/);
             assert.match(html, /data-header-panel/);
             assert.match(html, /class="site-header editorial-header/);
             assert.match(html, /class="editorial-dropdown language-options"/);

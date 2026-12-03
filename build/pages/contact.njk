@@ -51,9 +51,9 @@ permalink: "{{ locale.prefix }}contact/index.html"
             </div>
         </main>
 
-        <footer class="site-footer">
+{% if siteEdition == 'redesign' %}{% set footerPage = 'contact' %}{% include 'components/footer.njk' %}{% else %}        <footer class="site-footer">
             <div class="wrap footer-inner"><a class="brand" href="index.html#top"><img src="{{ 'links.contact.logo_svg_bff0f7' | link(locale.id) }}" alt="" width="28" height="28"><span>GeneoGraph</span></a>
                 <nav aria-label="{{ 'shared.footerNavigation' | tr(locale.id) }}"><a href="index.html#workspace">{{ 'shared.workspaceFooter' | tr(locale.id) }}</a><a href="index.html#geneograph">Geneograph</a><a href="https://geneograph-team.github.io/geneograph-prototype/">{{ 'shared.demo' | tr(locale.id) }}</a><a href="index.html#research-group">{{ 'shared.researchGroup' | tr(locale.id) }}</a><a href="contact.html" aria-current="page">{{ 'shared.contact' | tr(locale.id) }}</a><a href="legal.html#privacy">{{ 'shared.privacy' | tr(locale.id) }}</a><a href="legal.html#licenses">{{ 'shared.licenses' | tr(locale.id) }}</a></nav>
             </div>
-        </footer>
+        </footer>{% endif %}
     {% endblock %}

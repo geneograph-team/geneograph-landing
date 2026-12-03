@@ -118,9 +118,9 @@ permalink: "{{ locale.prefix }}legal/index.html"
             </div>
         </main>
 
-        <footer class="site-footer">
+{% if siteEdition == 'redesign' %}{% set footerPage = 'legal' %}{% include 'components/footer.njk' %}{% else %}        <footer class="site-footer">
             <div class="wrap footer-inner"><a class="brand" href="index.html#top"><img src="{{ 'links.legal.logo_svg_79f798' | link(locale.id) }}" alt="" width="28" height="28"><span>GeneoGraph</span></a>
                 <nav aria-label="{{ 'shared.footerNavigation' | tr(locale.id) }}"><a href="index.html#workspace">{{ 'shared.workspaceFooter' | tr(locale.id) }}</a><a href="index.html#geneograph">Geneograph</a><a href="{{ 'links.legal.https_geneograph_team_github_io_geneograph_prototype_20bfe0' | link(locale.id) }}">{{ 'shared.demo' | tr(locale.id) }}</a><a href="index.html#research-group">{{ 'shared.researchGroup' | tr(locale.id) }}</a><a href="contact.html">{{ 'shared.contact' | tr(locale.id) }}</a><a href="legal.html#privacy">{{ 'shared.privacy' | tr(locale.id) }}</a><a href="legal.html#licenses">{{ 'shared.licenses' | tr(locale.id) }}</a></nav>
             </div>
-        </footer>
+        </footer>{% endif %}
     {% endblock %}

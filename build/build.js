@@ -2,6 +2,7 @@ import { languages, defaultLanguage } from './languages.js';
 import Eleventy from '@11ty/eleventy';
 import { createTranslators } from './localization.js';
 import { selectEdition } from './site-edition.js';
+import { navigation } from './navigation.js';
 import { cp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -84,6 +85,7 @@ try
             config.setTemplateFormats(['njk']);
             config.setNunjucksEnvironmentOptions({ autoescape: true });
             config.addGlobalData('locales', locales);
+            config.addGlobalData('navigation', navigation);
             config.addGlobalData('siteEdition', siteEdition);
             config.addGlobalData('buildMode', mode);
             config.addFilter('design', (key, locale) => { if (!designTranslators[locale]) throw new Error('Unsupported design locale'); return designTranslators[locale](key); });

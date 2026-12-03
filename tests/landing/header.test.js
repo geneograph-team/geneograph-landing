@@ -51,3 +51,14 @@ assert.match(source, /matchMedia\('\(max-width: 1120px\)'\)/);
 assert.match(css, /\.editorial-header \.language-options a:hover,[^{}]*\{\s*background: transparent;\s*color: var\(--editorial-forest\);\s*text-decoration: underline;/);
 assert.match(css, /\.editorial-header \.language-options a\[aria-current="page"\],[^{}]*\{\s*background: #DCEFE4;\s*color: var\(--editorial-forest\);\s*text-decoration: none;/);
 console.log('Header overlay, focus, scroll visibility and resize behavior passed');
+
+// Footer language select delegates to the existing localized links.
+const footerLink = { lang: 'ru', clicked: false, click() { this.clicked = true; } };
+const footerLinks = { hidden: false, querySelectorAll() { return [footerLink]; } };
+const footerSelect = { ...handlers(), value: 'ru' };
+const footerControl = { hidden: true, querySelector() { return footerSelect; } };
+vm.runInNewContext(source, { document: { querySelector(s) { return s === '[data-footer-language-links]' ? footerLinks : s === '[data-footer-language-control]' ? footerControl : null; } } });
+assert.equal(footerLinks.hidden, true);
+assert.equal(footerControl.hidden, false);
+footerSelect.events.change();
+assert.equal(footerLink.clicked, true);

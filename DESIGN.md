@@ -130,12 +130,18 @@ separate mobile illustration is not yet a repository asset.
 
 ## Shared redesign footer
 
-The shared footer continues the future #19 invitation in Cover Green with an
-ivory mark and type. Product, About and Project columns expose only existing
-destinations. Resources and Our vision appear only when their bilingual pages
-are complete.
-The footer uses the header navigation definition, the language registry and the
-same appearance engine. Its compact mobile directory retains visible links.
+The shared footer continues the #19 invitation in Cover Green with an
+ivory mark and type. Match the reference's 1320px grid, 1:2.4 signature and
+directory split, 23px wordmark, 29px Georgia tagline, 14px system-ui directory
+and utility labels, fine rules and icon-led native selectors. The directory
+contains Product, Resources, About and Project. Local-test shows planned
+destinations as noninteractive labeled entries; production exposes only
+completed destinations. Use the existing navigation registry and locale links:
+the enhanced footer language select activates the same links used by
+Language.js, preserving its preference and fragment behavior. Without JS,
+language links remain visible and appearance follows System. Appearance uses
+the existing shared preference engine. Mobile keeps two visible columns
+and wrapping utilities, with 44px minimum navigation target height.
 
 ## Cover and Thread
 
@@ -228,7 +234,10 @@ in both desktop and mobile layouts. Below 850px the two paths stack.
 Preserve existing field names, notice version, consent, localized status/error
 and direct-contact fallback, no-JS production behavior, and non-submitting
 local-test simulation. Do not copy the concept's design-preview notice;
-the existing build-generated local-test-only safety notice remains.
+the founder also removed the build-generated safety notice from the redesign
+homepage. Local-test still strips live form configuration, disables submission
+until the mock script initializes and simulates success/error; contact and
+legacy local-test notices remain unchanged.
 A fine divider at the invitation/footer boundary uses the same content
 gutters. Retain the prototype's verified no-account sample exploration and
 temporary session expectations, advising against using private records.

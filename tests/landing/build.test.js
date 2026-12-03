@@ -155,6 +155,13 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
             assert.match(html, /data-appearance-control/);
             assert.doesNotMatch(html, /data-motion-control/);
             assert.match(html, /class="editorial-footer"/);
+            assert.match(html, /class="editorial-footer__main"/);
+            assert.match(html, /data-footer-language-links/);
+            assert.match(html, /data-footer-language-control hidden/);
+            assert.match(html, /data-footer-language aria-label=/);
+            assert.match(html, /class="editorial-footer__appearance"|class="editorial-footer__select editorial-footer__appearance"/);
+            if (mode === 'local-test') assert.match(html, /class="editorial-footer__planned" aria-disabled="true"/);
+            else assert.doesNotMatch(html, /class="editorial-footer__planned"/);
             assert.match(html, /data-header-panel/);
             assert.match(html, /class="site-header editorial-header/);
             assert.match(html, /class="editorial-dropdown language-options"/);
@@ -221,7 +228,12 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
                 assert.equal((invitation.match(/<form\b/g) || []).length, 1);
                 assert.match(invitation, /id="research-email"[^>]*aria-describedby="research-privacy"/);
                 assert.match(invitation, /id="research-privacy"/);
-                assert.doesNotMatch(invitation, /Design preview|closing-preview-note|invite-preview/);
+                assert.doesNotMatch(invitation, /Design preview|closing-preview-note|invite-preview|<p role="status">/);
+                if (mode === 'local-test')
+                {
+                    assert.match(invitation, /action="#" method="GET"/);
+                    assert.match(invitation, /type="submit" disabled/);
+                }
                 assert.match(html, /class="exhibit-number">01</);
                 assert.match(html, /class="exhibit-number">04</);
             }

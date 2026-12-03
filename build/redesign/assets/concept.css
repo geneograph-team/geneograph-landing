@@ -1,11 +1,7 @@
 
 
-.editorial-footer__directory { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
-@media (max-width: 700px) { .editorial-footer__directory { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Product spread follows the concept's horizontal outcome index. */
-.editorial-footer__brand p em { display: block; }
-.editorial-footer__copyright { margin-inline-end: auto; font-size: .8rem; }
 
 /* Editorial Product Spread: neutral, theme-aware shell; art planes are not UI. */
 .concept-product {
@@ -347,13 +343,9 @@ body.capture-viewer-open { overflow: hidden; }
 .concept-invitation .research-error:not([hidden]) { background: var(--gg-status-error-container); color: var(--gg-status-error-on-container); padding: .75rem; }
 .concept-invitation .research-error a { color: inherit; text-decoration: underline; text-decoration-color: currentColor; }
 .concept-invitation :is(a, button, input):focus-visible { outline: 3px solid #FFF8EB; outline-offset: 4px; }
-/* The existing build-injected local-test status is not a concept preview label. */
-.concept-invitation .research-form > p[role="status"]:not(.research-status) { font-size: 14px; line-height: 1.6; margin-top: 10px; }
 .concept-invitation::after { content: ''; position: absolute; bottom: 0; inset-inline: max(28px, calc((100% - 1264px) / 2)); border-top: 1px solid #F3E9D74D; }
-body:has(.concept-invitation) .editorial-footer { padding-inline: 0; }
-body:has(.concept-invitation) .editorial-footer__inner { box-sizing: border-box; width: 100%; padding-inline: 28px; }
 @media (max-width: 1120px) {
-    .concept-invitation__inner, body:has(.concept-invitation) .editorial-footer__inner { padding-inline: 18px; }
+    .concept-invitation__inner { padding-inline: 18px; }
     .concept-invitation::after { inset-inline: 18px; }
 }
 @media (max-width: 850px) {
@@ -375,3 +367,5 @@ body:has(.concept-invitation) .editorial-footer__inner { box-sizing: border-box;
     .concept-invitation .invite-primary { width: 100%; }
     .concept-invitation__expectations { margin-top: 20px; }
 }
+
+body:has(.concept-invitation) .editorial-footer__main { border-top: 0; }

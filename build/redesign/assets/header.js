@@ -108,3 +108,21 @@
     measureHeader();
     updateScroll();
 })();
+
+(function ()
+{
+    const links = document.querySelector('[data-footer-language-links]');
+    const control = document.querySelector('[data-footer-language-control]');
+    const select = control?.querySelector('[data-footer-language]');
+    if (!links || !select) return;
+    const destinations = Array.from(links.querySelectorAll('a[lang]'));
+    if (!destinations.length) return;
+    select.addEventListener('change', () =>
+    {
+        const target = destinations.find(link => link.lang === select.value);
+        if (target) target.click();
+    });
+    // Preserve the actual locale links as the no-JavaScript fallback.
+    links.hidden = true;
+    control.hidden = false;
+})();

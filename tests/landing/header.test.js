@@ -41,5 +41,6 @@ assert.equal(detail.open, false);
 const css = await readFile('build/redesign/assets/header.css', 'utf8');
 assert.match(css, /grid-template-columns: minmax\(0, 1fr\) auto minmax\(0, 1fr\)/);
 assert.match(css, /@media \(max-width: 1120px\)/);
+assert.match(css, /grid-template-columns: minmax\(max-content, 1fr\) minmax\(0, auto\) 44px/);
 assert.match(source, /matchMedia\('\(max-width: 1120px\)'\)/);
 console.log('Header overlay, focus, scroll visibility and resize behavior passed');

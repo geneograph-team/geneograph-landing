@@ -1,0 +1,310 @@
+---
+pagination:
+    data: locales
+    size: 1
+    alias: locale
+permalink: "{{ locale.prefix }}index.html"
+---
+{% extends "layouts/base.njk" %}
+{% block head %}
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#0b100e">
+        <meta name="description" content="{{ 'pages.index.meta_content002' | tr(locale.id) }}">
+        <title>{{ 'pages.index.title_text003' | tr(locale.id) }}</title>
+        <link rel="icon" href="{{ 'pages.index.link_href004' | tr(locale.id) }}" type="image/svg+xml">
+        <link rel="stylesheet" href="{{ 'pages.index.link_href005' | tr(locale.id) }}">
+        <script src="{{ 'pages.index.script_src006' | tr(locale.id) }}" defer=""></script>
+    <script src="/Language.js" defer></script>
+    {% endblock %}
+{% block body %}
+        <a class="skip-link" href="#main">{{ 'pages.index.a_text007' | tr(locale.id) }}</a>
+
+        <header class="site-header">
+            <div class="wrap header-inner">
+                <a class="brand" href="#top" aria-label="{{ 'pages.index.a_aria_label008' | tr(locale.id) }}"><img src="{{ 'pages.index.img_src009' | tr(locale.id) }}" alt="" width="32" height="32"><span>GeneoGraph</span></a>
+                <div class="header-actions">
+                    <nav class="site-nav" aria-label="{{ 'pages.index.nav_aria_label010' | tr(locale.id) }}"><a href="#workspace">{{ 'pages.index.a_text011' | tr(locale.id) }}</a><a href="#geneograph">{{ 'pages.index.a_text012' | tr(locale.id) }}</a><a class="nav-demo" href="{{ 'pages.index.a_href013' | tr(locale.id) }}">{{ 'pages.index.a_text014' | tr(locale.id) }}</a></nav>
+                    <nav class="language-nav" aria-label="{{ 'pages.index.nav_aria_label015' | tr(locale.id) }}">
+                        <details>
+                            <summary aria-label="{{ 'pages.index.summary_aria_label016' | tr(locale.id) }}">{{ 'pages.index.summary_text017' | tr(locale.id) }}</summary>
+                            <div class="language-options"><a href="{{ 'pages.index.a_href018' | tr(locale.id) }}" lang="en"{% if locale.id == "en" %} aria-current="page"{% endif %}>English</a><a href="{{ 'pages.index.a_href019' | tr(locale.id) }}" lang="ru"{% if locale.id == "ru" %} aria-current="page"{% endif %}>Русский</a></div>
+                        </details>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <main id="main">
+            <section class="hero" id="top">
+                <div class="wrap hero-layout">
+                    <div class="hero-copy">
+                        <h1>{{ 'pages.index.h1_text020' | tr(locale.id) }}<br><span>{{ 'pages.index.span_text021' | tr(locale.id) }}</span></h1>
+                        <p>{{ 'pages.index.p_text022' | tr(locale.id) }}</p>
+                        <div class="hero-actions"><a class="button" href="{{ 'pages.index.a_href023' | tr(locale.id) }}">{{ 'pages.index.a_text024' | tr(locale.id) }}</a><a class="text-link" href="#workspace">{{ 'pages.index.a_text025' | tr(locale.id) }}</a></div>
+                        <p class="meta">{{ 'pages.index.p_text026' | tr(locale.id) }}<span>·</span>{{ 'pages.index.p_text027' | tr(locale.id) }}<span>·</span>{{ 'pages.index.p_text028' | tr(locale.id) }}</p>
+                    </div>
+                    <figure class="product-figure hero-figure">
+                        <div class="image-scroll" tabindex="0" role="group" aria-label="{{ 'pages.index.div_aria_label029' | tr(locale.id) }}"><img src="{{ 'pages.index.img_src030' | tr(locale.id) }}" width="2098" height="1102" alt="{{ 'pages.index.img_alt031' | tr(locale.id) }}" fetchpriority="high" decoding="async"></div>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="section build-section" id="workspace">
+                <div class="wrap">
+                    <div class="section-lead">
+                        <div><span class="section-word">{{ 'pages.index.span_text032' | tr(locale.id) }}</span>
+                            <h2>{{ 'pages.index.h2_text033' | tr(locale.id) }}</h2>
+                        </div>
+                        <p>{{ 'pages.index.p_text034' | tr(locale.id) }}</p>
+                    </div>
+                    <div class="build-progression" aria-label="{{ 'pages.index.div_aria_label035' | tr(locale.id) }}">
+                        <figure class="build-view build-view--tree">
+                            <figcaption><span>{{ 'pages.index.span_text036' | tr(locale.id) }}</span><strong>{{ 'pages.index.strong_text037' | tr(locale.id) }}</strong></figcaption>
+                            <div class="build-crop"><img src="{{ 'pages.index.img_src038' | tr(locale.id) }}" width="1440" height="855" alt="{{ 'pages.index.img_alt039' | tr(locale.id) }}" loading="lazy" decoding="async"></div>
+                        </figure>
+                        <span class="build-transition" aria-hidden="true">→</span>
+                        <figure class="build-view build-view--profile">
+                            <figcaption><span>{{ 'pages.index.span_text040' | tr(locale.id) }}</span><strong>{{ 'pages.index.strong_text041' | tr(locale.id) }}</strong></figcaption>
+                            <div class="build-crop" tabindex="0" role="group" aria-label="{{ 'pages.index.div_aria_label042' | tr(locale.id) }}"><img src="{{ 'pages.index.img_src043' | tr(locale.id) }}" width="1908" height="1180" alt="{{ 'pages.index.img_alt044' | tr(locale.id) }}" loading="lazy" decoding="async"></div>
+                        </figure>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section organize-section">
+                <div class="wrap">
+                    <div class="section-lead">
+                        <div><span class="section-word">{{ 'pages.index.span_text045' | tr(locale.id) }}</span>
+                            <h2>{{ 'pages.index.h2_text046' | tr(locale.id) }}</h2>
+                        </div>
+                        <p>{{ 'pages.index.p_text047' | tr(locale.id) }}</p>
+                    </div>
+                    <div class="module-series">
+                        <article class="module-row">
+                            <div class="module-copy"><span class="module-number">{{ 'pages.index.span_text048' | tr(locale.id) }}</span>
+                                <h3>{{ 'pages.index.h3_text049' | tr(locale.id) }}</h3>
+                                <p>{{ 'pages.index.p_text050' | tr(locale.id) }}</p>
+                            </div>
+                            <figure class="product-figure module-figure">
+                                <div class="image-scroll" tabindex="0" role="group" aria-label="{{ 'pages.index.div_aria_label051' | tr(locale.id) }}"><img src="{{ 'pages.index.img_src052' | tr(locale.id) }}" width="1448" height="853" alt="{{ 'pages.index.img_alt053' | tr(locale.id) }}" loading="lazy" decoding="async"></div>
+                                <figcaption>{{ 'pages.index.figcaption_text054' | tr(locale.id) }}<span class="record-name">meowbridge_marriage_record.pdf</span>
+                                </figcaption>
+                            </figure>
+                        </article>
+                        <article class="module-row module-row--reverse">
+                            <div class="module-copy"><span class="module-number">{{ 'pages.index.span_text055' | tr(locale.id) }}</span>
+                                <h3>{{ 'pages.index.h3_text056' | tr(locale.id) }}</h3>
+                                <p>{{ 'pages.index.p_text057' | tr(locale.id) }}</p>
+                            </div>
+                            <figure class="product-figure module-figure module-figure--albums">
+                                <div class="image-scroll" tabindex="0" role="group" aria-label="{{ 'pages.index.div_aria_label058' | tr(locale.id) }}"><img src="{{ 'pages.index.img_src059' | tr(locale.id) }}" width="1505" height="1134" alt="{{ 'pages.index.img_alt060' | tr(locale.id) }}" loading="lazy" decoding="async"></div>
+                                <figcaption>{{ 'pages.index.figcaption_text061' | tr(locale.id) }}</figcaption>
+                            </figure>
+                        </article>
+                        <article class="module-row">
+                            <div class="module-copy"><span class="module-number">{{ 'pages.index.span_text062' | tr(locale.id) }}</span>
+                                <h3>{{ 'pages.index.h3_text063' | tr(locale.id) }}</h3>
+                                <p>{{ 'pages.index.p_text064' | tr(locale.id) }}</p>
+                            </div>
+                            <figure class="product-figure module-figure">
+                                <div class="image-scroll" tabindex="0" role="group" aria-label="{{ 'pages.index.div_aria_label065' | tr(locale.id) }}"><img src="{{ 'pages.index.img_src066' | tr(locale.id) }}" width="1418" height="962" alt="{{ 'pages.index.img_alt067' | tr(locale.id) }}" loading="lazy" decoding="async"></div>
+                                <figcaption>{{ 'pages.index.figcaption_text068' | tr(locale.id) }}</figcaption>
+                            </figure>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section connect-section">
+                <div class="wrap connect-layout">
+                    <div class="connect-copy"><span class="section-word">{{ 'pages.index.span_text069' | tr(locale.id) }}</span>
+                        <h2>{{ 'pages.index.h2_text070' | tr(locale.id) }}</h2>
+                        <p>{{ 'pages.index.p_text071' | tr(locale.id) }}</p>
+                        <p>{{ 'pages.index.p_text072' | tr(locale.id) }}</p>
+                    </div>
+                    <div class="person-context" aria-label="{{ 'pages.index.div_aria_label073' | tr(locale.id) }}">
+                        <div class="person-context-head"><span class="connection-icon person-context-icon" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M16 20v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="10" cy="7" r="4"></circle>
+                                    <path d="M20 20v-2.2a4 4 0 0 0-3-3.8M17 3.2a4 4 0 0 1 0 7.6"></path>
+                                </svg></span>
+                            <div><span class="connection-home">{{ 'pages.index.span_text074' | tr(locale.id) }}</span>
+                                <h3>{{ 'pages.index.h3_text075' | tr(locale.id) }}</h3>
+                                <p>{{ 'pages.index.p_text076' | tr(locale.id) }}</p>
+                            </div>
+                        </div>
+                        <div class="person-context-family"><strong>{{ 'pages.index.strong_text077' | tr(locale.id) }}</strong>
+                            <p>{{ 'pages.index.p_text078' | tr(locale.id) }}</p>
+                        </div>
+                        <div class="person-context-research">
+                            <p class="connection-label">{{ 'pages.index.p_text079' | tr(locale.id) }}</p>
+                            <ul class="connection-list">
+                                <li><span class="connection-icon" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                                            <circle cx="8" cy="10" r="2"></circle>
+                                            <path d="m21 15-4.5-4.5L8 19"></path>
+                                        </svg></span><span><small>{{ 'pages.index.small_text080' | tr(locale.id) }}</small><strong>{{ 'pages.index.strong_text081' | tr(locale.id) }}</strong></span></li>
+                                <li><span class="connection-icon" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                            <path d="M5 4h14v16H5z"></path>
+                                            <path d="M8 8h8M8 12h8M8 16h5"></path>
+                                        </svg></span><span><small>{{ 'pages.index.small_text082' | tr(locale.id) }}</small><strong>{{ 'pages.index.strong_text083' | tr(locale.id) }}</strong></span></li>
+                                <li><span class="connection-icon" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                            <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"></path>
+                                            <path d="M14 3v6h6"></path>
+                                        </svg></span><span><small>{{ 'pages.index.small_text084' | tr(locale.id) }}</small><strong>{{ 'pages.index.strong_text085' | tr(locale.id) }}</strong></span></li>
+                            </ul>
+                        </div>
+                        <p class="person-context-foot">{{ 'pages.index.p_text086' | tr(locale.id) }}</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section visualize-section" id="geneograph">
+                <div class="wrap">
+                    <div class="section-lead">
+                        <div><span class="section-word">{{ 'pages.index.span_text087' | tr(locale.id) }}</span>
+                            <h2>{{ 'pages.index.h2_text088' | tr(locale.id) }}</h2>
+                        </div>
+                        <p>{{ 'pages.index.p_text089' | tr(locale.id) }}</p>
+                    </div>
+                    <figure class="product-figure board-figure">
+                        <div class="image-scroll" tabindex="0" role="group" aria-label="{{ 'pages.index.div_aria_label090' | tr(locale.id) }}">
+                            <img src="{{ 'pages.index.img_src091' | tr(locale.id) }}" width="1498" height="899" alt="{{ 'pages.index.img_alt092' | tr(locale.id) }}" loading="lazy" decoding="async"></div>
+                        <figcaption>{{ 'pages.index.figcaption_text093' | tr(locale.id) }}<span class="mobile-scroll-note">{{ 'pages.index.span_text094' | tr(locale.id) }}</span></figcaption>
+                    </figure>
+                    <div class="visualize-roles">
+                        <div>
+                            <h3>{{ 'pages.index.h3_text095' | tr(locale.id) }}</h3>
+                            <p>{{ 'pages.index.p_text096' | tr(locale.id) }}</p>
+                        </div>
+                        <div>
+                            <h3>{{ 'pages.index.h3_text097' | tr(locale.id) }}</h3>
+                            <p>{{ 'pages.index.p_text098' | tr(locale.id) }}</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section summary-section">
+                <div class="wrap summary-layout">
+                    <h2>{{ 'pages.index.h2_text099' | tr(locale.id) }}</h2>
+                    <ol class="outcome-list">
+                        <li><span class="outcome-icon" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M16 20v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="10" cy="7" r="4"></circle>
+                                    <path d="M20 20v-2.2a4 4 0 0 0-3-3.8M17 3.2a4 4 0 0 1 0 7.6"></path>
+                                </svg></span>
+                            <div class="outcome-name"><span>{{ 'pages.index.span_text100' | tr(locale.id) }}</span><strong>{{ 'pages.index.strong_text101' | tr(locale.id) }}</strong></div>
+                            <p>{{ 'pages.index.p_text102' | tr(locale.id) }}</p>
+                        </li>
+                        <li><span class="outcome-icon" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M3 7h7l2 2h9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5Z"></path>
+                                </svg></span>
+                            <div class="outcome-name"><span>{{ 'pages.index.span_text103' | tr(locale.id) }}</span><strong>{{ 'pages.index.strong_text104' | tr(locale.id) }}</strong></div>
+                            <p>{{ 'pages.index.p_text105' | tr(locale.id) }}</p>
+                        </li>
+                        <li><span class="outcome-icon" aria-hidden="true"><svg viewbox="0 0 24 24" fill="currentColor">
+                                    <path d="M16.4437 2.00021C14.9719 1.98733 13.5552 2.55719 12.4986 3.58488L12.4883 3.59504L11.6962 4.38801C11.3059 4.77876 11.3063 5.41192 11.697 5.80222C12.0878 6.19252 12.721 6.19216 13.1113 5.80141L13.8979 5.01386C14.5777 4.35511 15.4855 3.99191 16.4262 4.00014C17.3692 4.00839 18.2727 4.38923 18.9416 5.06286C19.6108 5.73671 19.9916 6.64971 19.9998 7.6056C20.008 8.55874 19.6452 9.47581 18.9912 10.1607L16.2346 12.9367C15.8688 13.3052 15.429 13.5897 14.9453 13.7714C14.4616 13.9531 13.945 14.0279 13.4304 13.9907C12.9159 13.9536 12.4149 13.8055 11.9616 13.5561C11.5083 13.3067 11.1129 12.9617 10.8027 12.5441C10.4734 12.1007 9.847 12.0083 9.40364 12.3376C8.96029 12.6669 8.86785 13.2933 9.19718 13.7367C9.67803 14.384 10.2919 14.9202 10.9975 15.3084C11.7032 15.6966 12.4838 15.9277 13.2866 15.9856C14.0893 16.0435 14.8949 15.9268 15.6486 15.6437C16.4022 15.3606 17.0861 14.9177 17.654 14.3457L20.4168 11.5635L20.429 11.551C21.4491 10.4874 22.0125 9.0642 21.9997 7.58834C21.987 6.11247 21.3992 4.69931 20.3607 3.65359C19.3221 2.60764 17.9155 2.01309 16.4437 2.00021Z"></path>
+                                    <path d="M10.7134 8.01444C9.91064 7.95655 9.10506 8.0732 8.35137 8.35632C7.59775 8.63941 6.91382 9.08232 6.34597 9.65431L3.5831 12.4365L3.57097 12.449C2.5508 13.5126 1.98748 14.9358 2.00021 16.4117C2.01295 17.8875 2.60076 19.3007 3.6392 20.3464C4.67787 21.3924 6.08439 21.9869 7.55623 21.9998C9.02807 22.0127 10.4447 21.4428 11.5014 20.4151L11.5137 20.4029L12.3012 19.6099C12.6903 19.218 12.6881 18.5849 12.2962 18.1957C11.9043 17.8066 11.2712 17.8088 10.882 18.2007L10.1011 18.9871C9.42133 19.6452 8.51402 20.0081 7.57373 19.9999C6.63074 19.9916 5.72728 19.6108 5.05834 18.9371C4.38918 18.2633 4.00839 17.3503 4.00014 16.3944C3.99191 15.4412 4.35479 14.5242 5.00874 13.8393L7.76537 11.0633C8.13118 10.6948 8.57097 10.4103 9.05467 10.2286C9.53836 10.0469 10.0549 9.97215 10.5695 10.0093C11.0841 10.0464 11.585 10.1945 12.0383 10.4439C12.4917 10.6933 12.887 11.0383 13.1972 11.4559C13.5266 11.8993 14.1529 11.9917 14.5963 11.6624C15.0397 11.3331 15.1321 10.7067 14.8028 10.2633C14.3219 9.61599 13.708 9.07982 13.0024 8.69161C12.2968 8.30338 11.5161 8.07233 10.7134 8.01444Z"></path>
+                                </svg></span>
+                            <div class="outcome-name"><span>{{ 'pages.index.span_text106' | tr(locale.id) }}</span><strong>{{ 'pages.index.strong_text107' | tr(locale.id) }}</strong></div>
+                            <p>{{ 'pages.index.p_text108' | tr(locale.id) }}</p>
+                        </li>
+                        <li><span class="outcome-icon" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"></path>
+                                </svg></span>
+                            <div class="outcome-name"><span>{{ 'pages.index.span_text109' | tr(locale.id) }}</span><strong>{{ 'pages.index.strong_text110' | tr(locale.id) }}</strong></div>
+                            <p>{{ 'pages.index.p_text111' | tr(locale.id) }}</p>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+
+            <section class="ownership">
+                <div class="wrap ownership-inner">
+                    <h2>{{ 'pages.index.h2_text112' | tr(locale.id) }}</h2>
+                    <p>{{ 'pages.index.p_text113' | tr(locale.id) }}</p>
+                </div>
+            </section>
+
+            <section class="section demo-section" id="demo">
+                <div class="wrap demo-layout">
+                    <div class="demo-invitation">
+                        <h2>{{ 'pages.index.h2_text114' | tr(locale.id) }}</h2>
+                        <p>{{ 'pages.index.p_text115' | tr(locale.id) }}</p><a class="button" href="{{ 'pages.index.a_href116' | tr(locale.id) }}">{{ 'pages.index.a_text117' | tr(locale.id) }}</a>
+                        <p class="meta">{% if locale.id == "en" %}{{ 'pages.index.p_text118' | tr(locale.id) }}<span>{{ 'pages.index.span_text119' | tr(locale.id) }}</span>{{ 'pages.index.p_text120' | tr(locale.id) }}<span>{{ 'pages.index.span_text121' | tr(locale.id) }}</span>{{ 'pages.index.p_text122' | tr(locale.id) }}<span>{{ 'pages.index.span_text123' | tr(locale.id) }}</span>{{ 'pages.index.p_text124' | tr(locale.id) }}{% else %}{{ 'pages.index.p_text125' | tr(locale.id) }}<span>{{ 'pages.index.span_text126' | tr(locale.id) }}</span>{{ 'pages.index.p_text127' | tr(locale.id) }}<span>{{ 'pages.index.span_text128' | tr(locale.id) }}</span>{{ 'pages.index.p_text129' | tr(locale.id) }}{% endif %}</p>
+                    </div>
+                    <div class="demo-guide">
+                        <h3>{{ 'pages.index.h3_text130' | tr(locale.id) }}</h3>
+                        <ol class="demo-journey">
+                            <li><span class="demo-step-icon" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <path d="M16 20v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="10" cy="7" r="4"></circle>
+                                        <path d="M20 20v-2.2a4 4 0 0 0-3-3.8M17 3.2a4 4 0 0 1 0 7.6"></path>
+                                    </svg></span>
+                                <div>
+                                    <h4>{{ 'pages.index.h4_text131' | tr(locale.id) }}</h4>
+                                    <p>{{ 'pages.index.p_text132' | tr(locale.id) }}</p>
+                                </div>
+                            </li>
+                            <li><span class="demo-step-icon" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <path d="M3 7h7l2 2h9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5Z"></path>
+                                    </svg></span>
+                                <div>
+                                    <h4>{{ 'pages.index.h4_text133' | tr(locale.id) }}</h4>
+                                    <p>{{ 'pages.index.p_text134' | tr(locale.id) }}</p>
+                                </div>
+                            </li>
+                            <li><span class="demo-step-icon" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"></path>
+                                    </svg></span>
+                                <div>
+                                    <h4>{{ 'pages.index.h4_text135' | tr(locale.id) }}</h4>
+                                    <p>{{ 'pages.index.p_text136' | tr(locale.id) }}</p>
+                                </div>
+                            </li>
+                            <li><span class="demo-step-icon" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 5v14M5 12h14"></path>
+                                    </svg></span>
+                                <div>
+                                    <h4>{{ 'pages.index.h4_text137' | tr(locale.id) }}</h4>
+                                    <p>{{ 'pages.index.p_text138' | tr(locale.id) }}</p>
+                                </div>
+                            </li>
+                        </ol>
+                        <p class="demo-reset-note">{{ 'pages.index.p_text139' | tr(locale.id) }}</p>
+                        <!-- Release gate: only after Export board downloads an image, add image-export guidance to the final step and reset note. -->
+                    </div>
+                </div>
+            </section>
+
+            <section class="section research-group" id="research-group">
+                <div class="wrap research-layout">
+                    <div class="research-copy">
+                        <h2>{{ 'pages.index.h2_text140' | tr(locale.id) }}</h2>
+                        <p class="research-origin">{{ 'pages.index.p_text141' | tr(locale.id) }}</p>
+                        <p>{{ 'pages.index.p_text142' | tr(locale.id) }}</p>
+                    </div>
+                    <form class="research-form" id="research-form" action="https://api.web3forms.com/submit" method="POST">
+                        <input type="hidden" name="access_key" value="c429eef7-bed6-40d4-8b6d-f4e670dfe566">
+                        <input type="hidden" name="subject" value="{{ 'pages.index.input_value143' | tr(locale.id) }}">
+                        <input type="hidden" name="research_notice_version" value="2026-11-26">
+                        <input type="hidden" name="research_notice_language" value="{{ 'pages.index.input_value144' | tr(locale.id) }}">
+                        <div class="research-botcheck" aria-hidden="true"><label for="research-website">{{ 'pages.index.label_text145' | tr(locale.id) }}</label><input id="research-website" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
+                        <label for="research-email">{{ 'pages.index.label_text146' | tr(locale.id) }}</label>
+                        <div class="research-form-row"><input id="research-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required=""><button class="research-submit" type="submit" aria-describedby="research-privacy">{{ 'pages.index.button_text147' | tr(locale.id) }}</button></div>
+                        <p class="research-privacy" id="research-privacy">{{ 'pages.index.p_text148' | tr(locale.id) }}<a href="legal.html#privacy">{{ 'pages.index.a_text149' | tr(locale.id) }}</a>.</p>
+                        <p class="research-status" id="research-status" role="status" aria-live="polite"></p>
+                        <p class="research-error" id="research-error" role="alert" hidden="">{{ 'pages.index.p_text150' | tr(locale.id) }}<a href="mailto:geneograph@gmail.com?subject=GeneoGraph%20Research%20Group">{{ 'pages.index.a_text151' | tr(locale.id) }}</a>.</p>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap footer-inner"><a class="brand" href="#top"><img src="{{ 'pages.index.img_src152' | tr(locale.id) }}" alt="" width="28" height="28"><span>GeneoGraph</span></a>
+                <nav aria-label="{{ 'pages.index.nav_aria_label153' | tr(locale.id) }}"><a href="#workspace">{{ 'pages.index.a_text154' | tr(locale.id) }}</a><a href="#geneograph">{{ 'pages.index.a_text155' | tr(locale.id) }}</a><a href="{{ 'pages.index.a_href156' | tr(locale.id) }}">{{ 'pages.index.a_text157' | tr(locale.id) }}</a><a href="#research-group">{{ 'pages.index.a_text158' | tr(locale.id) }}</a><a href="contact.html">{{ 'pages.index.a_text159' | tr(locale.id) }}</a><a href="legal.html#privacy">{{ 'pages.index.a_text160' | tr(locale.id) }}</a><a href="legal.html#licenses">{{ 'pages.index.a_text161' | tr(locale.id) }}</a></nav>
+            </div>
+        </footer>
+    {% endblock %}

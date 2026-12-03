@@ -1515,3 +1515,34 @@ p {
         transform: none
     }
 }
+
+.language-suggestion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+    padding: .75rem 1rem;
+    color: var(--ink);
+    background: var(--surface);
+    border-bottom: 1px solid var(--line)
+}
+
+.language-suggestion a {
+    color: var(--green)
+}
+
+.language-suggestion button {
+    border: 1px solid var(--line);
+    border-radius: .25rem;
+    padding: .35rem .65rem;
+    background: var(--surface-2);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer
+}
+
+.language-suggestion button:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 3px
+}

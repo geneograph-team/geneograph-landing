@@ -1,0 +1,59 @@
+---
+pagination:
+    data: locales
+    size: 1
+    alias: locale
+permalink: "{{ locale.prefix }}contact/index.html"
+---
+{% extends "layouts/base.njk" %}
+{% block head %}
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#0b100e">
+        <meta name="description" content="{{ 'pages.contact.meta_content002' | tr(locale.id) }}">
+        <title>{{ 'pages.contact.title_text003' | tr(locale.id) }}</title>
+        <link rel="icon" href="{{ 'pages.contact.link_href004' | tr(locale.id) }}" type="image/svg+xml">
+        <link rel="stylesheet" href="{{ 'pages.contact.link_href005' | tr(locale.id) }}">
+        <script src="{{ 'pages.contact.script_src006' | tr(locale.id) }}" defer=""></script>
+    <script src="/Language.js" defer></script>
+    {% endblock %}
+{% block body %}
+        <a class="skip-link" href="#main">{{ 'pages.contact.a_text007' | tr(locale.id) }}</a>
+
+        <header class="site-header">
+            <div class="wrap header-inner"><a class="brand" href="index.html#top" aria-label="{{ 'pages.contact.a_aria_label008' | tr(locale.id) }}"><img src="{{ 'pages.contact.img_src009' | tr(locale.id) }}" alt="" width="32" height="32"><span>GeneoGraph</span></a>
+                <div class="header-actions"><a class="text-link" href="index.html">{{ 'pages.contact.a_text010' | tr(locale.id) }}</a>
+                    <nav class="language-nav" aria-label="{{ 'pages.contact.nav_aria_label011' | tr(locale.id) }}">
+                        <details>
+                            <summary aria-label="{{ 'pages.contact.summary_aria_label012' | tr(locale.id) }}">{{ 'pages.contact.summary_text013' | tr(locale.id) }}</summary>
+                            <div class="language-options"><a href="{{ 'pages.contact.a_href014' | tr(locale.id) }}" lang="en"{% if locale.id == "en" %} aria-current="page"{% endif %}>English</a><a href="{{ 'pages.contact.a_href015' | tr(locale.id) }}" lang="ru"{% if locale.id == "ru" %} aria-current="page"{% endif %}>Русский</a></div>
+                        </details>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <main class="contact-main" id="main">
+            <div class="wrap contact-wrap">
+                <h1>{{ 'pages.contact.h1_text016' | tr(locale.id) }}</h1>
+                <p class="contact-intro">{{ 'pages.contact.p_text017' | tr(locale.id) }}</p>
+                <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="8d2841ff-8e3b-4c2c-bb1f-46b208ffa89e">
+                    <div class="research-botcheck" aria-hidden="true"><label for="contact-website">{{ 'pages.contact.label_text018' | tr(locale.id) }}</label><input id="contact-website" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
+                    <div class="contact-field"><label for="contact-email">{{ 'pages.contact.label_text019' | tr(locale.id) }}</label><input id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required=""></div>
+                    <div class="contact-field"><label for="contact-subject">{{ 'pages.contact.label_text020' | tr(locale.id) }}</label><input id="contact-subject" name="subject" type="text" maxlength="120" required=""></div>
+                    <div class="contact-field"><label for="contact-question">{{ 'pages.contact.label_text021' | tr(locale.id) }}</label><textarea id="contact-question" name="message" rows="7" maxlength="5000" required=""></textarea></div>
+                    <button class="button contact-submit" type="submit">{{ 'pages.contact.button_text022' | tr(locale.id) }}</button>
+                    <p class="contact-privacy">{{ 'pages.contact.p_text023' | tr(locale.id) }}<a href="legal.html#privacy">{{ 'pages.contact.a_text024' | tr(locale.id) }}</a>.</p>
+                    <p class="research-status" id="contact-status" role="status" aria-live="polite"></p>
+                    <p class="research-error" id="contact-error" role="alert" hidden="">{{ 'pages.contact.p_text025' | tr(locale.id) }}</p>
+                </form>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap footer-inner"><a class="brand" href="index.html#top"><img src="{{ 'pages.contact.img_src026' | tr(locale.id) }}" alt="" width="28" height="28"><span>GeneoGraph</span></a>
+                <nav aria-label="{{ 'pages.contact.nav_aria_label027' | tr(locale.id) }}"><a href="index.html#workspace">{{ 'pages.contact.a_text028' | tr(locale.id) }}</a><a href="index.html#geneograph">Geneograph</a><a href="https://geneograph-team.github.io/geneograph-prototype/">{{ 'pages.contact.a_text029' | tr(locale.id) }}</a><a href="index.html#research-group">{{ 'pages.contact.a_text030' | tr(locale.id) }}</a><a href="contact.html" aria-current="page">{{ 'pages.contact.a_text031' | tr(locale.id) }}</a><a href="legal.html#privacy">{{ 'pages.contact.a_text032' | tr(locale.id) }}</a><a href="legal.html#licenses">{{ 'pages.contact.a_text033' | tr(locale.id) }}</a></nav>
+            </div>
+        </footer>
+    {% endblock %}

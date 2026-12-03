@@ -4,8 +4,8 @@
 
 Approved architecture and prototype-alignment decisions, 2 December 2026.
 The hosting foundation is implemented and the founder verified the public
-Cloudflare landing after the custom-domain cutover. Localization and redesign
-remain target architecture. The first automatic deployment was verified;
+Cloudflare landing after the custom-domain cutover. Localized static generation is implemented locally; founder QA and release are
+pending. Redesign remains target architecture. The first automatic deployment was verified;
 the old Pages workflow is retired by this change. Public relaunch remains
 separately authorized.
 
@@ -17,7 +17,7 @@ application with its own releases, Rollup build and direct-file compatibility.
 
 | Concern | Landing target | Prototype alignment |
 | --- | --- | --- |
-| Source and output | `src/` → `bin/` | Same source/artifact boundary |
+| Source and output | `build/` + `src/` → `bin/` | Same source/artifact boundary |
 | Build engine | Eleventy + Nunjucks | Prototype retains Rollup |
 | Localization | Build-time i18next; generated runtime messages | Common i18next conventions; separate catalogs and runtime |
 | Browser runtime | Semantic HTML, CSS, vanilla JS | No framework or unnecessary bundler |
@@ -34,42 +34,25 @@ npm package or monorepo merely to align conventions.
 
 ## Source and build organization
 
-The following is the target structure. Adopt it in the relevant migration
-stage rather than moving files simply to match names.
+The localized build uses these ownership boundaries:
 
 ```text
-src/
-    _includes/
-        layouts/
-        components/
-    _data/
-    pages/
-    localization/
-        en/
-        ru/
-    content/
-        updates/
-    assets/
-        css/
-        js/
-        images/
-        fonts/
-build/
-scripts/
-tests/
-    temp/                 # Ignored disposable investigations
-doc/
-bin/                      # Generated, ignored
-.github/workflows/
-eleventy.config.js
-wrangler.jsonc
-package.json
-package-lock.json
-.node-version
-.nvmrc
-.npmrc
+src/                         Static assets, styles and first-party browser scripts
+build/pages/                 Nunjucks pages and shared document layout
+build/locales/               EN/RU i18next JSON resources
+build/localization.js        Strict catalog checks and locale-bound translators
+build/build.js               Eleventy build, asset allowlist and artifact checks
+tests/landing/               Build, localization and interaction checks
+bin/                         Generated, ignored deployment artifact
 ```
 
+Eleventy renders shared Nunjucks templates using build-time i18next. The
+browser receives first-party JavaScript and generated messages, not i18next or
+a browser framework. Form configuration is stripped from local-test artifacts;
+the production build retains the existing Web3Forms and consent behavior.
+Runtime message data is generated from the same catalogs. A language suggestion
+is optional and dismissible; explicit choice and dismissal are stored locally
+where storage is available and never cause automatic navigation.
 Production deploys generated `bin/`. The former landing-only GitHub Pages
 workflow is no longer part of the active deployment pipeline.
 
@@ -98,6 +81,10 @@ workflow is no longer part of the active deployment pipeline.
   no live form endpoint or key in local-test output. Preserve byte-identical
   GPL text and applicable notices for distributed dependencies and assets.
   Build-time dependencies are not automatically distributed browser libraries.
+- Eleventy, i18next and Nunjucks are build-only (MIT, MIT and BSD-2-Clause,
+  respectively). A pinned npm override supplies ws 8.23.1 to the local tooling
+  dependency graph to address its advisory; remove it after the upstream
+  Wrangler/Miniflare pin is fixed and installation and local dev are rechecked.
 - Match applicable GitHub Actions runner, Node setup, cache and validation
   conventions; verify current versions rather than copy old workflow pins.
   Build and validate before privileged deployment. Deploy the validated,
@@ -123,8 +110,9 @@ registry for supported locale IDs, native language labels, directions and
 routes. Keep website and prototype catalogs independent, sharing terminology,
 key/namespace, fallback, pluralization and placeholder validation conventions.
 
-English stays at `/`, Russian at `/ru/`. Use clean directory routes, with
-tested compatibility redirects for old HTML paths and legal anchors. A
+English stays at `/`, Russian at `/ru/`. Use clean directory routes. The
+founder has confirmed that legacy URL compatibility and redirects are not
+required; update internal links and legal anchors to the new routes. A
 browser-language suggestion may be offered, but never override an explicitly
 selected locale or localized URL. Generate canonical metadata, language
 alternates and sitemap from the production origin; local-test output is not
@@ -206,3 +194,13 @@ architecture.
 - [Controlled relaunch #22](https://github.com/geneograph-team/geneograph-landing/issues/22)
 - [Prototype localization #555](https://github.com/geneograph-team/geneograph-prototype/issues/555)
 - [Prototype palette experiment #557](https://github.com/geneograph-team/geneograph-prototype/issues/557)
+
+## Future curated updates content
+
+When the updates page is separately implemented, use one stable entry ID and
+ISO date per update, an explicit draft flag, and matching EN/RU title, summary
+and Markdown body. Optional screenshots require a source and credit. Reserve
+`/updates/<id>/` and `/ru/updates/<id>/` for published entries. Use a
+pinned Markdown parser such as markdown-it with raw HTML disabled and permit
+only safe link protocols; validate IDs, dates, draft exclusion and both locales
+before publication. The parser, page and content are not part of this change.

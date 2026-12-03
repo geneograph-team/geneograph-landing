@@ -1,34 +1,31 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { access, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { readFile, readdir, rm, mkdir, mkdtemp, cp, writeFile, access } from 'node:fs/promises';
 import path from 'node:path';
 
 async function files(dir, prefix = '')
 {
-    const result = [];
+    const found = [];
     for (const entry of await readdir(path.join(dir, prefix), { withFileTypes: true }))
     {
-        const name = path.join(prefix, entry.name);
-        if (entry.isDirectory()) result.push(...await files(dir, name));
-        else result.push(name);
+        const name = path.posix.join(prefix, entry.name);
+        if (entry.isDirectory()) found.push(...await files(dir, name));
+        else if (entry.isFile()) found.push(name);
+        else throw new Error('Unsupported output entry');
     }
-    return result.sort();
+    return found.sort();
 }
 
-// A rejected source allowlist must not leave the previous artifact usable.
-const tempRoot = path.resolve('tests/temp');
-await mkdir(tempRoot, { recursive: true });
-const fixture = await mkdtemp(path.join(tempRoot, 'allowlist-'));
-if (!path.resolve(fixture).startsWith(tempRoot + path.sep)) throw new Error('Unexpected temporary path');
+const temporaryRoot = path.resolve('tests/temp');
+await mkdir(temporaryRoot, { recursive: true });
+const fixture = await mkdtemp(path.join(temporaryRoot, 'landing-failure-'));
 try
 {
+    await cp('build', path.join(fixture, 'build'), { recursive: true });
     await mkdir(path.join(fixture, 'src'));
     await mkdir(path.join(fixture, 'bin'));
-    await mkdir(path.join(fixture, 'build'));
-    await writeFile(path.join(fixture, 'src', 'unexpected.txt'), 'unexpected');
     await writeFile(path.join(fixture, 'bin', 'stale.txt'), 'stale');
-    await writeFile(path.join(fixture, 'build', 'assets-manifest.json'), '[]');
-    assert.throws(() => execFileSync(process.execPath, [path.resolve('build/build.js'), 'production'], { cwd: fixture, stdio: 'pipe' }));
+    assert.throws(() => execFileSync(process.execPath, ['build/build.js', 'production'], { cwd: fixture, stdio: 'pipe' }));
     await assert.rejects(access(path.join(fixture, 'bin', 'stale.txt')));
 }
 finally
@@ -36,66 +33,82 @@ finally
     await rm(fixture, { recursive: true, force: true });
 }
 
-const source = await files('src');
-execFileSync(process.execPath, ['build/build.js', 'production']);
-assert.deepEqual(await files('bin'), source);
-for (const name of source)
-{
-    assert.deepEqual(await readFile(path.join('bin', name)), await readFile(path.join('src', name)), `Production changed ${name}`);
-}
-
-execFileSync(process.execPath, ['build/build.js', 'local-test']);
-assert.deepEqual(await files('bin'), [...source, '_headers'].sort());
-const changed = new Set(['index.html', 'contact.html', path.join('ru', 'index.html'), path.join('ru', 'contact.html'), 'ResearchGroup.js']);
-for (const name of source)
-{
-    const out = await readFile(path.join('bin', name));
-    if (!changed.has(name)) assert.deepEqual(out, await readFile(path.join('src', name)), `Local test changed ${name}`);
-}
-for (const name of [...changed].filter(name => name.endsWith('.html')))
-{
-    const html = await readFile(path.join('bin', name), 'utf8');
-    assert.doesNotMatch(html, /api\.web3forms\.com\/submit|name="access_key"/);
-    assert.match(html, /type="submit" disabled/);
-    assert.match(html, /Local test only|Локальная проверка/);
-}
+const routes = [
+    ['index.html', 'en', '/'], ['contact/index.html', 'en', '/contact/'],
+    ['legal/index.html', 'en', '/legal/'], ['ru/index.html', 'ru', '/ru/'],
+    ['ru/contact/index.html', 'ru', '/ru/contact/'], ['ru/legal/index.html', 'ru', '/ru/legal/']
+];
 const productionKeys = new Set();
-for (const name of [...changed].filter(name => name.endsWith('.html')))
+for (const mode of ['production', 'local-test'])
 {
-    const html = await readFile(path.join('src', name), 'utf8');
-    for (const match of html.matchAll(/name="access_key" value="([^"]+)"/g)) productionKeys.add(match[1]);
-}
-assert.ok(productionKeys.size > 0, 'Expected production form keys');
-for (const name of source.filter(name => /\.(html|css|js)$/.test(name)))
-{
-    const output = await readFile(path.join('bin', name), 'utf8');
-    for (const key of productionKeys) assert.ok(!output.includes(key), `Production form key found in ${name}`);
-}
-const handler = await readFile('bin/ResearchGroup.js', 'utf8');
-assert.doesNotMatch(handler, /fetch\s*\(/);
-assert.match(handler, /@example\.invalid/);
-assert.match(await readFile('bin/_headers', 'utf8'), /noindex/);
-for (const name of source.filter(name => name.endsWith('.html')))
-{
-    const html = await readFile(path.join('bin', name), 'utf8');
-    for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g))
+    execFileSync(process.execPath, ['build/build.js', mode]);
+    const output = await files('bin');
+    assert.deepEqual(await readFile('bin/LICENSE.txt'), await readFile('LICENSE.txt'));
+    const assets = JSON.parse(await readFile('build/assets-manifest.json', 'utf8'));
+    const expected = [...assets, ...routes.map(route => route[0]), '404.html', 'ru/404.html', 'sitemap.xml'];
+    if (mode === 'local-test') expected.push('_headers');
+    assert.deepEqual(output, expected.sort());
+    assert.ok(output.includes('sitemap.xml'));
+    assert.ok(output.includes('404.html') && output.includes('ru/404.html'));
+    assert.ok(!output.some(name => /(?:^|\/)(?:node_modules|locales|pages)\//.test(name)));
+    assert.ok(!output.some(name => /(?:privacy|licenses|contact|legal)\.html$/.test(name)));
+    for (const [file, language, route] of routes)
     {
-        const value = match[1];
-        if (/^(?:[a-z]+:|\/\/|#)/i.test(value)) continue;
-        const relative = decodeURIComponent(value.split(/[?#]/)[0]);
-        if (!relative) continue;
-        const target = relative.startsWith('/')
-            ? path.join('bin', relative.slice(1))
-            : path.join('bin', path.dirname(name), relative);
-        try
+        const html = await readFile(path.join('bin', file), 'utf8');
+        assert.match(html, new RegExp('<html[^>]+lang="' + language + '"'));
+        assert.ok(html.includes('rel="canonical" href="https://geneograph.com' + route + '"'));
+        assert.ok(html.includes('hreflang="en"') && html.includes('hreflang="ru"'));
+        assert.doesNotMatch(html, /{{|{%|node_modules\/|__GENEO_/);
+        assert.doesNotMatch(html, /<style\b|\son[a-z]+\s*=|\sstyle\s*=/i);
+        assert.doesNotMatch(html, /<script\b(?![^>]*\bsrc=)[^>]*>/i);
+        assert.match(html, /<main\b/);
+        if (mode === 'local-test')
+            assert.doesNotMatch(html, /api\.web3forms\.com\/submit|name="access_key"/);
+        else
+            for (const match of html.matchAll(/name="access_key" value="([^"]+)"/g)) productionKeys.add(match[1]);
+        for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g))
         {
-            await readFile(target);
-        }
-        catch (error)
-        {
-            if (error.code === 'EISDIR') await readFile(path.join(target, 'index.html'));
-            else throw new Error(`Missing local target ${value} in ${name}`, { cause: error });
+            const value = match[1].replaceAll('&amp;', '&');
+            if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(value)) continue;
+            const relative = decodeURIComponent(value.split(/[?#]/)[0]);
+            if (!relative)
+            {
+                const hash = value.split('#')[1];
+                if (hash) assert.ok(html.includes('id="' + decodeURIComponent(hash) + '"'), 'Missing local anchor ' + hash);
+                continue;
+            }
+            const target = relative.startsWith('/')
+                ? path.join('bin', relative.slice(1))
+                : path.resolve('bin', path.dirname(file), relative);
+            assert.ok(path.resolve(target).startsWith(path.resolve('bin') + path.sep));
+            const destination = await readFile(target);
+            const hash = value.split('#')[1];
+            if (hash && target.endsWith('.html'))
+                assert.ok(destination.toString('utf8').includes('id="' + decodeURIComponent(hash) + '"'), 'Missing anchor ' + hash);
+
         }
     }
+    if (mode === 'production') assert.ok(productionKeys.size, 'Expected production form configuration');
+    if (mode === 'local-test')
+    {
+        for (const file of output.filter(name => /\.(?:html|css|js)$/.test(name)))
+        {
+            const content = await readFile(path.join('bin', file), 'utf8');
+            for (const key of productionKeys) assert.ok(!content.includes(key), 'Production form key found in local output');
+        }
+    }
+    const handler = await readFile('bin/ResearchGroup.js', 'utf8');
+    if (mode === 'local-test')
+    {
+        assert.doesNotMatch(handler, /fetch\s*\(/);
+        assert.match(handler, /@example\.invalid/);
+        assert.match(await readFile('bin/_headers', 'utf8'), /noindex/);
+    }
+    else
+    {
+        assert.match(handler, /fetch\s*\(/);
+        assert.match(await readFile('bin/contact/index.html', 'utf8'), /api\.web3forms\.com\/submit/);
+        assert.ok(!output.includes('_headers'));
+    }
 }
-console.log('Production parity, local form isolation and local HTML links passed');
+console.log('Localized routes, metadata, assets, license and form isolation passed');

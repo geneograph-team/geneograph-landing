@@ -111,7 +111,7 @@ Track the following in landing issue #4 and applicable prototype issues.
 
 ## QA pending
 
-Test all six primary pages in both languages and the legacy legal URL redirects
+Test all six primary pages in both languages and their current legal anchors
 in a real browser at mobile/desktop widths; check keyboard, font loading, network/storage,
 local license/source paths and form validation/success/error using controlled
 test data. Do not send unsolicited submissions. Verify exact deployed artifact

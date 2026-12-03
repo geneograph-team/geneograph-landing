@@ -5,9 +5,17 @@
     "scripts": {
         "build": "node build/build.js production",
         "build:local": "node build/build.js local-test",
-        "test": "node tests/landing/build.test.js && node tests/landing/build-info.test.cjs"
+        "test": "node tests/landing/build.test.js && node tests/landing/build-info.test.cjs && node tests/landing/localization.test.js && node tests/landing/language.test.js && node tests/landing/form.test.js",
+        "build:watch": "node build/watch.js",
+        "serve:bin": "wrangler dev --local --ip 127.0.0.1 --port 8787"
     },
     "devDependencies": {
+        "@11ty/eleventy": "3.1.8",
+        "i18next": "27.2.10",
+        "nunjucks": "3.2.4",
         "wrangler": "4.170.0"
+    },
+    "overrides": {
+        "ws": "8.23.1"
     }
 }

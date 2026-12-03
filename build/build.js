@@ -1,3 +1,5 @@
+import Eleventy from '@11ty/eleventy';
+import { createTranslators } from './localization.js';
 import { cp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -20,80 +22,189 @@ async function sourceFiles(directory, prefix = '')
     return result.sort();
 }
 
-await rm('bin', { recursive: true, force: true });
-const allowed = JSON.parse(await readFile('build/assets-manifest.json', 'utf8'));
-if (JSON.stringify(await sourceFiles('src')) !== JSON.stringify(allowed))
+try
 {
-    throw new Error('Source files differ from the build allowlist');
-}
-await cp('src', 'bin', { recursive: true });
-
-if (mode === 'local-test')
-{
-    const pages = ['index.html', 'contact.html', 'ru/index.html', 'ru/contact.html'];
-    for (const page of pages)
+    await rm('bin', { recursive: true, force: true });
+    const allowed = JSON.parse(await readFile('build/assets-manifest.json', 'utf8'));
+    if (JSON.stringify(await sourceFiles('src')) !== JSON.stringify(allowed))
     {
-        const filename = path.join('bin', page);
-        let html = await readFile(filename, 'utf8');
-        const endpoint = 'action="https://api.web3forms.com/submit" method="POST"';
-        const key = /\s*<input type="hidden" name="access_key" value="[^"]+">/;
-        if (!html.includes(endpoint) || !key.test(html))
+        throw new Error('Source files differ from the build allowlist');
+    }
+    await cp('src', 'bin', { recursive: true });
+
+    // Runtime form text is generated from the same locale catalogs as page content.
+    const catalogs = Object.fromEntries(await Promise.all(['en', 'ru'].map(async (locale) =>
+        [locale, JSON.parse(await readFile(`build/locales/${locale}.json`, 'utf8'))])));
+    const translators = await createTranslators(catalogs);
+
+    const locales = [{ id: 'en', prefix: '', dir: 'ltr' }, { id: 'ru', prefix: 'ru/', dir: 'ltr' }];
+    const generator = new Eleventy('build/pages', 'bin', {
+        quietMode: true,
+        config(config)
         {
-            throw new Error(`Unexpected form structure: ${page}`);
+            config.setTemplateFormats(['njk']);
+            config.setNunjucksEnvironmentOptions({ autoescape: true });
+            config.addGlobalData('locales', locales);
+            config.addFilter('tr', (key, locale) => {
+                if (!Object.hasOwn(translators, locale)) throw new Error('Unsupported locale');
+                return translators[locale](key);
+            });
         }
-        html = html.replace(endpoint, 'action="#" method="GET"');
-        html = html.replace(key, '');
-        const notice = page.startsWith('ru/')
-            ? 'Локальная проверка: данные формы не отправляются.'
-            : 'Local test only: this form does not send data.';
-        html = html.replace('type="submit"', 'type="submit" disabled');
-        html = html.replace('</form>', `<p role="status">${notice}</p></form>`);
-        await writeFile(filename, html);
-    }
+    });
+    await generator.write();
 
-    const filename = 'bin/ResearchGroup.js';
-    let js = await readFile(filename, 'utf8');
-    const start = js.indexOf('            const response = await fetch(form.action,');
-    const end = js.indexOf('            if (!response.ok || result.success !== true)', start);
-    if (start < 0 || end < 0)
+    const publicOrigin = 'https://geneograph.com';
+    for (const locale of locales)
     {
-        throw new Error('Unexpected form handler structure');
-    }
-    js = js.slice(0, start) + "            const response = { ok: !form.elements.email.value.endsWith('@example.invalid') };\n            const result = { success: response.ok };\n" + js.slice(end);
-    const anchor = "    form.addEventListener('submit', async (event) =>";
-    if (!js.includes(anchor))
-    {
-        throw new Error('Form initialization anchor missing');
-    }
-    js = js.replace(anchor, "    submitButton.disabled = false;\n\n" + anchor);
-    await writeFile(filename, js);
-    await writeFile('bin/_headers', '/*\n  X-Robots-Tag: noindex, nofollow\n');
-}
-
-const license = await readFile('LICENSE.txt');
-if (!license.equals(await readFile('bin/LICENSE.txt')))
-{
-    throw new Error('Distributed license differs from the root license');
-}
-
-async function validate(directory)
-{
-    for (const entry of await readdir(directory, { withFileTypes: true }))
-    {
-        const filename = path.join(directory, entry.name);
-        if (entry.isDirectory())
+        for (const page of ['index', 'contact', 'legal'])
         {
-            await validate(filename);
-        }
-        else if (/\.(html|css|js)$/.test(entry.name))
-        {
-            const content = await readFile(filename, 'utf8');
-            if (content.includes('node_modules/') || (mode === 'local-test' && /api\.web3forms\.com\/submit|name="access_key"/.test(content)))
+            const outputDirectory = locale.prefix + (page === 'index' ? '' : page + '/');
+            const outputFile = path.join('bin', outputDirectory, 'index.html');
+            let html = await readFile(outputFile, 'utf8');
+            const oldBase = publicOrigin + '/' + locale.prefix;
+            html = html.replace(/\b(href|src)="([^"]*)"/g, (original, attribute, value) =>
             {
-                throw new Error(`Unsafe output: ${filename}`);
+                if (!value || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(value)) return original;
+                const parsed = new URL(value.replaceAll('&amp;', '&'), oldBase);
+                let target = parsed.pathname;
+                const localized = target.startsWith('/ru/');
+                const prefix = localized ? '/ru/' : '/';
+                const name = target.slice(prefix.length);
+                if (name === '' || name === 'index.html') target = prefix + 'index.html';
+                else if (name === 'contact.html' || name === 'legal.html') target = prefix + name.slice(0, -5) + '/index.html';
+                else if (name === 'privacy.html' || name === 'licenses.html')
+                {
+                    target = prefix + 'legal/index.html';
+                    if (!parsed.hash) parsed.hash = name === 'privacy.html' ? '#privacy' : '#licenses';
+                }
+                const relative = path.posix.relative('/' + outputDirectory, target) || 'index.html';
+                const resolved = relative + parsed.search + parsed.hash;
+                return attribute + '="' + resolved.replaceAll('&', '&amp;').replaceAll('"', '&quot;') + '"';
+            });
+            const canonicalPath = '/' + outputDirectory;
+            const alternates = ['en', 'ru'].map((lang) => {
+                const prefix = lang === 'ru' ? '/ru/' : '/';
+                const route = prefix + (page === 'index' ? '' : page + '/');
+                return '<link rel="alternate" hreflang="' + lang + '" href="' + publicOrigin + route + '">';
+            }).join('\n        ');
+            const englishRoute = '/' + (page === 'index' ? '' : page + '/');
+            html = html.replace('</head>', '<link rel="canonical" href="' + publicOrigin + canonicalPath + '">\n        ' + alternates + '\n        <link rel="alternate" hreflang="x-default" href="' + publicOrigin + englishRoute + '">\n    </head>');
+            await writeFile(outputFile, html);
+        }
+    }
+    for (const locale of locales)
+    {
+        for (const name of ['contact.html', 'legal.html', 'privacy.html', 'licenses.html'])
+            await rm(path.join('bin', locale.prefix, name), { force: true });
+    }
+    const urls = locales.flatMap(locale => ['index', 'contact', 'legal'].map(page => publicOrigin + '/' + locale.prefix + (page === 'index' ? '' : page + '/')));
+    await writeFile('bin/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map(url => '<url><loc>' + url + '</loc></url>').join('') + '</urlset>\n');
+
+    const fields = ['sending', 'researchPending', 'researchSuccess', 'contactPending', 'contactSuccess'];
+    const messages = Object.fromEntries(Object.keys(translators).map((locale) =>
+        [locale, Object.fromEntries(fields.map((field) => [field, translators[locale](`form.${field}`)]))]));
+    const handlerFile = 'bin/ResearchGroup.js';
+    let handler = await readFile(handlerFile, 'utf8');
+    const marker = '__GENEO_FORM_MESSAGES__';
+    if (!handler.includes(marker)) throw new Error('Form translation marker missing');
+    handler = handler.replace(marker, JSON.stringify(messages) + "[document.documentElement.lang === 'ru' ? 'ru' : 'en']");
+    await writeFile(handlerFile, handler);
+
+    const languageMessages = Object.fromEntries(Object.keys(translators).map((locale) =>
+        [locale, Object.fromEntries(['label', 'suggestion', 'action', 'dismiss'].map((field) => [field, translators[locale](`language.${field}`)]))]));
+    const languageFile = 'bin/Language.js';
+    let languageScript = await readFile(languageFile, 'utf8');
+    if (!languageScript.includes('__GENEO_LANGUAGE_MESSAGES__')) throw new Error('Language translation marker missing');
+    languageScript = languageScript.replace('__GENEO_LANGUAGE_MESSAGES__', JSON.stringify(languageMessages));
+    await writeFile(languageFile, languageScript);
+
+
+
+    if (mode === 'local-test')
+    {
+        const pages = ['index.html', 'contact/index.html', 'ru/index.html', 'ru/contact/index.html'];
+        for (const page of pages)
+        {
+            const filename = path.join('bin', page);
+            let html = await readFile(filename, 'utf8');
+            const endpoint = 'action="https://api.web3forms.com/submit" method="POST"';
+            const key = /\s*<input type="hidden" name="access_key" value="[^"]+">/;
+            if (!html.includes(endpoint) || !key.test(html))
+            {
+                throw new Error(`Unexpected form structure: ${page}`);
+            }
+            html = html.replace(endpoint, 'action="#" method="GET"');
+            html = html.replace(key, '');
+            const notice = page.startsWith('ru/')
+                ? 'Локальная проверка: данные формы не отправляются.'
+                : 'Local test only: this form does not send data.';
+            html = html.replace('type="submit"', 'type="submit" disabled');
+            html = html.replace('</form>', `<p role="status">${notice}</p></form>`);
+            await writeFile(filename, html);
+        }
+
+        const filename = 'bin/ResearchGroup.js';
+        let js = await readFile(filename, 'utf8');
+        const start = js.indexOf('            const response = await fetch(form.action,');
+        const end = js.indexOf('            if (!response.ok || result.success !== true)', start);
+        if (start < 0 || end < 0)
+        {
+            throw new Error('Unexpected form handler structure');
+        }
+        js = js.slice(0, start) + "            const response = { ok: !form.elements.email.value.endsWith('@example.invalid') };\n            const result = { success: response.ok };\n" + js.slice(end);
+        const anchor = "    form.addEventListener('submit', async (event) =>";
+        if (!js.includes(anchor))
+        {
+            throw new Error('Form initialization anchor missing');
+        }
+        js = js.replace(anchor, "    submitButton.disabled = false;\n\n" + anchor);
+        await writeFile(filename, js);
+        await writeFile('bin/_headers', '/*\n  X-Robots-Tag: noindex, nofollow\n');
+    }
+
+    const license = await readFile('LICENSE.txt');
+    if (!license.equals(await readFile('bin/LICENSE.txt')))
+    {
+        throw new Error('Distributed license differs from the root license');
+    }
+
+    async function validate(directory)
+    {
+        for (const entry of await readdir(directory, { withFileTypes: true }))
+        {
+            const filename = path.join(directory, entry.name);
+            if (entry.isDirectory())
+            {
+                await validate(filename);
+            }
+            else if (/\.(html|css|js)$/.test(entry.name))
+            {
+                const content = await readFile(filename, 'utf8');
+
+                if (entry.name.endsWith('.html'))
+                {
+                    for (const match of content.matchAll(/\b(?:href|src)="([^"]*)"/gi))
+                    {
+                        const value = match[1].trim();
+                        const scheme = value.match(/^([a-z][a-z0-9+.-]*):/i);
+                        if (value.startsWith('//') || /[\u0000-\u001f\u007f\\]/.test(value) || (scheme && !['https', 'mailto'].includes(scheme[1].toLowerCase())))
+                            throw new Error(`Unsafe link in ${filename}`);
+                    }
+                }
+
+                if (content.includes('node_modules/') || (mode === 'local-test' && /api\.web3forms\.com\/submit|name="access_key"/.test(content)))
+                {
+                    throw new Error(`Unsafe output: ${filename}`);
+                }
             }
         }
     }
+    await validate('bin');
+    console.log(`Built ${mode} artifact`);
+
 }
-await validate('bin');
-console.log(`Built ${mode} artifact`);
+catch (error)
+{
+    await rm('bin', { recursive: true, force: true });
+    throw error;
+}

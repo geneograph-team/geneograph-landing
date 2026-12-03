@@ -6,7 +6,7 @@ Guidelines for AI agents working on the GeneoGraph landing repository.
 
 GeneoGraph landing is a static multi-page site (English + Russian) for the GeneoGraph genealogy research workspace. It uses Node/npm build tooling and plain HTML, CSS and vanilla JavaScript. The public landing uses Cloudflare Workers Static Assets and the local build produces `bin/`. The primary conversion is the "Try Demo" CTA pointing to `https://geneograph-team.github.io/geneograph-prototype/`.
 
-The founder has approved a staged build and hosting migration; see [doc/architecture.md](doc/architecture.md). The description above is current implementation, not the target architecture. The approved target permits Node/npm, Eleventy, Nunjucks, i18next and Wrangler only within separately authorized migration work (#21, #11). Retain the current deployment and source layout until the relevant changes are implemented and verified.
+The founder approved the static build and hosting migration; see [doc/architecture.md](doc/architecture.md). Eleventy, Nunjucks and build-time i18next generate the localized landing. The visual redesign remains separate work.
 
 Before making content or design changes, read:
 
@@ -17,14 +17,11 @@ Before making content or design changes, read:
 
 ## Repository Structure
 
-- `src/` — static source copied into the generated `bin/` site root.
-  - `index.html`, `contact.html`, `legal.html` — English pages.
-  - `ru/index.html`, `ru/contact.html`, `ru/legal.html` — Russian pages (keep in sync with English versions).
-  - `privacy.html`, `licenses.html` and Russian equivalents — compatibility redirects to the respective Legal page anchors; maintain these for existing external links.
-  - `Main.css` — single shared stylesheet (design tokens live in `:root`).
-  - `ResearchGroup.js` — form handling for the Research Group and contact forms; localizes messages via `document.documentElement.lang === 'ru'`.
-  - `prototype-*.png` / `prototype-*.webp` — optimized captures of the Whiskerfield sample project from the separate prototype. Treat as binary assets; do not edit.
-  - `logo.svg` — brand mark.
+- `src/` — explicitly allowlisted static assets, `Main.css`, `ResearchGroup.js` and `Language.js`. The latter two contain build-time message placeholders.
+- `build/pages/` — shared Nunjucks page templates and document layout. English routes live at `/`; Russian routes use `/ru/`. Legacy URL compatibility is not required.
+- `build/locales/{en,ru}.json` — landing translation catalogs, separate from the prototype. Update both locales and preserve interpolation and plural contracts.
+- `build/build.js`, `build/localization.js` — Eleventy rendering, strict locale validation, asset allowlist and production/local-test artifact creation.
+- Prototype screenshots and brand assets are binary source assets; do not edit them.
 - `.github/workflows/validate-landing.yml` — validation, immutable artifact retention and automatic Cloudflare deployment from `default` through `cloudflare-production`, with a manual retry on `default`.
 - `DESIGN.md`, `PRODUCT.md`, `.impeccable/design.json` — design and product sources of truth.
 
@@ -50,7 +47,7 @@ Before making content or design changes, read:
 - JavaScript: Allman-style braces (opening brace on its own line), single quotes for strings, no semicolons omitted inconsistently (follow existing style in `ResearchGroup.js`).
 - CSS: custom properties in `:root` for tokens (`--bg`, `--green`, `--max`, etc.); reuse tokens instead of hard-coded values.
 - HTML: semantic elements (`section`, `figure`, `article`, `nav`), explicit `width`/`height` on images, `loading="lazy"`/`decoding="async"` for non-hero images, `fetchpriority="high"` only for the hero image.
-- Language switching is per-page via `<html lang="...">`; `ResearchGroup.js` reads it to pick localized messages. When adding user-facing text, update both English and Russian pages.
+- Language switching navigates to equivalent localized pages. Build-time i18next generates text and interactive messages from the EN/RU catalogs. Preserve explicit language preference and never automatically redirect.
 
 ## Mandatory Decomposition Rule
 
@@ -59,7 +56,7 @@ The project must stay a decomposed static site at all times — during refactors
 - **No inline CSS or JavaScript in HTML.** All styles live in `.css` files and all behavior lives in `.js` files, linked via `<link rel="stylesheet">` and `<script src="..." defer>`. Do not add `<style>` blocks, inline `style="..."` attributes, or `onclick`/inline event handlers in markup. If styling or behavior is needed, put it in the appropriate external file.
 - **Keep markup structural.** HTML carries content and semantics only; presentation belongs in CSS, logic in JS.
 - **Keep the project static.** No client-side framework or server runtime. Current deployed output is generated static `bin/` from the scoped Node/npm build. No unnecessary bundler or runtime dependency.
-- Preserve the existing file layout (`src/*.html`, `src/Main.css`, `src/ResearchGroup.js`, `src/ru/`) until the assigned migration implements shared templates, catalogs and assets. Do not move unrelated files merely for consistency.
+- Maintain shared templates, both locale catalogs and the static asset allowlist. Do not move unrelated assets merely for consistency.
 
 ## Content and Design Rules
 

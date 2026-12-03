@@ -7,13 +7,27 @@ The English/Russian landing is a plain static site hosted at
 
 [Approved architecture and migration plan](doc/architecture.md) describes the
 staged Cloudflare Workers, Eleventy and i18next foundation and conventions
-aligned with the prototype. The static build and custom-domain cutover are complete; hosted previews have been retired and localization remains planned.
+aligned with the prototype. The Cloudflare cutover is complete. Shared Nunjucks layouts and i18next catalogs now generate the existing English and Russian pages with Eleventy. Hosted previews are retired.
 See [product positioning](PRODUCT.md), [design guidance](DESIGN.md) and
 [agent guidelines](AGENTS.md) for their respective responsibilities.
 
 ## Local build
 
-Use Node 26.13 and run `npm ci`. Run `npm run build:local`, then open `bin/index.html` for non-submitting visual review. Use `npx wrangler dev --local` for production-equivalent routing and headers. A test email ending in `@example.invalid` exercises the mock error state. `npm test` checks production parity, local form isolation, local links and build identity. `npm run build` produces the production artifact with live form configuration; do not submit real forms without separate authorization.
+Use Node 26.13 and run `npm ci`. Run `npm run build:local` and open
+`bin/index.html` for direct-file review; forms show mock results and never
+submit data. An email ending in `@example.invalid` exercises the mock error.
+Run `npm run serve:bin` after the local build to test clean routes at
+http://127.0.0.1:8787, or use `npm run build:watch` to rebuild local output
+on source changes. The watcher cleans the artifact on every rebuild.
+
+`npm test` checks catalog completeness and plurals, generated pages,
+local links, licensing, language preference, pseudo-locale expansion, form
+isolation and build identity. `npm run build` generates production output with
+the live form configuration. Do not deploy the local-test artifact. Templates
+live in `build/pages/`, English and Russian messages in `build/locales/`,
+and static assets in `src/`. Update matching keys in both catalogs; add
+structural changes to shared templates. Generated interactive messages come
+from the same catalogs. No legacy URL redirects are required.
 
 Pushes to `default` validate and deploy the immutable production artifact through `cloudflare-production`; a manual dispatch from `default` retries deployment. Cloudflare is the sole routine landing deployment pipeline. The former GitHub Pages workflow has been removed; keep the version and archived artifact as the primary recovery path. See the [deployment and rollback runbook](doc/cloudflare-cutover-draft.md) for operational instructions, evidence and remaining migration checks.
 
@@ -24,7 +38,7 @@ First-party website software remains licensed under GNU GPL 3; see
 applicable terms; this does not alter existing grants or confer rights in
 third-party material.
 
-The deployed site exposes [licenses and credits](src/legal.html#licenses)
+The deployed site exposes licenses and credits on the generated `/legal/#licenses` page
 and the [GPL text](src/LICENSE.txt). Manrope is distributed under the
 [SIL Open Font License 1.1](src/fonts/OFL.txt).
 Keep the deployed GPL text byte-identical to the root license.

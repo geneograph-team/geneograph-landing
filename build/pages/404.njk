@@ -1,0 +1,22 @@
+---
+pagination:
+    data: locales
+    size: 1
+    alias: locale
+permalink: "{{ locale.prefix }}404.html"
+---
+{% extends "layouts/base.njk" %}
+{% block head %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{{ 'notFound.title' | tr(locale.id) }}</title>
+    <link rel="stylesheet" href="{% if locale.id == 'ru' %}../{% endif %}Main.css">
+{% endblock %}
+{% block body %}
+    <main class="wrap section">
+        <h1>{{ 'notFound.title' | tr(locale.id) }}</h1>
+        <p>{{ 'notFound.message' | tr(locale.id) }}</p>
+        <a href="index.html">{{ 'notFound.home' | tr(locale.id) }}</a>
+    </main>
+{% endblock %}

@@ -125,7 +125,7 @@
         const scene = board.querySelector?.('.concept-board__cards');
         const thread = board.querySelector?.('[data-board-thread]');
         const order = ['anna', 'record', 'spouse', 'note', 'place'];
-        let selected = 'record';
+        let selected = 'anna';
         function select(id)
         {
             selected = id;

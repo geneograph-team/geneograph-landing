@@ -22,7 +22,9 @@ const handlers={},window={addEventListener:(name,fn)=>{handlers[name]=fn;}},loca
 vm.runInNewContext(source,{document,window,location});
 tabs[1].click(); assert.equal(tabs[1].attrs['aria-current'],'true'); assert.equal(tabs[0].attrs['aria-current'],undefined); assert.equal(exhibits[0].hidden,true); assert.equal(exhibits[1].hidden,false);
 assert.equal(board.dataset.boardReady,'true');
-assert.equal(cards[1].attrs['aria-pressed'],'true');
+assert.equal(cards[0].attrs['aria-pressed'],'true');
+assert.equal(cards[1].attrs['aria-pressed'],'false');
+assert.equal(contexts.find(panel=>panel.dataset.boardPanel==='anna').hidden,false);
 assert.equal(contexts.filter(panel=>!panel.hidden).length,1);
 assert.equal(thread.children.filter(node=>node.tag==='path').length,10); assert.equal(thread.children.filter(node=>node.tag==='circle').length,5);
 const cord = thread.children.find(node=>node.attrs.class==='concept-board__cord');

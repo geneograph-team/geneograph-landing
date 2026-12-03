@@ -192,14 +192,16 @@ reference. Draw the cord from the actual rotated pin coordinates in the
 approved Anna → record → possible portrait → note → place order. Keep the
 selected adjacent highlight, dimensional pin shading, non-color check and
 visible keyboard focus. Five native controls select one localized live
-context; record is the initial selection. Below 900px context follows the
+context; Anna Keller (person) is the initial selection. Below 900px context follows the
 board; below 600px use a content-sized two-column composition rather than
 overlapping fixed-height cards. With no successful enhancement, render the
 five illustrative cards and their context once in reading order, with
 disabled controls and a static red reading rule instead of a misaligned
 dynamic cord. No pointer-following, dragging, auto-selection or new motion
-preference. The fictional-evidence notice and real localized demo remain
-available.
+preference. The question label has no sequence number. The board identifies
+its fictional research example within the existing instruction and accessible
+name; the standalone disclaimer and section-level demo CTA are removed at
+the founder's request. The site's other demo entry points remain available.
 
 The existing Research Group form keeps production submission and
 local simulation behavior. Extracted artwork came from the supplied concept; its

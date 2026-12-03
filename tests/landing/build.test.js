@@ -187,6 +187,8 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
                 assert.match(html, /class="thread__line"[^>]*preserveAspectRatio="none"/);
                 assert.match(html, /pathLength="1"/);
                 assert.match(html, /class="thread__footer-rule"/);
+                assert.match(html, /class="thread__message">[^<]+<\/p>\s*<p>[^<]+<\/p>/);
+                assert.match(html, /class="thread__footer" aria-hidden="true">\s*<span class="thread__footer-rule"/);
                 assert.match(html, /redesign\/cover\.css/);
                 assert.match(html, /redesign\/cover-concept\.webp/);
             }

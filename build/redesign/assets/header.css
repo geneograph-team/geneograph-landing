@@ -141,6 +141,7 @@ html:not([data-theme]) .editorial-appearance { display: none; }
 .editorial-header .editorial-preferences button[aria-pressed="true"] {
     background: #DCEFE4;
     color: var(--editorial-forest);
+    text-decoration: none;
 }
 .editorial-header .language-options a { padding: 10px; border-radius: 0; }
 .editorial-preferences { gap: 0; }

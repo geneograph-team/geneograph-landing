@@ -117,7 +117,9 @@ exposes the selected mode separately from resolved theme. Its direct System,
 Light and Dark icon buttons share the same state and persistence as footer
 selects; the active row is highlighted and selection dismisses the disclosure.
 Ivory utility dropdowns explicitly use Forest text on the pale green hover,
-focus and selected surface, independent of the resolved appearance.
+focus and selected surface, independent of the resolved appearance. Hover
+does not underline language rows; the check mark continues to identify the
+selected option and keyboard focus retains its visible outline.
 The full-width ivory
 desktop menu has a shared inner grid, prominent overview, two-column outcome
 links and editorial artwork. Artwork rights remain to be verified before
@@ -148,6 +150,8 @@ headline measure and locale-scoped responsive type sizing, with normal word
 boundaries and a slightly stronger artwork fade for contrast. Keep body
 copy measure unchanged; narrow or enlarged-text layouts may wrap naturally. Retain the translucent artwork overlay, exact CTA
 hierarchy, italic Thread heading, continuous vector path and fine footer rule.
+Keep the localized “People, evidence and ideas — together.” message directly
+before “One discovery leads to another.” in the Thread copy, not in the footer.
 The localized cover links to the real demo and workspace; #16 owns the final
 exhibition destination. The Thread reveals along the path length on scroll
 (rather than clipping a rectangular region), and OS reduced motion or no JS

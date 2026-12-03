@@ -8,8 +8,9 @@ description: The Art of Discovery — design-system foundation
 The active public edition remains the existing charcoal and green landing.
 The separately gated redesign follows the founder-approved **Art of Discovery**:
 contemporary editorial composition, confident typography and rich fixed color
-fields that introduce a connected genealogy research workspace. This foundation
-does not implement the later homepage sections or change prototype behavior.
+fields that introduce a connected genealogy research workspace. The redesign
+includes the editorial homepage and About page without changing prototype
+behavior.
 
 ## Palette
 
@@ -93,11 +94,11 @@ closeout.
 The localized header component owns the available Product destinations: Overview
 links to workspace and resets the exhibition to Build; Build, Organize,
 Connect and Visualize link to build, organize, connect and geneograph. Discover links to the fictional interactive example.
-Resources and About remain unavailable until their completed localized routes
-are registered in `build/navigation.js`. Do not generate or link blank pages.
-Local-test redesign may preview the full header composition with unlinked
-planned About/Resources labels and clearly identified unavailable resource
-entries; no placeholder routes are generated. Production redesign omits them.
+About now links to its completed localized redesign-only routes. Resources
+remain unavailable until their localized routes are registered in
+`build/navigation.js`. Do not generate or link blank pages. Local-test
+redesign may preview the header composition with clearly identified,
+noninteractive planned resource entries. Production redesign omits them.
 The resource registry derives live entries from the planned list's availability flags.
 Desktop and mobile use the same definition. Language links retain the current
 fragment when JavaScript is available. The demo retains its locale parameter.
@@ -128,8 +129,8 @@ Ivory utility dropdowns use Forest text independently of the resolved
 appearance. Hover uses an underline without a background fill; only the
 selected option has the pale green fill and selection check. Keyboard focus
 retains a visible outline.
-The full-width ivory
-desktop menu has a shared inner grid, prominent overview, two-column outcome
+The full-width ivory desktop menu has a shared inner grid, prominent
+overview, two-column outcome
 links and editorial artwork. Artwork rights remain to be verified before
 release. The mobile overlay restores focus and background interaction on
 dismissal; no-JavaScript navigation remains visible. The mobile artwork strip
@@ -206,8 +207,8 @@ reference. Draw the cord from the actual rotated pin coordinates in the
 approved Anna → record → possible portrait → note → place order. Keep the
 selected adjacent highlight, dimensional pin shading, non-color check and
 visible keyboard focus. Five native controls select one localized live
-context; Anna Keller (person) is the initial selection. Below 900px context follows the
-board; below 600px use a content-sized two-column composition rather than
+context; Anna Keller (person) is the initial selection. Below 900px context
+follows the board; below 600px use a content-sized two-column composition rather than
 overlapping fixed-height cards. With no successful enhancement, render the
 five illustrative cards and their context once in reading order, with
 disabled controls and a static red reading rule instead of a misaligned
@@ -256,27 +257,43 @@ underlying rights require verification before public release.
 ## About — fragmentation becoming clarity
 
 The founder approved the opening headline “Your tools shouldn’t feel older
-than your records.” and a quiet Ivory editorial essay with art on the left,
-text on the right, no threads or puzzle-shaped pieces. The approved third generated artwork (blue/ochre photographic overhead
+than your records.” The page is a quiet Ivory editorial essay with art on
+the left and headline on the right, no threads or puzzle-shaped pieces.
+
+### Artwork and motion
+
+The approved third generated artwork (blue/ochre photographic overhead
 research desk, 3 December 2026) is the single master, not nineteen separately
 designed collages. The outer paper field is manually masked, retaining the
 fractured glass silhouette and small tips. The optimized local 1500 × 720
 WebP is `about-research.webp` (212,368 bytes; SHA-256
 `c97b39ccac1f1fe1c591d78c1147de3e5ca133963f6471417e415cab8eb74656`).
 It is generated illustrative material, not genuine historical records.
+Do not invent family connections. Provenance and rights remain #22.
+
 Nineteen unequal oblique fracture regions sample the same image in one
-coordinate system, with larger offsets and varied rotations. At rest the
-uncut master is rendered directly to prevent antialiasing seams. No
-invented family connections; provenance/rights remain #22. Scroll progress translates and
-rotates each shard reversibly; desktop uses a bounded sticky stage, mobile
-natural flow. Static/no-JS and reduced-motion states show the assembled
-composition without additional scroll travel. No scroll interception, loop,
-private records or simulated product UI. The artwork's rights review remains #22. Use Georgia/system-ui as in the homepage, visible
-Ivory reading surface with Forest text in both themes, Burgundy accents,
-and a Cover Green closing “Make research an art again.” with localized
-demo and Research Group links. Ground direct industry criticism in personal
-research experience and rhetoric rather than quantitative competitor claims;
-no biography, roadmap, pricing promises or claims of released software.
-About is a real localized redesign-only route; canonical URLs, hreflang,
+coordinate system. At rest the uncut master renders directly to prevent
+antialiasing seams. On desktop above 1120px, enlarge the art field to 120%
+of its column. On wide screens at least 700px tall, distribute the
+initial shards across the entire editorial block, with satellites above,
+below and beside the copy. Relative targets follow the measured layout;
+the artwork can extend outside its column but not outside the chapter.
+The copy sits above a soft Ivory readability shield during assembly.
+Scroll progress translates and rotates each shard reversibly in a bounded
+sticky stage. Compact layouts retain their contained scatter field and
+natural-flow behavior. No-JS and reduced-motion states show the assembled
+composition without additional scroll travel. No scroll interception,
+loop, private records or simulated product UI.
+
+### Editorial and navigation
+
+Use Georgia/system-ui as in the homepage, an Ivory reading surface with
+Forest text in both themes, Burgundy accents, and a Cover Green closing
+“Make research an art again.” with localized demo and Research Group links.
+Ground direct industry criticism in personal research experience and
+rhetoric rather than quantitative competitor claims; no biography,
+roadmap, pricing promises or claims of released software.
+
+About is a real localized redesign-only route. Canonical URLs, hreflang,
 sitemap and shared language/navigation derive from the existing registry.
 Unfinished Resources destinations remain unavailable.

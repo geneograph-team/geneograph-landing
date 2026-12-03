@@ -5,17 +5,28 @@ import vm from 'node:vm';
 const source = await readFile('build/redesign/assets/about.js', 'utf8');
 const css = await readFile('build/redesign/assets/about.css', 'utf8');
 const template = await readFile('build/pages/about.njk', 'utf8');
-function scenario(initialReduced = false, initialDesktop = true)
+function scenario(initialReduced = false, initialDesktop = true, initialWide = false)
 {
-    const nodes = [...template.matchAll(/data-shard="([^"]+)"/g)].map(match =>
-        ({ dataset: { shard: match[1] }, attrs: {}, setAttribute(k,v) { this.attrs[k] = v; }, removeAttribute(k) { delete this.attrs[k]; } }));
+    const nodes = [...template.matchAll(/data-shard="([^"]+)" data-shard-wide="([^"]+)"/g)].map(match =>
+        ({ dataset: { shard: match[1], shardWide: match[2] }, attrs: {}, setAttribute(k,v) { this.attrs[k] = v; }, removeAttribute(k) { delete this.attrs[k]; } }));
     const stage = { attrs: {}, setAttribute(k,v) { this.attrs[k] = v; }, removeAttribute(k) { delete this.attrs[k]; } };
     const callbacks = {};
     let top = 76;
-    const hero = { dataset: {}, offsetHeight: 1030, querySelectorAll: () => nodes, querySelector(s) { if (s === '[data-shard-stage]') return stage; return s.includes('inner') ? { offsetHeight: 660 } : { offsetHeight: 300, offsetTop: 140, getBoundingClientRect: () => ({ top: top + 140 }) }; }, getBoundingClientRect: () => ({ top }) };
-    const queries = { reduce: { matches: initialReduced, addEventListener(name,fn) { this.change = fn; } }, desktop: { matches: initialDesktop, addEventListener(name,fn) { this.change = fn; } } };
+    const panel = { offsetHeight: 660, getBoundingClientRect: () => ({ left: 240, top: top + 40, width: 1320, height: 660 }) };
+    const art = {
+        offsetHeight: 300, offsetTop: 140,
+        getBoundingClientRect: () => ({ top: top + 140 }),
+        querySelector: () => ({ getBoundingClientRect: () => ({ left: 200, top: top + 120, width: 740 }) })
+    };
+    const hero = {
+        dataset: {}, offsetHeight: 1030, querySelectorAll: () => nodes,
+        querySelector(s) { if (s === '[data-shard-stage]') return stage; return s.includes('inner') ? panel : art; },
+        getBoundingClientRect: () => ({ top, left: 0, width: 1800 })
+    };
+    const query = matches => ({ matches, addEventListener(name,fn) { this.change = fn; } });
+    const queries = { reduce: query(initialReduced), desktop: query(initialDesktop), wide: query(initialWide) };
     const document = { querySelector(s) { return s === '[data-about-hero]' ? hero : { offsetHeight: 76 }; } };
-    const window = { innerHeight: 800, matchMedia(s) { return s.includes('reduce') ? queries.reduce : queries.desktop; }, addEventListener(name,fn) { callbacks[name] = fn; }, requestAnimationFrame(fn) { fn(); } };
+    const window = { innerHeight: 800, matchMedia(s) { return s.includes('reduce') ? queries.reduce : s.includes('1121px') ? queries.wide : queries.desktop; }, addEventListener(name,fn) { callbacks[name] = fn; }, requestAnimationFrame(fn) { fn(); } };
     vm.runInNewContext(source, { document, window });
     return { hero, nodes, stage, queries, move(y) { top = y; callbacks.scroll(); } };
 }
@@ -50,7 +61,35 @@ mobile.move(76 - 97.5);
 assert.match(mobile.nodes[0].attrs.transform, /^translate\(3\.925 -59\.875\)/);
 mobile.move(-400);
 assert.ok(mobile.nodes.every(node => !node.attrs.transform));
+const spread = scenario(false, true, true);
+const xy = node => node.attrs.transform.match(/^translate\(([^ ]+) ([^)]+)\)/).slice(1).map(Number);
+const first = xy(spread.nodes[0]);
+const far = xy(spread.nodes[14]);
+// In the 1800px fixture the rightmost satellite starts well beyond the
+// left artwork column, and the upper and lower satellites span the panel.
+assert.ok(far[0] > 1000);
+assert.ok(first[1] < -200);
+assert.ok(xy(spread.nodes[15])[1] > 300);
+spread.move(76 - 185);
+assert.ok(Math.abs(xy(spread.nodes[0])[0] - first[0] / 2) < .001);
+assert.ok(Math.abs(xy(spread.nodes[0])[1] - first[1] / 2) < .001);
+spread.move(76 - 370);
+assert.ok(spread.nodes.every(node => !node.attrs.transform));
+assert.equal(spread.hero.dataset.aboutScattered, 'false');
+spread.move(76);
+spread.queries.wide.matches = false;
+spread.queries.wide.change();
+assert.match(spread.nodes[0].attrs.transform, /^translate\(7\.85 -119\.75\)/);
+spread.queries.wide.matches = true;
+spread.queries.wide.change();
+assert.ok(xy(spread.nodes[14])[0] > 1000);
+spread.queries.reduce.matches = true;
+spread.queries.reduce.change();
+assert.ok(spread.nodes.every(node => !node.attrs.transform));
 assert.doesNotMatch(template, /<g data-shard="[^"]+"[^>]*transform=/);
+assert.match(css, /\.about-hero__art \{ width: 120%; margin-inline: -10%; \}/);
+assert.match(css, /\.about-hero__copy::before\s*\{/);
+assert.match(css, /overflow: clip;/);
 assert.match(css, /@media \(min-width: 900px\) and \(min-height: 700px\) and \(prefers-reduced-motion: no-preference\)/);
 assert.match(css, /@media \(max-width: 700px\)/);
 const polygons = [...template.matchAll(/<clipPath id="about-shard-\d+"><polygon points="([^"]+)"/g)]

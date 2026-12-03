@@ -31,6 +31,9 @@
 .about-page .about-kicker { color: var(--editorial-burgundy); font-size: 13px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 20px; }
 .about-hero {
     position: relative;
+    /* Clip only at the section boundary, not the artwork column.
+       Unlike overflow:hidden, clip does not create a sticky scroll container. */
+    overflow: clip;
     padding-block: clamp(36px, 5vw, 70px);
 }
 .about-hero__inner {
@@ -40,13 +43,30 @@
     align-items: center;
     min-height: min(660px, calc(100svh - var(--header-height, 76px) - 70px));
 }
-.about-hero__art { min-width: 0; margin: 0; }
+.about-hero__art { min-width: 0; margin: 0; pointer-events: none; }
 .about-shards { display: block; width: 100%; height: auto; overflow: hidden; }
 .about-shards__pieces { display: none; }
 .about-hero[data-about-scattered="true"] .about-shards__master { display: none; }
 .about-hero[data-about-scattered="true"] .about-shards__pieces { display: inline; }
 .about-shards [data-shard] { filter: drop-shadow(0 5px 5px #153D2930); }
-.about-hero__copy { min-width: 0; }
+.about-hero__copy { min-width: 0; position: relative; z-index: 1; }
+@media (min-width: 1121px) {
+    .about-hero__art { width: 120%; margin-inline: -10%; }
+}
+@media (min-width: 1121px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+    .about-hero[data-about-scattered="true"] .about-shards { overflow: visible; }
+    .about-hero[data-about-scattered="true"] .about-hero__copy { isolation: isolate; }
+    .about-hero[data-about-scattered="true"] .about-hero__copy::before {
+        content: '';
+        position: absolute;
+        inset: -10px -8px;
+        z-index: -1;
+        background: var(--about-paper);
+        box-shadow: 0 0 24px 18px var(--about-paper);
+        border-radius: 12px;
+        pointer-events: none;
+    }
+}
 .about-page .about-hero__intro { margin-top: 24px; font-size: clamp(18px, 1.55vw, 22px); max-width: 35ch; line-height: 1.6; }
 html:lang(ru) .about-page h1 { font-size: clamp(40px, 4.4vw, 66px); }
 @media (min-width: 900px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {

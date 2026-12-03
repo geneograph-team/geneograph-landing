@@ -18,7 +18,7 @@
 .editorial-preferences .appearance-bar { display: grid; padding: .5rem; background: transparent; color: inherit; border: 0; }
 .editorial-preferences select { background: var(--editorial-ivory); color: var(--editorial-forest); border: 1px solid var(--editorial-forest); }
 .editorial-menu-toggle { display: none; }
-html { scroll-padding-top: 85px; }
+html { scroll-padding-top: var(--header-height, 76px); }
 @media (max-width: 800px) {
  .editorial-header__inner { width: min(calc(100% - 2rem), 1320px); gap: .5rem; }
  .editorial-brand { margin-right: auto; }
@@ -29,7 +29,7 @@ html { scroll-padding-top: 85px; }
  .editorial-dropdown { position: static; box-shadow: none; }
  .editorial-utilities { flex-wrap: wrap; }
  html[data-header-ready] .editorial-panel { display: none; }
- html[data-header-ready] .editorial-header[data-open="true"] .editorial-panel { display: block; position: fixed; inset: 76px 0 0; overflow-y: auto; padding: 1.5rem max(1rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); background: var(--gg-panel); color: var(--gg-text); }
+ html[data-header-ready] .editorial-header[data-open="true"] .editorial-panel { display: block; position: fixed; inset: var(--header-height, 76px) 0 0; overflow-y: auto; padding: 1.5rem max(1rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); background: var(--gg-panel); color: var(--gg-text); }
  html[data-header-ready] .editorial-header[data-open="true"] { z-index: 100; }
 }
 @media (min-width: 801px) { .editorial-header__inner > .editorial-panel { order: 1; } }
@@ -37,3 +37,15 @@ html { scroll-padding-top: 85px; }
 @media (prefers-reduced-motion: reduce) { .editorial-header { transition: none; } }
 
 body.header-menu-open { overflow: hidden; }
+
+/* Focus colors follow the surface behind the indicator. */
+.editorial-header--cover :is(a, button, summary):focus-visible { outline: 3px solid var(--editorial-ivory); outline-offset: 3px; }
+.editorial-header .editorial-dropdown :is(a, button, select):focus-visible { outline: 3px solid var(--editorial-forest); outline-offset: -3px; }
+.editorial-header--cover .editorial-demo:focus-visible { outline-color: var(--editorial-ivory); }
+.editorial-header .language-options { top: 100%; padding: .7rem; border: 0; border-radius: 0; background: var(--editorial-ivory); color: var(--editorial-forest); }
+.editorial-header .language-options a { color: var(--editorial-forest); }
+.editorial-dropdown strong, .editorial-dropdown small { display: block; }
+.editorial-dropdown small { font-size: .75rem; font-weight: 400; }
+.editorial-dropdown__demo { border-top: 1px solid var(--editorial-forest); margin-top: .5rem; font-weight: 700; }
+@media (max-width: 800px) { .editorial-header .language-options { position: static; } }
+.editorial-header[data-open="true"] .editorial-panel summary:focus-visible { outline: 3px solid var(--gg-primary); outline-offset: 3px; }

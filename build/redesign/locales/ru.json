@@ -53,6 +53,12 @@
         "menu": "Меню",
         "close": "Закрыть меню",
         "appearance": "Оформление",
-        "navigation": "Навигация"
+        "navigation": "Навигация",
+        "overviewDescription": "Обзор связанного рабочего пространства",
+        "buildDescription": "Поколения и люди",
+        "organizeDescription": "Документы, фотографии и заметки вместе",
+        "connectDescription": "Люди, места и источники",
+        "visualizeDescription": "Разместите исследование на доске",
+        "demoInvitation": "Открыть пример в демоверсии"
     }
 }

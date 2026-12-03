@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+
+// Exercise the real header controller with a minimal event-capable DOM.
+const source = await readFile('build/redesign/assets/header.js', 'utf8');
+const handlers = () => ({ events: {}, addEventListener(name, fn) { this.events[name] = fn; } });
+const classList = () => ({ values: new Set(), add(v) { this.values.add(v); }, remove(v) { this.values.delete(v); }, contains(v) { return this.values.has(v); }, toggle(v, on) { on ? this.add(v) : this.remove(v); } });
+const document = { ...handlers(), documentElement: { dataset: {}, style: { setProperty(k, v) { this[k] = v; } } }, activeElement: null };
+const label = { textContent: '' };
+const toggle = { ...handlers(), attrs: {}, setAttribute(k,v) { this.attrs[k]=v; }, querySelector() { return label; }, focus() { document.activeElement=this; }, getClientRects() { return [1]; } };
+const summary = { focus() { document.activeElement=this; }, getClientRects() { return [1]; } };
+const detail = { ...handlers(), open: false, querySelector() { return summary; } };
+const panel = { ...handlers(), querySelector() { return summary; }, querySelectorAll() { return [summary]; } };
+const outside = { inert: false, contains() { return false; } };
+const header = { ...handlers(), dataset: {}, classList: classList(), offsetHeight: 92, contains(el) { return el === toggle || el === summary; }, getBoundingClientRect() { return { height:92 }; }, querySelector(s) { return s.includes('menu-toggle') ? toggle : s.includes('header-panel') ? panel : { textContent:s.includes('close-label') ? 'Close' : 'Menu' }; }, querySelectorAll(s) { return s === 'details' ? [detail] : []; } };
+const body = { children:[header,outside], classList:classList() };
+document.body=body; document.querySelector=s => s === '[data-header]' ? header : null;
+const window = { ...handlers(), scrollY:0 };
+const mobile = { matches:true, ...handlers() };
+vm.runInNewContext(source, { document, window, matchMedia:()=>mobile });
+assert.equal(document.documentElement.style['--header-height'], '92px');
+toggle.events.click();
+assert.equal(header.dataset.open,'true'); assert.equal(outside.inert,true); assert.equal(body.classList.contains('header-menu-open'),true); assert.equal(document.activeElement,summary);
+detail.open=true; toggle.events.click();
+assert.equal(detail.open,false); assert.equal(outside.inert,false); assert.equal(body.classList.contains('header-menu-open'),false); assert.equal(document.activeElement,toggle);
+document.activeElement=null; window.scrollY=100; window.events.scroll(); assert.equal(header.dataset.hidden,'true');
+window.scrollY=80; window.events.scroll(); assert.equal(header.dataset.hidden,'false');
+toggle.events.click(); detail.open=true;
+document.events.keydown({ key:'Escape' }); assert.equal(detail.open,false); assert.equal(document.activeElement,summary);
+document.events.keydown({ key:'Escape' }); assert.equal(header.dataset.open,'false'); assert.equal(document.activeElement,toggle);
+toggle.events.click(); detail.open=true; mobile.matches=false; mobile.events.change(); assert.equal(header.dataset.open,'false'); assert.equal(detail.open,false); assert.equal(outside.inert,false);
+console.log('Header overlay, focus, scroll visibility and resize behavior passed');

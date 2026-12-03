@@ -53,6 +53,12 @@
         "menu": "Menu",
         "close": "Close menu",
         "appearance": "Appearance",
-        "navigation": "Navigation"
+        "navigation": "Navigation",
+        "overviewDescription": "Explore the connected workspace",
+        "buildDescription": "See generations and people",
+        "organizeDescription": "Keep records, photos and notes together",
+        "connectDescription": "Follow people, places and evidence",
+        "visualizeDescription": "Arrange research on a board",
+        "demoInvitation": "Explore the sample in the demo"
     }
 }

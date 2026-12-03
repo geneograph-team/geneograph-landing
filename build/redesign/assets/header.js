@@ -14,6 +14,7 @@
     function closeMenu(restore)
     {
         if (header.dataset.open !== 'true') return;
+        closeDetails();
         header.dataset.open = 'false';
         toggle.setAttribute('aria-expanded', 'false');
         toggle.querySelector('[data-menu-label]').textContent = header.querySelector('[data-open-label]').textContent;
@@ -70,10 +71,13 @@
     function onResize() { if (!mobile.matches) { closeMenu(false); closeDetails(); } }
     if (mobile.addEventListener) mobile.addEventListener('change', onResize);
     else mobile.addListener(onResize);
-    for (const link of header.querySelectorAll('[data-language-link]'))
+    function measureHeader()
     {
-        link.addEventListener('click', () => { if (location.hash) link.hash = location.hash; });
+        root.style.setProperty('--header-height', header.getBoundingClientRect().height + 'px');
     }
+    if (typeof ResizeObserver === 'function') new ResizeObserver(measureHeader).observe(header);
+    window.addEventListener('resize', measureHeader);
+    measureHeader();
     root.dataset.headerReady = 'true';
     updateScroll();
 })();

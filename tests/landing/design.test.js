@@ -158,3 +158,5 @@ const showcaseStyles=await readFile('build/redesign/showcase.css','utf8');
 assert.match(showcaseStyles, /\[data-motion="reduce"\] \.gg-motion-example:hover\s*\{\s*transform:\s*none/);
 assert.match(showcaseStyles, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.gg-motion-example:hover\s*\{\s*transform:\s*none/);
 console.log('Pinned palette, contrast, EN/RU font coverage and appearance preferences passed');
+
+await import('./header.test.js');

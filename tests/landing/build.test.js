@@ -150,6 +150,8 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
             assert.match(html, /data-appearance-control/);
             assert.match(html, /data-motion-control/);
             assert.match(html, /data-header-panel/);
+            assert.match(html, /class="site-header editorial-header/);
+            assert.match(html, /class="editorial-dropdown language-options"/);
             assert.match(html, /redesign\/header\.js/);
             assert.match(html, /geneograph-prototype\/\?lang=/);
             for (const anchor of ['workspace', 'organize', 'connect', 'geneograph']) assert.ok(html.includes('#' + anchor));

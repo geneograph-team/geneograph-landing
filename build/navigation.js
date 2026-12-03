@@ -19,5 +19,5 @@ export const navigation = {
     plannedResources: resources,
     resources: resources.filter(item => item.available),
     gettingStarted: resources.find(item => item.key === 'gettingStarted' && item.available)?.route ?? null,
-    about: null
+    about: 'about'
 };

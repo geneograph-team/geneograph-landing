@@ -1,0 +1,138 @@
+/* About: a quiet ivory editorial essay, distinct from the homepage. */
+.about-page {
+    --about-paper: var(--editorial-ivory);
+    --about-ink: var(--editorial-forest);
+    --about-rule: #70354555;
+    background: var(--about-paper);
+    color: var(--about-ink);
+    font: 17px/1.7 system-ui, sans-serif;
+}
+.about-wrap {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: 28px;
+}
+.about-page h1, .about-page h2, .about-page h3 {
+    color: inherit;
+    max-width: none;
+    margin: 0;
+    font-family: Georgia, serif;
+    font-weight: 400;
+    overflow-wrap: break-word;
+}
+.about-page h1, .about-page h2 { letter-spacing: -.045em; line-height: 1.03; }
+.about-page h1 { font-size: clamp(42px, 5.2vw, 79px); }
+.about-page h2 { font-size: clamp(38px, 4.7vw, 66px); }
+.about-page h1 em, .about-page h2 em { display: block; font-weight: 400; color: var(--editorial-burgundy); }
+.about-page h3 { font-size: clamp(25px, 2.45vw, 34px); line-height: 1.16; letter-spacing: -.02em; }
+.about-page p { color: inherit; margin: 0; max-width: none; }
+.about-page .about-kicker { color: var(--editorial-burgundy); font-size: 13px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 20px; }
+.about-hero {
+    position: relative;
+    padding-block: clamp(36px, 5vw, 70px);
+}
+.about-hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: clamp(22px, 4vw, 64px);
+    align-items: center;
+    min-height: min(660px, calc(100svh - var(--header-height, 76px) - 70px));
+}
+.about-hero__art { min-width: 0; margin: 0; }
+.about-shards { display: block; width: 100%; height: auto; overflow: hidden; }
+.about-shards [data-shard] { filter: drop-shadow(0 3px 4px #153D2922); }
+.about-hero__copy { min-width: 0; }
+.about-page .about-hero__intro { margin-top: 24px; font-size: clamp(18px, 1.55vw, 22px); max-width: 35ch; line-height: 1.6; }
+html:lang(ru) .about-page h1 { font-size: clamp(40px, 4.4vw, 66px); }
+@media (min-width: 900px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+    .about-hero[data-about-motion="true"] { padding-bottom: 370px; }
+    .about-hero[data-about-motion="true"] .about-hero__inner { position: sticky; top: var(--header-height, 76px); }
+}
+.about-origin {
+    display: grid;
+    grid-template-columns: minmax(0, .86fr) minmax(0, 1fr);
+    gap: clamp(36px, 7vw, 106px);
+    padding-block: clamp(56px, 7vw, 112px);
+    border-top: 1px solid var(--about-rule);
+}
+.about-essay { max-width: 62ch; }
+.about-page .about-lead { font: 400 clamp(23px, 2.2vw, 31px)/1.4 Georgia, serif; letter-spacing: -.012em; }
+.about-essay p + p { margin-top: 23px; }
+.about-page .about-pullquote {
+    color: var(--editorial-burgundy);
+    font: italic 400 clamp(25px, 2.6vw, 36px)/1.25 Georgia, serif;
+    border-inline-start: 2px solid var(--editorial-burgundy);
+    padding-inline-start: 22px;
+    margin-top: 32px;
+}
+.about-principles { padding-block: clamp(55px, 7vw, 100px); border-top: 1px solid var(--about-rule); }
+.about-principles__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    gap: clamp(32px, 6vw, 88px);
+    align-items: end;
+    margin-bottom: clamp(30px, 5vw, 68px);
+}
+.about-principles__spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    gap: clamp(32px, 6vw, 88px);
+    align-items: start;
+}
+.about-principles__art { margin: 0; background: var(--editorial-burgundy); }
+.about-principles__art img { display: block; width: 100%; height: auto; aspect-ratio: 1.1; object-fit: cover; object-position: 45% 50%; }
+.about-principles__items > div { padding-block: 0 24px; }
+.about-principles__items > div + div { border-top: 1px solid var(--about-rule); padding-top: 24px; }
+.about-principles__items > div:last-child { padding-bottom: 0; }
+.about-principles__items h3 { margin-bottom: 10px; }
+.about-principles__items p { max-width: 54ch; }
+.about-vision {
+    background: var(--editorial-cover);
+    color: var(--editorial-ivory);
+    padding-block: clamp(64px, 8vw, 112px);
+}
+.about-vision__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(36px, 7vw, 100px); align-items: start; }
+.about-vision .about-kicker { color: var(--editorial-sand); }
+.about-vision h2 em { color: inherit; }
+.about-vision__copy p + p { margin-top: 18px; max-width: 58ch; }
+.about-vision__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; }
+.about-vision__actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 48px;
+    padding: 12px 17px;
+    font: 650 15px/1.4 system-ui, sans-serif;
+    border: 1px solid var(--editorial-ivory);
+    border-radius: 4px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+.about-vision__primary { color: var(--editorial-forest); background: var(--editorial-ivory); }
+.about-vision__primary:hover { color: var(--editorial-forest); background: #FFF8EB; }
+.about-vision__secondary { color: var(--editorial-ivory); background: transparent; }
+.about-vision__secondary:hover { color: var(--editorial-forest); background: var(--editorial-ivory); }
+.about-vision__actions a:focus-visible { outline: 3px solid var(--editorial-ivory); outline-offset: 4px; }
+@media (max-width: 1120px) { .about-wrap { padding-inline: 18px; } }
+@media (max-width: 899px) {
+    .about-hero__inner { min-height: 0; }
+    .about-origin, .about-principles__intro, .about-principles__spread, .about-vision__inner { gap: 28px; }
+}
+@media (max-width: 700px) {
+    .about-page { font-size: 16px; }
+    .about-hero { padding-block: 32px 46px; }
+    .about-hero__inner, .about-origin, .about-principles__intro, .about-principles__spread, .about-vision__inner { grid-template-columns: 1fr; }
+    .about-hero__copy { grid-row: 1; }
+    .about-page h1, html:lang(ru) .about-page h1 { font-size: clamp(39px, 8.5vw, 57px); }
+    .about-page h2 { font-size: clamp(37px, 8vw, 52px); }
+    .about-page .about-hero__intro { margin-top: 18px; }
+    .about-principles__art img { aspect-ratio: 1.55; }
+    .about-vision__actions a { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .about-hero[data-about-motion="true"] { padding-bottom: 0; }
+    .about-hero[data-about-motion="true"] .about-hero__inner { position: static; }
+}

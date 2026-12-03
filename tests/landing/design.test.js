@@ -176,3 +176,5 @@ console.log('Pinned palette, contrast, EN/RU font coverage and appearance prefer
 await import('./header.test.js');
 
 await import('./concept.test.js');
+
+await import('./about.test.js');

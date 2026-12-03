@@ -7,5 +7,11 @@ export const navigation = {
         { key: 'connect', anchor: 'connect' },
         { key: 'visualize', anchor: 'geneograph' }
     ],
-    researchGroup: 'research-group'
+    researchGroup: 'research-group',
+    resources: [
+        { key: 'gettingStarted', route: 'getting-started' },
+        { key: 'help', route: 'help' },
+        { key: 'whatsNew', route: 'whats-new' }
+    ],
+    about: 'about'
 };

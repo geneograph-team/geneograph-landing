@@ -163,3 +163,5 @@ assert.match(showcaseStyles, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\
 console.log('Pinned palette, contrast, EN/RU font coverage and appearance preferences passed');
 
 await import('./header.test.js');
+
+await import('./concept.test.js');

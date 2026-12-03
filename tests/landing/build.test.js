@@ -105,6 +105,7 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
     }
     if (mode === 'local-test') expected.push('_headers');
     if (mode === 'local-test' && edition === 'redesign') expected.push('design-system/index.html', 'ru/design-system/index.html', 'redesign/showcase.css');
+    if (edition === 'redesign') for (const prefix of ['', 'ru/']) for (const route of ['about', 'getting-started', 'help', 'whats-new']) expected.push(prefix + route + '/index.html');
     assert.deepEqual(output, expected.sort());
     assert.ok(output.includes('sitemap.xml'));
     assert.doesNotMatch(await readFile('bin/sitemap.xml', 'utf8'), /design-system/);
@@ -157,6 +158,7 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
             assert.match(html, /geneograph-prototype\/\?lang=/);
             for (const anchor of ['workspace', 'organize', 'connect', 'geneograph']) assert.ok(html.includes('#' + anchor));
             if (file.endsWith('legal/index.html')) assert.match(html, /OFL-EBGaramond\.txt/);
+            if (file === 'index.html' || file === 'ru/index.html') { assert.match(html, /class="hero cover"/); assert.match(html, /class="thread"/); assert.match(html, /redesign\/cover\.css/); assert.match(html, /redesign\/cover-concept\.webp/); }
         }
         else assert.doesNotMatch(html, /redesign\/appearance\.js|redesign\/header\.js|data-header-panel|data-appearance-control/);
 

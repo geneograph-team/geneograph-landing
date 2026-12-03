@@ -2,15 +2,16 @@
     <div class="editorial-footer__inner">
         <div class="editorial-footer__brand">
             <a class="editorial-footer__logo" href="/{{ locale.prefix }}index.html"><img src="/logo.svg" width="32" height="32" alt=""><span>GeneoGraph</span></a>
-            <p>{{ 'footer.tagline' | design(locale.id) }}</p>
+            <p>{{ 'footer.taglineStart' | design(locale.id) }}<em>{{ 'footer.taglineEnd' | design(locale.id) }}</em></p>
         </div>
         <nav class="editorial-footer__directory" aria-label="{{ 'shared.footerNavigation' | tr(locale.id) }}">
-            <div><h2>{{ 'footer.product' | design(locale.id) }}</h2><a href="/{{ locale.prefix }}index.html#{{ navigation.product[0].anchor }}">{{ 'footer.workspace' | design(locale.id) }}</a><a href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'shared.tryDemo' | tr(locale.id) }}</a></div>
-            <div><h2>{{ 'footer.about' | design(locale.id) }}</h2><a href="/{{ locale.prefix }}index.html#{{ navigation.researchGroup }}">{{ 'footer.researchGroup' | design(locale.id) }}</a><a href="/{{ locale.prefix }}contact/index.html">{{ 'footer.contact' | design(locale.id) }}</a></div>
+            <div><h2>{{ 'footer.product' | design(locale.id) }}</h2><a href="/{{ locale.prefix }}index.html#{{ navigation.product[0].anchor }}">{{ 'footer.workspace' | design(locale.id) }}</a><a href="/{{ locale.prefix }}index.html#discover">{{ 'navigation.discover' | design(locale.id) }}</a><a href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'shared.tryDemo' | tr(locale.id) }}</a></div>
+            <div><h2>{{ 'navigation.resources' | design(locale.id) }}</h2>{% for item in navigation.resources %}<a href="/{{ locale.prefix }}{{ item.route }}/index.html">{{ ('navigation.' + item.key) | design(locale.id) }}</a>{% endfor %}</div>
+            <div><h2>{{ 'footer.about' | design(locale.id) }}</h2><a href="/{{ locale.prefix }}{{ navigation.about }}/index.html">{{ 'navigation.vision' | design(locale.id) }}</a><a href="/{{ locale.prefix }}index.html#{{ navigation.researchGroup }}">{{ 'footer.researchGroup' | design(locale.id) }}</a><a href="/{{ locale.prefix }}contact/index.html">{{ 'footer.contact' | design(locale.id) }}</a></div>
             <div><h2>{{ 'footer.project' | design(locale.id) }}</h2><a href="https://github.com/geneograph-team/geneograph-landing">{{ 'footer.source' | design(locale.id) }}</a><a href="/{{ locale.prefix }}legal/index.html#privacy">{{ 'footer.privacy' | design(locale.id) }}</a><a href="/{{ locale.prefix }}legal/index.html#licenses">{{ 'footer.licenses' | design(locale.id) }}</a></div>
         </nav>
-        <div class="editorial-footer__bottom">
-            <div class="editorial-footer__languages language-options" aria-label="{{ 'footer.language' | design(locale.id) }}">{% for target in locales %}<a href="/{{ target.prefix }}{% if footerPage == 'contact' or footerPage == 'legal' %}{{ footerPage }}/index.html{% elif footerPage == '404' %}404.html{% else %}index.html{% endif %}" lang="{{ target.id }}"{% if target.id == locale.id %} aria-current="page"{% endif %}>{{ target.name }}</a>{% endfor %}</div>
+        <div class="editorial-footer__bottom"><span class="editorial-footer__copyright">© GeneoGraph</span>
+            <div class="editorial-footer__languages language-options" aria-label="{{ 'footer.language' | design(locale.id) }}">{% for target in locales %}<a href="/{{ target.prefix }}{% if footerPage == 'contact' or footerPage == 'legal' %}{{ footerPage }}/index.html{% elif footerPage == '404' %}404.html{% elif footerPage == 'about' or footerPage == 'help' or footerPage == 'getting-started' or footerPage == 'whats-new' %}{{ footerPage }}/index.html{% else %}index.html{% endif %}" lang="{{ target.id }}"{% if target.id == locale.id %} aria-current="page"{% endif %}>{{ target.name }}</a>{% endfor %}</div>
             {% include 'components/appearance.njk' %}
             <a class="editorial-footer__top" href="#">{{ 'footer.top' | design(locale.id) }} ↑</a>
         </div>

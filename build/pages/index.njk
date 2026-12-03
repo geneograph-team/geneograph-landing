@@ -36,7 +36,7 @@ permalink: "{{ locale.prefix }}index.html"
         </header>{% endif %}
 
         <main id="main">
-            <section class="hero" id="top">
+{% if siteEdition == 'redesign' %}{% include 'components/cover.njk' %}{% else %}            <section class="hero" id="top">
                 <div class="wrap hero-layout">
                     <div class="hero-copy">
                         <h1>{{ 'home.hero.heading' | tr(locale.id) }}<br><span>{{ 'home.hero.subheading' | tr(locale.id) }}</span></h1>
@@ -48,9 +48,9 @@ permalink: "{{ locale.prefix }}index.html"
                         <div class="image-scroll" tabindex="0" role="group" aria-label="{{ 'home.hero.imageScrollLabel' | tr(locale.id) }}"><img src="{{ 'links.index.prototype_family_tree_hero_png_518056' | link(locale.id) }}" width="2098" height="1102" alt="{{ 'home.hero.imageAlt' | tr(locale.id) }}" fetchpriority="high" decoding="async"></div>
                     </figure>
                 </div>
-            </section>
+            </section>{% endif %}
 
-            <section class="section build-section" id="workspace">
+{% if siteEdition == 'redesign' %}{% include 'components/concept-main.njk' %}{% else %}            <section class="section build-section" id="workspace">
                 <div class="wrap">
                     <div class="section-lead">
                         <div><span class="section-word">{{ 'shared.build' | tr(locale.id) }}</span>
@@ -279,7 +279,7 @@ permalink: "{{ locale.prefix }}index.html"
                 </div>
             </section>
 
-            <section class="section research-group" id="research-group">
+{% endif %}{% if siteEdition != 'redesign' %}            <section class="section research-group" id="research-group">
                 <div class="wrap research-layout">
                     <div class="research-copy">
                         <h2>{{ 'home.researchGroup.title' | tr(locale.id) }}</h2>
@@ -299,7 +299,7 @@ permalink: "{{ locale.prefix }}index.html"
                         <p class="research-error" id="research-error" role="alert" hidden="">{{ 'home.researchGroup.form.error' | tr(locale.id) }}<a href="mailto:geneograph@gmail.com?subject=GeneoGraph%20Research%20Group">{{ 'home.researchGroup.form.emailLink' | tr(locale.id) }}</a>.</p>
                     </form>
                 </div>
-            </section>
+            </section>{% endif %}
         </main>
 
 {% if siteEdition == 'redesign' %}{% set footerPage = 'index' %}{% include 'components/footer.njk' %}{% else %}        <footer class="site-footer">

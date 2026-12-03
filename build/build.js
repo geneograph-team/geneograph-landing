@@ -86,6 +86,7 @@ try
             config.setNunjucksEnvironmentOptions({ autoescape: true });
             config.addGlobalData('locales', locales);
             config.addGlobalData('navigation', navigation);
+            config.addGlobalData('placeholderPages', locales.flatMap(locale => [...navigation.resources.map(item => ({ locale, ...item })), { locale, key: 'about', route: navigation.about }]));
             config.addGlobalData('siteEdition', siteEdition);
             config.addGlobalData('buildMode', mode);
             config.addFilter('design', (key, locale) => { if (!designTranslators[locale]) throw new Error('Unsupported design locale'); return designTranslators[locale](key); });

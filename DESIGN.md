@@ -92,21 +92,41 @@ closeout.
 
 The localized header component owns the available Product destinations: Overview
 and Build link to workspace, Organize to organize, Connect to connect and
-Visualize to geneograph. Discover (#17), Resources and About (#12) remain omitted
-until their destinations exist; #16 owns the final product anchors. Desktop and
+Visualize to geneograph. Discover links to the fictional interactive example.
+Resources and About lead to localized blank placeholder pages until their content
+is built. Desktop and
 mobile use the same definition. Language links retain the current fragment when
 JavaScript is available. The demo retains its locale parameter.
 
-The homepage uses Cover Green and an ivory mark and action as an interim boundary
-with the existing hero. #15 replaces that boundary with the real integrated cover.
+The homepage header continues the Cover Green field of the integrated cover.
 Supporting pages and the header after the hero use semantic theme-aware chrome.
-The text-only dropdown uses no unverified artwork. The mobile menu restores focus
+The dropdown uses artwork extracted from the supplied concept; its underlying
+rights remain to be verified before release. The mobile menu restores focus
 and background interaction on dismissal; no-JavaScript navigation remains visible.
 
 ## Shared redesign footer
 
 The shared footer continues the future #19 invitation in Cover Green with an
 ivory mark and type. Product, About and Project columns expose only existing
-destinations; Discover (#17) and Resources (#12) remain omitted until available.
+destinations, including blank placeholder routes for Resources and About.
 The footer uses the header navigation definition, the language registry and the
 same appearance engine. Its compact mobile directory retains visible links.
+
+## Cover and Thread
+
+The redesign cover uses the localized editorial headline and links to the real
+demo and current workspace anchor. Its Thread transition leads directly to the
+existing product proof; #16 owns the final exhibition destination. The cover and Thread artwork are extracted without visual modification from the
+founder-supplied `GeneoGraph_Complete_Homepage_Concept.html`. The concept does not
+include independent provenance or licensing information for its embedded images;
+verify rights before public release. The fragments are illustrative, not product
+screenshots or verified historical records. The static composition remains
+complete when reduced motion is requested.
+
+## Homepage concept implementation
+
+The redesign includes the concept cover, Thread, product exhibition, fictional
+discovery board, editorial chapter and closing invitation. Product captures remain
+placeholders. The existing Research Group form keeps production submission and
+local simulation behavior. Extracted artwork came from the supplied concept; its
+underlying rights require verification before public release.

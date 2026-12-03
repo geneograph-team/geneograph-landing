@@ -135,9 +135,14 @@ html:not([data-theme]) .editorial-appearance { display: none; }
 .editorial-header .language-options a { color: var(--editorial-forest); white-space: normal; }
 .editorial-header .language-options a:hover,
 .editorial-header .language-options a:focus-visible,
-.editorial-header .language-options a[aria-current="page"],
 .editorial-header .editorial-preferences button:hover,
-.editorial-header .editorial-preferences button:focus-visible,
+.editorial-header .editorial-preferences button:focus-visible {
+    background: transparent;
+    color: var(--editorial-forest);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+.editorial-header .language-options a[aria-current="page"],
 .editorial-header .editorial-preferences button[aria-pressed="true"] {
     background: #DCEFE4;
     color: var(--editorial-forest);

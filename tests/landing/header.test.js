@@ -48,5 +48,6 @@ assert.match(css, /grid-template-columns: minmax\(0, 1fr\) auto minmax\(0, 1fr\)
 assert.match(css, /@media \(max-width: 1120px\)/);
 assert.match(css, /grid-template-columns: minmax\(max-content, 1fr\) minmax\(0, auto\) 44px/);
 assert.match(source, /matchMedia\('\(max-width: 1120px\)'\)/);
-assert.match(css, /\.editorial-header \.language-options a:hover,[^{}]*\.editorial-header \.language-options a:focus-visible,[^{}]*\.editorial-header \.language-options a\[aria-current="page"\],[^{}]*\{\s*background: #DCEFE4;\s*color: var\(--editorial-forest\);\s*text-decoration: none;/);
+assert.match(css, /\.editorial-header \.language-options a:hover,[^{}]*\{\s*background: transparent;\s*color: var\(--editorial-forest\);\s*text-decoration: underline;/);
+assert.match(css, /\.editorial-header \.language-options a\[aria-current="page"\],[^{}]*\{\s*background: #DCEFE4;\s*color: var\(--editorial-forest\);\s*text-decoration: none;/);
 console.log('Header overlay, focus, scroll visibility and resize behavior passed');

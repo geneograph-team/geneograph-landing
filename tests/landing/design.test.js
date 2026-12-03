@@ -149,4 +149,12 @@ assert.match(styles, /:root:not\(\[data-theme\]\)/);
 const motionStyles=await readFile('build/redesign/assets/theme.css','utf8');
 assert.match(motionStyles, /prefers-reduced-motion: reduce/);
 assert.match(motionStyles, /html:not\(\[data-theme\]\) \.appearance-bar/);
+// The production forms have more specific legacy selectors than generic controls.
+assert.match(motionStyles, /\.research-form-row input, \.contact-field input, \.contact-field textarea\s*\{[^}]*border:\s*1px solid var\(--gg-outline\)/);
+assert.match(motionStyles, /\.research-status\s*\{\s*color:\s*var\(--gg-status-success-accent\)/);
+assert.match(motionStyles, /\[data-motion="reduce"\] \.button:hover\s*\{\s*transform:\s*none/);
+assert.match(motionStyles, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.button:hover\s*\{\s*transform:\s*none/);
+const showcaseStyles=await readFile('build/redesign/showcase.css','utf8');
+assert.match(showcaseStyles, /\[data-motion="reduce"\] \.gg-motion-example:hover\s*\{\s*transform:\s*none/);
+assert.match(showcaseStyles, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.gg-motion-example:hover\s*\{\s*transform:\s*none/);
 console.log('Pinned palette, contrast, EN/RU font coverage and appearance preferences passed');

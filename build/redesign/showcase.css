@@ -8,3 +8,6 @@
 .gg-swatch--sand { background: var(--editorial-sand); color: var(--editorial-forest); }
 .gg-motion-example { transition: transform .3s ease-out; }
 .gg-motion-example:hover { transform: translateY(-.3rem); }
+
+[data-motion="reduce"] .gg-motion-example:hover { transform: none; }
+@media (prefers-reduced-motion: reduce) { .gg-motion-example:hover { transform: none; } }

@@ -19,14 +19,18 @@ function scenario(initialReduced = false, initialDesktop = true, initialWide = f
         querySelector: () => ({ getBoundingClientRect: () => ({ left: 200, top: top + 120, width: 740 }) })
     };
     const hero = {
-        dataset: {}, offsetHeight: 1030, querySelectorAll: () => nodes,
-        querySelector(s) { if (s === '[data-shard-stage]') return stage; return s.includes('inner') ? panel : art; },
+        dataset: {}, offsetHeight: 1330, querySelectorAll: () => nodes,
+        querySelector(s) {
+            if (s === '[data-shard-stage]') return stage;
+            if (s === '.about-hero__copy') return { getBoundingClientRect: () => ({ left: 970, right: 1480, top: top + 110, bottom: top + 620 }) };
+            return s.includes('inner') ? panel : art;
+        },
         getBoundingClientRect: () => ({ top, left: 0, width: 1800 })
     };
     const query = matches => ({ matches, addEventListener(name,fn) { this.change = fn; } });
     const queries = { reduce: query(initialReduced), desktop: query(initialDesktop), wide: query(initialWide) };
     const document = { querySelector(s) { return s === '[data-about-hero]' ? hero : { offsetHeight: 76 }; } };
-    const window = { innerHeight: 800, matchMedia(s) { return s.includes('reduce') ? queries.reduce : s.includes('1121px') ? queries.wide : queries.desktop; }, addEventListener(name,fn) { callbacks[name] = fn; }, requestAnimationFrame(fn) { fn(); } };
+    const window = { innerHeight: 800, getComputedStyle() { return { paddingBottom: '70px' }; }, matchMedia(s) { return s.includes('reduce') ? queries.reduce : s.includes('1121px') ? queries.wide : queries.desktop; }, addEventListener(name,fn) { callbacks[name] = fn; }, requestAnimationFrame(fn) { fn(); } };
     vm.runInNewContext(source, { document, window });
     return { hero, nodes, stage, queries, move(y) { top = y; callbacks.scroll(); } };
 }
@@ -36,9 +40,11 @@ assert.equal(desktop.hero.dataset.aboutScattered, 'true');
 assert.equal(desktop.nodes.length, 19);
 assert.match(desktop.stage.attrs.transform, /scale\(1\)/);
 assert.match(desktop.nodes[0].attrs.transform, /^translate\(7\.85 -119\.75\)/);
-desktop.move(76 - 185);
-assert.match(desktop.nodes[0].attrs.transform, /^translate\(3\.925 -59\.875\)/);
 desktop.move(76 - 370);
+assert.equal(desktop.hero.dataset.aboutScattered, 'true');
+desktop.move(76 - 300);
+assert.match(desktop.nodes[0].attrs.transform, /^translate\(3\.925 -59\.875\)/);
+desktop.move(76 - 600);
 assert.ok(desktop.nodes.every(node => !node.attrs.transform));
 assert.equal(desktop.hero.dataset.aboutScattered, 'false');
 assert.match(desktop.stage.attrs.transform, /scale\(1\.24\)/);
@@ -70,10 +76,10 @@ const far = xy(spread.nodes[14]);
 assert.ok(far[0] > 1000);
 assert.ok(first[1] < -200);
 assert.ok(xy(spread.nodes[15])[1] > 300);
-spread.move(76 - 185);
+spread.move(76 - 300);
 assert.ok(Math.abs(xy(spread.nodes[0])[0] - first[0] / 2) < .001);
 assert.ok(Math.abs(xy(spread.nodes[0])[1] - first[1] / 2) < .001);
-spread.move(76 - 370);
+spread.move(76 - 600);
 assert.ok(spread.nodes.every(node => !node.attrs.transform));
 assert.equal(spread.hero.dataset.aboutScattered, 'false');
 spread.move(76);
@@ -88,7 +94,13 @@ spread.queries.reduce.change();
 assert.ok(spread.nodes.every(node => !node.attrs.transform));
 assert.doesNotMatch(template, /<g data-shard="[^"]+"[^>]*transform=/);
 assert.match(css, /\.about-hero__art \{ width: 120%; margin-inline: -10%; \}/);
-assert.match(css, /\.about-hero__copy::before\s*\{/);
+assert.match(css, /\.about-hero__copy > :is\(h1, p\)::before\s*\{/);
+assert.match(css, /height: 600px/);
+assert.match(css, /grid-template-areas: "title essay" "question essay"/);
+assert.match(css, /grid-template-areas: "title copy" "actions copy"/);
+assert.match(css, /grid-template-areas: "title" "essay" "question"/);
+assert.match(css, /grid-template-areas: "title" "copy" "actions"/);
+assert.match(template, /class="about-principles__lead"/);
 assert.match(css, /overflow: clip;/);
 assert.match(css, /@media \(min-width: 900px\) and \(min-height: 700px\) and \(prefers-reduced-motion: no-preference\)/);
 assert.match(css, /@media \(max-width: 700px\)/);

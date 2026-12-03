@@ -50,7 +50,22 @@ assert.match(css, /grid-template-columns: minmax\(max-content, 1fr\) minmax\(0, 
 assert.match(source, /matchMedia\('\(max-width: 1120px\)'\)/);
 assert.match(css, /\.editorial-header \.language-options a:hover,[^{}]*\{\s*background: transparent;\s*color: var\(--editorial-forest\);\s*text-decoration: underline;/);
 assert.match(css, /\.editorial-header \.language-options a\[aria-current="page"\],[^{}]*\{\s*background: #DCEFE4;\s*color: var\(--editorial-forest\);\s*text-decoration: none;/);
-console.log('Header overlay, focus, scroll visibility and resize behavior passed');
+// About starts Ivory and follows its closing chapter through the footer.
+header.classList.add('editorial-header--about');
+let visionTop = 500;
+document.querySelector = s => s === '[data-header]' ? header : s === '.about-vision' ? { getBoundingClientRect: () => ({ top: visionTop }) } : null;
+vm.runInNewContext(source, { document, window, matchMedia:()=>mobile });
+assert.equal(header.classList.contains('editorial-header--cover'), false);
+visionTop = 91; window.scrollY = 500; window.events.scroll();
+assert.equal(header.classList.contains('editorial-header--cover'), true);
+visionTop = -500; window.scrollY = 1000; window.events.scroll();
+assert.equal(header.classList.contains('editorial-header--cover'), true);
+visionTop = 93; window.scrollY = 499; window.events.scroll();
+assert.equal(header.classList.contains('editorial-header--cover'), false);
+visionTop = 50; window.events.resize();
+assert.equal(header.classList.contains('editorial-header--cover'), true);
+assert.match(css, /\.editorial-header--about:not\(\.editorial-header--cover\)\s*\{\s*background: var\(--editorial-ivory\);\s*color: var\(--editorial-forest\);/);
+console.log('Header overlay, focus, scroll visibility, section tones and resize behavior passed');
 
 // Footer language select delegates to the existing localized links.
 const footerLink = { lang: 'ru', clicked: false, click() { this.clicked = true; } };

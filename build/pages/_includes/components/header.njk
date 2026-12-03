@@ -1,4 +1,4 @@
-<header class="site-header editorial-header{% if headerPage == 'index' %} editorial-header--cover{% endif %}" data-header>
+<header class="site-header editorial-header{% if headerPage == 'index' %} editorial-header--cover{% elif headerPage == 'about' %} editorial-header--about{% endif %}" data-header>
     <div class="editorial-header__inner">
         <a class="editorial-brand" href="{% if headerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#top" aria-label="{{ 'shared.homeLinkLabel' | tr(locale.id) }}"><img src="/logo.svg" width="31" height="29" alt=""><span>GeneoGraph</span></a>
         <a class="editorial-demo editorial-demo--mobile" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>

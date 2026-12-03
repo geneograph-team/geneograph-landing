@@ -8,6 +8,7 @@
     const details = Array.from(header.querySelectorAll('details'));
     const cover = document.querySelector('.hero');
     const initiallyCover = header.classList.contains('editorial-header--cover');
+    const aboutVision = header.classList.contains('editorial-header--about') ? document.querySelector('.about-vision') : null;
     const mobile = matchMedia('(max-width: 1120px)');
     let lastY = window.scrollY;
     let locked = [];
@@ -80,6 +81,7 @@
     {
         const y = window.scrollY;
         if (initiallyCover && cover) header.classList.toggle('editorial-header--cover', cover.getBoundingClientRect().bottom > header.offsetHeight);
+        if (aboutVision) header.classList.toggle('editorial-header--cover', aboutVision.getBoundingClientRect().top <= header.offsetHeight);
         if (y < 20 || header.contains(document.activeElement) || header.dataset.open === 'true' || details.some(item => item.open)) header.dataset.hidden = 'false';
         else if (Math.abs(y - lastY) > 4) header.dataset.hidden = y > lastY ? 'true' : 'false';
         lastY = y;
@@ -103,7 +105,7 @@
         root.style.setProperty('--header-height', header.getBoundingClientRect().height + 'px');
     }
     if (typeof ResizeObserver === 'function') new ResizeObserver(measureHeader).observe(header);
-    window.addEventListener('resize', measureHeader);
+    window.addEventListener('resize', () => { measureHeader(); updateScroll(); });
     root.dataset.headerReady = 'true';
     measureHeader();
     updateScroll();

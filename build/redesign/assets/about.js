@@ -12,6 +12,7 @@
     const inner = hero.querySelector('.about-hero__inner');
     const art = hero.querySelector('.about-hero__art');
     const svg = art.querySelector('svg');
+    const copy = hero.querySelector('.about-hero__copy');
     const header = document.querySelector('[data-header]');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const desktop = window.matchMedia('(min-width: 900px) and (min-height: 700px)');
@@ -30,12 +31,14 @@
         hero.dataset.aboutMotion = 'true';
         const top = desktop.matches ? hero.getBoundingClientRect().top : art.getBoundingClientRect().top;
         const headerHeight = header?.offsetHeight ?? 0;
+        // End assembly before the sticky panel leaves its containing section.
+        const paddingBottom = desktop.matches ? parseFloat(window.getComputedStyle(hero).paddingBottom) || 0 : 0;
         const travel = desktop.matches
-            ? Math.max(120, hero.offsetHeight - inner.offsetHeight)
+            ? Math.max(120, hero.offsetHeight - inner.offsetHeight - paddingBottom)
             : Math.max(100, Math.min(260, art.offsetHeight * .65));
         const start = desktop.matches ? headerHeight : Math.min(window.innerHeight * .8, headerHeight + art.offsetTop);
         const t = Math.max(0, Math.min(1, (start - top) / travel));
-        const remaining = 1 - t * t * (3 - 2 * t);
+        const remaining = 1 - t * t * t * (t * (t * 6 - 15) + 10);
         // All pieces sample the same master. The assembled state uses the
         // uncut master to avoid antialiasing gaps along the clip boundaries.
         // On wide desktops use a field around the entire editorial block,
@@ -57,6 +60,7 @@
                     width: panel.width + gutter * 2 - 48,
                     height: panel.height,
                     artBox,
+                    copyBox: copy.getBoundingClientRect(),
                     scale
                 };
             }
@@ -70,8 +74,34 @@
                 node.removeAttribute('transform');
                 continue;
             }
-            const dx = field ? (field.x + field.width * fx - field.artBox.left) / field.scale - 240 - cx : x;
-            const dy = field ? (field.y + field.height * fy - field.artBox.top) / field.scale - 240 - cy : y;
+            let dx = x, dy = y;
+            if (field)
+            {
+                let px = field.x + field.width * fx;
+                let py = field.y + field.height * fy;
+                const text = field.copyBox;
+                // Keep the large right-hand fragments visible, not parked
+                // behind opaque text. The text-block shields handle crossings.
+                if (px > text.left - 45 && px < text.right + 45 &&
+                    py > text.top - 38 && py < text.bottom + 38)
+                {
+                    const choices = [
+                        [px, text.top - 55],
+                        [px, text.bottom + 55],
+                        [text.right + 65, py],
+                        [text.left - 65, py]
+                    ].filter(([tx, ty]) =>
+                        tx >= field.x && tx <= field.x + field.width &&
+                        ty >= field.y && ty <= field.y + field.height);
+                    if (choices.length)
+                    {
+                        choices.sort((a, b) => Math.hypot(a[0] - px, a[1] - py) - Math.hypot(b[0] - px, b[1] - py));
+                        [px, py] = choices[0];
+                    }
+                }
+                dx = (px - field.artBox.left) / field.scale - 240 - cx;
+                dy = (py - field.artBox.top) / field.scale - 240 - cy;
+            }
             node.setAttribute('transform', 'translate(' + (dx * remaining) + ' ' + (dy * remaining) + ') rotate(' + (angle * remaining) + ' ' + cx + ' ' + cy + ')');
         }
     }

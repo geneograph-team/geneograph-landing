@@ -191,7 +191,11 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
             for (const anchor of ['workspace', 'build', 'organize', 'connect', 'geneograph']) assert.ok(html.includes('#' + anchor));
             if (file.endsWith('about/index.html'))
             {
+                assert.match(html, /class="site-header editorial-header editorial-header--about"/);
                 assert.match(html, /class="about-page"/);
+                assert.match(html, /class="about-principles__lead"/);
+                assert.match(html, /<\/div>\s*<p class="about-pullquote">/);
+                assert.match(html, /<\/div>\s*<div class="about-vision__actions">/);
                 assert.match(html, /id="about-title"[^>]*>[^<]+<em>[^<]+<\/em>/);
                 assert.equal((html.match(/data-shard="/g) || []).length, 19);
                 assert.match(html, /href="(?:\.\.\/)*redesign\/about-research\.webp"/);

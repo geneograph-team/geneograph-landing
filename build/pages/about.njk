@@ -132,8 +132,8 @@ pagination:
                 <p class="about-lead">{{ 'about.originLead' | design(locale.id) }}</p>
                 <p>{{ 'about.originOne' | design(locale.id) }}</p>
                 <p>{{ 'about.originTwo' | design(locale.id) }}</p>
-                <p class="about-pullquote">{{ 'about.originThree' | design(locale.id) }}</p>
             </div>
+            <p class="about-pullquote">{{ 'about.originThree' | design(locale.id) }}</p>
         </section>
         <section class="about-principles about-wrap" id="philosophy" aria-labelledby="about-principle-title">
             <div class="about-principles__intro">
@@ -141,7 +141,7 @@ pagination:
                     <p class="about-kicker">{{ 'about.principleLabel' | design(locale.id) }}</p>
                     <h2 id="about-principle-title">{{ 'about.principleTitle' | design(locale.id) }}<em>{{ 'about.principleEmphasis' | design(locale.id) }}</em></h2>
                 </div>
-                <p class="about-lead">{{ 'about.principleIntro' | design(locale.id) }}</p>
+                <p class="about-principles__lead">{{ 'about.principleIntro' | design(locale.id) }}</p>
             </div>
             <div class="about-principles__spread">
                 <figure class="about-principles__art"><img src="/redesign/concept-practice.webp" width="1500" height="843" alt="" loading="lazy" decoding="async"></figure>
@@ -154,17 +154,17 @@ pagination:
         </section>
         <section class="about-vision" id="vision" aria-labelledby="about-vision-title">
             <div class="about-wrap about-vision__inner">
-                <div>
+                <div class="about-vision__title">
                     <p class="about-kicker">{{ 'about.visionLabel' | design(locale.id) }}</p>
                     <h2 id="about-vision-title">{{ 'about.visionTitle' | design(locale.id) }}<em>{{ 'about.visionEmphasis' | design(locale.id) }}</em></h2>
                 </div>
                 <div class="about-vision__copy">
                     <p class="about-lead">{{ 'about.visionText' | design(locale.id) }}</p>
                     <p>{{ 'about.visionInvite' | design(locale.id) }}</p>
-                    <div class="about-vision__actions">
-                        <a class="about-vision__primary" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'about.demo' | design(locale.id) }} <span aria-hidden="true">↗</span></a>
-                        <a class="about-vision__secondary" href="/{{ locale.prefix }}index.html#{{ navigation.researchGroup }}">{{ 'about.join' | design(locale.id) }} <span aria-hidden="true">↗</span></a>
-                    </div>
+                </div>
+                <div class="about-vision__actions">
+                    <a class="about-vision__primary" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'about.demo' | design(locale.id) }} <span aria-hidden="true">↗</span></a>
+                    <a class="about-vision__secondary" href="/{{ locale.prefix }}index.html#{{ navigation.researchGroup }}">{{ 'about.join' | design(locale.id) }} <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
         </section>

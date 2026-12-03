@@ -278,9 +278,12 @@ of its column. On wide screens at least 700px tall, distribute the
 initial shards across the entire editorial block, with satellites above,
 below and beside the copy. Relative targets follow the measured layout;
 the artwork can extend outside its column but not outside the chapter.
-The copy sits above a soft Ivory readability shield during assembly.
-Scroll progress translates and rotates each shard reversibly in a bounded
-sticky stage. Compact layouts retain their contained scatter field and
+The copy uses individual soft Ivory shields beneath the headline and
+paragraphs, rather than an opaque column. Initial satellite targets that
+intersect the copy are adjusted to available peripheral space. Scroll progress
+translates and rotates each shard reversibly with quintic easing and 600px
+additional desktop travel, completing before the sticky stage leaves the
+section. Compact layouts retain their contained scatter field and
 natural-flow behavior. No-JS and reduced-motion states show the assembled
 composition without additional scroll travel. No scroll interception,
 loop, private records or simulated product UI.
@@ -290,6 +293,17 @@ loop, private records or simulated product UI.
 Use Georgia/system-ui as in the homepage, an Ivory reading surface with
 Forest text in both themes, Burgundy accents, and a Cover Green closing
 “Make research an art again.” with localized demo and Research Group links.
+The About header uses Ivory/Forest chrome from the start through the essay,
+then Cover Green/Ivory when the vision section reaches the header boundary
+and throughout the footer. Reuse shared color transitions, logo/CTA contrast,
+menu and scroll visibility; other pages are unaffected.
+
+Align the three reading chapters to a consistent two-column grid. The
+origins question sits beneath its headline on desktop with reduced section
+padding; the philosophy introduction uses shorter copy and smaller sans-serif
+type aligned with the title. The three principles and artwork remain paired.
+Place the vision CTAs beneath the closing headline on desktop. In stacked
+layouts the question and actions follow the supporting prose in reading order.
 Ground direct industry criticism in personal research experience and
 rhetoric rather than quantitative competitor claims; no biography,
 roadmap, pricing promises or claims of released software.

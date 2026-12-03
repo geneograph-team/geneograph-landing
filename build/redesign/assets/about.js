@@ -19,12 +19,12 @@
             return;
         }
         hero.dataset.aboutMotion = 'true';
-        const top = hero.getBoundingClientRect().top;
+        const top = desktop.matches ? hero.getBoundingClientRect().top : art.getBoundingClientRect().top;
         const headerHeight = header?.offsetHeight ?? 0;
         const travel = desktop.matches
             ? Math.max(120, hero.offsetHeight - inner.offsetHeight)
             : Math.max(100, Math.min(260, art.offsetHeight * .65));
-        const start = desktop.matches ? headerHeight : Math.min(window.innerHeight * .7, headerHeight + art.offsetTop + 40);
+        const start = desktop.matches ? headerHeight : Math.min(window.innerHeight * .8, headerHeight + art.offsetTop);
         const t = Math.max(0, Math.min(1, (start - top) / travel));
         const remaining = 1 - t * t * (3 - 2 * t);
         for (const { node, values: [x, y, angle, cx, cy] } of shards)

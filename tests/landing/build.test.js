@@ -180,7 +180,7 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
             const preferences = html.match(/class="editorial-dropdown editorial-preferences">([\s\S]*?)<\/div>/)?.[1];
             assert.ok(preferences);
             assert.doesNotMatch(preferences, /<select/);
-            assert.match(html, /class="editorial-direct" href="[^"]*about\/index\.html"/);
+            assert.match(html, /class="editorial-direct" href="(?:[^"]*about\/)?index\.html"/);
             if (mode === 'local-test')
                 assert.match(html, /class="editorial-preview-link" aria-disabled="true"/);
             else
@@ -200,7 +200,7 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
                 assert.match(html, /redesign\/about\.js/);
                 assert.match(html, /class="about-vision__primary" href="https:\/\/geneograph-team\.github\.io\/geneograph-prototype\/\?lang=/);
                 assert.match(html, /class="about-vision__secondary" href="[^"]*index\.html#research-group"/);
-                assert.match(html, /class="editorial-direct" href="[^"]*about\/index\.html" aria-current="page"/);
+                assert.match(html, /class="editorial-direct" href="index\.html" aria-current="page"/);
                 assert.doesNotMatch(html, /<form\b/);
                 const localeLinks = [...html.matchAll(/href="([^"]*)" (?:data-language-link )?lang="(?:en|ru)"/g)];
                 assert.ok(localeLinks.length >= 4);

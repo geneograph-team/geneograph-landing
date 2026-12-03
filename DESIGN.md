@@ -252,3 +252,24 @@ temporary session expectations, advising against using private records.
 The small Silver crop remains interim; replace with a reviewed optimized
 original under #19. Extracted artwork came from the supplied concept; its
 underlying rights require verification before public release.
+
+## About — fragmentation becoming clarity
+
+The founder approved the opening headline “Your tools shouldn’t feel older
+than your records.” and a quiet Ivory editorial essay with art on the left,
+text on the right, no threads or puzzle-shaped pieces. Nine irregular SVG
+shards share exact edges in the assembled state; they clip existing illustrative
+archive images and original abstract geometry. Scroll progress translates and
+rotates each shard reversibly; desktop uses a bounded sticky stage, mobile
+natural flow. Static/no-JS and reduced-motion states show the assembled
+composition without additional scroll travel. No scroll interception, loop,
+new assets, private records or simulated product UI. The existing artwork's
+rights review remains #22. Use Georgia/system-ui as in the homepage, visible
+Ivory reading surface with Forest text in both themes, Burgundy accents,
+and a Cover Green closing “Make research an art again.” with localized
+demo and Research Group links. Ground direct industry criticism in personal
+research experience and rhetoric rather than quantitative competitor claims;
+no biography, roadmap, pricing promises or claims of released software.
+About is a real localized redesign-only route; canonical URLs, hreflang,
+sitemap and shared language/navigation derive from the existing registry.
+Unfinished Resources destinations remain unavailable.

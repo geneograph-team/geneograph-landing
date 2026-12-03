@@ -103,9 +103,10 @@ try
     await generator.write();
 
     const publicOrigin = 'https://geneograph.com';
+    const publicPages = ['index', 'contact', 'legal', ...(siteEdition === 'redesign' && navigation.about ? [navigation.about] : [])];
     for (const locale of locales)
     {
-        for (const page of ['index', 'contact', 'legal'])
+        for (const page of publicPages)
         {
             const outputDirectory = locale.prefix + (page === 'index' ? '' : page + '/');
             const outputFile = path.join('bin', outputDirectory, 'index.html');
@@ -147,7 +148,7 @@ try
             await rm(path.join('bin', locale.prefix, name), { force: true });
     }
     await writeFile('bin/_redirects', '/legal.html /legal/ 301\n/ru/legal.html /ru/legal/ 301\n/contact.html /contact/ 301\n/ru/contact.html /ru/contact/ 301\n');
-    const urls = locales.flatMap(locale => ['index', 'contact', 'legal'].map(page => publicOrigin + '/' + locale.prefix + (page === 'index' ? '' : page + '/')));
+    const urls = locales.flatMap(locale => publicPages.map(page => publicOrigin + '/' + locale.prefix + (page === 'index' ? '' : page + '/')));
     await writeFile('bin/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map(url => '<url><loc>' + url + '</loc></url>').join('') + '</urlset>\n');
 
     const fields = ['sending', 'researchPending', 'researchSuccess', 'contactPending', 'contactSuccess'];

@@ -17,9 +17,14 @@ try
     assert.match(output, /lang="ar" dir="rtl"/);
     assert.match(output, /\[expanded\]/);
     assert.match(output, /Product \[expanded\]/);
-    assert.doesNotMatch(output, /href="[^"]*\/(?:about|getting-started|help|whats-new)\/index\.html"/);
+    assert.doesNotMatch(output, /href="[^"]*\/(?:getting-started|help|whats-new)\/index\.html"/);
     assert.doesNotMatch(output, /api\.web3forms\.com\/submit|name="access_key"/);
     assert.match(await readFile(path.join(fixture, 'bin/sitemap.xml'), 'utf8'), /\/qa\//);
+    const about = await readFile(path.join(fixture, 'bin/qa/about/index.html'), 'utf8');
+    assert.match(about, /lang="ar" dir="rtl"/);
+    assert.match(about, /class="about-page"/);
+    assert.match(about, /\[expanded\]/);
+    assert.match(about, /href="https:\/\/geneograph\.com\/qa\/about\/"/);
 
     // Register a third real locale in the isolated checkout without changing page templates.
     const registry = path.join(fixture, 'build/languages.js');
@@ -33,6 +38,7 @@ try
     assert.match(third, /lang=fr/);
     assert.match(third, /hreflang="fr"/);
     assert.match(third, />Français<\/a>/);
+    assert.match(await readFile(path.join(fixture, 'bin/fr/about/index.html'), 'utf8'), /hreflang="fr"/);
 
     const template = path.join(fixture, 'build/pages/contact.njk');
     await writeFile(template, (await readFile(template, 'utf8')).replace('{% block body %}', "{% block body %}{{ 'absent.from.every.catalog' | tr(locale.id) }}"));

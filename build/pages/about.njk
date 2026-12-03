@@ -1,0 +1,136 @@
+---
+pagination:
+    data: locales
+    size: 1
+    alias: locale
+---
+{% extends "layouts/base.njk" %}
+{% block head %}{% if siteEdition == "redesign" %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F3F4">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1112">
+    <meta name="description" content="{{ 'about.seoDescription' | design(locale.id) }}">
+    <meta property="og:title" content="{{ 'about.seoTitle' | design(locale.id) }}">
+    <meta property="og:description" content="{{ 'about.seoDescription' | design(locale.id) }}">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://geneograph.com/redesign/cover-concept.webp">
+    <title>{{ 'about.seoTitle' | design(locale.id) }}</title>
+    <link rel="icon" href="/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/Main.css">
+    <link rel="stylesheet" href="/redesign/about.css">
+    <script src="/Language.js" defer></script>
+    <script src="/redesign/about.js" defer></script>
+{% endif %}{% endblock %}
+{% block body %}{% if siteEdition == "redesign" %}
+    <a class="skip-link" href="#main">{{ 'shared.skipToContent' | tr(locale.id) }}</a>
+    {% set headerPage = 'about' %}{% include 'components/header.njk' %}
+    <main id="main" class="about-page">
+        <section class="about-hero" data-about-hero aria-labelledby="about-title">
+            <div class="about-hero__inner about-wrap">
+                <figure class="about-hero__art">
+                <svg class="about-shards" viewBox="0 0 640 510" width="640" height="510" aria-hidden="true" focusable="false">
+                    <defs>
+                        <clipPath id="about-shard-1"><polygon points="92,76 267,76 246,218 92,191"/></clipPath>
+                        <clipPath id="about-shard-2"><polygon points="267,76 412,76 370,169 246,218"/></clipPath>
+                        <clipPath id="about-shard-3"><polygon points="412,76 548,76 548,222 370,169"/></clipPath>
+                        <clipPath id="about-shard-4"><polygon points="92,191 246,218 222,326 92,355"/></clipPath>
+                        <clipPath id="about-shard-5"><polygon points="246,218 370,169 395,320 222,326"/></clipPath>
+                        <clipPath id="about-shard-6"><polygon points="370,169 548,222 548,337 395,320"/></clipPath>
+                        <clipPath id="about-shard-7"><polygon points="92,355 222,326 304,434 92,434"/></clipPath>
+                        <clipPath id="about-shard-8"><polygon points="222,326 395,320 437,434 304,434"/></clipPath>
+                        <clipPath id="about-shard-9"><polygon points="395,320 548,337 548,434 437,434"/></clipPath>
+                    </defs>
+                    <g data-shard="-38 -28 -11 180 147">
+                        <g clip-path="url(#about-shard-1)"><polygon points="92,76 267,76 246,218 92,191" fill="#703545"/><image href="/redesign/concept-portrait-woman.webp" x="92" y="76" width="175" height="158" preserveAspectRatio="xMidYMid slice"/></g>
+                        <polygon points="92,76 267,76 246,218 92,191" fill="none" stroke="#F3E9D7" stroke-width="1.25" stroke-linejoin="round"/>
+                    </g>
+                    <g data-shard="-4 -46 9 323 141">
+                        <g clip-path="url(#about-shard-2)"><polygon points="267,76 412,76 370,169 246,218" fill="#BDA88A"/><path d="M253 77h159v150H253z" fill="#E0C9AA"/><path d="M267 96h115m-115 18h107m-107 18h98m-98 18h95m-95 18h78m-78 18h62" stroke="#703545" opacity=".65" stroke-width="2"/><path d="M280 77v142m36-142v142m36-142v142" stroke="#703545" opacity=".34" stroke-width="1"/></g>
+                        <polygon points="267,76 412,76 370,169 246,218" fill="none" stroke="#F3E9D7" stroke-width="1.25" stroke-linejoin="round"/>
+                    </g>
+                    <g data-shard="35 -32 11 475 144">
+                        <g clip-path="url(#about-shard-3)"><polygon points="412,76 548,76 548,222 370,169" fill="#334E76"/><image href="/redesign/concept-document.webp" x="370" y="76" width="178" height="146" preserveAspectRatio="xMidYMid slice"/></g>
+                        <polygon points="412,76 548,76 548,222 370,169" fill="none" stroke="#F3E9D7" stroke-width="1.25" stroke-linejoin="round"/>
+                    </g>
+                    <g data-shard="-46 5 -10 157 270">
+                        <g clip-path="url(#about-shard-4)"><polygon points="92,191 246,218 222,326 92,355" fill="#334E76"/><path d="M92 191h154v164H92z" fill="#334E76"/><path d="M92 345L246 218v137H92Z" fill="#153D29"/><circle cx="142" cy="262" r="44" fill="#BDA88A" opacity=".9"/><rect x="119" y="215" width="79" height="105" fill="#F3E9D7" transform="rotate(-8 159 267)"/><image href="/redesign/concept-portrait-man.webp" x="126" y="223" width="66" height="79" preserveAspectRatio="xMidYMid slice"/></g>
+                        <polygon points="92,191 246,218 222,326 92,355" fill="none" stroke="#F3E9D7" stroke-width="1.25" stroke-linejoin="round"/>
+                    </g>
+                    <g data-shard="-4 9 14 312 250">
+                        <g clip-path="url(#about-shard-5)"><polygon points="246,218 370,169 395,320 222,326" fill="#153D29"/><rect x="222" y="169" width="173" height="157" fill="#153D29"/><circle cx="309" cy="240" r="61" fill="#703545"/><path d="M236 304L375 186v131Z" fill="#BDA88A" opacity=".72"/><rect x="265" y="206" width="79" height="104" fill="#F3E9D7" transform="rotate(7 304 258)"/><image href="/redesign/concept-portrait-man.webp" x="273" y="215" width="63" height="82" preserveAspectRatio="xMidYMid slice"/></g>
+                        <polygon points="246,218 370,169 395,320 222,326" fill="none" stroke="#F3E9D7" stroke-width="1.25" stroke-linejoin="round"/>
+                    </g>
+                    <g data-shard="46 2 -9 467 263">
+                        <g clip-path="url(#about-shard-6)"><polygon points="370,169 548,222 548,337 395,320" fill="#BDA88A"/><image href="/redesign/concept-place.webp" x="370" y="169" width="178" height="168" preserveAspectRatio="xMidYMid slice"/></g>
+                        <polygon points="370,169 548,222 548,337 395,320" fill="none" stroke="#F3E9D7" stroke-width="1.25" stroke-linejoin="round"/>
+                    </g>
+                    <g data-shard="-34 34 8 190 384">
+                        <g clip-path="url(#about-shard-7)"><polygon points="92,355 222,326 304,434 92,434" fill="#B94D32"/><rect x="92" y="326" width="212" height="108" fill="#B94D32"/><path d="M92 355L304 434H92Z" fill="#703545"/><path d="M115 362h109v63H115z" fill="#E0C9AA" transform="rotate(-6 169 392)"/><path d="M129 374h77m-77 10h84m-84 10h63m-63 10h80" stroke="#703545" stroke-width="2" opacity=".8"/></g>
+                        <polygon points="92,355 222,326 304,434 92,434" fill="none" stroke="#F3E9D7" stroke-width="1.25" stroke-linejoin="round"/>
+                    </g>
+                    <g data-shard="0 45 -8 331 382">
+                        <g clip-path="url(#about-shard-8)"><polygon points="222,326 395,320 437,434 304,434" fill="#334E76"/><rect x="222" y="320" width="215" height="114" fill="#334E76"/><path d="M222 326L437 434H304Z" fill="#153D29"/><path d="M283 346h103v69H283z" fill="#F3E9D7" transform="rotate(8 334 380)"/><path d="M299 359h71m-71 11h65m-65 11h75m-75 11h48" stroke="#334E76" stroke-width="2"/></g>
+                        <polygon points="222,326 395,320 437,434 304,434" fill="none" stroke="#F3E9D7" stroke-width="1.25" stroke-linejoin="round"/>
+                    </g>
+                    <g data-shard="35 32 12 482 380">
+                        <g clip-path="url(#about-shard-9)"><polygon points="395,320 548,337 548,434 437,434" fill="#703545"/><rect x="395" y="320" width="153" height="114" fill="#703545"/><path d="M395 320h153v114Z" fill="#BDA88A"/><image href="/redesign/concept-place.webp" x="423" y="338" width="125" height="96" preserveAspectRatio="xMidYMid slice"/></g>
+                        <polygon points="395,320 548,337 548,434 437,434" fill="none" stroke="#F3E9D7" stroke-width="1.25" stroke-linejoin="round"/>
+                    </g>
+                </svg>
+                </figure>
+                <div class="about-hero__copy">
+                    <p class="about-kicker">{{ 'about.label' | design(locale.id) }}</p>
+                    <h1 id="about-title">{{ 'about.heading' | design(locale.id) }}<em>{{ 'about.headingEmphasis' | design(locale.id) }}</em></h1>
+                    <p class="about-hero__intro">{{ 'about.intro' | design(locale.id) }}</p>
+                </div>
+            </div>
+        </section>
+        <section class="about-origin about-wrap" id="origins" aria-labelledby="about-origin-title">
+            <div class="about-origin__title">
+                <p class="about-kicker">{{ 'about.originLabel' | design(locale.id) }}</p>
+                <h2 id="about-origin-title">{{ 'about.originTitle' | design(locale.id) }}<em>{{ 'about.originEmphasis' | design(locale.id) }}</em></h2>
+            </div>
+            <div class="about-essay">
+                <p class="about-lead">{{ 'about.originLead' | design(locale.id) }}</p>
+                <p>{{ 'about.originOne' | design(locale.id) }}</p>
+                <p>{{ 'about.originTwo' | design(locale.id) }}</p>
+                <p class="about-pullquote">{{ 'about.originThree' | design(locale.id) }}</p>
+            </div>
+        </section>
+        <section class="about-principles about-wrap" id="philosophy" aria-labelledby="about-principle-title">
+            <div class="about-principles__intro">
+                <div>
+                    <p class="about-kicker">{{ 'about.principleLabel' | design(locale.id) }}</p>
+                    <h2 id="about-principle-title">{{ 'about.principleTitle' | design(locale.id) }}<em>{{ 'about.principleEmphasis' | design(locale.id) }}</em></h2>
+                </div>
+                <p class="about-lead">{{ 'about.principleIntro' | design(locale.id) }}</p>
+            </div>
+            <div class="about-principles__spread">
+                <figure class="about-principles__art"><img src="/redesign/concept-practice.webp" width="1500" height="843" alt="" loading="lazy" decoding="async"></figure>
+                <div class="about-principles__items">
+                    <div><h3>{{ 'about.perspectiveTitle' | design(locale.id) }}</h3><p>{{ 'about.perspectiveText' | design(locale.id) }}</p></div>
+                    <div><h3>{{ 'about.freedomTitle' | design(locale.id) }}</h3><p>{{ 'about.freedomText' | design(locale.id) }}</p></div>
+                    <div><h3>{{ 'about.simplicityTitle' | design(locale.id) }}</h3><p>{{ 'about.simplicityText' | design(locale.id) }}</p></div>
+                </div>
+            </div>
+        </section>
+        <section class="about-vision" id="vision" aria-labelledby="about-vision-title">
+            <div class="about-wrap about-vision__inner">
+                <div>
+                    <p class="about-kicker">{{ 'about.visionLabel' | design(locale.id) }}</p>
+                    <h2 id="about-vision-title">{{ 'about.visionTitle' | design(locale.id) }}<em>{{ 'about.visionEmphasis' | design(locale.id) }}</em></h2>
+                </div>
+                <div class="about-vision__copy">
+                    <p class="about-lead">{{ 'about.visionText' | design(locale.id) }}</p>
+                    <p>{{ 'about.visionInvite' | design(locale.id) }}</p>
+                    <div class="about-vision__actions">
+                        <a class="about-vision__primary" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'about.demo' | design(locale.id) }} <span aria-hidden="true">↗</span></a>
+                        <a class="about-vision__secondary" href="/{{ locale.prefix }}index.html#{{ navigation.researchGroup }}">{{ 'about.join' | design(locale.id) }} <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    {% set footerPage = 'about' %}{% include 'components/footer.njk' %}
+{% endif %}{% endblock %}

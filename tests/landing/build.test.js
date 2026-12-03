@@ -85,7 +85,7 @@ finally
     await rm(editionFixture, { recursive: true, force: true });
 }
 
-const routes = [
+const legacyRoutes = [
     ['index.html', 'en', '/'], ['contact/index.html', 'en', '/contact/'],
     ['legal/index.html', 'en', '/legal/'], ['ru/index.html', 'ru', '/ru/'],
     ['ru/contact/index.html', 'ru', '/ru/contact/'], ['ru/legal/index.html', 'ru', '/ru/legal/']
@@ -95,6 +95,10 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
 {
     execFileSync(process.execPath, ['build/build.js', mode, edition]);
     const output = await files('bin');
+    const routes = edition === 'redesign' ? [...legacyRoutes, ['about/index.html', 'en', '/about/'], ['ru/about/index.html', 'ru', '/ru/about/']] : legacyRoutes;
+    const sitemap = await readFile('bin/sitemap.xml', 'utf8');
+    assert.equal(sitemap.includes('https://geneograph.com/about/'), edition === 'redesign');
+    assert.equal(sitemap.includes('https://geneograph.com/ru/about/'), edition === 'redesign');
     assert.deepEqual(await readFile('bin/LICENSE.txt'), await readFile('LICENSE.txt'));
     const assets = JSON.parse(await readFile('build/assets-manifest.json', 'utf8'));
     const expected = [...assets, ...routes.map(route => route[0]), '404.html', 'ru/404.html', 'sitemap.xml', '_redirects'];
@@ -132,7 +136,7 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
         if (edition === 'redesign')
         {
             assert.match(errorPage, /class="editorial-navigation"/);
-            assert.doesNotMatch(errorPage, /href="[^"]*\/(?:about|getting-started|help|whats-new)\/index\.html"/);
+            assert.doesNotMatch(errorPage, /href="[^"]*\/(?:getting-started|help|whats-new)\/index\.html"/);
         }
     }
 
@@ -176,14 +180,32 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
             const preferences = html.match(/class="editorial-dropdown editorial-preferences">([\s\S]*?)<\/div>/)?.[1];
             assert.ok(preferences);
             assert.doesNotMatch(preferences, /<select/);
+            assert.match(html, /class="editorial-direct" href="[^"]*about\/index\.html"/);
             if (mode === 'local-test')
-                assert.match(html, /class="editorial-direct editorial-preview-link" aria-disabled="true"/);
+                assert.match(html, /class="editorial-preview-link" aria-disabled="true"/);
             else
                 assert.doesNotMatch(html, /editorial-preview-link|nav-resources\.webp/);
-            assert.doesNotMatch(html, /href="[^"]*\/(?:about|getting-started|help|whats-new)\/index\.html"/);
+            assert.doesNotMatch(html, /href="[^"]*\/(?:getting-started|help|whats-new)\/index\.html"/);
             assert.match(html, /redesign\/header\.js/);
             assert.match(html, /geneograph-prototype\/\?lang=/);
             for (const anchor of ['workspace', 'build', 'organize', 'connect', 'geneograph']) assert.ok(html.includes('#' + anchor));
+            if (file.endsWith('about/index.html'))
+            {
+                assert.match(html, /class="about-page"/);
+                assert.match(html, /id="about-title"[^>]*>[^<]+<em>[^<]+<\/em>/);
+                assert.equal((html.match(/data-shard="/g) || []).length, 9);
+                assert.match(html, /id="origins"/);
+                assert.match(html, /id="philosophy"/);
+                assert.match(html, /id="vision"/);
+                assert.match(html, /redesign\/about\.js/);
+                assert.match(html, /class="about-vision__primary" href="https:\/\/geneograph-team\.github\.io\/geneograph-prototype\/\?lang=/);
+                assert.match(html, /class="about-vision__secondary" href="[^"]*index\.html#research-group"/);
+                assert.match(html, /class="editorial-direct" href="[^"]*about\/index\.html" aria-current="page"/);
+                assert.doesNotMatch(html, /<form\b/);
+                const localeLinks = [...html.matchAll(/href="([^"]*)" (?:data-language-link )?lang="(?:en|ru)"/g)];
+                assert.ok(localeLinks.length >= 4);
+                for (const link of localeLinks) assert.match(link[1], /about\/index\.html|^index\.html$/);
+            }
             if (file.endsWith('legal/index.html'))
             {
                 assert.match(html, /OFL-EBGaramond\.txt/);

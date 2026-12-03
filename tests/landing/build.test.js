@@ -184,9 +184,28 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
             assert.match(html, /redesign\/header\.js/);
             assert.match(html, /geneograph-prototype\/\?lang=/);
             for (const anchor of ['workspace', 'build', 'organize', 'connect', 'geneograph']) assert.ok(html.includes('#' + anchor));
-            if (file.endsWith('legal/index.html')) assert.match(html, /OFL-EBGaramond\.txt/);
+            if (file.endsWith('legal/index.html'))
+            {
+                assert.match(html, /OFL-EBGaramond\.txt/);
+                const footer = html.match(/<footer class="editorial-footer"[^>]*>[\s\S]*?<\/footer>/)?.[0];
+                assert.ok(footer);
+                assert.ok(footer.includes('href="#privacy"'));
+                assert.ok(footer.includes('href="#licenses"'));
+            }
+            if (file.endsWith('legal/index.html') || file.endsWith('contact/index.html'))
+                assert.match(html, /href="[^"]*index\.html#discover"/);
             if (file === 'index.html' || file === 'ru/index.html')
             {
+                // The homepage must use fragment-only navigation: / and /ru/
+                // must not reload via an index.html alias before scrolling.
+                const header = html.match(/<header class="site-header editorial-header[^>]*>[\s\S]*?<\/header>/)?.[0];
+                const footer = html.match(/<footer class="editorial-footer"[^>]*>[\s\S]*?<\/footer>/)?.[0];
+                assert.ok(header && footer);
+                for (const id of ['top', 'workspace', 'build', 'organize', 'connect', 'geneograph', 'discover'])
+                    assert.ok(header.includes('href="#' + id + '"'), 'Missing header fragment ' + id);
+                for (const id of ['top', 'workspace', 'discover', 'research-group'])
+                    assert.ok(footer.includes('href="#' + id + '"'), 'Missing footer fragment ' + id);
+                assert.doesNotMatch(header + footer, /href="[^"]+index\.html#(?:top|workspace|build|organize|connect|geneograph|discover|research-group)"/);
                 assert.match(html, /class="hero cover"/);
                 assert.match(html, /class="cover__glass"/);
                 assert.match(html, /class="thread"/);

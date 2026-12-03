@@ -41,14 +41,18 @@
             }
             for (const panel of panels) panel.hidden = panel.dataset.exhibitPanel !== id;
         }
-        function fromHash(scroll = false)
+        function fromHash()
         {
             const id = location.hash.slice(1);
             const panel = panels.find(item => item.id === id);
             if (panel)
             {
+                const wasHidden = panel.hidden;
                 select(panel.dataset.exhibitPanel);
-                if (scroll) panel.scrollIntoView?.({ block: 'start' });
+                // Only recover a fragment that the browser could not reach because
+                // its panel was hidden (direct entry or history). Ordinary clicks
+                // already reveal the panel before native smooth navigation.
+                if (wasHidden) panel.scrollIntoView?.({ block: 'start', behavior: 'instant' });
             }
             else if (!id || id === 'workspace') select('build');
         }
@@ -64,17 +68,18 @@
         // Select before native anchor navigation, including repeated same-hash links.
         document.addEventListener?.('click', event =>
         {
-            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            if (event.defaultPrevented || event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             const link = event.target.closest?.('a[href]');
-            if (!link || exhibition.contains?.(link)) return;
+            if (!link || exhibition.contains?.(link) || link.hasAttribute('download') ||
+                (link.target && link.target.toLowerCase() !== '_self')) return;
             const url = new URL(link.href, location.href);
             if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search) return;
             const panel = panels.find(item => '#' + item.id === url.hash);
             if (panel) select(panel.dataset.exhibitPanel);
             else if (url.hash === '#workspace') select('build');
         });
-        window.addEventListener('hashchange', () => fromHash(true));
-        fromHash(true);
+        window.addEventListener('hashchange', fromHash);
+        fromHash();
 
         const dialog = document.querySelector('[data-capture-dialog]');
         if (dialog && typeof dialog.showModal === 'function')

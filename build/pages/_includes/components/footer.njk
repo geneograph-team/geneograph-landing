@@ -2,14 +2,14 @@
     <div class="editorial-footer__inner">
         <div class="editorial-footer__main">
             <div class="editorial-footer__brand">
-                <a class="editorial-footer__logo" href="/{{ locale.prefix }}index.html"><img src="/logo.svg" width="31" height="29" alt=""><span>GeneoGraph</span></a>
+                <a class="editorial-footer__logo" href="{% if footerPage == 'index' %}#top{% else %}/{{ locale.prefix }}index.html{% endif %}"><img src="/logo.svg" width="31" height="29" alt=""><span>GeneoGraph</span></a>
                 <p>{{ 'footer.taglineStart' | design(locale.id) }}<em>{{ 'footer.taglineEnd' | design(locale.id) }}</em></p>
             </div>
             <nav class="editorial-footer__directory" aria-label="{{ 'shared.footerNavigation' | tr(locale.id) }}">
                 <div class="editorial-footer__column">
                     <h2>{{ 'footer.product' | design(locale.id) }}</h2>
-                    <a href="/{{ locale.prefix }}index.html#{{ navigation.product[0].anchor }}">{{ 'footer.workspace' | design(locale.id) }}</a>
-                    {% if navigation.discover %}<a href="/{{ locale.prefix }}index.html#{{ navigation.discover }}">{{ 'navigation.discover' | design(locale.id) }}</a>{% endif %}
+                    <a href="{% if footerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ navigation.product[0].anchor }}">{{ 'footer.workspace' | design(locale.id) }}</a>
+                    {% if navigation.discover %}<a href="{% if footerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ navigation.discover }}">{{ 'navigation.discover' | design(locale.id) }}</a>{% endif %}
                     <a href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
                 </div>
                 {% if navigation.resources.length or buildMode == 'local-test' %}
@@ -25,14 +25,14 @@
                     <h2>{{ 'footer.about' | design(locale.id) }}</h2>
                     {% if navigation.about %}<a href="/{{ locale.prefix }}{{ navigation.about }}/index.html">{{ 'navigation.vision' | design(locale.id) }}</a>
                     {% elif buildMode == 'local-test' %}<span class="editorial-footer__planned" aria-disabled="true">{{ 'navigation.vision' | design(locale.id) }} <small>{{ 'footer.planned' | design(locale.id) }}</small></span>{% endif %}
-                    <a href="/{{ locale.prefix }}index.html#{{ navigation.researchGroup }}">{{ 'footer.researchGroup' | design(locale.id) }}</a>
+                    <a href="{% if footerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ navigation.researchGroup }}">{{ 'footer.researchGroup' | design(locale.id) }}</a>
                     <a href="/{{ locale.prefix }}contact/index.html">{{ 'footer.contact' | design(locale.id) }}</a>
                 </div>
                 <div class="editorial-footer__column">
                     <h2>{{ 'footer.project' | design(locale.id) }}</h2>
                     <a href="https://github.com/geneograph-team/geneograph-landing">GitHub <span aria-hidden="true">↗</span></a>
-                    <a href="/{{ locale.prefix }}legal/index.html#licenses">{{ 'footer.licenses' | design(locale.id) }}</a>
-                    <a href="/{{ locale.prefix }}legal/index.html#privacy">{{ 'footer.privacy' | design(locale.id) }}</a>
+                    <a href="{% if footerPage != 'legal' %}/{{ locale.prefix }}legal/index.html{% endif %}#licenses">{{ 'footer.licenses' | design(locale.id) }}</a>
+                    <a href="{% if footerPage != 'legal' %}/{{ locale.prefix }}legal/index.html{% endif %}#privacy">{{ 'footer.privacy' | design(locale.id) }}</a>
                 </div>
             </nav>
         </div>

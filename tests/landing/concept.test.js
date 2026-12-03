@@ -4,7 +4,7 @@ import vm from 'node:vm';
 const source = await readFile('build/redesign/assets/concept.js', 'utf8');
 function button(name, field) { return { dataset:{ [field]:name }, attrs:{}, addEventListener(event, fn) { this.click=fn; }, setAttribute(key, value) { this.attrs[key]=value; }, removeAttribute(key) { delete this.attrs[key]; } }; }
 const tabs=['build','organize'].map(name=>button(name,'exhibit'));
-const exhibits=['build','organize'].map(name=>({id:name,dataset:{exhibitPanel:name},hidden:false}));
+const exhibits=['build','organize'].map(name=>({id:name,dataset:{exhibitPanel:name},hidden:false,scrolls:[],scrollIntoView(options) { this.scrolls.push(options); }}));
 const cards=['anna','record'].map(name=>button(name,'boardCard'));
 const contexts=['anna','record','spouse','note','place'].map(name=>({dataset:{boardPanel:name},hidden:false}));
 const exhibition={dataset:{},querySelectorAll:s=>s.includes('panel')?exhibits:tabs};
@@ -18,8 +18,9 @@ const thread={children:[],setAttribute(){},replaceChildren(){this.children=[];},
 const scene={clientWidth:400,clientHeight:300,getBoundingClientRect:()=>({left:0,top:0})};
 const board={dataset:{},querySelectorAll:s=>s.includes('panel')?contexts:cards,querySelector:s=>s.includes('thread')?thread:scene};
 const document={documentElement:{dataset:{}},createElementNS:(ns,tag)=>({tag,attrs:{},children:[],setAttribute(k,v){this.attrs[k]=v;},append(node){this.children.push(node);}}),querySelector:s=>s.includes('exhibition')?exhibition:s.includes('capture-dialog')?null:board};
-const handlers={},window={addEventListener:(name,fn)=>{handlers[name]=fn;}},location={hash:''};
-vm.runInNewContext(source,{document,window,location});
+const handlers={},window={addEventListener:(name,fn)=>{handlers[name]=fn;}},location={hash:'',href:'http://127.0.0.1:8787/ru/',origin:'http://127.0.0.1:8787',pathname:'/ru/',search:''};
+document.addEventListener = (name, fn) => { handlers[name] = fn; };
+vm.runInNewContext(source,{document,window,location,URL});
 tabs[1].click(); assert.equal(tabs[1].attrs['aria-current'],'true'); assert.equal(tabs[0].attrs['aria-current'],undefined); assert.equal(exhibits[0].hidden,true); assert.equal(exhibits[1].hidden,false);
 assert.equal(board.dataset.boardReady,'true');
 assert.equal(cards[0].attrs['aria-pressed'],'true');
@@ -71,6 +72,29 @@ for (const card of cards)
 location.hash='#organize'; handlers.hashchange(); assert.equal(exhibits[1].hidden,false);
 location.hash='#workspace'; handlers.hashchange(); assert.equal(exhibits[0].hidden,false); assert.equal(exhibits[1].hidden,true);
 location.hash='#build'; handlers.hashchange(); assert.equal(tabs[0].attrs['aria-current'],'true');
+// Header/footer fragment navigation reveals a hidden outcome without taking
+// over native navigation or scheduling a second scroll after hashchange.
+function activateFragment(href, modifiers = {})
+{
+    const anchor = { href, target: '', hasAttribute() { return false; } };
+    handlers.click({ target: { closest() { return anchor; } }, button: 0, ...modifiers });
+}
+const previousScrolls = exhibits[1].scrolls.length;
+activateFragment(location.href + '#organize');
+assert.equal(exhibits[1].hidden,false);
+location.hash='#organize'; handlers.hashchange();
+assert.equal(exhibits[1].scrolls.length,previousScrolls);
+activateFragment(location.href + '#workspace');
+assert.equal(exhibits[0].hidden,false);
+assert.equal(exhibits[1].hidden,true);
+activateFragment(location.href + '#organize', {ctrlKey:true});
+assert.equal(exhibits[1].hidden,true);
+activateFragment('http://127.0.0.1:8787/#organize');
+assert.equal(exhibits[1].hidden,true);
+location.hash='#organize'; handlers.hashchange();
+assert.equal(exhibits[1].hidden,false);
+assert.equal(exhibits[1].scrolls.length,previousScrolls+1);
+assert.equal(exhibits[1].scrolls.at(-1).behavior,'instant');
 console.log('Exhibition and fictional discovery selection passed');
 
 // Native modal viewer enhancement leaves the underlying full-image href usable.

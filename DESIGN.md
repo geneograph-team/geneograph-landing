@@ -101,6 +101,14 @@ entries; no placeholder routes are generated. Production redesign omits them.
 The resource registry derives live entries from the planned list's availability flags.
 Desktop and mobile use the same definition. Language links retain the current
 fragment when JavaScript is available. The demo retains its locale parameter.
+Homepage header and footer section links use fragment-only URLs, including
+the logo and back-to-top, so the browser scrolls directly from the current
+position instead of navigating to an index.html alias. Native smooth
+scrolling uses the measured sticky-header offset and honors OS reduced
+motion. On other pages, homepage links retain their localized destination;
+legal footer links use local fragments on the legal page. The exhibition
+reveals a hidden outcome before native fragment navigation, and only
+recovers a hidden target on direct entry/history, avoiding duplicate scrolls.
 
 The homepage header continues the Cover Green field of the integrated cover.
 Supporting pages and the header after the hero use semantic theme-aware chrome.

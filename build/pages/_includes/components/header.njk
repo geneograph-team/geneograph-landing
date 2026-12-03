@@ -1,6 +1,6 @@
 <header class="site-header editorial-header{% if headerPage == 'index' %} editorial-header--cover{% endif %}" data-header>
     <div class="editorial-header__inner">
-        <a class="editorial-brand" href="/{{ locale.prefix }}index.html#top" aria-label="{{ 'shared.homeLinkLabel' | tr(locale.id) }}"><img src="/logo.svg" width="31" height="29" alt=""><span>GeneoGraph</span></a>
+        <a class="editorial-brand" href="{% if headerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#top" aria-label="{{ 'shared.homeLinkLabel' | tr(locale.id) }}"><img src="/logo.svg" width="31" height="29" alt=""><span>GeneoGraph</span></a>
         <a class="editorial-demo editorial-demo--mobile" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
         <button class="editorial-menu-toggle" type="button" aria-expanded="false" aria-controls="header-panel" data-menu-toggle><svg class="editorial-icon editorial-menu-open-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></svg><svg class="editorial-icon editorial-menu-close-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg><span class="editorial-visually-hidden" data-menu-label>{{ 'header.menu' | design(locale.id) }}</span></button>
         <div class="editorial-panel" id="header-panel" data-header-panel>
@@ -10,14 +10,14 @@
                     <div class="editorial-dropdown editorial-dropdown--menu">
                         <div class="editorial-dropdown__inner">
                             <div class="editorial-dropdown__links">
-                                {% for item in navigation.product %}<a{% if item.key == 'overview' %} class="editorial-dropdown__overview"{% endif %} href="/{{ locale.prefix }}index.html#{{ item.anchor }}"><strong>{{ ('header.' + item.key) | design(locale.id) }}</strong><small>{{ ('header.' + item.key + 'Description') | design(locale.id) }}</small></a>{% endfor %}
+                                {% for item in navigation.product %}<a{% if item.key == 'overview' %} class="editorial-dropdown__overview"{% endif %} href="{% if headerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ item.anchor }}"><strong>{{ ('header.' + item.key) | design(locale.id) }}</strong><small>{{ ('header.' + item.key + 'Description') | design(locale.id) }}</small></a>{% endfor %}
                                 <a class="editorial-dropdown__demo" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'header.demoInvitation' | design(locale.id) }} <span aria-hidden="true">↗</span></a>
                             </div>
-                            <a class="editorial-dropdown__art" href="/{{ locale.prefix }}index.html#workspace"><img src="/redesign/nav-product.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><span>{{ 'navigation.productArtwork' | design(locale.id) }} ↗</span></a>
+                            <a class="editorial-dropdown__art" href="{% if headerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#workspace"><img src="/redesign/nav-product.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><span>{{ 'navigation.productArtwork' | design(locale.id) }} ↗</span></a>
                         </div>
                     </div>
                 </details>
-                {% if navigation.discover %}<a class="editorial-direct" href="/{{ locale.prefix }}index.html#{{ navigation.discover }}">{{ 'navigation.discover' | design(locale.id) }}</a>{% endif %}
+                {% if navigation.discover %}<a class="editorial-direct" href="{% if headerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ navigation.discover }}">{{ 'navigation.discover' | design(locale.id) }}</a>{% endif %}
                 {% if navigation.resources.length or buildMode == 'local-test' %}<details class="editorial-disclosure editorial-disclosure--navigation">
                     <summary>{{ 'navigation.resources' | design(locale.id) }} <svg class="editorial-icon editorial-icon--chevron" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></summary>
                     <div class="editorial-dropdown editorial-dropdown--menu">

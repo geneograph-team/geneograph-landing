@@ -79,7 +79,7 @@
         const dialog = document.querySelector('[data-capture-dialog]');
         if (dialog && typeof dialog.showModal === 'function')
         {
-            const image = dialog.querySelector('[data-capture-image]');
+            const imageContainer = dialog.querySelector('[data-capture-image]');
             const close = dialog.querySelector('[data-capture-close]');
             const zoom = dialog.querySelector('[data-capture-zoom]');
             let opener = null;
@@ -88,8 +88,13 @@
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();
                 opener = link;
+                const image = document.createElement('img');
+                const thumbnail = link.querySelector('img');
                 image.src = link.href;
-                image.alt = link.querySelector('img').alt;
+                image.alt = thumbnail.alt;
+                image.width = thumbnail.width;
+                image.height = thumbnail.height;
+                imageContainer.replaceChildren(image);
                 dialog.dataset.zoom = 'false';
                 zoom.setAttribute('aria-pressed', 'false');
                 dialog.showModal();
@@ -107,7 +112,7 @@
             {
                 document.body.classList.remove('capture-viewer-open');
                 opener?.focus();
-                image.removeAttribute('src');
+                imageContainer.replaceChildren();
                 opener = null;
             });
         }

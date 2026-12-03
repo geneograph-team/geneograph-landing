@@ -82,8 +82,6 @@ html:not([data-concept-ready]) [data-exhibit-panel][hidden], html:not([data-conc
 .concept-board__fiber { stroke: #7E342A; stroke-width: .55; opacity: .55; }
 @media (max-width: 600px) { .concept-board__card--anna .concept-board__anchor { left: 76%; } .concept-board__card--record .concept-board__anchor { top: 85%; } }
 /* Product spread follows the concept's horizontal outcome index. */
-.concept-product { padding-top: clamp(42px,4.7vw,72px); padding-bottom: 72px; }
-.concept-product h2 { font-size: clamp(38px,4.2vw,64px); }
 .editorial-footer__brand p em { display: block; }
 .editorial-footer__copyright { margin-inline-end: auto; font-size: .8rem; }
 

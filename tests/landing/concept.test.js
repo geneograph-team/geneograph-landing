@@ -25,6 +25,34 @@ location.hash='#workspace'; handlers.hashchange(); assert.equal(exhibits[0].hidd
 location.hash='#build'; handlers.hashchange(); assert.equal(tabs[0].attrs['aria-current'],'true');
 console.log('Exhibition and fictional discovery selection passed');
 
+// Native modal viewer enhancement leaves the underlying full-image href usable.
+const eventTarget = () => ({ events: {}, addEventListener(name, fn) { this.events[name] = fn; } });
+const zoom = { ...eventTarget(), attrs: {}, setAttribute(k,v) { this.attrs[k]=v; } };
+const close = { ...eventTarget(), focused: false, focus() { this.focused = true; } };
+const imageContainer = { children: [], replaceChildren(...items) { this.children = items; } };
+const dialog = { ...eventTarget(), dataset: {}, open: false, querySelector(s) { return s.includes('image') ? imageContainer : s.includes('zoom') ? zoom : close; }, showModal() { this.open = true; }, close() { this.open = false; this.events.close(); } };
+const link = { ...eventTarget(), href: '/prototype-family-tree-hero.png', querySelector() { return { alt: 'Sample tree', width: 2098, height: 1102 }; }, focus() { this.focused = true; } };
+const bodyClasses = new Set();
+const gallery = { dataset: {}, querySelectorAll(s) { return s === '[data-view-capture]' ? [link] : []; } };
+const modalPage = { documentElement: { dataset: {} }, querySelector(s) { return s === '[data-exhibition]' ? gallery : s === '[data-capture-dialog]' ? dialog : null; }, createElement() { return {}; }, body: { classList: { add(v) { bodyClasses.add(v); }, remove(v) { bodyClasses.delete(v); } } } };
+vm.runInNewContext(source, { document: modalPage, window: { addEventListener() {} }, location: { hash: '' } });
+let intercepted = false;
+link.events.click({ preventDefault() { intercepted = true; } });
+assert.equal(intercepted, true);
+assert.equal(dialog.open, true);
+assert.equal(imageContainer.children[0].src, link.href);
+assert.equal(imageContainer.children[0].alt, 'Sample tree');
+assert.equal(close.focused, true);
+assert.equal(bodyClasses.has('capture-viewer-open'), true);
+zoom.events.click();
+assert.equal(dialog.dataset.zoom, 'true');
+assert.equal(zoom.attrs['aria-pressed'], 'true');
+close.events.click();
+assert.equal(dialog.open, false);
+assert.equal(bodyClasses.has('capture-viewer-open'), false);
+assert.equal(link.focused, true);
+assert.equal(imageContainer.children.length, 0);
+
 // Motion follows scroll and the live OS preference; no stored override is read.
 const media={matches:false,addEventListener(name,fn){this.change=fn;}};
 const styles=()=>({values:{},setProperty(key,value){this.values[key]=value;}});

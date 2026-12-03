@@ -47,6 +47,17 @@
     document.addEventListener('focusin', event => { if (!header.contains(event.target)) closeDetails(); });
     header.addEventListener('click', event =>
     {
+        const option = event.target.closest('[data-appearance-option]');
+        if (option)
+        {
+            const disclosure = option.closest('details');
+            if (disclosure)
+            {
+                disclosure.open = false;
+                disclosure.querySelector('summary').focus();
+            }
+            return;
+        }
         if (event.target.closest('a')) { closeMenu(false); closeDetails(); }
     });
     document.addEventListener('keydown', event =>

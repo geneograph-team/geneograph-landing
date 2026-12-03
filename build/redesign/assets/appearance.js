@@ -22,6 +22,8 @@
         for (const meta of document.querySelectorAll('meta[name="theme-color"]'))
             meta.content = dark ? '#0D1112' : '#F2F3F4';
         for (const select of document.querySelectorAll('[data-appearance-control]')) select.value = appearance;
+        for (const button of document.querySelectorAll('[data-appearance-option]'))
+            button.setAttribute('aria-pressed', String(button.dataset.appearanceOption === appearance));
     }
     function listen(query)
     {
@@ -34,8 +36,17 @@
     apply();
     document.addEventListener('DOMContentLoaded', () =>
     {
+        function selectAppearance(value)
+        {
+            if (!['system', 'light', 'dark'].includes(value)) return;
+            appearance = value;
+            write(appearanceKey, appearance);
+            apply();
+        }
         for (const select of document.querySelectorAll('[data-appearance-control]'))
-            select.addEventListener('change', () => { appearance = select.value; write(appearanceKey, appearance); apply(); });
+            select.addEventListener('change', () => selectAppearance(select.value));
+        for (const button of document.querySelectorAll('[data-appearance-option]'))
+            button.addEventListener('click', () => selectAppearance(button.dataset.appearanceOption));
         apply();
     });
 })();

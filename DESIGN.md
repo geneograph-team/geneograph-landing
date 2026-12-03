@@ -95,6 +95,9 @@ and Build link to workspace, Organize to organize, Connect to connect and
 Visualize to geneograph. Discover links to the fictional interactive example.
 Resources and About remain unavailable until their completed localized routes
 are registered in `build/navigation.js`. Do not generate or link blank pages.
+Local-test redesign may preview the full header composition with unlinked
+planned About/Resources labels and clearly identified unavailable resource
+entries; no placeholder routes are generated. Production redesign omits them.
 Desktop and mobile use the same definition. Language links retain the current
 fragment when JavaScript is available. The demo retains its locale parameter.
 
@@ -103,10 +106,16 @@ Supporting pages and the header after the hero use semantic theme-aware chrome.
 Use a 1320px border-box editorial header grid with 28px inline gutters and
 three independently balanced desktop zones (brand, centered navigation,
 utilities/demo). The wordmark is 21px Manrope with tight tracking; navigation
-is regular 14px. The 76px desktop bar transitions to a compact 64px mobile bar
+is regular 14px. The header deliberately uses system-ui to match the actual
+standalone reference rendering (the concept declared Manrope without loading it);
+other landing components retain the approved Manrope/EB Garamond typography.
+The 76px desktop bar transitions to a compact 64px mobile bar
 at 1120px to accommodate localized labels. The compact language and selected
 appearance-mode icons have accessible names; the existing appearance engine
-exposes the selected mode separately from resolved theme. The full-width ivory
+exposes the selected mode separately from resolved theme. Its direct System,
+Light and Dark icon buttons share the same state and persistence as footer
+selects; the active row is highlighted and selection dismisses the disclosure.
+The full-width ivory
 desktop menu has a shared inner grid, prominent overview, two-column outcome
 links and editorial artwork. Artwork rights remain to be verified before
 release. The mobile overlay restores focus and background interaction on

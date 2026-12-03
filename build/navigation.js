@@ -10,6 +10,11 @@ export const navigation = {
     discover: 'discover',
     researchGroup: 'research-group',
     // #31–#34 enable the completed About and resource pages here.
+    plannedResources: [
+        { key: 'help', route: 'help' },
+        { key: 'gettingStarted', route: 'getting-started' },
+        { key: 'whatsNew', route: 'whats-new' }
+    ],
     resources: [],
     about: null
 };

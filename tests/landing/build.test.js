@@ -163,6 +163,15 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
             assert.match(html, /data-mode="system"/);
             assert.match(html, /data-mode="light"/);
             assert.match(html, /data-mode="dark"/);
+            for (const preference of ['system', 'light', 'dark'])
+                assert.ok(html.includes('data-appearance-option="' + preference + '"'));
+            const preferences = html.match(/class="editorial-dropdown editorial-preferences">([\s\S]*?)<\/div>/)?.[1];
+            assert.ok(preferences);
+            assert.doesNotMatch(preferences, /<select/);
+            if (mode === 'local-test')
+                assert.match(html, /class="editorial-direct editorial-preview-link" aria-disabled="true"/);
+            else
+                assert.doesNotMatch(html, /editorial-preview-link|nav-resources\.webp/);
             assert.doesNotMatch(html, /href="[^"]*\/(?:about|getting-started|help|whats-new)\/index\.html"/);
             assert.match(html, /redesign\/header\.js/);
             assert.match(html, /geneograph-prototype\/\?lang=/);

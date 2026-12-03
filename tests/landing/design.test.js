@@ -122,14 +122,20 @@ function scenario(initial={}, dark=false, reduced=false, unavailable=false)
     const values=new Map(Object.entries(initial)), listeners={}, storage={getItem:k=>{if(unavailable)throw Error('blocked');return values.get(k)||null;},setItem:(k,v)=>{if(unavailable)throw Error('blocked');values.set(k,v);}};
     const queries={ dark:{matches:dark,addEventListener:(name,fn)=>{listeners.dark=fn;}}, motion:{matches:reduced,addEventListener:(name,fn)=>{listeners.motion=fn;}} };
     const controls={appearance:{value:'',addEventListener:(name,fn)=>{listeners.appearance=fn;}},footer:{value:'',addEventListener:(name,fn)=>{listeners.footer=fn;}},motion:{value:'',addEventListener:(name,fn)=>{listeners.controlMotion=fn;}}};
-    const meta={content:''}, root={dataset:{}}, document={documentElement:root,querySelectorAll:s=>s.includes('theme-color')?[meta]:s.includes('appearance')?[controls.appearance,controls.footer]:[controls.motion],addEventListener:(name,fn)=>{listeners.ready=fn;}};
+    const options = ['system', 'light', 'dark'].map(mode => ({ dataset: { appearanceOption: mode }, attrs: {}, setAttribute(k,v) { this.attrs[k]=v; }, addEventListener(name,fn) { listeners['option-'+mode]=fn; } }));
+    const meta={content:''}, root={dataset:{}}, document={documentElement:root,querySelectorAll:s=>s.includes('theme-color')?[meta]:s.includes('appearance-option')?options:s.includes('appearance-control')?[controls.appearance,controls.footer]:[controls.motion],addEventListener:(name,fn)=>{listeners.ready=fn;}};
     vm.runInNewContext(source,{document,localStorage:storage,matchMedia:q=>q.includes('color-scheme')?queries.dark:queries.motion});
     listeners.ready();
-    return {root,meta,controls,queries,listeners,values};
+    return {root,meta,controls,queries,listeners,values,options};
 }
 const system=scenario({},false,false);
 assert.equal(system.root.dataset.theme,'light');
 assert.equal(system.root.dataset.appearance,'system');
+assert.equal(system.options[0].attrs['aria-pressed'],'true');
+system.listeners['option-dark']();assert.equal(system.root.dataset.appearance,'dark');
+assert.equal(system.controls.footer.value,'dark');
+assert.equal(system.options[2].attrs['aria-pressed'],'true');
+system.listeners['option-system']();assert.equal(system.options[0].attrs['aria-pressed'],'true');
 assert.equal(system.meta.content,'#F2F3F4');
 system.queries.dark.matches=true;system.listeners.dark();assert.equal(system.root.dataset.theme,'dark');
 assert.equal(system.root.dataset.appearance,'system');

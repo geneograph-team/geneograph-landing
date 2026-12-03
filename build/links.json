@@ -1,0 +1,46 @@
+{
+    "index": {
+        "logo_svg_0ac98c": "/logo.svg",
+        "main_css_e08687": "/Main.css",
+        "researchgroup_js_1b1dbb": "/ResearchGroup.js",
+        "logo_svg_1ee5a7": "/logo.svg",
+        "https_geneograph_team_github_io_geneograph_prototype_3d570e": "https://geneograph-team.github.io/geneograph-prototype/?lang={locale}",
+        "https_geneograph_team_github_io_geneograph_prototype_d20b01": "https://geneograph-team.github.io/geneograph-prototype/?lang={locale}",
+        "prototype_family_tree_hero_png_518056": "/prototype-family-tree-hero.png",
+        "prototype_family_tree_webp_d3886b": "/prototype-family-tree.webp",
+        "prototype_people_profile_updated_png_107e1a": "/prototype-people-profile-updated.png",
+        "prototype_archive_expanded_png_4caa52": "/prototype-archive-expanded.png",
+        "prototype_albums_expanded_png_6a3f24": "/prototype-albums-expanded.png",
+        "prototype_notes_daisy_png_1d5f88": "/prototype-notes-daisy.png",
+        "prototype_geneograph_household_png_4f63d1": "/prototype-geneograph-household.png",
+        "https_geneograph_team_github_io_geneograph_prototype_65a74b": "https://geneograph-team.github.io/geneograph-prototype/?lang={locale}",
+        "logo_svg_368b0b": "/logo.svg",
+        "https_geneograph_team_github_io_geneograph_prototype_e5ef75": "https://geneograph-team.github.io/geneograph-prototype/?lang={locale}"
+    },
+    "contact": {
+        "logo_svg_0ac98c": "/logo.svg",
+        "main_css_e08687": "/Main.css",
+        "researchgroup_js_1b1dbb": "/ResearchGroup.js",
+        "logo_svg_1ee5a7": "/logo.svg",
+        "logo_svg_bff0f7": "/logo.svg"
+    },
+    "legal": {
+        "logo_svg_0ac98c": "/logo.svg",
+        "main_css_e08687": "/Main.css",
+        "logo_svg_176ff2": "/logo.svg",
+        "license_txt_a5f50d": "/LICENSE.txt",
+        "third_party_licenses_d3_7_9_0_4264ad": "/third-party-licenses/d3-7.9.0-LICENSE.txt",
+        "third_party_licenses_elkjs_0_12_1_5d23d8": "/third-party-licenses/elkjs-0.12.1-LICENSE.md",
+        "third_party_licenses_html_to_image_license_3cba7c": "/third-party-licenses/html-to-image-LICENSE.txt",
+        "third_party_licenses_papaparse_license_txt_28ea4d": "/third-party-licenses/papaparse-LICENSE.txt",
+        "third_party_licenses_mammoth_license_txt_5b0fd2": "/third-party-licenses/mammoth-LICENSE.txt",
+        "third_party_licenses_dompurify_license_txt_428178": "/third-party-licenses/dompurify-LICENSE.txt",
+        "third_party_licenses_pdfjs_license_txt_110a13": "/third-party-licenses/pdfjs-LICENSE.txt",
+        "third_party_licenses_quill_2_0_3_f84528": "/third-party-licenses/quill-2.0.3-LICENSE.txt",
+        "third_party_licenses_maplibre_gl_6_16_265c4d": "/third-party-licenses/maplibre-gl-6.16.0-LICENSE.txt",
+        "third_party_licenses_map_styles_license_md_78d75d": "/third-party-licenses/map-styles-LICENSE.md",
+        "fonts_ofl_txt_4d0291": "/fonts/OFL.txt",
+        "logo_svg_79f798": "/logo.svg",
+        "https_geneograph_team_github_io_geneograph_prototype_20bfe0": "https://geneograph-team.github.io/geneograph-prototype/?lang={locale}"
+    }
+}

@@ -40,6 +40,8 @@ The localized build uses these ownership boundaries:
 src/                         Static assets, styles and first-party browser scripts
 build/pages/                 Nunjucks pages and shared document layout
 build/locales/               EN/RU i18next JSON resources
+build/languages.js           Supported language registry
+build/links.json             Nontranslated links and asset paths
 build/localization.js        Strict catalog checks and locale-bound translators
 build/build.js               Eleventy build, asset allowlist and artifact checks
 tests/landing/               Build, localization and interaction checks
@@ -51,8 +53,8 @@ browser receives first-party JavaScript and generated messages, not i18next or
 a browser framework. Form configuration is stripped from local-test artifacts;
 the production build retains the existing Web3Forms and consent behavior.
 Runtime message data is generated from the same catalogs. A language suggestion
-is optional and dismissible; explicit choice and dismissal are stored locally
-where storage is available and never cause automatic navigation.
+is optional and dismissible; explicit choice and dismissal are stored in the
+current browser tab session where available and never cause automatic navigation.
 Production deploys generated `bin/`. The former landing-only GitHub Pages
 workflow is no longer part of the active deployment pipeline.
 
@@ -111,15 +113,28 @@ routes. Keep website and prototype catalogs independent, sharing terminology,
 key/namespace, fallback, pluralization and placeholder validation conventions.
 
 English stays at `/`, Russian at `/ru/`. Use clean directory routes. The
-founder has confirmed that legacy URL compatibility and redirects are not
-required; update internal links and legal anchors to the new routes. A
+founder confirmed general legacy URL compatibility is not required. Four
+specific redirects retain the prototype's current EN/RU legal and Help contact
+links during rollout: `/legal.html` and `/ru/legal.html` lead to their
+respective Legal pages, and the equivalent contact paths lead to Contact.
+Fragments are retained by the browser. Coordinate a separate prototype change:
+update `src/core/app-shell.js` Settings → About and Help links to `legal/`
+and `contact/`, and update the prototype README's shared notice links.
+Remove the temporary redirects only after the updated prototype is deployed and
+all dependent links are verified. No prototype source is changed here. A
 browser-language suggestion may be offered, but never override an explicitly
 selected locale or localized URL. Generate canonical metadata, language
 alternates and sitemap from the production origin; local-test output is not
 published or indexed. Use generated locale-specific interactive
 messages from the same catalogs rather than a second translation engine.
 Validate missing/empty keys, plural categories, interpolation placeholders,
-escaping and links without fallback masking missing EN/RU content.
+escaping and links without fallback masking missing EN/RU content. Each
+translation lookup must exist in the requested locale. Routes, selector labels,
+browser language support and SEO alternates derive from the registry; links and
+asset paths are separate from translated content. An isolated test exercises an
+RTL pseudo-locale through the entire build. The custom 404 pages use root-relative
+assets and home links so nested missing URLs work under HTTP; viewing 404 files
+directly via file:// cannot resolve those root-relative links.
 
 The current prototype accepts `?lang=en` and `?lang=ru`; a supported explicit
 request takes priority and persists the selection before the parameter is

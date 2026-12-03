@@ -14,6 +14,7 @@ function expand(value)
 const translators = await createTranslators({ ...catalogs, ar: expand(catalogs.en) });
 const environment = new nunjucks.Environment(new nunjucks.FileSystemLoader('build/pages/_includes'), { autoescape: true });
 environment.addFilter('tr', (key, locale) => translators[locale](key));
+environment.addFilter('link', () => 'index.html');
 assert.equal(environment.renderString('{{ value }}', { value: '<script>alert(1)</script>' }), '&lt;script&gt;alert(1)&lt;/script&gt;');
 const template = (await readFile('build/pages/contact.njk', 'utf8')).replace(/^---[\s\S]*?---\s*/, '');
 const pseudo = environment.renderString(template, { locale: { id: 'ar', prefix: 'qa/', dir: 'rtl' } });
@@ -21,7 +22,7 @@ assert.match(pseudo, /\[expanded\]/);
 assert.match(pseudo, /<main\b/);
 assert.ok(!(await readFile('bin/sitemap.xml','utf8')).includes('/qa/'));
 
-const source = (await readFile('src/Language.js','utf8')).replace('__GENEO_LANGUAGE_MESSAGES__', JSON.stringify({
+const source = (await readFile('src/Language.js','utf8')).replace('__GENEO_LANGUAGES__', JSON.stringify(['en', 'ru'])).replace('__GENEO_LANGUAGE_MESSAGES__', JSON.stringify({
     en: { label:'English', suggestion:'English?', action:'English', dismiss:'Close' },
     ru: { label:'Русский', suggestion:'Русский?', action:'Русский', dismiss:'Закрыть' }
 }));
@@ -37,9 +38,9 @@ function run(initial = {})
         elements.push(node); return node;
     }
     const document = { documentElement: { lang:'en' }, querySelectorAll: () => links, createElement: element, querySelector: () => ({ after(node) { inserted = node; } }) };
-    const localStorage = { getItem: key => storage.get(key) || null, setItem: (key, value) => storage.set(key, value) };
+    const sessionStorage = { getItem: key => storage.get(key) || null, setItem: (key, value) => storage.set(key, value) };
     const location = { hash:'#privacy' };
-    vm.runInNewContext(source, { document, localStorage, location, navigator:{ languages:['ru-RU'] } });
+    vm.runInNewContext(source, { document, sessionStorage, location, navigator:{ languages:['ru-RU'] } });
     return { links, inserted, storage, location };
 }
 const first = run();

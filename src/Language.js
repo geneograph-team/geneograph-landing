@@ -2,18 +2,18 @@ const languageCopy = __GENEO_LANGUAGE_MESSAGES__;
 
 (function ()
 {
-    const supported = ['en', 'ru'];
+    const supported = __GENEO_LANGUAGES__;
     const current = document.documentElement.lang;
     const storageKey = 'geneograph-landing-language';
     const dismissedKey = 'geneograph-landing-language-dismissed';
     const links = [...document.querySelectorAll('.language-options a[lang]')];
     function read(key)
     {
-        try { return localStorage.getItem(key); } catch { return null; }
+        try { return sessionStorage.getItem(key); } catch { return null; }
     }
     function write(key, value)
     {
-        try { localStorage.setItem(key, value); } catch { /* Optional preference storage. */ }
+        try { sessionStorage.setItem(key, value); } catch { /* Optional preference storage. */ }
     }
     for (const link of links)
     {
@@ -24,7 +24,13 @@ const languageCopy = __GENEO_LANGUAGE_MESSAGES__;
         });
     }
     if (read(storageKey) || read(dismissedKey)) return;
-    const preferred = (navigator.languages || [navigator.language]).map(value => value.toLowerCase().split('-')[0]).find(value => supported.includes(value));
+    const requested = navigator.languages?.length ? navigator.languages : [navigator.language];
+    const preferred = requested.filter(value => typeof value === 'string').map(value =>
+    {
+        const lower = value.toLowerCase();
+        return supported.find(id => id.toLowerCase() === lower) ||
+            supported.find(id => id.toLowerCase() === lower.split('-')[0]);
+    }).find(Boolean);
     if (!preferred || preferred === current) return;
     const target = links.find(link => link.lang === preferred);
     if (!target) return;

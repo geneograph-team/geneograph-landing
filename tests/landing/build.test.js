@@ -45,11 +45,21 @@ for (const mode of ['production', 'local-test'])
     const output = await files('bin');
     assert.deepEqual(await readFile('bin/LICENSE.txt'), await readFile('LICENSE.txt'));
     const assets = JSON.parse(await readFile('build/assets-manifest.json', 'utf8'));
-    const expected = [...assets, ...routes.map(route => route[0]), '404.html', 'ru/404.html', 'sitemap.xml'];
+    const expected = [...assets, ...routes.map(route => route[0]), '404.html', 'ru/404.html', 'sitemap.xml', '_redirects'];
     if (mode === 'local-test') expected.push('_headers');
     assert.deepEqual(output, expected.sort());
     assert.ok(output.includes('sitemap.xml'));
     assert.ok(output.includes('404.html') && output.includes('ru/404.html'));
+    const redirects = await readFile('bin/_redirects', 'utf8');
+    assert.match(redirects, /^\/legal\.html \/legal\/ 301$/m);
+    assert.match(redirects, /^\/ru\/legal\.html \/ru\/legal\/ 301$/m);
+    for (const [file, home] of [['404.html', '/'], ['ru/404.html', '/ru/']])
+    {
+        const errorPage = await readFile(path.join('bin', file), 'utf8');
+        assert.ok(errorPage.includes('href="/Main.css"'));
+        assert.ok(errorPage.includes('href="' + home + '"'));
+    }
+
     assert.ok(!output.some(name => /(?:^|\/)(?:node_modules|locales|pages)\//.test(name)));
     assert.ok(!output.some(name => /(?:privacy|licenses|contact|legal)\.html$/.test(name)));
     for (const [file, language, route] of routes)

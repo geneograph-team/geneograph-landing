@@ -10,22 +10,22 @@ permalink: "{{ locale.prefix }}legal/index.html"
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#0b100e">
-        <meta name="description" content="{{ 'pages.legal.meta_content002' | tr(locale.id) }}">
-        <title>{{ 'pages.legal.title_text003' | tr(locale.id) }}</title>
-        <link rel="icon" href="{{ 'pages.legal.link_href004' | tr(locale.id) }}" type="image/svg+xml">
-        <link rel="stylesheet" href="{{ 'pages.legal.link_href005' | tr(locale.id) }}">
+        <meta name="description" content="{{ 'pages.legal.geneograph_privacy_policy_licenses_and_credits_5de4c5' | tr(locale.id) }}">
+        <title>{{ 'pages.legal.legal_geneograph_5e25a7' | tr(locale.id) }}</title>
+        <link rel="icon" href="{{ 'links.legal.logo_svg_0ac98c' | link(locale.id) }}" type="image/svg+xml">
+        <link rel="stylesheet" href="{{ 'links.legal.main_css_e08687' | link(locale.id) }}">
     <script src="/Language.js" defer></script>
     {% endblock %}
 {% block body %}
-        <a class="skip-link" href="#main">{{ 'pages.legal.a_text006' | tr(locale.id) }}</a>
+        <a class="skip-link" href="#main">{{ 'shared.skip_to_content_ce732e' | tr(locale.id) }}</a>
 
         <header class="site-header">
-            <div class="wrap header-inner"><a class="brand" href="index.html#top" aria-label="{{ 'pages.legal.a_aria_label007' | tr(locale.id) }}"><img src="{{ 'pages.legal.img_src008' | tr(locale.id) }}" alt="" width="32" height="32"><span>GeneoGraph</span></a>
-                <div class="header-actions"><a class="text-link" href="index.html">{{ 'pages.legal.a_text009' | tr(locale.id) }}</a>
-                    <nav class="language-nav" aria-label="{{ 'pages.legal.nav_aria_label010' | tr(locale.id) }}">
+            <div class="wrap header-inner"><a class="brand" href="index.html#top" aria-label="{{ 'shared.geneograph_home_1de168' | tr(locale.id) }}"><img src="{{ 'links.legal.logo_svg_176ff2' | link(locale.id) }}" alt="" width="32" height="32"><span>GeneoGraph</span></a>
+                <div class="header-actions"><a class="text-link" href="index.html">{{ 'shared.back_to_the_site_3e03aa' | tr(locale.id) }}</a>
+                    <nav class="language-nav" aria-label="{{ 'shared.language_6917fc' | tr(locale.id) }}">
                         <details>
-                            <summary aria-label="{{ 'pages.legal.summary_aria_label011' | tr(locale.id) }}">{{ 'pages.legal.summary_text012' | tr(locale.id) }}</summary>
-                            <div class="language-options"><a href="{{ 'pages.legal.a_href013' | tr(locale.id) }}" lang="en"{% if locale.id == "en" %} aria-current="page"{% endif %}>English</a><a href="{{ 'pages.legal.a_href014' | tr(locale.id) }}" lang="ru"{% if locale.id == "ru" %} aria-current="page"{% endif %}>Русский</a></div>
+                            <summary aria-label="{{ 'shared.language_english_a81d6d' | tr(locale.id) }}">{{ 'shared.en_bd86d6' | tr(locale.id) }}</summary>
+                            <div class="language-options">{% for target in locales %}<a href="/{{ target.prefix }}legal.html" lang="{{ target.id }}"{% if target.id == locale.id %} aria-current="page"{% endif %}>{{ target.name }}</a>{% endfor %}</div>
                         </details>
                     </nav>
                 </div>
@@ -34,84 +34,84 @@ permalink: "{{ locale.prefix }}legal/index.html"
 
         <main class="privacy-main" id="main">
             <div class="wrap privacy-wrap">
-                <h1>{{ 'pages.legal.h1_text015' | tr(locale.id) }}</h1>
-                <nav class="legal-nav" aria-label="{{ 'pages.legal.nav_aria_label016' | tr(locale.id) }}">
-                    <a href="#privacy">{{ 'pages.legal.a_text017' | tr(locale.id) }}</a>
-                    <a href="#licenses">{{ 'pages.legal.a_text018' | tr(locale.id) }}</a>
+                <h1>{{ 'pages.legal.legal_953fb6' | tr(locale.id) }}</h1>
+                <nav class="legal-nav" aria-label="{{ 'pages.legal.legal_information_sections_0bcd9c' | tr(locale.id) }}">
+                    <a href="#privacy">{{ 'shared.privacy_policy_131e4e' | tr(locale.id) }}</a>
+                    <a href="#licenses">{{ 'shared.licenses_and_credits_9cb025' | tr(locale.id) }}</a>
                 </nav>
                 <section class="legal-section" aria-labelledby="privacy">
-                    <h2 id="privacy">{{ 'pages.legal.h2_text019' | tr(locale.id) }}</h2>
-                    <p class="privacy-intro">{{ 'pages.legal.p_text020' | tr(locale.id) }}</p>
-                    <p class="privacy-date">{{ 'pages.legal.p_text021' | tr(locale.id) }}</p>
+                    <h2 id="privacy">{{ 'shared.privacy_policy_131e4e' | tr(locale.id) }}</h2>
+                    <p class="privacy-intro">{{ 'pages.legal.this_notice_covers_the_geneograph_website_contact_9d01b7' | tr(locale.id) }}</p>
+                    <p class="privacy-date">{{ 'pages.legal.updated_2_december_2026_ee9bdb' | tr(locale.id) }}</p>
                     <div class="privacy-copy">
                         <section>
-                            <h3>{{ 'pages.legal.h3_text022' | tr(locale.id) }}</h3>
-                            <p>{{ 'pages.legal.p_text023' | tr(locale.id) }}<a href="mailto:geneograph@gmail.com">geneograph@gmail.com</a>.</p>
+                            <h3>{{ 'pages.legal.who_handles_your_information_bc6d3b' | tr(locale.id) }}</h3>
+                            <p>{{ 'pages.legal.geneograph_is_currently_operated_by_a_private_118afb' | tr(locale.id) }}<a href="mailto:geneograph@gmail.com">geneograph@gmail.com</a>.</p>
                         </section>
                         <section>
-                            <h3>{{ 'pages.legal.h3_text024' | tr(locale.id) }}</h3>
-                            <p>{{ 'pages.legal.p_text025' | tr(locale.id) }}</p>
+                            <h3>{{ 'pages.legal.research_group_signup_103f98' | tr(locale.id) }}</h3>
+                            <p>{{ 'pages.legal.joining_is_optional_by_submitting_your_email_da346d' | tr(locale.id) }}</p>
                         </section>
                         <section>
-                            <h3>{{ 'pages.legal.h3_text026' | tr(locale.id) }}</h3>
-                            <p>{{ 'pages.legal.p_text027' | tr(locale.id) }}</p>
+                            <h3>{{ 'pages.legal.contact_messages_ddbaf6' | tr(locale.id) }}</h3>
+                            <p>{{ 'pages.legal.the_contact_form_collects_your_email_subject_14240b' | tr(locale.id) }}</p>
                         </section>
                         <section>
-                            <h3>{{ 'pages.legal.h3_text028' | tr(locale.id) }}</h3>
-                            <p>{{ 'pages.legal.p_text029' | tr(locale.id) }}<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>{{ 'pages.legal.p_text030' | tr(locale.id) }}<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a>{{ 'pages.legal.p_text031' | tr(locale.id) }}</p>
-                            <p>{{ 'pages.legal.p_text032' | tr(locale.id) }}<a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/">{{ 'pages.legal.a_text033' | tr(locale.id) }}</a>{{ 'pages.legal.p_text034' | tr(locale.id) }}</p>
-                            <p><a href="https://web3forms.com/privacy">Web3Forms</a>{{ 'pages.legal.p_text035' | tr(locale.id) }}<a href="https://web3forms.com/dpa">{{ 'pages.legal.a_text036' | tr(locale.id) }}</a>{{ 'pages.legal.p_text037' | tr(locale.id) }}<a href="https://policies.google.com/privacy">{{ 'pages.legal.a_text038' | tr(locale.id) }}</a>{{ 'pages.legal.p_text039' | tr(locale.id) }}</p>
+                            <h3>{{ 'pages.legal.hosting_and_form_services_2ec279' | tr(locale.id) }}</h3>
+                            <p>{{ 'pages.legal.the_website_is_hosted_by_294646' | tr(locale.id) }}<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>{{ 'pages.legal.using_workers_static_assets_the_separate_online_abf99f' | tr(locale.id) }}<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a>{{ 'pages.legal.these_providers_process_ip_addresses_and_technical_ff3295' | tr(locale.id) }}</p>
+                            <p>{{ 'pages.legal.we_do_not_use_advertising_or_install_a516fa' | tr(locale.id) }}<a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/">{{ 'pages.legal.security_related_cookies_67628d' | tr(locale.id) }}</a>{{ 'pages.legal.when_necessary_to_protect_the_website_or_870afd' | tr(locale.id) }}</p>
+                            <p><a href="https://web3forms.com/privacy">Web3Forms</a>{{ 'pages.legal.operated_by_web3creative_receives_form_submissions_and_cbfec3' | tr(locale.id) }}<a href="https://web3forms.com/dpa">{{ 'pages.legal.data_processing_agreement_86889a' | tr(locale.id) }}</a>{{ 'pages.legal.describes_processing_on_behalf_of_the_form_983834' | tr(locale.id) }}<a href="https://policies.google.com/privacy">{{ 'pages.legal.google_privacy_policy_7cbaf7' | tr(locale.id) }}</a>{{ 'pages.legal.no_optional_form_integrations_are_enabled_the_e0fab3' | tr(locale.id) }}</p>
                         </section>
                         <section>
-                            <h3>{{ 'pages.legal.h3_text040' | tr(locale.id) }}</h3>
-                            <p>{{ 'pages.legal.p_text041' | tr(locale.id) }}<a href="https://www.cloudflare.com/cloudflare-customer-dpa/">{{ 'pages.legal.a_text042' | tr(locale.id) }}</a>{{ 'pages.legal.p_text043' | tr(locale.id) }}</p>
+                            <h3>{{ 'pages.legal.international_processing_f510f3' | tr(locale.id) }}</h3>
+                            <p>{{ 'pages.legal.hosting_email_form_and_demo_providers_may_cb5977' | tr(locale.id) }}<a href="https://www.cloudflare.com/cloudflare-customer-dpa/">{{ 'pages.legal.data_processing_addendum_3105d9' | tr(locale.id) }}</a>{{ 'pages.legal.describes_transfers_under_the_eu_u_s_f0eb1d' | tr(locale.id) }}</p>
                         </section>
                         <section>
-                            <h3>{{ 'pages.legal.h3_text044' | tr(locale.id) }}</h3>
-                            <p>{% if locale.id == "en" %}{{ 'pages.legal.p_text045' | tr(locale.id) }}<a href="https://geneograph-team.github.io/geneograph-prototype/?lang=en">{{ 'pages.legal.a_text046' | tr(locale.id) }}</a>{{ 'pages.legal.p_text047' | tr(locale.id) }}{% else %}<a href="https://geneograph-team.github.io/geneograph-prototype/?lang=ru">{{ 'pages.legal.a_text048' | tr(locale.id) }}</a>{{ 'pages.legal.p_text049' | tr(locale.id) }}{% endif %}</p>
-                            <p>{{ 'pages.legal.p_text050' | tr(locale.id) }}<a href="https://openfreemap.org/privacy/">OpenFreeMap</a>{{ 'pages.legal.p_text051' | tr(locale.id) }}<a href="https://www.geoapify.com/privacy-policy/">Geoapify</a>{{ 'pages.legal.p_text052' | tr(locale.id) }}<a href="https://locationiq.com/privacy">LocationIQ</a>{{ 'pages.legal.p_text053' | tr(locale.id) }}</p>
+                            <h3>{{ 'pages.legal.interactive_demo_077d84' | tr(locale.id) }}</h3>
+                            <p><a href="https://geneograph-team.github.io/geneograph-prototype/?lang={{ locale.id }}">{{ 'pages.legal.demo_link_label' | tr(locale.id) }}</a>{{ 'pages.legal.demo_privacy_details' | tr(locale.id) }}</p>
+                            <p>{{ 'pages.legal.the_online_demo_serves_quill_and_maplibre_50086e' | tr(locale.id) }}<a href="https://openfreemap.org/privacy/">OpenFreeMap</a>{{ 'pages.legal.tile_requests_reflect_the_displayed_map_area_e90b05' | tr(locale.id) }}<a href="https://www.geoapify.com/privacy-policy/">Geoapify</a>{{ 'pages.legal.and_when_needed_483f18' | tr(locale.id) }}<a href="https://locationiq.com/privacy">LocationIQ</a>{{ 'pages.legal.manual_place_entry_does_not_require_autocomplete_281e3d' | tr(locale.id) }}</p>
                         </section>
                         <section>
-                            <h3>{{ 'pages.legal.h3_text054' | tr(locale.id) }}</h3>
-                            <p>{{ 'pages.legal.p_text055' | tr(locale.id) }}<a href="mailto:geneograph@gmail.com?subject=Privacy%20request">geneograph@gmail.com</a>{{ 'pages.legal.p_text056' | tr(locale.id) }}<a href="https://uodo.gov.pl/en/681/1404">{{ 'pages.legal.a_text057' | tr(locale.id) }}</a>.</p>
+                            <h3>{{ 'pages.legal.your_rights_and_choices_8f5f41' | tr(locale.id) }}</h3>
+                            <p>{{ 'pages.legal.where_applicable_you_may_request_access_correction_245b8d' | tr(locale.id) }}<a href="mailto:geneograph@gmail.com?subject=Privacy%20request">geneograph@gmail.com</a>{{ 'pages.legal.you_may_also_complain_to_your_competent_646d6d' | tr(locale.id) }}<a href="https://uodo.gov.pl/en/681/1404">{{ 'pages.legal.polish_personal_data_protection_office_uodo_f591ff' | tr(locale.id) }}</a>.</p>
                         </section>
                     </div>
                 </section>
                 <section class="legal-section" aria-labelledby="licenses">
-                    <h2 id="licenses">{{ 'pages.legal.h2_text058' | tr(locale.id) }}</h2>
+                    <h2 id="licenses">{{ 'shared.licenses_and_credits_9cb025' | tr(locale.id) }}</h2>
                     <div class="privacy-copy">
                         <section>
-                            <h3>{{ 'pages.legal.h3_text059' | tr(locale.id) }}</h3>
-                            <p>{{ 'pages.legal.p_text060' | tr(locale.id) }}<a href="{{ 'pages.legal.a_href061' | tr(locale.id) }}">{{ 'pages.legal.a_text062' | tr(locale.id) }}</a>{{ 'pages.legal.p_text063' | tr(locale.id) }}</p>
+                            <h3>{{ 'pages.legal.software_license_04637c' | tr(locale.id) }}</h3>
+                            <p>{{ 'pages.legal.the_geneograph_website_and_interactive_demo_software_9ad86a' | tr(locale.id) }}<a href="{{ 'links.legal.license_txt_a5f50d' | link(locale.id) }}">{{ 'pages.legal.gnu_general_public_license_version_3_gpl_25258b' | tr(locale.id) }}</a>{{ 'pages.legal.the_license_sets_out_your_rights_to_58c109' | tr(locale.id) }}</p>
                         </section>
                         <section>
-                            <h3>{{ 'pages.legal.h3_text064' | tr(locale.id) }}</h3>
-                            <p>{{ 'pages.legal.p_text065' | tr(locale.id) }}</p>
+                            <h3>{{ 'pages.legal.interactive_demo_libraries_ef7803' | tr(locale.id) }}</h3>
+                            <p>{{ 'pages.legal.the_interactive_demo_uses_the_following_libraries_99416b' | tr(locale.id) }}</p>
                             <ul class="legal-license-list">
-                                <li>D3.js 7.9.0 — <a href="{{ 'pages.legal.a_href066' | tr(locale.id) }}">ISC</a></li>
-                                <li>ELK.js 0.12.1 — <a href="{{ 'pages.legal.a_href067' | tr(locale.id) }}">EPL-2.0 OR GPL-3.0-or-later</a></li>
-                                <li>html-to-image 1.11.13 — <a href="{{ 'pages.legal.a_href068' | tr(locale.id) }}">MIT</a></li>
-                                <li>Papa Parse 5.5.3 — <a href="{{ 'pages.legal.a_href069' | tr(locale.id) }}">MIT</a></li>
-                                <li>Mammoth 1.13.0 — <a href="{{ 'pages.legal.a_href070' | tr(locale.id) }}">BSD-2-Clause</a></li>
-                                <li>DOMPurify 3.3.0 — <a href="{{ 'pages.legal.a_href071' | tr(locale.id) }}">Apache-2.0 OR MPL-2.0</a></li>
-                                <li>PDF.js 5.6.205 — <a href="{{ 'pages.legal.a_href072' | tr(locale.id) }}">Apache-2.0</a></li>
-                                <li>Quill 2.0.3 — <a href="{{ 'pages.legal.a_href073' | tr(locale.id) }}">BSD-3-Clause</a></li>
-                                <li>MapLibre GL JS 6.16.0 — <a href="{{ 'pages.legal.a_href074' | tr(locale.id) }}">BSD-3-Clause</a></li>
+                                <li>D3.js 7.9.0 — <a href="{{ 'links.legal.third_party_licenses_d3_7_9_0_4264ad' | link(locale.id) }}">ISC</a></li>
+                                <li>ELK.js 0.12.1 — <a href="{{ 'links.legal.third_party_licenses_elkjs_0_12_1_5d23d8' | link(locale.id) }}">EPL-2.0 OR GPL-3.0-or-later</a></li>
+                                <li>html-to-image 1.11.13 — <a href="{{ 'links.legal.third_party_licenses_html_to_image_license_3cba7c' | link(locale.id) }}">MIT</a></li>
+                                <li>Papa Parse 5.5.3 — <a href="{{ 'links.legal.third_party_licenses_papaparse_license_txt_28ea4d' | link(locale.id) }}">MIT</a></li>
+                                <li>Mammoth 1.13.0 — <a href="{{ 'links.legal.third_party_licenses_mammoth_license_txt_5b0fd2' | link(locale.id) }}">BSD-2-Clause</a></li>
+                                <li>DOMPurify 3.3.0 — <a href="{{ 'links.legal.third_party_licenses_dompurify_license_txt_428178' | link(locale.id) }}">Apache-2.0 OR MPL-2.0</a></li>
+                                <li>PDF.js 5.6.205 — <a href="{{ 'links.legal.third_party_licenses_pdfjs_license_txt_110a13' | link(locale.id) }}">Apache-2.0</a></li>
+                                <li>Quill 2.0.3 — <a href="{{ 'links.legal.third_party_licenses_quill_2_0_3_f84528' | link(locale.id) }}">BSD-3-Clause</a></li>
+                                <li>MapLibre GL JS 6.16.0 — <a href="{{ 'links.legal.third_party_licenses_maplibre_gl_6_16_265c4d' | link(locale.id) }}">BSD-3-Clause</a></li>
                             </ul>
                         </section>
                         <section>
-                            <h3>{{ 'pages.legal.h3_text075' | tr(locale.id) }}</h3>
-                            <p>{{ 'pages.legal.p_text076' | tr(locale.id) }}<a href="https://openfreemap.org/">OpenFreeMap</a>{{ 'pages.legal.p_text077' | tr(locale.id) }}<a href="{{ 'pages.legal.a_href078' | tr(locale.id) }}">{{ 'pages.legal.a_text079' | tr(locale.id) }}</a>.</p>
-                            <p>© <a href="https://openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">{{ 'pages.legal.a_text080' | tr(locale.id) }}</a>{{ 'pages.legal.p_text081' | tr(locale.id) }}<a href="https://www.geoapify.com/">Geoapify</a>{{ 'pages.legal.p_text082' | tr(locale.id) }}<a href="https://locationiq.com/">LocationIQ</a>.</p>
+                            <h3>{{ 'pages.legal.maps_and_data_e389eb' | tr(locale.id) }}</h3>
+                            <p>{{ 'pages.legal.maps_use_the_liberty_style_from_3f7bc5' | tr(locale.id) }}<a href="https://openfreemap.org/">OpenFreeMap</a>{{ 'pages.legal.including_a_modified_dark_variant_631700' | tr(locale.id) }}<a href="{{ 'links.legal.third_party_licenses_map_styles_license_md_78d75d' | link(locale.id) }}">{{ 'pages.legal.map_style_licenses_and_credits_2d2846' | tr(locale.id) }}</a>.</p>
+                            <p>© <a href="https://openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">{{ 'pages.legal.openstreetmap_contributors_939db6' | tr(locale.id) }}</a>{{ 'pages.legal.place_search_is_provided_by_5ede51' | tr(locale.id) }}<a href="https://www.geoapify.com/">Geoapify</a>{{ 'pages.legal.and_5e4f87' | tr(locale.id) }}<a href="https://locationiq.com/">LocationIQ</a>.</p>
                         </section>
                         <section>
-                            <h3>{{ 'pages.legal.h3_text083' | tr(locale.id) }}</h3>
-                            <p>{{ 'pages.legal.p_text084' | tr(locale.id) }}<a href="{{ 'pages.legal.a_href085' | tr(locale.id) }}">SIL Open Font License 1.1</a>.</p>
+                            <h3>{{ 'pages.legal.font_996bac' | tr(locale.id) }}</h3>
+                            <p>{{ 'pages.legal.manrope_copyright_2019_the_manrope_project_authors_4f7431' | tr(locale.id) }}<a href="{{ 'links.legal.fonts_ofl_txt_4d0291' | link(locale.id) }}">SIL Open Font License 1.1</a>.</p>
                         </section>
                         <section>
-                            <h3>{{ 'pages.legal.h3_text086' | tr(locale.id) }}</h3>
-                            <p>{{ 'pages.legal.p_text087' | tr(locale.id) }}<a href="https://www.svgrepo.com/">SVG Repo</a>{{ 'pages.legal.p_text088' | tr(locale.id) }}<a href="https://www.svgrepo.com/page/licensing/">{{ 'pages.legal.a_text089' | tr(locale.id) }}</a>{{ 'pages.legal.p_text090' | tr(locale.id) }}</p>
-                            <p>{{ 'pages.legal.p_text091' | tr(locale.id) }}<a href="contact.html">{{ 'pages.legal.a_text092' | tr(locale.id) }}</a>.</p>
+                            <h3>{{ 'pages.legal.third_party_materials_f5d6fb' | tr(locale.id) }}</h3>
+                            <p>{{ 'pages.legal.this_website_includes_icons_from_cd664b' | tr(locale.id) }}<a href="https://www.svgrepo.com/">SVG Repo</a>{{ 'pages.legal.subject_to_their_applicable_d2e2c0' | tr(locale.id) }}<a href="https://www.svgrepo.com/page/licensing/">{{ 'pages.legal.license_terms_b0f5b4' | tr(locale.id) }}</a>{{ 'pages.legal.third_party_materials_remain_subject_to_their_8ee9c9' | tr(locale.id) }}</p>
+                            <p>{{ 'pages.legal.for_questions_concerning_attribution_or_the_use_201cde' | tr(locale.id) }}<a href="contact.html">{{ 'pages.legal.contact_us_cb1d30' | tr(locale.id) }}</a>.</p>
                         </section>
                     </div>
                 </section>
@@ -119,8 +119,8 @@ permalink: "{{ locale.prefix }}legal/index.html"
         </main>
 
         <footer class="site-footer">
-            <div class="wrap footer-inner"><a class="brand" href="index.html#top"><img src="{{ 'pages.legal.img_src093' | tr(locale.id) }}" alt="" width="28" height="28"><span>GeneoGraph</span></a>
-                <nav aria-label="{{ 'pages.legal.nav_aria_label094' | tr(locale.id) }}"><a href="index.html#workspace">{{ 'pages.legal.a_text095' | tr(locale.id) }}</a><a href="index.html#geneograph">Geneograph</a><a href="{{ 'pages.legal.a_href096' | tr(locale.id) }}">{{ 'pages.legal.a_text097' | tr(locale.id) }}</a><a href="index.html#research-group">{{ 'pages.legal.a_text098' | tr(locale.id) }}</a><a href="contact.html">{{ 'pages.legal.a_text099' | tr(locale.id) }}</a><a href="legal.html#privacy">{{ 'pages.legal.a_text100' | tr(locale.id) }}</a><a href="legal.html#licenses">{{ 'pages.legal.a_text101' | tr(locale.id) }}</a></nav>
+            <div class="wrap footer-inner"><a class="brand" href="index.html#top"><img src="{{ 'links.legal.logo_svg_79f798' | link(locale.id) }}" alt="" width="28" height="28"><span>GeneoGraph</span></a>
+                <nav aria-label="{{ 'shared.footer_navigation_b95b4d' | tr(locale.id) }}"><a href="index.html#workspace">{{ 'shared.workspace_51a667' | tr(locale.id) }}</a><a href="index.html#geneograph">Geneograph</a><a href="{{ 'links.legal.https_geneograph_team_github_io_geneograph_prototype_20bfe0' | link(locale.id) }}">{{ 'shared.demo_0c8796' | tr(locale.id) }}</a><a href="index.html#research-group">{{ 'shared.research_group_c97896' | tr(locale.id) }}</a><a href="contact.html">{{ 'shared.contact_f394c7' | tr(locale.id) }}</a><a href="legal.html#privacy">{{ 'shared.privacy_69697a' | tr(locale.id) }}</a><a href="legal.html#licenses">{{ 'shared.licenses_196d63' | tr(locale.id) }}</a></nav>
             </div>
         </footer>
     {% endblock %}

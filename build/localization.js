@@ -1,3 +1,4 @@
+import { defaultLanguage } from './languages.js';
 import i18next from 'i18next';
 
 function flatten(value, prefix = '', result = Object.create(null))
@@ -21,8 +22,8 @@ function placeholders(text)
 
 export function validateCatalogs(catalogs)
 {
-    if (!catalogs || !Object.hasOwn(catalogs, 'en')) throw new Error('English catalog is required');
-    const english = flatten(catalogs.en);
+    if (!catalogs || !Object.hasOwn(catalogs, defaultLanguage)) throw new Error('Default language catalog is required');
+    const english = flatten(catalogs[defaultLanguage]);
     const pluralBases = new Set(Object.keys(english).filter((key) => key.endsWith('_other')).map((key) => key.slice(0, -6)));
     const normalKeys = Object.keys(english).filter((key) => {
         const match = key.match(pluralPattern);
@@ -63,10 +64,19 @@ export async function createTranslators(catalogs)
     await instance.init({
         resources,
         supportedLngs: Object.keys(catalogs),
-        fallbackLng: 'en',
+        fallbackLng: defaultLanguage,
         returnEmptyString: false,
         initAsync: false,
         interpolation: { escapeValue: false }
     });
-    return Object.fromEntries(Object.keys(catalogs).map((locale) => [locale, instance.getFixedT(locale)]));
+    return Object.fromEntries(Object.keys(catalogs).map((locale) =>
+    {
+        const translate = instance.getFixedT(locale);
+        return [locale, (key, options = {}) =>
+        {
+            if (typeof key !== 'string' || !instance.exists(key, { ...options, lng: locale, fallbackLng: false }))
+                throw new Error(`Missing translation ${locale}: ${key}`);
+            return translate(key, options);
+        }];
+    }));
 }

@@ -90,6 +90,23 @@ its localized sections. Publish landing changes before dependent demo updates.
 - EN/RU notices identify Cloudflare Workers Static Assets for the website and GitHub Pages for the demo, state the website operator's legitimate interest in service delivery/security, explain technical metadata and retention criteria, distinguish optional tracking from potential security cookies, and describe published transfer safeguards. Form handling and all existing rights/consent notices are unchanged.
 - Verify the actual applicable Cloudflare contract/DPA and transfer arrangements in restricted account records, confirm controller identity disclosures, and confirm observed live cookie/header/network behavior before asserting full legal compliance. No account-specific agreements, personal information or private legal assessment are published. Existing nonessential tracking remains prohibited; if new features use nonessential terminal storage, assess consent requirements before enabling them.
 
+## Language choice storage assessment
+
+The language selector and dismissal suppress the language suggestion for the
+current browser-tab session using sessionStorage. They do not direct users to
+a different language automatically or transmit this setting for analytics.
+The EN/RU privacy notices disclose this purpose, session duration and lack of
+tracking. Earlier persistent values are not read by the new code.
+
+The [EDPB guidance on the technical scope of ePrivacy Article 5(3)](https://www.edpb.europa.eu/documents/guideline/guidelines-22023-on-technical-scope-of-art-53-of-eprivacy-directive_en)
+covers storage and access technologies beyond cookies. The UK ICO describes
+a session-limited appearance exception for preferences in its
+[storage/access guidance](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-exceptions/).
+This implementation limits storage to the immediate interface preference;
+session duration alone does not establish an EU exemption. Confirm the
+applicable jurisdiction and exception with qualified counsel before treating
+the assessment as legal clearance. No analytics or tracking banner was added.
+
 ## Ongoing requirements
 
 Track the following in landing issue #4 and applicable prototype issues.

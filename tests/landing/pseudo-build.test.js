@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import { access, cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import path from 'node:path';
+
+const root = path.resolve('tests/temp');
+await mkdir(root, { recursive: true });
+const fixture = await mkdtemp(path.join(root, 'pseudo-build-'));
+try
+{
+    for (const dir of ['build', 'src']) await cp(dir, path.join(fixture, dir), { recursive: true });
+    for (const file of ['package.json', 'LICENSE.txt']) await cp(file, path.join(fixture, file));
+    execFileSync(process.execPath, ['build/build.js', 'local-test'], {
+        cwd: fixture, env: { ...process.env, GENEOGRAPH_PSEUDO_LOCALE: '1' }, stdio: 'pipe'
+    });
+    const output = await readFile(path.join(fixture, 'bin/qa/contact/index.html'), 'utf8');
+    assert.match(output, /lang="ar" dir="rtl"/);
+    assert.match(output, /\[expanded\]/);
+    assert.doesNotMatch(output, /api\.web3forms\.com\/submit|name="access_key"/);
+    assert.match(await readFile(path.join(fixture, 'bin/sitemap.xml'), 'utf8'), /\/qa\//);
+
+    // Register a third real locale in the isolated checkout without changing page templates.
+    const registry = path.join(fixture, 'build/languages.js');
+    const registryText = await readFile(registry, 'utf8');
+    await writeFile(registry, registryText.replace('\n];', `,\n    { id: 'fr', name: 'Français', prefix: 'fr/', dir: 'ltr', sampleProjectBadge: true }\n];`));
+    await cp(path.join(fixture, 'build/locales/en.json'), path.join(fixture, 'build/locales/fr.json'));
+    execFileSync(process.execPath, ['build/build.js', 'local-test'], { cwd: fixture, stdio: 'pipe' });
+    const third = await readFile(path.join(fixture, 'bin/fr/index.html'), 'utf8');
+    assert.match(third, /lang="fr"/);
+    assert.match(third, /lang=fr/);
+    assert.match(third, /hreflang="fr"/);
+    assert.match(third, />Français<\/a>/);
+
+    const template = path.join(fixture, 'build/pages/contact.njk');
+    await writeFile(template, (await readFile(template, 'utf8')).replace('{% block body %}', "{% block body %}{{ 'absent.from.every.catalog' | tr(locale.id) }}"));
+    assert.throws(() => execFileSync(process.execPath, ['build/build.js', 'local-test'], { cwd: fixture, stdio: 'pipe' }), error => /Missing translation en: absent.from.every.catalog/.test(String(error.stderr)));
+    await assert.rejects(access(path.join(fixture, 'bin')));
+
+}
+finally
+{
+    await rm(fixture, { recursive: true, force: true });
+}
+assert.doesNotMatch(await readFile('bin/sitemap.xml', 'utf8'), /\/qa\//);
+console.log('Full unpublished pseudo-locale build passed');

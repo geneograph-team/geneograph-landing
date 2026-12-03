@@ -18,7 +18,8 @@ Before making content or design changes, read:
 ## Repository Structure
 
 - `src/` — explicitly allowlisted static assets, `Main.css`, `ResearchGroup.js` and `Language.js`. The latter two contain build-time message placeholders.
-- `build/pages/` — shared Nunjucks page templates and document layout. English routes live at `/`; Russian routes use `/ru/`. Legacy URL compatibility is not required.
+- `build/pages/` — shared Nunjucks page templates and document layout. English routes live at `/`; Russian routes use `/ru/`. Only the documented prototype legal and Help link redirects are retained.
+- `build/languages.js` owns language IDs, native names, direction and route prefixes; `build/links.json` owns nontranslated links and asset paths.
 - `build/locales/{en,ru}.json` — landing translation catalogs, separate from the prototype. Update both locales and preserve interpolation and plural contracts.
 - `build/build.js`, `build/localization.js` — Eleventy rendering, strict locale validation, asset allowlist and production/local-test artifact creation.
 - Prototype screenshots and brand assets are binary source assets; do not edit them.

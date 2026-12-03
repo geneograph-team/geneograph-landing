@@ -6,6 +6,7 @@ const translators = await createTranslators(catalogs);
 assert.equal(translators.en('greeting', { name: 'A' }), 'Hello A');
 assert.equal(translators.ru('greeting', { name: 'B' }), 'Привет, B');
 assert.equal(translators.en('greeting', { name: 'C' }), 'Hello C');
+assert.throws(() => translators.en('absent.from.every.catalog'), /Missing translation/);
 assert.throws(() => validateCatalogs({ en: catalogs.en, ru: {} }), /missing translation/);
 assert.throws(() => validateCatalogs({ en: catalogs.en, ru: { greeting: '' } }), /empty translation/);
 assert.throws(() => validateCatalogs({ en: catalogs.en, ru: { greeting: 'Hi {{other}}' } }), /interpolation mismatch/);

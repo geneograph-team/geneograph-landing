@@ -1,3 +1,4 @@
+import { languages, defaultLanguage } from './languages.js';
 import Eleventy from '@11ty/eleventy';
 import { createTranslators } from './localization.js';
 import { cp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
@@ -33,11 +34,22 @@ try
     await cp('src', 'bin', { recursive: true });
 
     // Runtime form text is generated from the same locale catalogs as page content.
-    const catalogs = Object.fromEntries(await Promise.all(['en', 'ru'].map(async (locale) =>
+    const catalogs = Object.fromEntries(await Promise.all(languages.map(async ({ id: locale }) =>
         [locale, JSON.parse(await readFile(`build/locales/${locale}.json`, 'utf8'))])));
+    const pseudo = process.env.GENEOGRAPH_PSEUDO_LOCALE === '1';
+    if (pseudo && (mode !== 'local-test' || !path.resolve(process.cwd()).includes(path.join('tests', 'temp') + path.sep)))
+        throw new Error('Pseudo builds are restricted to disposable test fixtures');
+    if (pseudo)
+    {
+        const expand = (value) => typeof value === 'string'
+            ? value + ' [expanded]'
+            : Object.fromEntries(Object.entries(value).map(([key, item]) => [key, expand(item)]));
+        catalogs.ar = expand(catalogs.en);
+    }
     const translators = await createTranslators(catalogs);
+    const links = JSON.parse(await readFile('build/links.json', 'utf8'));
 
-    const locales = [{ id: 'en', prefix: '', dir: 'ltr' }, { id: 'ru', prefix: 'ru/', dir: 'ltr' }];
+    const locales = pseudo ? [...languages, { id: 'ar', name: 'Pseudo', prefix: 'qa/', sourcePrefix: '', dir: 'rtl' }] : languages;
     const generator = new Eleventy('build/pages', 'bin', {
         quietMode: true,
         config(config)
@@ -45,9 +57,17 @@ try
             config.setTemplateFormats(['njk']);
             config.setNunjucksEnvironmentOptions({ autoescape: true });
             config.addGlobalData('locales', locales);
+            config.addFilter('link', (key, locale) =>
+            {
+                const parts = key.split('.');
+                if (parts.length !== 3 || parts[0] !== 'links' || typeof links[parts[1]]?.[parts[2]] !== 'string')
+                    throw new Error(`Missing link configuration: ${key}`);
+                return links[parts[1]][parts[2]].replaceAll('{locale}', encodeURIComponent(locale));
+            });
             config.addFilter('tr', (key, locale) => {
                 if (!Object.hasOwn(translators, locale)) throw new Error('Unsupported locale');
-                return translators[locale](key);
+                try { return translators[locale](key); }
+                catch (error) { console.error(error.message); throw error; }
             });
         }
     });
@@ -61,14 +81,14 @@ try
             const outputDirectory = locale.prefix + (page === 'index' ? '' : page + '/');
             const outputFile = path.join('bin', outputDirectory, 'index.html');
             let html = await readFile(outputFile, 'utf8');
-            const oldBase = publicOrigin + '/' + locale.prefix;
+            const oldBase = publicOrigin + '/' + (locale.sourcePrefix ?? locale.prefix);
             html = html.replace(/\b(href|src)="([^"]*)"/g, (original, attribute, value) =>
             {
                 if (!value || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(value)) return original;
                 const parsed = new URL(value.replaceAll('&amp;', '&'), oldBase);
                 let target = parsed.pathname;
-                const localized = target.startsWith('/ru/');
-                const prefix = localized ? '/ru/' : '/';
+                const targetLocale = locales.filter(item => item.prefix && target.startsWith('/' + item.prefix)).sort((a, b) => b.prefix.length - a.prefix.length)[0];
+                const prefix = '/' + (targetLocale?.prefix ?? '');
                 const name = target.slice(prefix.length);
                 if (name === '' || name === 'index.html') target = prefix + 'index.html';
                 else if (name === 'contact.html' || name === 'legal.html') target = prefix + name.slice(0, -5) + '/index.html';
@@ -82,13 +102,13 @@ try
                 return attribute + '="' + resolved.replaceAll('&', '&amp;').replaceAll('"', '&quot;') + '"';
             });
             const canonicalPath = '/' + outputDirectory;
-            const alternates = ['en', 'ru'].map((lang) => {
-                const prefix = lang === 'ru' ? '/ru/' : '/';
+            const alternates = locales.map(({ id: lang, prefix: localePrefix }) => {
+                const prefix = '/' + localePrefix;
                 const route = prefix + (page === 'index' ? '' : page + '/');
                 return '<link rel="alternate" hreflang="' + lang + '" href="' + publicOrigin + route + '">';
             }).join('\n        ');
-            const englishRoute = '/' + (page === 'index' ? '' : page + '/');
-            html = html.replace('</head>', '<link rel="canonical" href="' + publicOrigin + canonicalPath + '">\n        ' + alternates + '\n        <link rel="alternate" hreflang="x-default" href="' + publicOrigin + englishRoute + '">\n    </head>');
+            const defaultRoute = '/' + locales.find(item => item.id === defaultLanguage).prefix + (page === 'index' ? '' : page + '/');
+            html = html.replace('</head>', '<link rel="canonical" href="' + publicOrigin + canonicalPath + '">\n        ' + alternates + '\n        <link rel="alternate" hreflang="x-default" href="' + publicOrigin + defaultRoute + '">\n    </head>');
             await writeFile(outputFile, html);
         }
     }
@@ -97,6 +117,7 @@ try
         for (const name of ['contact.html', 'legal.html', 'privacy.html', 'licenses.html'])
             await rm(path.join('bin', locale.prefix, name), { force: true });
     }
+    await writeFile('bin/_redirects', '/legal.html /legal/ 301\n/ru/legal.html /ru/legal/ 301\n/contact.html /contact/ 301\n/ru/contact.html /ru/contact/ 301\n');
     const urls = locales.flatMap(locale => ['index', 'contact', 'legal'].map(page => publicOrigin + '/' + locale.prefix + (page === 'index' ? '' : page + '/')));
     await writeFile('bin/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map(url => '<url><loc>' + url + '</loc></url>').join('') + '</urlset>\n');
 
@@ -107,7 +128,7 @@ try
     let handler = await readFile(handlerFile, 'utf8');
     const marker = '__GENEO_FORM_MESSAGES__';
     if (!handler.includes(marker)) throw new Error('Form translation marker missing');
-    handler = handler.replace(marker, JSON.stringify(messages) + "[document.documentElement.lang === 'ru' ? 'ru' : 'en']");
+    handler = handler.replace(marker, JSON.stringify(messages) + "[document.documentElement.lang]");
     await writeFile(handlerFile, handler);
 
     const languageMessages = Object.fromEntries(Object.keys(translators).map((locale) =>
@@ -116,14 +137,15 @@ try
     let languageScript = await readFile(languageFile, 'utf8');
     if (!languageScript.includes('__GENEO_LANGUAGE_MESSAGES__')) throw new Error('Language translation marker missing');
     languageScript = languageScript.replace('__GENEO_LANGUAGE_MESSAGES__', JSON.stringify(languageMessages));
+    languageScript = languageScript.replace('__GENEO_LANGUAGES__', JSON.stringify(locales.map(locale => locale.id)));
     await writeFile(languageFile, languageScript);
 
 
 
     if (mode === 'local-test')
     {
-        const pages = ['index.html', 'contact/index.html', 'ru/index.html', 'ru/contact/index.html'];
-        for (const page of pages)
+        const pages = locales.flatMap(locale => ['index.html', 'contact/index.html'].map(name => ({ locale, page: locale.prefix + name })));
+        for (const { locale, page } of pages)
         {
             const filename = path.join('bin', page);
             let html = await readFile(filename, 'utf8');
@@ -135,9 +157,8 @@ try
             }
             html = html.replace(endpoint, 'action="#" method="GET"');
             html = html.replace(key, '');
-            const notice = page.startsWith('ru/')
-                ? 'Локальная проверка: данные формы не отправляются.'
-                : 'Local test only: this form does not send data.';
+            const notice = translators[locale.id]('form.localTestNotice')
+                .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
             html = html.replace('type="submit"', 'type="submit" disabled');
             html = html.replace('</form>', `<p role="status">${notice}</p></form>`);
             await writeFile(filename, html);

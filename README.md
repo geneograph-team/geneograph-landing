@@ -25,9 +25,12 @@ local links, licensing, language preference, pseudo-locale expansion, form
 isolation and build identity. `npm run build` generates production output with
 the live form configuration. Do not deploy the local-test artifact. Templates
 live in `build/pages/`, English and Russian messages in `build/locales/`,
-and static assets in `src/`. Update matching keys in both catalogs; add
-structural changes to shared templates. Generated interactive messages come
-from the same catalogs. No legacy URL redirects are required.
+and static assets in `src/`. The authoritative language registry is
+`build/languages.js`; link and asset paths are in `build/links.json`.
+Update semantic keys in both catalogs and structural changes in shared
+templates. Generated interactive messages come from the same catalogs. Narrow
+redirects preserve the prototype's current legal and Help links until its
+separately coordinated update. Other legacy URLs are not supported.
 
 Pushes to `default` validate and deploy the immutable production artifact through `cloudflare-production`; a manual dispatch from `default` retries deployment. Cloudflare is the sole routine landing deployment pipeline. The former GitHub Pages workflow has been removed; keep the version and archived artifact as the primary recovery path. See the [deployment and rollback runbook](doc/cloudflare-cutover-draft.md) for operational instructions, evidence and remaining migration checks.
 

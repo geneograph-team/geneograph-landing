@@ -3,13 +3,19 @@
     document.documentElement.dataset.conceptReady = 'true';
     const cover = document.querySelector('.cover');
     const bridge = document.querySelector('.thread');
-    if (cover && bridge && typeof window.matchMedia === 'function')
+    const scene = bridge?.querySelector('.thread__scene');
+    if (cover && bridge && scene && typeof window.matchMedia === 'function')
     {
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
         let pending = false;
         function updateMotion()
         {
-            const progress = reduced.matches ? 1 : Math.max(0, Math.min(1, (window.innerHeight - bridge.getBoundingClientRect().top - 50) / Math.min(window.innerHeight * .58, 460)));
+            // Start when a substantial part of the artwork is in view, not
+            // when the section's text or outer edge first enters the viewport.
+            const rect = scene.getBoundingClientRect();
+            const start = window.innerHeight * .82 - Math.min(rect.height * .35, 120);
+            const travel = Math.max(100, Math.min(window.innerHeight * .42, 360));
+            const progress = reduced.matches ? 1 : Math.max(0, Math.min(1, (start - rect.top) / travel));
             bridge.style.setProperty('--thread-factor', String(1 - progress));
             bridge.style.setProperty('--thread-connection', String(progress));
             cover.style.setProperty('--cover-scroll', (reduced.matches ? 0 : Math.min(22, Math.max(0, window.scrollY) * .045)) + 'px');

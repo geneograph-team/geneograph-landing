@@ -170,8 +170,11 @@ leads to another.” as one paragraph with unified typography in the Thread
 copy, wrapping naturally at narrower widths, not in the footer.
 The localized cover links to the real demo and workspace; #16 owns the final
 exhibition destination. The Thread reveals along the path length on scroll
-(rather than clipping a rectangular region), and OS reduced motion or no JS
-shows the complete static composition. Three identical image copies have
+(rather than clipping a rectangular region). Begin only when the artwork
+itself is substantially visible, including in the stacked mobile layout,
+and finish while it is still in view. A 2.5px Burgundy cord and matching
+markers use a fine Ivory contrast edge; both strokes share the same reveal.
+OS reduced motion or no JS shows the complete static composition. Three identical image copies have
 been replaced with references to the already allowlisted Discovery artwork.
 The cover and Thread artwork are extracted without visual modification from the
 founder-supplied `GeneoGraph_Complete_Homepage_Concept.html`. The concept does not

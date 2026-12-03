@@ -11,7 +11,7 @@ function scenario(initialReduced = false, initialDesktop = true)
         ({ dataset: { shard: match[1] }, attrs: {}, setAttribute(k,v) { this.attrs[k] = v; }, removeAttribute(k) { delete this.attrs[k]; } }));
     const callbacks = {};
     let top = 76;
-    const hero = { dataset: {}, offsetHeight: 1030, querySelectorAll: () => nodes, querySelector(s) { return s.includes('inner') ? { offsetHeight: 660 } : { offsetHeight: 300, offsetTop: 140 }; }, getBoundingClientRect: () => ({ top }) };
+    const hero = { dataset: {}, offsetHeight: 1030, querySelectorAll: () => nodes, querySelector(s) { return s.includes('inner') ? { offsetHeight: 660 } : { offsetHeight: 300, offsetTop: 140, getBoundingClientRect: () => ({ top: top + 140 }) }; }, getBoundingClientRect: () => ({ top }) };
     const queries = { reduce: { matches: initialReduced, addEventListener(name,fn) { this.change = fn; } }, desktop: { matches: initialDesktop, addEventListener(name,fn) { this.change = fn; } } };
     const document = { querySelector(s) { return s === '[data-about-hero]' ? hero : { offsetHeight: 76 }; } };
     const window = { innerHeight: 800, matchMedia(s) { return s.includes('reduce') ? queries.reduce : queries.desktop; }, addEventListener(name,fn) { callbacks[name] = fn; }, requestAnimationFrame(fn) { fn(); } };
@@ -37,6 +37,9 @@ assert.match(desktop.nodes[0].attrs.transform, /^translate\(-38 -28\)/);
 const reduced = scenario(true);
 assert.ok(reduced.nodes.every(node => !node.attrs.transform));
 const mobile = scenario(false, false);
+assert.match(mobile.nodes[0].attrs.transform, /^translate\(-38 -28\)/);
+mobile.move(76 - 97.5);
+assert.match(mobile.nodes[0].attrs.transform, /^translate\(-19 -14\)/);
 mobile.move(-400);
 assert.ok(mobile.nodes.every(node => !node.attrs.transform));
 assert.doesNotMatch(template, /<g data-shard="[^"]+"[^>]*transform=/);

@@ -47,7 +47,7 @@
 .about-page .about-hero__intro { margin-top: 24px; font-size: clamp(18px, 1.55vw, 22px); max-width: 35ch; line-height: 1.6; }
 html:lang(ru) .about-page h1 { font-size: clamp(40px, 4.4vw, 66px); }
 @media (min-width: 900px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
-    .about-hero[data-about-motion="true"] { padding-bottom: 370px; }
+    .about-hero[data-about-motion="true"]::after { content: ''; display: block; height: 370px; }
     .about-hero[data-about-motion="true"] .about-hero__inner { position: sticky; top: var(--header-height, 76px); }
 }
 .about-origin {
@@ -133,6 +133,6 @@ html:lang(ru) .about-page h1 { font-size: clamp(40px, 4.4vw, 66px); }
     .about-vision__actions a { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .about-hero[data-about-motion="true"] { padding-bottom: 0; }
+    .about-hero[data-about-motion="true"]::after { display: none; }
     .about-hero[data-about-motion="true"] .about-hero__inner { position: static; }
 }

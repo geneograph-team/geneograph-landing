@@ -1,14 +1,11 @@
 import { languages, defaultLanguage } from './languages.js';
 import Eleventy from '@11ty/eleventy';
 import { createTranslators } from './localization.js';
+import { selectEdition } from './site-edition.js';
 import { cp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const mode = process.argv[2];
-if (!['production', 'local-test'].includes(mode))
-{
-    throw new Error('Choose production or local-test');
-}
 
 async function sourceFiles(directory, prefix = '')
 {
@@ -26,12 +23,32 @@ async function sourceFiles(directory, prefix = '')
 try
 {
     await rm('bin', { recursive: true, force: true });
+    if (process.argv.length > 4) throw new Error('Unexpected build arguments');
+    const siteEdition = selectEdition(mode, process.argv[3]);
     const allowed = JSON.parse(await readFile('build/assets-manifest.json', 'utf8'));
     if (JSON.stringify(await sourceFiles('src')) !== JSON.stringify(allowed))
     {
         throw new Error('Source files differ from the build allowlist');
     }
+    if (allowed.some(name => name === 'redesign' || name.startsWith('redesign/')))
+        throw new Error('The redesign output namespace is reserved');
     await cp('src', 'bin', { recursive: true });
+
+    if (siteEdition === 'redesign')
+    {
+        const redesignAssets = JSON.parse(await readFile('build/redesign/assets-manifest.json', 'utf8'));
+        let actual;
+        try { actual = await sourceFiles('build/redesign/assets'); }
+        catch (error)
+        {
+            if (error.code !== 'ENOENT') throw error;
+            actual = [];
+        }
+        if (JSON.stringify(actual) !== JSON.stringify(redesignAssets))
+            throw new Error('Redesign assets differ from the build allowlist');
+        if (actual.length)
+            await cp('build/redesign/assets', 'bin/redesign', { recursive: true });
+    }
 
     // Runtime form text is generated from the same locale catalogs as page content.
     const catalogs = Object.fromEntries(await Promise.all(languages.map(async ({ id: locale }) =>
@@ -57,6 +74,7 @@ try
             config.setTemplateFormats(['njk']);
             config.setNunjucksEnvironmentOptions({ autoescape: true });
             config.addGlobalData('locales', locales);
+            config.addGlobalData('siteEdition', siteEdition);
             config.addFilter('link', (key, locale) =>
             {
                 const parts = key.split('.');
@@ -221,7 +239,7 @@ try
         }
     }
     await validate('bin');
-    console.log(`Built ${mode} artifact`);
+    console.log(`Built ${mode} / ${siteEdition} artifact`);
 
 }
 catch (error)

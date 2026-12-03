@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFile, readdir, rm, mkdir, mkdtemp, cp, writeFile, access } from 'node:fs/promises';
 import path from 'node:path';
+import { productionEdition, selectEdition } from '../../build/site-edition.js';
 
 async function files(dir, prefix = '')
 {
@@ -33,19 +34,75 @@ finally
     await rm(fixture, { recursive: true, force: true });
 }
 
+assert.equal(selectEdition('production'), productionEdition);
+assert.equal(selectEdition('local-test'), 'redesign');
+assert.throws(() => selectEdition('production', 'unknown'));
+assert.throws(() => selectEdition('unknown', 'legacy'));
+
+// A disposable draft proves that the edition gate changes both template output
+// and asset inclusion, and that switching back removes stale redesign output.
+const editionFixture = await mkdtemp(path.join(temporaryRoot, 'landing-edition-'));
+try
+{
+    for (const dir of ['build', 'src']) await cp(dir, path.join(editionFixture, dir), { recursive: true });
+    for (const file of ['package.json', 'LICENSE.txt']) await cp(file, path.join(editionFixture, file));
+    const assetsDir = path.join(editionFixture, 'build/redesign/assets');
+    await mkdir(assetsDir, { recursive: true });
+    const manifestFile = path.join(editionFixture, 'build/redesign/assets-manifest.json');
+    const manifest = JSON.parse(await readFile(manifestFile, 'utf8'));
+    await writeFile(path.join(assetsDir, 'edition-fixture.txt'), 'redesign only');
+    await writeFile(manifestFile, JSON.stringify([...manifest, 'edition-fixture.txt'].sort()));
+    const template = path.join(editionFixture, 'build/pages/contact.njk');
+    const original = await readFile(template, 'utf8');
+    assert.ok(original.includes('{% block body %}'));
+    await writeFile(template, original.replace('{% block body %}', "{% block body %}{% if siteEdition == 'redesign' %}<p>edition-fixture-marker</p>{% endif %}"));
+    const run = (...args) => execFileSync(process.execPath, ['build/build.js', ...args], { cwd: editionFixture, stdio: 'pipe' });
+    const artifact = path.join(editionFixture, 'bin');
+    const contact = () => readFile(path.join(artifact, 'contact/index.html'), 'utf8');
+    const draftAsset = path.join(artifact, 'redesign/edition-fixture.txt');
+    run('local-test');
+    assert.match(await contact(), /edition-fixture-marker/);
+    assert.equal(await readFile(draftAsset, 'utf8'), 'redesign only');
+    assert.doesNotMatch(await contact(), /api\.web3forms\.com\/submit|name="access_key"/);
+    run('local-test', 'legacy');
+    assert.doesNotMatch(await contact(), /edition-fixture-marker/);
+    await assert.rejects(access(draftAsset));
+    run('production');
+    assert.equal((await contact()).includes('edition-fixture-marker'), productionEdition === 'redesign');
+    assert.match(await contact(), /api\.web3forms\.com\/submit/);
+    run('production', 'redesign');
+    assert.match(await contact(), /edition-fixture-marker/);
+    await writeFile(path.join(assetsDir, 'unlisted.txt'), 'not allowlisted');
+    assert.throws(() => run('local-test', 'redesign'), /Redesign assets differ from the build allowlist/);
+    await assert.rejects(access(artifact));
+    run('local-test', 'legacy');
+    await assert.rejects(access(draftAsset));
+    assert.throws(() => run('local-test', 'unknown'), /Choose legacy or redesign/);
+    await assert.rejects(access(artifact));
+}
+finally
+{
+    await rm(editionFixture, { recursive: true, force: true });
+}
+
 const routes = [
     ['index.html', 'en', '/'], ['contact/index.html', 'en', '/contact/'],
     ['legal/index.html', 'en', '/legal/'], ['ru/index.html', 'ru', '/ru/'],
     ['ru/contact/index.html', 'ru', '/ru/contact/'], ['ru/legal/index.html', 'ru', '/ru/legal/']
 ];
 const productionKeys = new Set();
-for (const mode of ['production', 'local-test'])
+for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesign'], ['local-test', 'legacy'], ['local-test', 'redesign']])
 {
-    execFileSync(process.execPath, ['build/build.js', mode]);
+    execFileSync(process.execPath, ['build/build.js', mode, edition]);
     const output = await files('bin');
     assert.deepEqual(await readFile('bin/LICENSE.txt'), await readFile('LICENSE.txt'));
     const assets = JSON.parse(await readFile('build/assets-manifest.json', 'utf8'));
     const expected = [...assets, ...routes.map(route => route[0]), '404.html', 'ru/404.html', 'sitemap.xml', '_redirects'];
+    if (edition === 'redesign')
+    {
+        const redesign = JSON.parse(await readFile('build/redesign/assets-manifest.json', 'utf8'));
+        expected.push(...redesign.map(name => 'redesign/' + name));
+    }
     if (mode === 'local-test') expected.push('_headers');
     assert.deepEqual(output, expected.sort());
     assert.ok(output.includes('sitemap.xml'));

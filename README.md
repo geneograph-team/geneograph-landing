@@ -20,6 +20,15 @@ Run `npm run serve:bin` after the local build to test clean routes at
 http://127.0.0.1:8787, or use `npm run build:watch` to rebuild local output
 on source changes. The watcher cleans the artifact on every rebuild.
 
+The local build and watcher default to the redesign edition; append `-- legacy`
+to review the existing website instead. `npm run build` selects the checked-in
+production edition in `build/site-edition.js` (legacy until #22 is approved).
+An explicit edition can be supplied for production-equivalent tests, but these
+builds contain live form configuration and must not be published manually.
+The two editions initially share the existing pages; no redesign is exposed yet.
+`siteEdition` gates Nunjucks redesign content, and redesign-only assets live in
+`build/redesign/assets/` with their own manifest and output namespace.
+
 `npm test` checks catalog completeness and plurals, generated pages,
 local links, licensing, language preference, pseudo-locale expansion, form
 isolation and build identity. `npm run build` generates production output with

@@ -164,7 +164,7 @@ body.capture-viewer-open { overflow: hidden; }
 .concept-board__card--spouse { --x: 76%; --y: 10%; --w: 20%; --angle: 6deg; --ratio: .96; --px: 7%; --py: 8%; }
 .concept-board__card--place { --x: 36%; --y: 59%; --w: 27%; --angle: -3deg; --ratio: 1.65; --px: 91%; --py: 7%; }
 .concept-board__card--note { --x: 73%; --y: 67%; --w: 24%; --angle: 4deg; --px: 63%; --py: 8%; }
-.concept-board__card--note .concept-board__inspect { padding: 15px 15px 23px; background: #E8D0A8; min-height: 114px; }
+.concept-board__card--note .concept-board__inspect { padding: 15px 15px 30px; background: #E8D0A8; min-height: 114px; }
 .concept-board__card--note .concept-board__inspect strong { font-style: italic; padding: 5px 0 8px; font-size: clamp(17px, 1.5vw, 23px); }
 .concept-board__note-text { display: block; font-size: 12px; color: #3E453C; line-height: 1.4; padding-inline-end: 6px; }
 .concept-board__anchor { position: absolute; width: 0; height: 0; left: var(--px); top: var(--py); pointer-events: none; }
@@ -209,7 +209,7 @@ body.capture-viewer-open { overflow: hidden; }
     .concept-board__inspect { padding: 6px; }
     .concept-board__inspect strong { font-size: clamp(16px, 3.8vw, 22px); padding: 7px 2px 3px; }
     .concept-board__inspect small { font-size: 10px; }
-    .concept-board__card--note .concept-board__inspect { padding: 11px 11px 23px; min-height: 90px; }
+    .concept-board__card--note .concept-board__inspect { padding: 11px 11px 30px; min-height: 90px; }
     .concept-board__note-text { font-size: 11px; }
     .concept-board__card--note .concept-board__inspect strong { font-size: 17px; }
     .concept-discover__demo { font-size: 13px; }

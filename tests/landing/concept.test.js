@@ -8,9 +8,12 @@ const exhibits=['build','organize'].map(name=>({id:name,dataset:{exhibitPanel:na
 const cards=['anna','record'].map(name=>button(name,'boardCard'));
 const contexts=['anna','record','spouse','note','place'].map(name=>({dataset:{boardPanel:name},hidden:false}));
 const exhibition={dataset:{},querySelectorAll:s=>s.includes('panel')?exhibits:tabs};
-for (const [index, card] of cards.entries()) card.querySelector = () => ({ getBoundingClientRect: () => ({left:index * 50, top:index * 40}) });
-// Five anchors match the real board contract.
-for (const name of ['spouse','note','place']) { const card = button(name,'boardCard'); card.querySelector = () => ({getBoundingClientRect:()=>({left:120,top:80})}); cards.push(card); }
+// Distinct representative desktop and narrow pin arrangements.
+const desktopPins = { anna:[190,190], record:[460,55], spouse:[760,85], note:[825,415], place:[575,365] };
+const mobilePins = { anna:[115,260], record:[150,220], spouse:[185,260], note:[240,510], place:[120,510] };
+let pins = desktopPins;
+for (const name of ['spouse','note','place']) cards.push(button(name,'boardCard'));
+for (const card of cards) card.querySelector = () => ({ getBoundingClientRect: () => ({left:pins[card.dataset.boardCard][0], top:pins[card.dataset.boardCard][1]}) });
 const thread={children:[],setAttribute(){},replaceChildren(){this.children=[];},append(node){this.children.push(node);}};
 const scene={clientWidth:400,clientHeight:300,getBoundingClientRect:()=>({left:0,top:0})};
 const board={dataset:{},querySelectorAll:s=>s.includes('panel')?contexts:cards,querySelector:s=>s.includes('thread')?thread:scene};
@@ -26,6 +29,34 @@ const cord = thread.children.find(node=>node.attrs.class==='concept-board__cord'
 assert.equal((cord.attrs.d.match(/Q/g)||[]).length,4);
 assert.equal((cord.attrs.d.match(/M/g)||[]).length,1);
 assert.equal(thread.children[0].children[0].attrs.id,'board-pin-face');
+// Sample the actual quadratic cord and check for non-adjacent intersections.
+// These representative coordinates test the routing logic, not rendered card layout.
+function assertUncrossed()
+{
+    const path = thread.children.find(node=>node.attrs.class==='concept-board__cord').attrs.d;
+    const values = path.match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi).map(Number);
+    const points = [[values[0],values[1]]];
+    for (let i=2;i<values.length;i+=4)
+    {
+        const a = points.at(-1), c=[values[i],values[i+1]], b=[values[i+2],values[i+3]];
+        for (let j=1;j<=20;j++)
+        {
+            const v=j/20,u=1-v;
+            points.push([u*u*a[0]+2*u*v*c[0]+v*v*b[0],u*u*a[1]+2*u*v*c[1]+v*v*b[1]]);
+        }
+    }
+    const turn=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+    for (let i=0;i<points.length-1;i++)
+        for (let j=i+2;j<points.length-1;j++)
+        {
+            const a=points[i],b=points[i+1],c=points[j],d=points[j+1];
+            assert.equal(turn(a,b,c)*turn(a,b,d)<0 && turn(c,d,a)*turn(c,d,b)<0,false);
+        }
+}
+assertUncrossed();
+pins=mobilePins;
+handlers.resize();
+assertUncrossed();
 for (const card of cards)
 {
     card.click();

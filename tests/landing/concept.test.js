@@ -6,20 +6,35 @@ function button(name, field) { return { dataset:{ [field]:name }, attrs:{}, addE
 const tabs=['build','organize'].map(name=>button(name,'exhibit'));
 const exhibits=['build','organize'].map(name=>({id:name,dataset:{exhibitPanel:name},hidden:false}));
 const cards=['anna','record'].map(name=>button(name,'boardCard'));
-const contexts=['anna','record'].map(name=>({dataset:{boardPanel:name},hidden:false}));
+const contexts=['anna','record','spouse','note','place'].map(name=>({dataset:{boardPanel:name},hidden:false}));
 const exhibition={dataset:{},querySelectorAll:s=>s.includes('panel')?exhibits:tabs};
 for (const [index, card] of cards.entries()) card.querySelector = () => ({ getBoundingClientRect: () => ({left:index * 50, top:index * 40}) });
 // Five anchors match the real board contract.
 for (const name of ['spouse','note','place']) { const card = button(name,'boardCard'); card.querySelector = () => ({getBoundingClientRect:()=>({left:120,top:80})}); cards.push(card); }
 const thread={children:[],setAttribute(){},replaceChildren(){this.children=[];},append(node){this.children.push(node);}};
 const scene={clientWidth:400,clientHeight:300,getBoundingClientRect:()=>({left:0,top:0})};
-const board={querySelectorAll:s=>s.includes('panel')?contexts:cards,querySelector:s=>s.includes('thread')?thread:scene};
-const document={documentElement:{dataset:{}},createElementNS:(ns,tag)=>({tag,attrs:{},setAttribute(k,v){this.attrs[k]=v;}}),querySelector:s=>s.includes('exhibition')?exhibition:s.includes('capture-dialog')?null:board};
+const board={dataset:{},querySelectorAll:s=>s.includes('panel')?contexts:cards,querySelector:s=>s.includes('thread')?thread:scene};
+const document={documentElement:{dataset:{}},createElementNS:(ns,tag)=>({tag,attrs:{},children:[],setAttribute(k,v){this.attrs[k]=v;},append(node){this.children.push(node);}}),querySelector:s=>s.includes('exhibition')?exhibition:s.includes('capture-dialog')?null:board};
 const handlers={},window={addEventListener:(name,fn)=>{handlers[name]=fn;}},location={hash:''};
 vm.runInNewContext(source,{document,window,location});
 tabs[1].click(); assert.equal(tabs[1].attrs['aria-current'],'true'); assert.equal(tabs[0].attrs['aria-current'],undefined); assert.equal(exhibits[0].hidden,true); assert.equal(exhibits[1].hidden,false);
-assert.equal(thread.children.filter(node=>node.tag==='path').length,5); assert.equal(thread.children.filter(node=>node.tag==='circle').length,5);
-cards[0].click(); assert.equal(cards[0].attrs['aria-pressed'],'true'); assert.equal(contexts[0].hidden,false); assert.equal(contexts[1].hidden,true);
+assert.equal(board.dataset.boardReady,'true');
+assert.equal(cards[1].attrs['aria-pressed'],'true');
+assert.equal(contexts.filter(panel=>!panel.hidden).length,1);
+assert.equal(thread.children.filter(node=>node.tag==='path').length,10); assert.equal(thread.children.filter(node=>node.tag==='circle').length,5);
+const cord = thread.children.find(node=>node.attrs.class==='concept-board__cord');
+assert.equal((cord.attrs.d.match(/Q/g)||[]).length,4);
+assert.equal((cord.attrs.d.match(/M/g)||[]).length,1);
+assert.equal(thread.children[0].children[0].attrs.id,'board-pin-face');
+for (const card of cards)
+{
+    card.click();
+    assert.equal(card.attrs['aria-pressed'],'true');
+    assert.equal(card.disabled,false);
+    assert.equal(cards.filter(item=>item.attrs['aria-pressed']==='true').length,1);
+    assert.equal(contexts.filter(panel=>!panel.hidden).length,1);
+    assert.equal(contexts.find(panel=>panel.dataset.boardPanel===card.dataset.boardCard).hidden,false);
+}
 location.hash='#organize'; handlers.hashchange(); assert.equal(exhibits[1].hidden,false);
 location.hash='#workspace'; handlers.hashchange(); assert.equal(exhibits[0].hidden,false); assert.equal(exhibits[1].hidden,true);
 location.hash='#build'; handlers.hashchange(); assert.equal(tabs[0].attrs['aria-current'],'true');

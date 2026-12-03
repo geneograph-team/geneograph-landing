@@ -166,7 +166,9 @@
         "placeKind": "Place · geographic context",
         "placeTitle": "A place to look further.",
         "placeLinks": "The recorded location is known; the portrait remains unverified.",
-        "placeType": "Place"
+        "placeType": "Place",
+        "boardLabel": "Illustrative research board with five clues",
+        "notePaper": "Compare the portrait inscription with the marriage entry."
     },
     "exhibition": {
         "outcomes": "Research outcomes",

@@ -126,6 +126,17 @@
         const thread = board.querySelector?.('[data-board-thread]');
         const order = ['anna', 'record', 'spouse', 'note', 'place'];
         let selected = 'record';
+        function select(id)
+        {
+            selected = id;
+            for (const card of cards)
+            {
+                card.disabled = false;
+                card.setAttribute('aria-pressed', String(card.dataset.boardCard === id));
+            }
+            for (const panel of panels) panel.hidden = panel.dataset.boardPanel !== id;
+            drawThread();
+        }
         function drawThread()
         {
             if (!thread || !scene || !scene.clientWidth || !scene.clientHeight) return;
@@ -146,6 +157,12 @@
                 for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
                 return node;
             }
+            const defs = element('defs', {});
+            const gradient = element('radialGradient', { id: 'board-pin-face', cx: '30%', cy: '24%', r: '80%' });
+            for (const [offset, color] of [['0%', '#F6BE9E'], ['30%', '#B95B46'], ['100%', '#702B24']])
+                gradient.append(element('stop', { offset, 'stop-color': color }));
+            defs.append(gradient);
+            thread.append(defs);
             const index = order.indexOf(selected), from = Math.max(0, index - 1), to = Math.min(points.length - 1, index + 1);
             let highlight = 'M' + points[from].join(' ');
             for (let i = from + 1; i <= to; i++) highlight += ' ' + curve(points[i - 1], points[i]);
@@ -154,22 +171,25 @@
             points.forEach((point, index) => {
                 const [x, y] = point;
                 thread.append(element('ellipse', { cx: x + 1.6, cy: y + 2.6, rx: 5.7, ry: 4.4, fill: '#0A102A', opacity: '.48' }));
-                thread.append(element('circle', { cx: x, cy: y, r: order[index] === selected ? 5.8 : 5, class: 'concept-board__pin' }));
+                const active = order[index] === selected;
+                thread.append(element('circle', { cx: x, cy: y, r: active ? 5.8 : 5, fill: 'url(#board-pin-face)', stroke: active ? '#FFF8EB' : '#E1A78B', 'stroke-width': active ? 1.15 : .65 }));
+                thread.append(element('path', { d: 'M' + (x - 4) + ' ' + (y + 1) + ' Q' + x + ' ' + (y + 5) + ' ' + (x + 4) + ' ' + (y + 1), stroke: '#F2A086', 'stroke-width': '.7' }));
             });
         }
-        if (thread && scene)
+        if (thread && scene && order.every(id => cards.some(card => card.dataset.boardCard === id)))
         {
-            if (typeof ResizeObserver === 'function') new ResizeObserver(drawThread).observe(scene);
+            board.dataset.boardReady = 'true';
+            for (const card of cards) card.addEventListener('click', () => select(card.dataset.boardCard));
+            if (typeof ResizeObserver === 'function')
+            {
+                const observer = new ResizeObserver(drawThread);
+                observer.observe(scene);
+                for (const card of cards) observer.observe(card);
+            }
             window.addEventListener('load', drawThread);
             window.addEventListener('resize', drawThread);
-            drawThread();
+            document.fonts?.ready.then(drawThread);
+            select(selected);
         }
-        for (const card of cards) card.addEventListener('click', () =>
-        {
-            selected = card.dataset.boardCard;
-            for (const item of cards) item.setAttribute('aria-pressed', String(item === card));
-            for (const panel of panels) panel.hidden = panel.dataset.boardPanel !== card.dataset.boardCard;
-            drawThread();
-        });
     }
 })();

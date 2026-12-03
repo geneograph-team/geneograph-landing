@@ -64,9 +64,65 @@
         <div class="capture-dialog__image" tabindex="0" role="group" aria-label="{{ 'exhibition.viewer' | design(locale.id) }}"><div data-capture-image></div></div>
     </dialog>
 </section>
-<section class="concept-discover" id="discover" aria-labelledby="concept-discovery-title"><div class="concept-discover__head"><h2 id="concept-discovery-title">{{ 'concept.discoveryTitle' | design(locale.id) }}<em>{{ 'concept.discoveryEmphasis' | design(locale.id) }}</em></h2><p>{{ 'concept.discoveryIntro' | design(locale.id) }}</p></div>
-<div class="concept-board" data-board><div class="concept-board__context"><small>{{ 'concept.researchLabel' | design(locale.id) }}</small><h3>{{ 'concept.question' | design(locale.id) }}</h3><p>{{ 'concept.instructions' | design(locale.id) }}</p><div aria-live="polite" aria-atomic="true" data-board-context>{% for key in ['anna','record','spouse','place','note'] %}<div data-board-panel="{{ key }}"{% if key != 'record' %} hidden{% endif %}><small>{{ ('concept.' + key + 'Kind') | design(locale.id) }}</small><h3>{{ ('concept.' + key + 'Title') | design(locale.id) }}</h3><p>{{ ('concept.' + key + 'Detail') | design(locale.id) }}</p><p>{{ ('concept.' + key + 'Links') | design(locale.id) }}</p></div>{% endfor %}</div></div>
-<noscript><div class="concept-board__fallback">{% for key in ['anna','record','spouse','place','note'] %}<p><strong>{{ ('concept.' + key) | design(locale.id) }}</strong> — {{ ('concept.' + key + 'Detail') | design(locale.id) }}</p>{% endfor %}</div></noscript><div class="concept-board__cards"><svg class="concept-board__thread" data-board-thread aria-hidden="true"></svg>{% for key in ['anna','record','spouse','place','note'] %}<button type="button" class="concept-board__card concept-board__card--{{ key }}" data-board-card="{{ key }}" aria-pressed="{% if key == 'record' %}true{% else %}false{% endif %}">{% if key == 'anna' %}<img src="/redesign/concept-portrait-woman.webp" width="150" height="150" alt="">{% elif key == 'record' %}<img src="/redesign/concept-document.webp" width="150" height="150" alt="">{% elif key == 'spouse' %}<img src="/redesign/concept-portrait-man.webp" width="150" height="150" alt="">{% elif key == 'place' %}<img src="/redesign/concept-place.webp" width="150" height="150" alt="">{% endif %}<strong>{{ ('concept.' + key) | design(locale.id) }}</strong><small>{{ ('concept.' + key + 'Type') | design(locale.id) }}</small><span class="concept-board__anchor" aria-hidden="true"></span></button>{% endfor %}</div></div>
-<div class="concept-discover__foot"><a href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'concept.own' | design(locale.id) }} ↗</a><p>{{ 'concept.fiction' | design(locale.id) }}</p></div></section>
+<section class="concept-discover" id="discover" aria-labelledby="concept-discovery-title">
+    <div class="concept-discover__head">
+        <h2 id="concept-discovery-title">{{ 'concept.discoveryTitle' | design(locale.id) }}<em>{{ 'concept.discoveryEmphasis' | design(locale.id) }}</em></h2>
+        <p>{{ 'concept.discoveryIntro' | design(locale.id) }}</p>
+    </div>
+    <div class="concept-board" data-board>
+        <svg class="concept-board__back" viewBox="0 0 1400 650" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs><pattern id="board-weave" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 1H5M1 0V5" stroke="#F3E9D7" stroke-width=".35" opacity=".05"/></pattern></defs>
+            <rect width="1400" height="650" fill="#273E59"/>
+            <path d="M0 0H330L158 650H0Z" fill="#334E76"/>
+            <circle cx="1310" cy="590" r="330" fill="#703545" opacity=".43"/>
+            <path d="M0 650V490L280 650Z" fill="#153D29" opacity=".73"/>
+            <path d="M1120 0H1400V120Z" fill="#B94D32" opacity=".6"/>
+            <rect width="1400" height="650" fill="url(#board-weave)"/>
+        </svg>
+        <div class="concept-board__margin">
+            <div class="concept-board__question">
+                <small>{{ 'concept.researchLabel' | design(locale.id) }}</small>
+                <h3>{{ 'concept.question' | design(locale.id) }}</h3>
+                <p class="concept-board__instructions">{{ 'concept.instructions' | design(locale.id) }}</p>
+            </div>
+            <div class="concept-board__context" aria-live="polite" aria-atomic="true" data-board-context>
+                {% for key in ['anna','record','spouse','note','place'] %}
+                <div data-board-panel="{{ key }}">
+                    <small>{{ ('concept.' + key + 'Kind') | design(locale.id) }}</small>
+                    <h3>{{ ('concept.' + key + 'Title') | design(locale.id) }}</h3>
+                    <p>{{ ('concept.' + key + 'Detail') | design(locale.id) }}</p>
+                    <p class="concept-board__links">{{ ('concept.' + key + 'Links') | design(locale.id) }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="concept-board__cards" role="group" aria-label="{{ 'concept.boardLabel' | design(locale.id) }}">
+            {% for key in ['anna','record','spouse','note','place'] %}
+            <div class="concept-board__card concept-board__card--{{ key }}">
+                <button class="concept-board__inspect" type="button" data-board-card="{{ key }}" aria-pressed="false" disabled>
+                    {% if key == 'note' %}
+                        <small>{{ 'concept.noteType' | design(locale.id) }}</small>
+                        <strong>{{ 'concept.note' | design(locale.id) }}</strong>
+                        <span class="concept-board__note-text">{{ 'concept.notePaper' | design(locale.id) }}</span>
+                    {% else %}
+                        {% if key == 'anna' %}<img src="/redesign/concept-portrait-woman.webp" alt="" draggable="false" loading="lazy" decoding="async">
+                        {% elif key == 'record' %}<img src="/redesign/concept-document.webp" alt="" draggable="false" loading="lazy" decoding="async">
+                        {% elif key == 'spouse' %}<img src="/redesign/concept-portrait-man.webp" alt="" draggable="false" loading="lazy" decoding="async">
+                        {% elif key == 'place' %}<img src="/redesign/concept-place.webp" alt="" draggable="false" loading="lazy" decoding="async">{% endif %}
+                        <strong>{{ ('concept.' + key) | design(locale.id) }}</strong>
+                        <small>{{ ('concept.' + key + 'Type') | design(locale.id) }}</small>
+                    {% endif %}
+                    <span class="concept-board__anchor" aria-hidden="true"></span>
+                </button>
+            </div>
+            {% endfor %}
+            <svg class="concept-board__thread" data-board-thread aria-hidden="true" focusable="false"></svg>
+        </div>
+    </div>
+    <div class="concept-discover__foot">
+        <a class="concept-discover__demo" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'concept.own' | design(locale.id) }} <span aria-hidden="true">↗</span></a>
+        <p>{{ 'concept.fiction' | design(locale.id) }}</p>
+    </div>
+</section>
 <section class="concept-practice" aria-labelledby="concept-practice-title"><figure><img src="/redesign/concept-practice.webp" width="1500" height="843" alt="" loading="lazy" decoding="async"></figure><div><h2 id="concept-practice-title">{{ 'concept.practice' | design(locale.id) }}<em>{{ 'concept.practiceEmphasis' | design(locale.id) }}</em></h2><p>{{ 'concept.practiceText' | design(locale.id) }}</p></div></section>
 <section class="concept-invitation" id="demo" aria-labelledby="concept-invite-title"><div><h2 id="concept-invite-title">{{ 'concept.invite' | design(locale.id) }}<em>{{ 'concept.inviteEmphasis' | design(locale.id) }}</em></h2><p>{{ 'concept.inviteText' | design(locale.id) }}</p></div><div><img class="concept-invitation__portrait" src="/redesign/concept-silver.webp" width="64" height="64" alt="{{ 'concept.sampleAlt' | design(locale.id) }}"><h3>{{ 'concept.sample' | design(locale.id) }}</h3><p>{{ 'concept.sampleText' | design(locale.id) }}</p><a class="cover__primary" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'cover.primary' | design(locale.id) }} ↗</a></div><div class="concept-invitation__group" id="research-group"><h3>{{ 'concept.groupTitle' | design(locale.id) }}</h3><p>{{ 'concept.groupText' | design(locale.id) }}</p>{% include 'components/concept-form.njk' %}</div></section>

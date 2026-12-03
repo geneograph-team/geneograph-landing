@@ -198,6 +198,11 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
                 assert.equal((html.match(/class="spread-caption">[^<]+<\/figcaption>/g) || []).length, 4);
                 assert.doesNotMatch(html, /class="exhibition-note"/);
                 assert.match(html, /<dialog class="capture-dialog"/);
+                assert.match(html, /class="concept-board__back"/);
+                assert.equal((html.match(/data-board-card="[^"]+" aria-pressed="false" disabled/g) || []).length, 5);
+                assert.equal((html.match(/data-board-panel="/g) || []).length, 5);
+                assert.match(html, /class="concept-board__note-text"/);
+                assert.doesNotMatch(html, /concept-board__fallback/);
                 assert.match(html, /class="exhibit-number">01</);
                 assert.match(html, /class="exhibit-number">04</);
             }

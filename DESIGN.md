@@ -135,9 +135,21 @@ same appearance engine. Its compact mobile directory retains visible links.
 
 ## Cover and Thread
 
-The redesign cover uses the localized editorial headline and links to the real
-demo and current workspace anchor. Its Thread transition leads directly to the
-existing product proof; #16 owns the final exhibition destination. The cover and Thread artwork are extracted without visual modification from the
+The cover and Thread follow the final concept's actual rendered typography:
+Georgia/serif display and system-ui body, limited to these two chapters. Like
+the header, this matches the standalone concept's font fallback; other
+sections retain the approved EB Garamond/Manrope defaults. Both chapters use
+the header's 1320px border-box grid and matching gutters. The sticky header
+occupies normal flow, so cover height subtracts its measured height. Preserve
+the two-line editorial headline where space permits, allowing localized and
+narrow layouts to wrap. Retain the translucent artwork overlay, exact CTA
+hierarchy, italic Thread heading, continuous vector path and fine footer rule.
+The localized cover links to the real demo and workspace; #16 owns the final
+exhibition destination. The Thread reveals along the path length on scroll
+(rather than clipping a rectangular region), and OS reduced motion or no JS
+shows the complete static composition. Three identical image copies have
+been replaced with references to the already allowlisted Discovery artwork.
+The cover and Thread artwork are extracted without visual modification from the
 founder-supplied `GeneoGraph_Complete_Homepage_Concept.html`. The concept does not
 include independent provenance or licensing information for its embedded images;
 verify rights before public release. The fragments are illustrative, not product

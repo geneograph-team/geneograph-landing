@@ -33,4 +33,12 @@ const page={documentElement:{dataset:{}},querySelector:selector=>selector==='.co
 const view={matchMedia:()=>media,innerHeight:800,scrollY:100,addEventListener:(name,fn)=>{listeners[name]=fn;},requestAnimationFrame:fn=>fn()};
 vm.runInNewContext(source,{document:page,window:view});
 assert.equal(cover.style.values['--cover-scroll'],'4.5px');
+assert.equal(bridge.style.values['--thread-connection'], String(250 / 460));
+assert.equal(bridge.style.values['--thread-factor'], String(1 - 250 / 460));
 media.matches=true;media.change();assert.equal(cover.style.values['--cover-scroll'],'0px');assert.equal(bridge.style.values['--thread-factor'],'0');
+assert.equal(bridge.style.values['--thread-connection'],'1');
+media.matches=false;media.change();assert.equal(bridge.style.values['--thread-connection'], String(250 / 460));
+const coverStyles = await readFile('build/redesign/assets/cover.css', 'utf8');
+assert.match(coverStyles, /--cover-serif: Georgia, serif/);
+assert.match(coverStyles, /stroke-dashoffset: calc\(1 - var\(--thread-connection\)\)/);
+assert.match(coverStyles, /@media \(prefers-reduced-motion: no-preference\)/);

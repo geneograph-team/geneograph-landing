@@ -82,13 +82,14 @@
         "description": "Every life leaves a story. Every discovery opens a new perspective. Experience a more intuitive, creative way to explore your family history.",
         "primary": "Experience GeneoGraph",
         "secondary": "Take a closer look",
-        "thread": "Follow the thread.",
         "threadDescription": "One discovery leads to another.",
         "artLabel": "Illustrative artwork",
         "artOfDiscovery": "The Art of Discovery",
         "note": "Interactive prototype · No account required",
         "explore": "Explore the workspace",
-        "footer": "People, evidence and ideas — together."
+        "footer": "People, evidence and ideas — together.",
+        "threadStart": "Follow",
+        "threadEnd": "the thread."
     },
     "navigation": {
         "discover": "Discover",

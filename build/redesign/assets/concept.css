@@ -108,11 +108,3 @@ html:not([data-concept-ready]) [data-exhibit-panel][hidden], html:not([data-conc
 @media (max-width: 780px) { .concept-exhibition__tabs { grid-template-columns: repeat(2,minmax(0,1fr)); } .concept-exhibition__stage { grid-template-columns: 1fr; } }
 .editorial-footer__brand p em { display: block; }
 .editorial-footer__copyright { margin-inline-end: auto; font-size: .8rem; }
-
-@media (prefers-reduced-motion: no-preference) {
- .cover__art img { transform: scale(1.055) translate3d(0,var(--cover-scroll,0px),0); transition: transform .65s cubic-bezier(.15,.7,.25,1); }
- .thread__fragment--document { transform: translateX(calc(var(--thread-factor,0) * -50px)); }
- .thread__fragment--portrait { transform: translateX(calc(var(--thread-factor,0) * 30px)); }
- .thread__fragment--place { transform: translateX(calc(var(--thread-factor,0) * 65px)); }
- .thread__line { clip-path: inset(0 var(--thread-clip,0%) 0 0); }
-}

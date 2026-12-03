@@ -11,7 +11,7 @@
         {
             const progress = reduced.matches ? 1 : Math.max(0, Math.min(1, (window.innerHeight - bridge.getBoundingClientRect().top - 50) / Math.min(window.innerHeight * .58, 460)));
             bridge.style.setProperty('--thread-factor', String(1 - progress));
-            bridge.style.setProperty('--thread-clip', ((1 - progress) * 100) + '%');
+            bridge.style.setProperty('--thread-connection', String(progress));
             cover.style.setProperty('--cover-scroll', (reduced.matches ? 0 : Math.min(22, Math.max(0, window.scrollY) * .045)) + 'px');
         }
         function scheduleMotion()

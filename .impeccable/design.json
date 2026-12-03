@@ -101,7 +101,7 @@
     "northStar": "The Art of Discovery",
     "overview": "A contemporary editorial exhibition of a connected genealogy research workspace. Fixed artistic fields complement prototype-aligned, theme-aware interface roles.",
     "keyCharacteristics": [
-      "EB Garamond editorial display and Manrope interface text.",
+      "EB Garamond editorial display and Manrope interface text; header, cover and Thread use the approved concept's rendered fallback typography.",
       "Rich fixed editorial colors with accessible semantic UI roles.",
       "Real prototype evidence is distinct from illustrative artwork."
     ],

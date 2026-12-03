@@ -1,15 +1,47 @@
 <section class="hero cover" id="top" aria-labelledby="cover-title">
-    <div class="cover__art" aria-hidden="true"><img src="/redesign/cover-concept.webp" width="1500" height="843" alt="" fetchpriority="high" decoding="async"></div>
-    <div class="cover__inner"><div class="cover__copy">
-        <p class="cover__category">{{ 'cover.category' | design(locale.id) }}</p>
-        <h1 id="cover-title">{{ 'cover.headline' | design(locale.id) }}<em>{{ 'cover.emphasis' | design(locale.id) }}</em></h1>
-        <p class="cover__description">{{ 'cover.description' | design(locale.id) }}</p>
-        <div class="cover__actions"><a class="cover__primary" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_d20b01' | link(locale.id) }}">{{ 'cover.primary' | design(locale.id) }} <span aria-hidden="true">↗</span></a><a class="cover__secondary" href="#workspace">{{ 'cover.secondary' | design(locale.id) }} <span aria-hidden="true">↓</span></a></div>
-        <p class="cover__note">{{ 'cover.note' | design(locale.id) }}</p>
-    </div></div>
-    <div class="cover__foot"><a href="#workspace">{{ 'cover.explore' | design(locale.id) }} <span aria-hidden="true">↓</span></a></div>
+    <div class="cover__art" aria-hidden="true">
+        <img src="/redesign/cover-concept.webp" width="1500" height="843" alt="" fetchpriority="high" decoding="async">
+        <div class="cover__glass"></div>
+    </div>
+    <div class="cover__inner">
+        <div class="cover__copy">
+            <p class="cover__category">{{ 'cover.category' | design(locale.id) }}</p>
+            <h1 id="cover-title">{{ 'cover.headline' | design(locale.id) }}<em>{{ 'cover.emphasis' | design(locale.id) }}</em></h1>
+            <p class="cover__description">{{ 'cover.description' | design(locale.id) }}</p>
+            <div class="cover__actions">
+                <a class="cover__primary" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_d20b01' | link(locale.id) }}">{{ 'cover.primary' | design(locale.id) }} <span aria-hidden="true">↗</span></a>
+                <a class="cover__secondary" href="#workspace">{{ 'cover.secondary' | design(locale.id) }} <span aria-hidden="true">↓</span></a>
+            </div>
+            <p class="cover__note">{{ 'cover.note' | design(locale.id) }}</p>
+        </div>
+    </div>
+    <div class="cover__foot">
+        <a href="#workspace">{{ 'cover.explore' | design(locale.id) }} <span aria-hidden="true">↓</span></a>
+    </div>
 </section>
-<section class="thread" aria-labelledby="thread-title">
-    <div class="thread__band"><div class="thread__grid"><div class="thread__copy"><p class="thread__label">{{ 'cover.artOfDiscovery' | design(locale.id) }}</p><h2 id="thread-title">{{ 'cover.thread' | design(locale.id) }}</h2><p>{{ 'cover.threadDescription' | design(locale.id) }}</p></div><div class="thread__scene" aria-hidden="true"><div class="thread__fragment thread__fragment--document"></div><div class="thread__fragment thread__fragment--portrait"></div><div class="thread__fragment thread__fragment--place"></div><img class="thread__line" src="/redesign/thread-line.svg" width="620" height="280" alt=""></div></div></div>
-    <div class="thread__footer">{{ 'cover.footer' | design(locale.id) }}</div>
+<section class="thread" id="transition-study" aria-labelledby="thread-title">
+    <div class="thread__band">
+        <div class="thread__grid">
+            <div class="thread__copy">
+                <p class="thread__label">{{ 'cover.artOfDiscovery' | design(locale.id) }}</p>
+                <h2 id="thread-title">{{ 'cover.threadStart' | design(locale.id) }} <em>{{ 'cover.threadEnd' | design(locale.id) }}</em></h2>
+                <p>{{ 'cover.threadDescription' | design(locale.id) }}</p>
+            </div>
+            <div class="thread__scene" aria-hidden="true">
+                <div class="thread__fragment thread__fragment--document"></div>
+                <div class="thread__fragment thread__fragment--portrait"></div>
+                <div class="thread__fragment thread__fragment--place"></div>
+                <svg class="thread__line" viewBox="0 0 620 280" preserveAspectRatio="none" focusable="false">
+                    <path d="M0 180 C86 180 72 102 161 102 S246 205 323 205 S393 79 472 79 S539 144 620 144" pathLength="1"/>
+                    <circle cx="161" cy="102" r="5"/>
+                    <circle cx="323" cy="205" r="5"/>
+                    <circle cx="472" cy="79" r="5"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+    <div class="thread__footer">
+        <span>{{ 'cover.footer' | design(locale.id) }}</span>
+        <span class="thread__footer-rule" aria-hidden="true"></span>
+    </div>
 </section>

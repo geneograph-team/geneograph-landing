@@ -91,8 +91,8 @@ closeout.
 ## Shared redesign header
 
 The localized header component owns the available Product destinations: Overview
-and Build link to workspace, Organize to organize, Connect to connect and
-Visualize to geneograph. Discover links to the fictional interactive example.
+links to workspace and resets the exhibition to Build; Build, Organize,
+Connect and Visualize link to build, organize, connect and geneograph. Discover links to the fictional interactive example.
 Resources and About remain unavailable until their completed localized routes
 are registered in `build/navigation.js`. Do not generate or link blank pages.
 Local-test redesign may preview the full header composition with unlinked
@@ -168,7 +168,14 @@ complete when reduced motion is requested.
 ## Homepage concept implementation
 
 The redesign includes the concept cover, Thread, product exhibition, fictional
-discovery board, editorial chapter and closing invitation. Product captures remain
-placeholders. The existing Research Group form keeps production submission and
+discovery board, editorial chapter and closing invitation. The exhibition follows
+the reference's numbered horizontal index, theme-aware neutral surface, printed
+accent planes, large screenshot and adjacent story/detail/CTA column. It uses
+Georgia and system-ui to match the reference rendering. Existing genuine prior
+prototype screenshots are clearly identified as earlier captures, not current
+theme-specific evidence; replace them with reviewed Light/Dark captures under
+#16. Manual outcome links retain stable fragments; no-JS shows all four spreads.
+The native modal viewer enhances direct image links with fit/actual-size,
+Escape and focus restoration. No mocked interface is presented as real software. The existing Research Group form keeps production submission and
 local simulation behavior. Extracted artwork came from the supplied concept; its
 underlying rights require verification before public release.

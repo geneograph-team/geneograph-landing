@@ -34,13 +34,83 @@
         function select(id)
         {
             exhibition.dataset.active = id;
-            for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.exhibit === id));
+            for (const button of buttons)
+            {
+                if (button.dataset.exhibit === id) button.setAttribute('aria-current', 'true');
+                else button.removeAttribute('aria-current');
+            }
             for (const panel of panels) panel.hidden = panel.dataset.exhibitPanel !== id;
         }
-        for (const button of buttons) button.addEventListener('click', () => select(button.dataset.exhibit));
-        const fromHash = () => { const id = location.hash.slice(1); if (buttons.some(button => button.id === id)) select(buttons.find(button => button.id === id).dataset.exhibit); };
-        window.addEventListener('hashchange', fromHash);
-        fromHash();
+        function fromHash(scroll = false)
+        {
+            const id = location.hash.slice(1);
+            const panel = panels.find(item => item.id === id);
+            if (panel)
+            {
+                select(panel.dataset.exhibitPanel);
+                if (scroll) panel.scrollIntoView?.({ block: 'start' });
+            }
+            else if (!id || id === 'workspace') select('build');
+        }
+        select('build');
+        for (const button of buttons) button.addEventListener('click', event =>
+        {
+            if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
+            event?.preventDefault();
+            select(button.dataset.exhibit);
+            const panel = panels.find(item => item.dataset.exhibitPanel === button.dataset.exhibit);
+            if (panel && typeof history !== 'undefined') history.replaceState(null, '', '#' + panel.id);
+        });
+        // Select before native anchor navigation, including repeated same-hash links.
+        document.addEventListener?.('click', event =>
+        {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            const link = event.target.closest?.('a[href]');
+            if (!link || exhibition.contains?.(link)) return;
+            const url = new URL(link.href, location.href);
+            if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search) return;
+            const panel = panels.find(item => '#' + item.id === url.hash);
+            if (panel) select(panel.dataset.exhibitPanel);
+            else if (url.hash === '#workspace') select('build');
+        });
+        window.addEventListener('hashchange', () => fromHash(true));
+        fromHash(true);
+
+        const dialog = document.querySelector('[data-capture-dialog]');
+        if (dialog && typeof dialog.showModal === 'function')
+        {
+            const image = dialog.querySelector('[data-capture-image]');
+            const close = dialog.querySelector('[data-capture-close]');
+            const zoom = dialog.querySelector('[data-capture-zoom]');
+            let opener = null;
+            for (const link of exhibition.querySelectorAll('[data-view-capture]')) link.addEventListener('click', event =>
+            {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                opener = link;
+                image.src = link.href;
+                image.alt = link.querySelector('img').alt;
+                dialog.dataset.zoom = 'false';
+                zoom.setAttribute('aria-pressed', 'false');
+                dialog.showModal();
+                document.body.classList.add('capture-viewer-open');
+                close.focus();
+            });
+            zoom.addEventListener('click', () =>
+            {
+                const active = dialog.dataset.zoom !== 'true';
+                dialog.dataset.zoom = String(active);
+                zoom.setAttribute('aria-pressed', String(active));
+            });
+            close.addEventListener('click', () => dialog.close());
+            dialog.addEventListener('close', () =>
+            {
+                document.body.classList.remove('capture-viewer-open');
+                opener?.focus();
+                image.removeAttribute('src');
+                opener = null;
+            });
+        }
     }
     const board = document.querySelector('[data-board]');
     if (board)

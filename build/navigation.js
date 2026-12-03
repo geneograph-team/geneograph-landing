@@ -8,7 +8,7 @@ const resources = [
 export const navigation = {
     product: [
         { key: 'overview', anchor: 'workspace' },
-        { key: 'build', anchor: 'workspace' },
+        { key: 'build', anchor: 'build' },
         { key: 'organize', anchor: 'organize' },
         { key: 'connect', anchor: 'connect' },
         { key: 'visualize', anchor: 'geneograph' }

@@ -1,7 +1,69 @@
+{% set captures = [
+    { key: 'build', anchor: 'build', number: '01', main: 'links.index.prototype_family_tree_hero_png_518056', mainAlt: 'home.hero.imageAlt', width: 2098, height: 1102, detail: 'links.index.prototype_people_profile_updated_png_107e1a', detailAlt: 'home.workspace.profile.imageAlt', detailWidth: 1908, detailHeight: 1180 },
+    { key: 'organize', anchor: 'organize', number: '02', main: 'links.index.prototype_archive_expanded_png_4caa52', mainAlt: 'home.organize.archive.imageAlt', width: 1448, height: 853, detail: 'links.index.prototype_notes_daisy_png_1d5f88', detailAlt: 'home.organize.notes.imageAlt', detailWidth: 1418, detailHeight: 962 },
+    { key: 'connect', anchor: 'connect', number: '03', main: 'links.index.prototype_people_profile_updated_png_107e1a', mainAlt: 'home.workspace.profile.imageAlt', width: 1908, height: 1180, detail: 'links.index.prototype_archive_expanded_png_4caa52', detailAlt: 'home.organize.archive.imageAlt', detailWidth: 1448, detailHeight: 853 },
+    { key: 'visualize', anchor: 'geneograph', number: '04', main: 'links.index.prototype_geneograph_household_png_4f63d1', mainAlt: 'home.geneograph.imageAlt', width: 1498, height: 899, detail: 'links.index.prototype_albums_expanded_png_6a3f24', detailAlt: 'home.organize.albums.imageAlt', detailWidth: 1505, detailHeight: 1134 }
+] %}
 <section class="concept-product" id="workspace" aria-labelledby="concept-product-title">
- <div class="concept-product__inner"><div class="concept-product__intro"><h2 id="concept-product-title">{{ 'concept.complex' | design(locale.id) }}<em>{{ 'concept.simple' | design(locale.id) }}</em></h2><p>{{ 'concept.intro' | design(locale.id) }}</p></div>
- <div class="concept-exhibition" data-exhibition><div class="concept-exhibition__tabs" role="group" aria-label="{{ 'header.product' | design(locale.id) }}">{% for item in navigation.product %}{% if item.key != 'overview' %}<button type="button" {% if item.key == "organize" %}id="organize"{% elif item.key == "connect" %}id="connect"{% elif item.key == "visualize" %}id="geneograph"{% endif %} data-exhibit="{{ item.key }}" aria-pressed="{% if item.key == 'build' %}true{% else %}false{% endif %}"><strong>{{ ('header.' + item.key) | design(locale.id) }}</strong><span>{{ ('concept.' + item.key) | design(locale.id) }}</span></button>{% endif %}{% endfor %}</div>
- <div class="concept-exhibition__stage"><div class="concept-capture"><span>{{ 'concept.capture' | design(locale.id) }}</span><strong>{{ 'concept.placeholder' | design(locale.id) }}</strong></div><div class="concept-exhibition__copy">{% for item in navigation.product %}{% if item.key != 'overview' %}<div data-exhibit-panel="{{ item.key }}"{% if item.key != 'build' %} hidden{% endif %}><h3>{{ ('concept.' + item.key + 'Title') | design(locale.id) }}</h3><p>{{ ('concept.' + item.key + 'Text') | design(locale.id) }}</p><a href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'shared.tryDemo' | tr(locale.id) }} ↗</a></div>{% endif %}{% endfor %}</div></div></div></div>
+    <div class="concept-product__inner">
+        <div class="concept-product__intro">
+            <h2 id="concept-product-title">{{ 'concept.complex' | design(locale.id) }}<em>{{ 'concept.simple' | design(locale.id) }}</em></h2>
+            <p>{{ 'concept.intro' | design(locale.id) }}</p>
+        </div>
+        <div class="concept-exhibition" data-exhibition data-active="build">
+            <nav class="concept-exhibition__tabs" aria-label="{{ 'exhibition.outcomes' | design(locale.id) }}">
+                {% for item in captures %}<a href="#{{ item.anchor }}" data-exhibit="{{ item.key }}"{% if item.key == 'build' %} aria-current="true"{% endif %}>
+                    <span class="exhibit-number">{{ item.number }}</span>
+                    <strong>{{ ('header.' + item.key) | design(locale.id) }}</strong>
+                    <span>{{ ('concept.' + item.key) | design(locale.id) }}</span>
+                </a>{% endfor %}
+            </nav>
+            {% for item in captures %}
+            <article id="{{ item.anchor }}" class="concept-exhibition__stage" data-exhibit-panel="{{ item.key }}">
+                <figure class="spread-capture">
+                    <div class="concept-capture">
+                        <span class="capture-orbit" aria-hidden="true"></span>
+                        <span class="capture-rule" aria-hidden="true"></span>
+                        <a class="capture-open" href="{{ item.main | link(locale.id) }}" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ item.mainAlt | tr(locale.id) }}">
+                            <img src="{{ item.main | link(locale.id) }}" width="{{ item.width }}" height="{{ item.height }}" alt="{{ item.mainAlt | tr(locale.id) }}" loading="lazy" decoding="async">
+                            <span class="capture-expand" aria-hidden="true">⤢</span>
+                        </a>
+                        <span class="capture-number" aria-hidden="true">{{ item.number }}</span>
+                    </div>
+                    <figcaption class="spread-caption"><span>{{ ('exhibition.' + item.key + 'Modules') | design(locale.id) }}</span><span>{{ 'exhibition.sampleCaption' | design(locale.id) }}</span></figcaption>
+                </figure>
+                <div class="concept-exhibition__copy">
+                    <div>
+                        <p class="story-modules">{{ ('exhibition.' + item.key + 'Modules') | design(locale.id) }}</p>
+                        <h3>{{ ('exhibition.' + item.key + 'Start') | design(locale.id) }} <em>{{ ('exhibition.' + item.key + 'End') | design(locale.id) }}</em></h3>
+                        <p>{{ ('concept.' + item.key + 'Text') | design(locale.id) }}</p>
+                    </div>
+                    <figure class="story-detail">
+                        <a class="detail-open" href="{{ item.detail | link(locale.id) }}" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ item.detailAlt | tr(locale.id) }}">
+                            <img src="{{ item.detail | link(locale.id) }}" width="{{ item.detailWidth }}" height="{{ item.detailHeight }}" alt="{{ item.detailAlt | tr(locale.id) }}" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption>{{ ('exhibition.' + item.key + 'Detail') | design(locale.id) }}</figcaption>
+                    </figure>
+                    <div class="story-actions">
+                        <a class="story-action" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ ('exhibition.' + item.key + 'Action') | design(locale.id) }} <span aria-hidden="true">↗</span></a>
+                        <p>{{ ('exhibition.' + item.key + 'Note') | design(locale.id) }}</p>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+            <p class="exhibition-note">{{ 'exhibition.priorCapture' | design(locale.id) }}</p>
+        </div>
+    </div>
+    <dialog class="capture-dialog" data-capture-dialog aria-labelledby="capture-dialog-title">
+        <div class="capture-dialog__head">
+            <h3 id="capture-dialog-title">{{ 'exhibition.viewer' | design(locale.id) }}</h3>
+            <div class="capture-dialog__actions">
+                <button type="button" data-capture-zoom aria-pressed="false">{{ 'exhibition.actualSize' | design(locale.id) }}</button>
+                <button type="button" data-capture-close>{{ 'exhibition.close' | design(locale.id) }}</button>
+            </div>
+        </div>
+        <div class="capture-dialog__image" tabindex="0" role="group" aria-label="{{ 'exhibition.viewer' | design(locale.id) }}"><img data-capture-image alt=""></div>
+    </dialog>
 </section>
 <section class="concept-discover" id="discover" aria-labelledby="concept-discovery-title"><div class="concept-discover__head"><h2 id="concept-discovery-title">{{ 'concept.discoveryTitle' | design(locale.id) }}<em>{{ 'concept.discoveryEmphasis' | design(locale.id) }}</em></h2><p>{{ 'concept.discoveryIntro' | design(locale.id) }}</p></div>
 <div class="concept-board" data-board><div class="concept-board__context"><small>{{ 'concept.researchLabel' | design(locale.id) }}</small><h3>{{ 'concept.question' | design(locale.id) }}</h3><p>{{ 'concept.instructions' | design(locale.id) }}</p><div aria-live="polite" aria-atomic="true" data-board-context>{% for key in ['anna','record','spouse','place','note'] %}<div data-board-panel="{{ key }}"{% if key != 'record' %} hidden{% endif %}><small>{{ ('concept.' + key + 'Kind') | design(locale.id) }}</small><h3>{{ ('concept.' + key + 'Title') | design(locale.id) }}</h3><p>{{ ('concept.' + key + 'Detail') | design(locale.id) }}</p><p>{{ ('concept.' + key + 'Links') | design(locale.id) }}</p></div>{% endfor %}</div></div>

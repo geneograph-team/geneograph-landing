@@ -2,10 +2,9 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 const source = await readFile('build/redesign/assets/concept.js', 'utf8');
-function button(name, field) { return { dataset:{ [field]:name }, attrs:{}, addEventListener(event, fn) { this.click=fn; }, setAttribute(key, value) { this.attrs[key]=value; } }; }
+function button(name, field) { return { dataset:{ [field]:name }, attrs:{}, addEventListener(event, fn) { this.click=fn; }, setAttribute(key, value) { this.attrs[key]=value; }, removeAttribute(key) { delete this.attrs[key]; } }; }
 const tabs=['build','organize'].map(name=>button(name,'exhibit'));
-tabs[0].id=''; tabs[1].id='organize';
-const exhibits=['build','organize'].map(name=>({dataset:{exhibitPanel:name},hidden:false}));
+const exhibits=['build','organize'].map(name=>({id:name,dataset:{exhibitPanel:name},hidden:false}));
 const cards=['anna','record'].map(name=>button(name,'boardCard'));
 const contexts=['anna','record'].map(name=>({dataset:{boardPanel:name},hidden:false}));
 const exhibition={dataset:{},querySelectorAll:s=>s.includes('panel')?exhibits:tabs};
@@ -15,13 +14,15 @@ for (const name of ['spouse','note','place']) { const card = button(name,'boardC
 const thread={children:[],setAttribute(){},replaceChildren(){this.children=[];},append(node){this.children.push(node);}};
 const scene={clientWidth:400,clientHeight:300,getBoundingClientRect:()=>({left:0,top:0})};
 const board={querySelectorAll:s=>s.includes('panel')?contexts:cards,querySelector:s=>s.includes('thread')?thread:scene};
-const document={documentElement:{dataset:{}},createElementNS:(ns,tag)=>({tag,attrs:{},setAttribute(k,v){this.attrs[k]=v;}}),querySelector:s=>s.includes('exhibition')?exhibition:board};
+const document={documentElement:{dataset:{}},createElementNS:(ns,tag)=>({tag,attrs:{},setAttribute(k,v){this.attrs[k]=v;}}),querySelector:s=>s.includes('exhibition')?exhibition:s.includes('capture-dialog')?null:board};
 const handlers={},window={addEventListener:(name,fn)=>{handlers[name]=fn;}},location={hash:''};
 vm.runInNewContext(source,{document,window,location});
-tabs[1].click(); assert.equal(tabs[1].attrs['aria-pressed'],'true'); assert.equal(exhibits[0].hidden,true); assert.equal(exhibits[1].hidden,false);
+tabs[1].click(); assert.equal(tabs[1].attrs['aria-current'],'true'); assert.equal(tabs[0].attrs['aria-current'],undefined); assert.equal(exhibits[0].hidden,true); assert.equal(exhibits[1].hidden,false);
 assert.equal(thread.children.filter(node=>node.tag==='path').length,5); assert.equal(thread.children.filter(node=>node.tag==='circle').length,5);
 cards[0].click(); assert.equal(cards[0].attrs['aria-pressed'],'true'); assert.equal(contexts[0].hidden,false); assert.equal(contexts[1].hidden,true);
 location.hash='#organize'; handlers.hashchange(); assert.equal(exhibits[1].hidden,false);
+location.hash='#workspace'; handlers.hashchange(); assert.equal(exhibits[0].hidden,false); assert.equal(exhibits[1].hidden,true);
+location.hash='#build'; handlers.hashchange(); assert.equal(tabs[0].attrs['aria-current'],'true');
 console.log('Exhibition and fictional discovery selection passed');
 
 // Motion follows scroll and the live OS preference; no stored override is read.

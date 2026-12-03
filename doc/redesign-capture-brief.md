@@ -28,5 +28,10 @@ For a later coordinated capture:
    output and asset rights before publishing; do not infer acceptance from the
    presence of a screenshot.
 
-The existing landing screenshots are prior assets and remain unchanged. No
-claim is made that they are fresh theme-specific captures.
+The existing landing screenshots are prior assets and remain unchanged. The
+first reference-aligned exhibition uses those genuine Whiskerfield captures
+as interim main/detail images, labeled as earlier prototype captures. They
+are not current or theme-specific, and the supplemental views are examples,
+not verified crops of the main view. New paired captures remain mandatory
+before #16 acceptance and public relaunch. Replace the template's capture
+mapping with reviewed locale/theme-aware assets when available.

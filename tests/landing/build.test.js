@@ -176,7 +176,7 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
             assert.doesNotMatch(html, /href="[^"]*\/(?:about|getting-started|help|whats-new)\/index\.html"/);
             assert.match(html, /redesign\/header\.js/);
             assert.match(html, /geneograph-prototype\/\?lang=/);
-            for (const anchor of ['workspace', 'organize', 'connect', 'geneograph']) assert.ok(html.includes('#' + anchor));
+            for (const anchor of ['workspace', 'build', 'organize', 'connect', 'geneograph']) assert.ok(html.includes('#' + anchor));
             if (file.endsWith('legal/index.html')) assert.match(html, /OFL-EBGaramond\.txt/);
             if (file === 'index.html' || file === 'ru/index.html')
             {
@@ -192,6 +192,12 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
                 assert.match(html, /class="thread__footer" aria-hidden="true">\s*<span class="thread__footer-rule"/);
                 assert.match(html, /redesign\/cover\.css/);
                 assert.match(html, /redesign\/cover-concept\.webp/);
+                for (const id of ['build', 'organize', 'connect', 'geneograph'])
+                    assert.match(html, new RegExp('id="' + id + '" class="concept-exhibition__stage"'));
+                assert.equal((html.match(/data-view-capture/g) || []).length, 8);
+                assert.match(html, /<dialog class="capture-dialog"/);
+                assert.match(html, /class="exhibit-number">01</);
+                assert.match(html, /class="exhibit-number">04</);
             }
         }
         else assert.doesNotMatch(html, /redesign\/appearance\.js|redesign\/header\.js|data-header-panel|data-appearance-control/);

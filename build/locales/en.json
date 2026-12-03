@@ -7,197 +7,287 @@
         "contactSuccess": "Thanks — your question has been sent.",
         "localTestNotice": "Local test only: this form does not send data."
     },
-    "pages": {
-        "index": {
-            "geneograph_brings_your_family_tree_people_photographs_686cf2": "GeneoGraph brings your family tree, people, photographs, documents, notes, places and visual research into one connected genealogy workspace.",
-            "geneograph_one_connected_genealogy_research_workspace_1757fa": "GeneoGraph - One connected genealogy research workspace",
-            "main_navigation_942a84": "Main navigation",
-            "research_gets_complicated_fdbf45": "Research gets complicated.",
-            "your_tools_shouldn_t_3478b8": "Your tools shouldn’t.",
-            "geneograph_brings_your_family_tree_people_photos_64b1c6": "GeneoGraph brings your family tree, people, photos, documents, notes, places and visual research\n                            into one connected workspace—so you spend less time managing separate tools and more time\n                            understanding your family history.",
-            "explore_the_workspace_55997c": "Explore the workspace",
-            "interactive_prototype_266ab8": "Interactive prototype ",
-            "no_account_needed_f53ab8": " No account needed ",
-            "desktop_recommended_49a392": " Desktop\n                            recommended",
-            "family_tree_view_scroll_horizontally_to_inspect_1e3555": "Family Tree view; scroll horizontally to inspect on a narrow screen",
-            "geneograph_family_tree_showing_silver_whiskerfield_selected_3c1e20": "GeneoGraph Family Tree showing Silver Whiskerfield selected among his parents, partner and children, with connected photos, a file and notes in the person panel.",
-            "see_the_family_structure_open_the_person_16d71c": "See the family structure. Open the person behind it.",
-            "silver_appears_in_the_tree_with_his_ad7a16": "Silver appears in the tree with his parents, Luna and their children. Open his Profile to see the\n                            details, relatives and linked photos, files and notes. The tree stays clear, while the research\n                            details are easy to access.",
-            "silver_whiskerfield_in_family_tree_and_people_64fbc4": "Silver Whiskerfield in Family Tree and People",
-            "silver_in_the_tree_5da119": "Silver in the tree",
-            "silver_whiskerfield_selected_below_his_parents_barnaby_912a26": "Silver Whiskerfield selected below his parents Barnaby and Daisy and beside his partner Luna, with their children in the generation below.",
-            "people_6d0965": "People",
-            "silver_s_profile_15597f": "Silver’s profile",
-            "silver_s_people_profile_scroll_horizontally_to_54104b": "Silver’s People profile; scroll horizontally to inspect on a narrow screen",
-            "silver_s_people_profile_showing_his_birth_394167": "Silver’s People profile showing his birth and family details, photos, an Archive file, and a family panel listing his parents, partner and child.",
-            "give_every_part_of_your_research_a_04d43e": "Give every part of your research a proper home.",
-            "scans_in_a_folder_family_photographs_elsewhere_1e4519": "Scans in a folder, family photographs elsewhere, research questions in scattered notes — it’s\n                            easy to lose track of what you already found. GeneoGraph gives each kind of material its own\n                            place: files and sources in Archive, photos in Albums and working thoughts in Notes, all within\n                            the same project.",
-            "01_archive_a8968e": "01 / Archive",
-            "the_record_has_a_place_99eca0": "The record has a place.",
-            "the_meowbridge_marriage_certificate_lives_with_the_b23af7": "The Meowbridge marriage certificate lives with the project’s family documents, where it\n                                    can be found again alongside its linked people and research.",
-            "archive_view_scroll_horizontally_to_inspect_on_ccf8b0": "Archive view; scroll horizontally to inspect on a narrow screen",
-            "geneograph_archive_showing_the_certificates_folder_under_3cd718": "GeneoGraph Archive showing the Certificates folder under Family documents and the meowbridge_marriage_record.pdf file listed inside it.",
-            "archive_4a29ab": "Archive · ",
-            "02_albums_d85d0e": "02 / Albums",
-            "the_photograph_keeps_its_context_9148be": "The photograph keeps its context.",
-            "the_silver_and_luna_photograph_sits_in_bcecad": "The Silver and Luna photograph sits in Albums with its date, Meowbridge location and\n                                    connections to the people in it.",
-            "albums_view_scroll_horizontally_to_inspect_on_5e39bd": "Albums view; scroll horizontally to inspect on a narrow screen",
-            "geneograph_albums_view_with_a_photo_collection_0fb560": "GeneoGraph Albums view with a photo collection on the left and the selected Silver and Luna photograph on the right, showing its date, Meowbridge location and both people tagged.",
-            "albums_silver_and_luna_a44257": "Albums · Silver and Luna",
-            "03_notes_39fbae": "03 / Notes",
-            "the_question_stays_with_the_evidence_f20100": "The question stays with the evidence.",
-            "daisy_s_note_asks_who_her_father_5d0914": "Daisy’s note asks who her father was, records Barnaby Whiskerfield as a possible lead\n                                    rather than a conclusion, and keeps observations, linked material and next steps\n                                    together.",
-            "notes_view_scroll_horizontally_to_inspect_on_ad9f06": "Notes view; scroll horizontally to inspect on a narrow screen",
-            "geneograph_notes_view_showing_who_was_daisy_761f76": "GeneoGraph Notes view showing ‘Who was Daisy Milkpaw’s father?’ with observations about Barnaby Whiskerfield as a possible lead, next research steps and linked-record counts.",
-            "notes_who_was_daisy_milkpaw_s_father_352bc4": "Notes · Who was Daisy Milkpaw’s father?",
-            "connect_456737": "Connect",
-            "the_research_stays_with_the_person_fa8fa9": "The research stays with the person.",
-            "archive_albums_and_notes_give_different_materials_b74701": "Archive, Albums and Notes give different materials their own homes. Link them to the person, and\n                            you can find the family photograph and working notes directly from the family tree record while\n                            each item remains in its proper place.",
-            "connections_work_both_ways_a_file_can_ba1a2d": "Connections work both ways: a file can also identify the people or events it relates to, so\n                            evidence does not lose its family context.",
-            "silver_whiskerfield_and_research_linked_to_his_cbd737": "Silver Whiskerfield and research linked to his person record",
-            "family_tree_record_cb8610": "Family tree record",
-            "silver_whiskerfield_3f6df8": "Silver Whiskerfield",
-            "born_3_mar_1998_in_pawford_75c4a7": "Born 3 Mar 1998 in Pawford",
-            "his_family_92850b": "His family",
-            "barnaby_and_daisy_are_his_parents_luna_2560b2": "Barnaby and Daisy are his parents. Luna is his partner.",
-            "research_connected_to_silver_accdea": "Research connected to Silver",
-            "albums_f3ac2c": "Albums",
-            "silver_and_luna_photograph_69e44b": "Silver and Luna\n                                            photograph",
-            "notes_97b3c0": "Notes",
-            "silver_and_luna_marriage_record_notes_3a5391": "Silver and Luna marriage record\n                                            notes",
-            "archive_fbcf2d": "Archive",
-            "meowbridge_marriage_certificate_24e644": "Meowbridge marriage\n                                            certificate",
-            "start_with_the_person_or_the_material_d9da72": "Start with the person or the material — the link keeps their context\n                            together.",
-            "when_a_fixed_tree_isn_t_enough_794ed3": "When a fixed tree isn’t enough, arrange the family your way.",
-            "start_with_people_already_in_your_project_555a80": "Start with people already in your project, then arrange them freely with photographs, places and\n                            research notes. Shape a board that explains a complicated branch, adds context to a family\n                            story, or presents the family in a way a standard tree cannot.",
-            "geneograph_family_board_scroll_horizontally_to_inspect_8425b6": "Geneograph family board; scroll horizontally to inspect the composition on a narrow screen",
-            "geneograph_board_showing_the_whiskerfield_household_barnaby_f5bec2": "Geneograph board showing the Whiskerfield household: Barnaby and Daisy connected to their children Silver and Iris, with portraits and dates inside one grouped family composition.",
-            "whiskerfield_household_arranged_on_a_geneograph_board_6a63fc": "Whiskerfield household arranged on a Geneograph board.",
-            "scroll_sideways_to_explore_the_composition_1cc849": "\n                                Scroll sideways to explore the composition.",
-            "create_a_visual_that_fits_the_story_53bc80": "Create a visual that fits the story.",
-            "move_and_group_people_from_your_project_e7e0a4": "Move and group people from your project, then place photographs, text and research context\n                                where they help explain the family. The board gives you room to compose a view that a fixed\n                                tree layout cannot.",
-            "keep_open_questions_visible_0cb914": "Keep open questions visible.",
-            "add_a_possible_person_or_relationship_with_a3bda1": "Add a possible person or relationship with its supporting note on the board, without treating\n                                it as a settled Family Tree conclusion.",
-            "one_workspace_for_the_whole_research_process_ec6c27": "One workspace for the whole research process.",
-            "see_the_relationships_then_open_each_person_7d0982": "See the relationships, then open each person’s details.",
-            "archive_albums_and_notes_e68ad6": "Archive, Albums and Notes",
-            "keep_records_photos_and_working_thoughts_in_9afe76": "Keep records, photos and working thoughts in their proper places.",
-            "connect_09b0db": "Connect",
-            "people_places_and_evidence_6e518f": "People, places and evidence",
-            "follow_related_research_across_the_same_project_d06083": "Follow related research across the same project.",
-            "geneograph_boards_6ac05d": "Geneograph boards",
-            "arrange_a_family_visual_or_investigate_a_309c03": "Arrange a family visual or investigate a possible branch.",
-            "your_family_history_should_remain_yours_910238": "Your family history should remain yours.",
-            "geneograph_s_direction_is_local_projects_and_4adc52": "GeneoGraph’s direction is local projects and portable data, with optional online services later — not\n                        a requirement to hand over your research data.",
-            "follow_a_family_through_geneograph_81455d": "Follow a family through GeneoGraph.",
-            "open_the_whiskerfield_sample_project_and_try_03b0fb": "Open the Whiskerfield sample project and try the research flow yourself. Find Silver in the\n                            Family Tree, explore the material around his family, then open Geneograph to arrange a different\n                            view. See how the parts of the project work together.",
-            "explore_the_sample_project_a60872": "Explore the sample project",
-            "what_to_try_in_the_demo_e52f89": "What to try in the demo",
-            "find_silver_46335b": "Find Silver",
-            "move_from_his_family_tree_card_to_114e74": "Move from his Family Tree card to his full Profile.",
-            "follow_the_research_5803b6": "Follow the research",
-            "visit_the_family_photograph_in_albums_the_e3c266": "Visit the family photograph in Albums, the marriage record in Archive, and the\n                                        working note in Notes.",
-            "arrange_a_new_view_77a995": "Arrange a new view",
-            "open_the_whiskerfield_geneograph_board_and_explore_8a7a69": "Open the Whiskerfield Geneograph board and explore a possible branch.",
-            "make_a_board_of_your_own_93e8ed": "Make a board of your own",
-            "create_a_geneograph_board_arrange_people_from_918453": "Create a Geneograph board, arrange people from the project and add your personal\n                                        context.",
-            "your_demo_changes_reset_when_you_reload_99fb60": "Your demo changes reset when you reload the page, no data is stored.",
-            "help_shape_geneograph_50d352": "Help shape GeneoGraph.",
-            "built_from_real_genealogy_research_efd9c4": "Built from real genealogy research.",
-            "geneograph_grew_from_hands_on_family_history_c529f0": "GeneoGraph grew from hands-on family-history work and the challenge of keeping people, records,\n                            notes and unresolved questions connected. Join the Research Group for development updates,\n                            opportunities to test new features, and a way to share feedback as the workspace takes shape.\n                        ",
-            "geneograph_research_group_signup_1ec020": "GeneoGraph Research Group signup",
-            "en_81396b": "en",
-            "leave_this_field_empty_6848b0": "Leave this field\n                                empty",
-            "email_address_81333c": "Email address",
-            "join_the_research_group_20eb56": "Join the Research Group",
-            "by_joining_you_agree_to_receive_research_eb2501": "By joining, you agree to receive Research Group updates and testing invitations by email.\n                            You can withdraw at any time. Read our ",
-            "privacy_notice_3e32fd": "privacy notice",
-            "we_couldn_t_send_your_email_please_420585": "We couldn’t send your email.\n                            Please try again or ",
-            "email_us_directly_4b2ba2": "email us\n                                directly",
-            "research_group_d92e77": "Research\n                        Group",
-            "research_group_meta": {
+    "home": {
+        "seo": {
+            "description": "GeneoGraph brings your family tree, people, photographs, documents, notes, places and visual research into one connected genealogy workspace.",
+            "title": "GeneoGraph - One connected genealogy research workspace"
+        },
+        "overview": {
+            "mainNavigation": "Main navigation",
+            "researchGroup": "Research\n                        Group"
+        },
+        "hero": {
+            "heading": "Research gets complicated.",
+            "subheading": "Your tools shouldn’t.",
+            "description": "GeneoGraph brings your family tree, people, photos, documents, notes, places and visual research\n                            into one connected workspace—so you spend less time managing separate tools and more time\n                            understanding your family history.",
+            "exploreLink": "Explore the workspace",
+            "prototypeLabel": "Interactive prototype ",
+            "noAccountLabel": " No account needed ",
+            "desktopLabel": " Desktop\n                            recommended",
+            "imageScrollLabel": "Family Tree view; scroll horizontally to inspect on a narrow screen",
+            "imageAlt": "GeneoGraph Family Tree showing Silver Whiskerfield selected among his parents, partner and children, with connected photos, a file and notes in the person panel."
+        },
+        "workspace": {
+            "title": "See the family structure. Open the person behind it.",
+            "description": "Silver appears in the tree with his parents, Luna and their children. Open his Profile to see the\n                            details, relatives and linked photos, files and notes. The tree stays clear, while the research\n                            details are easy to access.",
+            "familyTree": {
+                "label": "Silver Whiskerfield in Family Tree and People",
+                "caption": "Silver in the tree",
+                "imageAlt": "Silver Whiskerfield selected below his parents Barnaby and Daisy and beside his partner Luna, with their children in the generation below."
+            },
+            "profile": {
+                "category": "People",
+                "title": "Silver’s profile",
+                "scrollLabel": "Silver’s People profile; scroll horizontally to inspect on a narrow screen",
+                "imageAlt": "Silver’s People profile showing his birth and family details, photos, an Archive file, and a family panel listing his parents, partner and child."
+            }
+        },
+        "organize": {
+            "title": "Give every part of your research a proper home.",
+            "description": "Scans in a folder, family photographs elsewhere, research questions in scattered notes — it’s\n                            easy to lose track of what you already found. GeneoGraph gives each kind of material its own\n                            place: files and sources in Archive, photos in Albums and working thoughts in Notes, all within\n                            the same project.",
+            "archive": {
+                "label": "01 / Archive",
+                "title": "The record has a place.",
+                "description": "The Meowbridge marriage certificate lives with the project’s family documents, where it\n                                    can be found again alongside its linked people and research.",
+                "scrollLabel": "Archive view; scroll horizontally to inspect on a narrow screen",
+                "imageAlt": "GeneoGraph Archive showing the Certificates folder under Family documents and the meowbridge_marriage_record.pdf file listed inside it.",
+                "caption": "Archive · "
+            },
+            "albums": {
+                "label": "02 / Albums",
+                "title": "The photograph keeps its context.",
+                "description": "The Silver and Luna photograph sits in Albums with its date, Meowbridge location and\n                                    connections to the people in it.",
+                "scrollLabel": "Albums view; scroll horizontally to inspect on a narrow screen",
+                "imageAlt": "GeneoGraph Albums view with a photo collection on the left and the selected Silver and Luna photograph on the right, showing its date, Meowbridge location and both people tagged.",
+                "caption": "Albums · Silver and Luna"
+            },
+            "notes": {
+                "label": "03 / Notes",
+                "title": "The question stays with the evidence.",
+                "description": "Daisy’s note asks who her father was, records Barnaby Whiskerfield as a possible lead\n                                    rather than a conclusion, and keeps observations, linked material and next steps\n                                    together.",
+                "scrollLabel": "Notes view; scroll horizontally to inspect on a narrow screen",
+                "imageAlt": "GeneoGraph Notes view showing ‘Who was Daisy Milkpaw’s father?’ with observations about Barnaby Whiskerfield as a possible lead, next research steps and linked-record counts.",
+                "caption": "Notes · Who was Daisy Milkpaw’s father?"
+            }
+        },
+        "connect": {
+            "label": "Connect",
+            "title": "The research stays with the person.",
+            "description": "Archive, Albums and Notes give different materials their own homes. Link them to the person, and\n                            you can find the family photograph and working notes directly from the family tree record while\n                            each item remains in its proper place.",
+            "bidirectionalDescription": "Connections work both ways: a file can also identify the people or events it relates to, so\n                            evidence does not lose its family context.",
+            "illustrationLabel": "Silver Whiskerfield and research linked to his person record",
+            "person": {
+                "category": "Family tree record",
+                "name": "Silver Whiskerfield",
+                "birth": "Born 3 Mar 1998 in Pawford",
+                "familyTitle": "His family",
+                "familyDescription": "Barnaby and Daisy are his parents. Luna is his partner."
+            },
+            "research": {
+                "title": "Research connected to Silver",
+                "albumsLabel": "Albums",
+                "photograph": "Silver and Luna\n                                            photograph",
+                "notesLabel": "Notes",
+                "marriageNotes": "Silver and Luna marriage record\n                                            notes",
+                "archiveLabel": "Archive",
+                "certificate": "Meowbridge marriage\n                                            certificate"
+            },
+            "closing": "Start with the person or the material — the link keeps their context\n                            together."
+        },
+        "geneograph": {
+            "title": "When a fixed tree isn’t enough, arrange the family your way.",
+            "description": "Start with people already in your project, then arrange them freely with photographs, places and\n                            research notes. Shape a board that explains a complicated branch, adds context to a family\n                            story, or presents the family in a way a standard tree cannot.",
+            "scrollLabel": "Geneograph family board; scroll horizontally to inspect the composition on a narrow screen",
+            "imageAlt": "Geneograph board showing the Whiskerfield household: Barnaby and Daisy connected to their children Silver and Iris, with portraits and dates inside one grouped family composition.",
+            "caption": "Whiskerfield household arranged on a Geneograph board.",
+            "scrollHint": "\n                                Scroll sideways to explore the composition.",
+            "composition": {
+                "title": "Create a visual that fits the story.",
+                "description": "Move and group people from your project, then place photographs, text and research context\n                                where they help explain the family. The board gives you room to compose a view that a fixed\n                                tree layout cannot."
+            },
+            "hypotheses": {
+                "title": "Keep open questions visible.",
+                "description": "Add a possible person or relationship with its supporting note on the board, without treating\n                                it as a settled Family Tree conclusion."
+            }
+        },
+        "summary": {
+            "title": "One workspace for the whole research process.",
+            "familyTreeDescription": "See the relationships, then open each person’s details.",
+            "organize": {
+                "title": "Archive, Albums and Notes",
+                "description": "Keep records, photos and working thoughts in their proper places."
+            },
+            "connect": {
+                "label": "Connect",
+                "title": "People, places and evidence",
+                "description": "Follow related research across the same project."
+            },
+            "boards": {
+                "title": "Geneograph boards",
+                "description": "Arrange a family visual or investigate a possible branch."
+            }
+        },
+        "ownership": {
+            "title": "Your family history should remain yours.",
+            "description": "GeneoGraph’s direction is local projects and portable data, with optional online services later — not\n                        a requirement to hand over your research data."
+        },
+        "demo": {
+            "title": "Follow a family through GeneoGraph.",
+            "description": "Open the Whiskerfield sample project and try the research flow yourself. Find Silver in the\n                            Family Tree, explore the material around his family, then open Geneograph to arrange a different\n                            view. See how the parts of the project work together.",
+            "exploreLink": "Explore the sample project",
+            "steps": {
+                "title": "What to try in the demo",
+                "findSilver": {
+                    "title": "Find Silver",
+                    "description": "Move from his Family Tree card to his full Profile."
+                },
+                "followResearch": {
+                    "title": "Follow the research",
+                    "description": "Visit the family photograph in Albums, the marriage record in Archive, and the\n                                        working note in Notes."
+                },
+                "arrangeView": {
+                    "title": "Arrange a new view",
+                    "description": "Open the Whiskerfield Geneograph board and explore a possible branch."
+                },
+                "makeBoard": {
+                    "title": "Make a board of your own",
+                    "description": "Create a Geneograph board, arrange people from the project and add your personal\n                                        context."
+                }
+            },
+            "resetNotice": "Your demo changes reset when you reload the page, no data is stored."
+        },
+        "researchGroup": {
+            "title": "Help shape GeneoGraph.",
+            "subtitle": "Built from real genealogy research.",
+            "description": "GeneoGraph grew from hands-on family-history work and the challenge of keeping people, records,\n                            notes and unresolved questions connected. Join the Research Group for development updates,\n                            opportunities to test new features, and a way to share feedback as the workspace takes shape.\n                        ",
+            "form": {
+                "subject": "GeneoGraph Research Group signup",
+                "languageCode": "en",
+                "botcheckLabel": "Leave this field\n                                empty",
+                "emailLabel": "Email address",
+                "submit": "Join the Research Group",
+                "consent": "By joining, you agree to receive Research Group updates and testing invitations by email.\n                            You can withdraw at any time. Read our ",
+                "privacyLink": "privacy notice",
+                "error": "We couldn’t send your email.\n                            Please try again or ",
+                "emailLink": "email us\n                                directly"
+            },
+            "meta": {
                 "prototype": "Interactive prototype",
                 "sample": "Sample project included",
                 "account": "No account needed",
                 "desktop": "Desktop recommended"
             }
+        }
+    },
+    "contact": {
+        "seo": {
+            "description": "Send a question to the GeneoGraph project.",
+            "title": "Contact — GeneoGraph"
+        },
+        "intro": {
+            "title": "Contact GeneoGraph.",
+            "description": "Have a question about the project or the demo? Send us a message and we’ll reply by\n                    email."
+        },
+        "form": {
+            "botcheckLabel": "Leave this field\n                            empty",
+            "emailLabel": "Your email address",
+            "subjectLabel": "Subject",
+            "questionLabel": "Question",
+            "submit": "Send question",
+            "privacyExplanation": "We’ll use your email and message to respond. Please do not include sensitive research or personal records.\n                        Read our ",
+            "privacyLink": "privacy notice",
+            "error": "Your message wasn’t sent. Please try\n                        again."
+        }
+    },
+    "legal": {
+        "seo": {
+            "description": "GeneoGraph privacy policy, licenses and credits.",
+            "title": "Legal — GeneoGraph"
+        },
+        "overview": {
+            "title": "Legal",
+            "navigationLabel": "Legal information sections",
+            "description": "This notice covers the GeneoGraph website, contact form, Research Group signup and\n                        interactive demo.",
+            "updated": "Updated 2 December 2026"
+        },
+        "controller": {
+            "title": "Who handles your information",
+            "description": "GeneoGraph is currently operated by a private individual who manages the website and its contact records. For privacy requests, contact\n                                "
+        },
+        "researchGroup": {
+            "title": "Research Group signup",
+            "description": "Joining is optional. By submitting your email, you consent to Research Group updates and invitations to testing\n                                (GDPR Article 6(1)(a)). Web3Forms forwards your signup to our inbox. We keep the contact address for this purpose\n                                until you withdraw consent or the group ends. You can withdraw by emailing us at any time; this does not affect\n                                processing before withdrawal. You can try the demo without joining."
         },
         "contact": {
-            "send_a_question_to_the_geneograph_project_6dcaa5": "Send a question to the GeneoGraph project.",
-            "contact_geneograph_e83400": "Contact — GeneoGraph",
-            "contact_geneograph_9e627d": "Contact GeneoGraph.",
-            "have_a_question_about_the_project_or_1cbdcc": "Have a question about the project or the demo? Send us a message and we’ll reply by\n                    email.",
-            "leave_this_field_empty_d0232b": "Leave this field\n                            empty",
-            "your_email_address_e8ca38": "Your email address",
-            "subject_647dbc": "Subject",
-            "question_b90de3": "Question",
-            "send_question_be159d": "Send question",
-            "we_ll_use_your_email_and_message_7cd1a4": "We’ll use your email and message to respond. Please do not include sensitive research or personal records.\n                        Read our ",
-            "privacy_notice_802fcf": "privacy notice",
-            "your_message_wasn_t_sent_please_try_d96b20": "Your message wasn’t sent. Please try\n                        again."
+            "title": "Contact messages",
+            "description": "The contact form collects your email, subject and message. We use them to respond and follow up, based on our\n                                legitimate interest in handling inquiries (GDPR Article 6(1)(f)). We retain correspondence as needed for that\n                                purpose, subject to applicable legal obligations. Providing these fields is necessary to send the form, but you\n                                are not required to contact us. Do not send sensitive personal or family research records through this form."
         },
-        "legal": {
-            "geneograph_privacy_policy_licenses_and_credits_5de4c5": "GeneoGraph privacy policy, licenses and credits.",
-            "legal_geneograph_5e25a7": "Legal — GeneoGraph",
-            "legal_953fb6": "Legal",
-            "legal_information_sections_0bcd9c": "Legal information sections",
-            "this_notice_covers_the_geneograph_website_contact_9d01b7": "This notice covers the GeneoGraph website, contact form, Research Group signup and\n                        interactive demo.",
-            "updated_2_december_2026_ee9bdb": "Updated 2 December 2026",
-            "who_handles_your_information_bc6d3b": "Who handles your information",
-            "geneograph_is_currently_operated_by_a_private_118afb": "GeneoGraph is currently operated by a private individual who manages the website and its contact records. For privacy requests, contact\n                                ",
-            "research_group_signup_103f98": "Research Group signup",
-            "joining_is_optional_by_submitting_your_email_da346d": "Joining is optional. By submitting your email, you consent to Research Group updates and invitations to testing\n                                (GDPR Article 6(1)(a)). Web3Forms forwards your signup to our inbox. We keep the contact address for this purpose\n                                until you withdraw consent or the group ends. You can withdraw by emailing us at any time; this does not affect\n                                processing before withdrawal. You can try the demo without joining.",
-            "contact_messages_ddbaf6": "Contact messages",
-            "the_contact_form_collects_your_email_subject_14240b": "The contact form collects your email, subject and message. We use them to respond and follow up, based on our\n                                legitimate interest in handling inquiries (GDPR Article 6(1)(f)). We retain correspondence as needed for that\n                                purpose, subject to applicable legal obligations. Providing these fields is necessary to send the form, but you\n                                are not required to contact us. Do not send sensitive personal or family research records through this form.",
-            "hosting_and_form_services_2ec279": "Hosting and form services",
-            "the_website_is_hosted_by_294646": "The website is hosted by ",
-            "using_workers_static_assets_the_separate_online_abf99f": " using Workers Static\n                                Assets. The separate online demo is hosted by ",
-            "these_providers_process_ip_addresses_and_technical_ff3295": ".\n                                These providers process IP addresses and technical request information to deliver, maintain and protect their\n                                services. We use hosting services based on our legitimate interest in making the website and demo available,\n                                reliable and secure (GDPR Article 6(1)(f)). Hosting providers retain technical information according to the\n                                purposes of service delivery, security and applicable legal obligations, as described in their privacy notices.",
-            "we_do_not_use_advertising_or_install_a516fa": "We do not use advertising or install visitor analytics scripts or tracking cookies on the website. Cloudflare\n                                may use ",
-            "security_related_cookies_67628d": "security-related cookies",
-            "when_necessary_to_protect_the_website_or_870afd": "\n                                when necessary to protect the website or respond to security challenges. Your language choice or dismissal of the language suggestion is stored in this browser tab for the current session to avoid showing the suggestion again. It is not used for tracking.",
-            "operated_by_web3creative_receives_form_submissions_and_cbfec3": ", operated by Web3Creative, receives form submissions and\n                                technical metadata and delivers messages to the GeneoGraph email inbox. Its published\n                                ",
-            "data_processing_agreement_86889a": "data processing agreement",
-            "describes_processing_on_behalf_of_the_form_983834": " describes processing on behalf of the form\n                                operator, infrastructure providers and anti-spam processing. Its service may send submitter IP and email\n                                information to spam-prevention providers. Web3Forms submission retention is set to 30 days.\n                                Messages are delivered to our Gmail inbox (",
-            "google_privacy_policy_7cbaf7": "Google privacy policy",
-            "no_optional_form_integrations_are_enabled_the_e0fab3": ").\n                                No optional form integrations are enabled. The 30-day setting applies to Web3Forms submissions, not the separate\n                                retention of email correspondence, service logs or residual backups.",
-            "international_processing_f510f3": "International processing",
-            "hosting_email_form_and_demo_providers_may_cb5977": "Hosting, email, form and demo providers may process data outside the European Economic Area, including in the\n                                United States. Cloudflare's published ",
-            "data_processing_addendum_3105d9": "data processing addendum",
-            "describes_transfers_under_the_eu_u_s_f0eb1d": "\n                                describes transfers under the EU–U.S. Data Privacy Framework where applicable and EU standard contractual\n                                clauses for restricted transfers. Web3Forms operates from India and its published data processing agreement\n                                includes EU standard contractual clauses for applicable international transfers. See these agreements and the\n                                provider notices for details; contact us for information about applicable safeguards or a copy of them.",
-            "interactive_demo_077d84": "Interactive demo",
-            "the_online_demo_serves_quill_and_maplibre_50086e": "The online demo serves Quill and MapLibre software files from the demo's own host. Map styles, tiles, icons and fonts are\n                                loaded from ",
-            "tile_requests_reflect_the_displayed_map_area_e90b05": "; tile requests reflect the displayed map\n                                area. External requests may reveal IP addresses and ordinary browser/request metadata. Place autocomplete sends\n                                entered place text and interface language to ",
-            "and_when_needed_483f18": "\n                                and, when needed, ",
-            "manual_place_entry_does_not_require_autocomplete_281e3d": ". Manual place entry does not require\n                                autocomplete. If an imported GEDCOM file contains supported links to photographs, the demo may retrieve those\n                                photographs from an external service at your request.",
-            "your_rights_and_choices_8f5f41": "Your rights and choices",
-            "where_applicable_you_may_request_access_correction_245b8d": "Where applicable, you may request access, correction, deletion, restriction, portability or object to processing,\n                                and withdraw consent. To exercise these rights, unsubscribe from Research Group messages or ask about our\n                                handling of data, email ",
-            "you_may_also_complain_to_your_competent_646d6d": ".\n                                You may also complain to your competent data protection authority, including the\n                                ",
-            "polish_personal_data_protection_office_uodo_f591ff": "Polish Personal Data Protection Office (UODO)",
-            "software_license_04637c": "Software license",
-            "the_geneograph_website_and_interactive_demo_software_9ad86a": "The GeneoGraph website and interactive demo software are distributed under the ",
-            "gnu_general_public_license_version_3_gpl_25258b": "GNU General Public License, version 3 (GPL-3.0)",
-            "the_license_sets_out_your_rights_to_58c109": ".\n                                The license sets out your rights to use, modify and redistribute the software.",
-            "interactive_demo_libraries_ef7803": "Interactive demo libraries",
-            "the_interactive_demo_uses_the_following_libraries_99416b": "The interactive demo uses the following libraries. Their license terms and copyright notices are available below.",
-            "maps_and_data_e389eb": "Maps and data",
-            "maps_use_the_liberty_style_from_3f7bc5": "Maps use the Liberty style from ",
-            "including_a_modified_dark_variant_631700": " including a modified dark variant. ",
-            "map_style_licenses_and_credits_2d2846": "Map style licenses and credits",
-            "openstreetmap_contributors_939db6": "OpenStreetMap contributors",
-            "place_search_is_provided_by_5ede51": ".\n                                Place search is provided by ",
-            "and_5e4f87": " and ",
-            "font_996bac": "Font",
-            "manrope_copyright_2019_the_manrope_project_authors_4f7431": "Manrope — copyright © 2019 the Manrope Project Authors. Licensed under the\n                                ",
-            "third_party_materials_f5d6fb": "Third-party materials",
-            "this_website_includes_icons_from_cd664b": "This website includes icons from ",
-            "subject_to_their_applicable_d2e2c0": ", subject to their applicable\n                                ",
-            "license_terms_b0f5b4": "license terms",
-            "third_party_materials_remain_subject_to_their_8ee9c9": ".\n                                Third-party materials remain subject to their respective licenses and copyright notices.",
-            "for_questions_concerning_attribution_or_the_use_201cde": "For questions concerning attribution or the use of copyrighted materials, please ",
-            "contact_us_cb1d30": "contact us",
-            "demo_link_label": "The interactive demo",
-            "demo_privacy_details": " processes project\n                                records and imported files in your browser, without a GeneoGraph project storage backend. Research changes are\n                                session-based and reset on reload; files you explicitly download remain on your device. Browser storage can\n                                retain language, theme, last-project information, tree display settings and tour status. You can clear these\n                                using your browser settings."
+        "hosting": {
+            "title": "Hosting and form services",
+            "websiteProviderIntro": "The website is hosted by ",
+            "demoProviderIntro": " using Workers Static\n                                Assets. The separate online demo is hosted by ",
+            "providerProcessing": ".\n                                These providers process IP addresses and technical request information to deliver, maintain and protect their\n                                services. We use hosting services based on our legitimate interest in making the website and demo available,\n                                reliable and secure (GDPR Article 6(1)(f)). Hosting providers retain technical information according to the\n                                purposes of service delivery, security and applicable legal obligations, as described in their privacy notices.",
+            "trackingAndSecurityIntro": "We do not use advertising or install visitor analytics scripts or tracking cookies on the website. Cloudflare\n                                may use ",
+            "securityCookiesLink": "security-related cookies",
+            "securityAndLanguageStorage": "\n                                when necessary to protect the website or respond to security challenges. Your language choice or dismissal of the language suggestion is stored in this browser tab for the current session to avoid showing the suggestion again. It is not used for tracking.",
+            "web3FormsIntro": ", operated by Web3Creative, receives form submissions and\n                                technical metadata and delivers messages to the GeneoGraph email inbox. Its published\n                                ",
+            "dataProcessingAgreement": "data processing agreement",
+            "web3FormsProcessing": " describes processing on behalf of the form\n                                operator, infrastructure providers and anti-spam processing. Its service may send submitter IP and email\n                                information to spam-prevention providers. Web3Forms submission retention is set to 30 days.\n                                Messages are delivered to our Gmail inbox (",
+            "googlePrivacyLink": "Google privacy policy",
+            "formRetention": ").\n                                No optional form integrations are enabled. The 30-day setting applies to Web3Forms submissions, not the separate\n                                retention of email correspondence, service logs or residual backups."
+        },
+        "internationalTransfers": {
+            "title": "International processing",
+            "description": "Hosting, email, form and demo providers may process data outside the European Economic Area, including in the\n                                United States. Cloudflare's published ",
+            "dataProcessingAddendum": "data processing addendum",
+            "safeguards": "\n                                describes transfers under the EU–U.S. Data Privacy Framework where applicable and EU standard contractual\n                                clauses for restricted transfers. Web3Forms operates from India and its published data processing agreement\n                                includes EU standard contractual clauses for applicable international transfers. See these agreements and the\n                                provider notices for details; contact us for information about applicable safeguards or a copy of them."
+        },
+        "demo": {
+            "title": "Interactive demo",
+            "mapServicesIntro": "The online demo serves Quill and MapLibre software files from the demo's own host. Map styles, tiles, icons and fonts are\n                                loaded from ",
+            "mapAndAutocompleteDetails": "; tile requests reflect the displayed map\n                                area. External requests may reveal IP addresses and ordinary browser/request metadata. Place autocomplete sends\n                                entered place text and interface language to ",
+            "fallbackProviderIntro": "\n                                and, when needed, ",
+            "manualEntryAndPhotos": ". Manual place entry does not require\n                                autocomplete. If an imported GEDCOM file contains supported links to photographs, the demo may retrieve those\n                                photographs from an external service at your request.",
+            "linkLabel": "The interactive demo",
+            "privacyDetails": " processes project\n                                records and imported files in your browser, without a GeneoGraph project storage backend. Research changes are\n                                session-based and reset on reload; files you explicitly download remain on your device. Browser storage can\n                                retain language, theme, last-project information, tree display settings and tour status. You can clear these\n                                using your browser settings."
+        },
+        "rights": {
+            "title": "Your rights and choices",
+            "accessAndCorrection": "Where applicable, you may request access, correction, deletion, restriction, portability or object to processing,\n                                and withdraw consent. To exercise these rights, unsubscribe from Research Group messages or ask about our\n                                handling of data, email ",
+            "complaintIntro": ".\n                                You may also complain to your competent data protection authority, including the\n                                ",
+            "authority": "Polish Personal Data Protection Office (UODO)"
+        },
+        "softwareLicense": {
+            "title": "Software license",
+            "description": "The GeneoGraph website and interactive demo software are distributed under the ",
+            "licenseLink": "GNU General Public License, version 3 (GPL-3.0)",
+            "rights": ".\n                                The license sets out your rights to use, modify and redistribute the software."
+        },
+        "libraries": {
+            "title": "Interactive demo libraries",
+            "description": "The interactive demo uses the following libraries. Their license terms and copyright notices are available below."
+        },
+        "maps": {
+            "title": "Maps and data",
+            "styleIntro": "Maps use the Liberty style from ",
+            "darkVariant": " including a modified dark variant. ",
+            "styleLicenses": "Map style licenses and credits",
+            "contributors": "OpenStreetMap contributors",
+            "placeSearchIntro": ".\n                                Place search is provided by ",
+            "providerSeparator": " and "
+        },
+        "font": {
+            "title": "Font",
+            "description": "Manrope — copyright © 2019 the Manrope Project Authors. Licensed under the\n                                "
+        },
+        "thirdParty": {
+            "title": "Third-party materials",
+            "iconsIntro": "This website includes icons from ",
+            "termsIntro": ", subject to their applicable\n                                ",
+            "termsLink": "license terms",
+            "description": ".\n                                Third-party materials remain subject to their respective licenses and copyright notices.",
+            "attributionQuestions": "For questions concerning attribution or the use of copyrighted materials, please ",
+            "contactLink": "contact us"
         }
     },
     "language": {
@@ -212,27 +302,27 @@
         "home": "Return to the homepage"
     },
     "shared": {
-        "skip_to_content_ce732e": "Skip to content",
-        "geneograph_home_1de168": "GeneoGraph home",
-        "workspace_4885a7": "Workspace",
-        "geneograph_b8cd93": "Geneograph",
-        "try_demo_2fa4bd": "Try Demo",
-        "language_6917fc": "Language",
-        "language_english_a81d6d": "Language: English",
-        "en_bd86d6": "EN",
-        "build_006580": "Build",
-        "family_tree_27463c": "Family Tree",
-        "organize_a05f78": "Organize",
-        "visualize_a8dcd7": "Visualize",
-        "footer_navigation_b95b4d": "Footer navigation",
-        "demo_0c8796": "Demo",
-        "contact_f394c7": "Contact",
-        "privacy_69697a": "Privacy",
-        "licenses_196d63": "Licenses",
-        "back_to_the_site_3e03aa": "Back to the site",
-        "workspace_51a667": "Workspace",
-        "research_group_c97896": "Research Group",
-        "privacy_policy_131e4e": "Privacy policy",
-        "licenses_and_credits_9cb025": "Licenses and credits"
+        "skipToContent": "Skip to content",
+        "homeLinkLabel": "GeneoGraph home",
+        "workspaceNavigation": "Workspace",
+        "geneograph": "Geneograph",
+        "tryDemo": "Try Demo",
+        "language": "Language",
+        "currentLanguageLabel": "Language: English",
+        "currentLanguageCode": "EN",
+        "build": "Build",
+        "familyTree": "Family Tree",
+        "organize": "Organize",
+        "visualize": "Visualize",
+        "footerNavigation": "Footer navigation",
+        "demo": "Demo",
+        "contact": "Contact",
+        "privacy": "Privacy",
+        "licenses": "Licenses",
+        "backToSite": "Back to the site",
+        "workspaceFooter": "Workspace",
+        "researchGroup": "Research Group",
+        "privacyPolicy": "Privacy policy",
+        "licensesAndCredits": "Licenses and credits"
     }
 }

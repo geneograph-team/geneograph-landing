@@ -27,7 +27,7 @@ the live form configuration. Do not deploy the local-test artifact. Templates
 live in `build/pages/`, English and Russian messages in `build/locales/`,
 and static assets in `src/`. The authoritative language registry is
 `build/languages.js`; link and asset paths are in `build/links.json`.
-Update semantic keys in both catalogs and structural changes in shared
+Use concise camelCase keys grouped by page and component (for example, `legal.rights.accessAndCorrection`); update both catalogs and make structural changes in shared
 templates. Generated interactive messages come from the same catalogs. Narrow
 redirects preserve the prototype's current legal and Help links until its
 separately coordinated update. Other legacy URLs are not supported.

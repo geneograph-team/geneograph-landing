@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { createTranslators, validateCatalogs } from '../../build/localization.js';
 
 const catalogs = { en: { greeting: 'Hello {{name}}' }, ru: { greeting: 'Привет, {{name}}' } };
@@ -21,4 +22,22 @@ assert.throws(() => validateCatalogs({ en: plurals.en, ru: { ...plurals.ru, item
 const incomplete = { ...plurals.ru };
 delete incomplete.item_many;
 assert.throws(() => validateCatalogs({ en: plurals.en, ru: incomplete }), /missing translation/);
+const landingCatalogs = Object.fromEntries(await Promise.all(['en', 'ru'].map(async locale =>
+    [locale, JSON.parse(await readFile(`build/locales/${locale}.json`, 'utf8'))])));
+function checkSemanticKeys(value, prefix = '')
+{
+    for (const [key, entry] of Object.entries(value))
+    {
+        const name = prefix ? `${prefix}.${key}` : key;
+        assert.doesNotMatch(key, /(?:_[0-9a-f]{6}|(?:^|_)(?:text|href|src)\d+)$/i, `Generated key: ${name}`);
+        if (typeof entry !== 'string') checkSemanticKeys(entry, name);
+    }
+}
+for (const catalog of Object.values(landingCatalogs))
+{
+    checkSemanticKeys(catalog);
+    assert.ok(catalog.legal.rights.accessAndCorrection);
+    assert.ok(catalog.home.organize.archive.description);
+}
+validateCatalogs(landingCatalogs);
 console.log('Translation isolation, plural rules and catalog validation passed');

@@ -4,6 +4,7 @@
     if (!hero || typeof window.matchMedia !== 'function') return;
     const shards = Array.from(hero.querySelectorAll('[data-shard]')).map(node =>
         ({ node, values: node.dataset.shard.split(' ').map(Number) }));
+    const stage = hero.querySelector('[data-shard-stage]');
     const inner = hero.querySelector('.about-hero__inner');
     const art = hero.querySelector('.about-hero__art');
     const header = document.querySelector('[data-header]');
@@ -15,6 +16,8 @@
         if (reduced.matches)
         {
             hero.dataset.aboutMotion = 'false';
+            hero.dataset.aboutScattered = 'false';
+            stage.removeAttribute('transform');
             for (const { node } of shards) node.removeAttribute('transform');
             return;
         }
@@ -27,6 +30,10 @@
         const start = desktop.matches ? headerHeight : Math.min(window.innerHeight * .8, headerHeight + art.offsetTop);
         const t = Math.max(0, Math.min(1, (start - top) / travel));
         const remaining = 1 - t * t * (3 - 2 * t);
+        // All pieces sample the same master. The assembled state uses the
+        // uncut master to avoid antialiasing gaps along the clip boundaries.
+        hero.dataset.aboutScattered = String(t < 1);
+        stage.setAttribute('transform', 'translate(500 240) scale(' + (1.24 - .24 * remaining) + ') translate(-500 -240)');
         for (const { node, values: [x, y, angle, cx, cy] } of shards)
         {
             if (t === 1) node.removeAttribute('transform');

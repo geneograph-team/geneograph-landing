@@ -29,53 +29,90 @@ pagination:
         <section class="about-hero" data-about-hero aria-labelledby="about-title">
             <div class="about-hero__inner about-wrap">
                 <figure class="about-hero__art">
-                <svg class="about-shards" viewBox="0 0 640 510" width="640" height="510" aria-hidden="true" focusable="false">
+                <svg class="about-shards" viewBox="-240 -240 1480 960" width="1480" height="960" aria-hidden="true" focusable="false">
                     <defs>
-                        <clipPath id="about-shard-1"><polygon points="92,76 267,76 246,218 92,191"/></clipPath>
-                        <clipPath id="about-shard-2"><polygon points="267,76 412,76 370,169 246,218"/></clipPath>
-                        <clipPath id="about-shard-3"><polygon points="412,76 548,76 548,222 370,169"/></clipPath>
-                        <clipPath id="about-shard-4"><polygon points="92,191 246,218 222,326 92,355"/></clipPath>
-                        <clipPath id="about-shard-5"><polygon points="246,218 370,169 395,320 222,326"/></clipPath>
-                        <clipPath id="about-shard-6"><polygon points="370,169 548,222 548,337 395,320"/></clipPath>
-                        <clipPath id="about-shard-7"><polygon points="92,355 222,326 304,434 92,434"/></clipPath>
-                        <clipPath id="about-shard-8"><polygon points="222,326 395,320 437,434 304,434"/></clipPath>
-                        <clipPath id="about-shard-9"><polygon points="395,320 548,337 548,434 437,434"/></clipPath>
+                        <image id="about-master" href="/redesign/about-research.webp" width="1000" height="480" preserveAspectRatio="none"/>
+                        <clipPath id="about-shard-1"><polygon points="739.35,0.00 437.56,0.00 505.62,228.71 662.95,192.52"/></clipPath>
+                        <clipPath id="about-shard-2"><polygon points="270.63,293.53 347.21,286.32 478.88,138.86 454.84,58.06 160.68,175.73"/></clipPath>
+                        <clipPath id="about-shard-3"><polygon points="147.00,0.00 0.00,0.00 0.00,240.00 222.93,150.83"/></clipPath>
+                        <clipPath id="about-shard-4"><polygon points="0.00,319.00 0.00,480.00 107.33,480.00 303.96,290.39"/></clipPath>
+                        <clipPath id="about-shard-5"><polygon points="575.03,461.99 517.98,270.25 303.96,290.39 247.73,344.61"/></clipPath>
+                        <clipPath id="about-shard-6"><polygon points="107.33,480.00 580.39,480.00 575.03,461.99 444.00,415.00 234.76,357.12"/></clipPath>
+                        <clipPath id="about-shard-7"><polygon points="1000.00,379.88 1000.00,115.00 977.29,120.22 776.61,330.45 779.37,336.02"/></clipPath>
+                        <clipPath id="about-shard-8"><polygon points="858.00,0.00 739.35,0.00 662.95,192.52 894.84,139.19"/></clipPath>
+                        <clipPath id="about-shard-9"><polygon points="580.39,480.00 593.45,480.00 806.45,341.40 522.34,284.92"/></clipPath>
+                        <clipPath id="about-shard-10"><polygon points="0.00,240.00 0.00,319.00 270.63,293.53 160.68,175.73"/></clipPath>
+                        <clipPath id="about-shard-11"><polygon points="703.80,183.13 505.62,228.71 522.34,284.92 779.37,336.02"/></clipPath>
+                        <clipPath id="about-shard-12"><polygon points="783.94,480.00 1000.00,480.00 1000.00,379.88 837.46,347.57"/></clipPath>
+                        <clipPath id="about-shard-13"><polygon points="977.29,120.22 703.80,183.13 776.61,330.45"/></clipPath>
+                        <clipPath id="about-shard-14"><polygon points="333.00,0.00 147.00,0.00 222.93,150.83 274.08,130.37"/></clipPath>
+                        <clipPath id="about-shard-15"><polygon points="1000.00,115.00 1000.00,0.00 858.00,0.00 894.84,139.19"/></clipPath>
+                        <clipPath id="about-shard-16"><polygon points="593.45,480.00 783.94,480.00 837.46,347.57 806.45,341.40"/></clipPath>
+                        <clipPath id="about-shard-17"><polygon points="437.56,0.00 333.00,0.00 274.08,130.37 454.84,58.06"/></clipPath>
+                        <clipPath id="about-shard-18"><polygon points="347.21,286.32 517.98,270.25 478.88,138.86"/></clipPath>
+                        <clipPath id="about-shard-19"><polygon points="444.00,415.00 247.73,344.61 234.76,357.12"/></clipPath>
                     </defs>
-                    <g data-shard="-38 -28 -11 180 147">
-                        <g clip-path="url(#about-shard-1)"><polygon points="92,76 267,76 246,218 92,191" fill="#703545"/><image href="/redesign/concept-portrait-woman.webp" x="92" y="76" width="175" height="158" preserveAspectRatio="xMidYMid slice"/></g>
-                        <polygon points="92,76 267,76 246,218 92,191" fill="none" stroke="#F3E9D7" stroke-width="1.25" stroke-linejoin="round"/>
+                    <g class="about-shards__master" transform="translate(500 240) scale(1.24) translate(-500 -240)">
+                        <use href="#about-master"/>
                     </g>
-                    <g data-shard="-4 -46 9 323 141">
-                        <g clip-path="url(#about-shard-2)"><polygon points="267,76 412,76 370,169 246,218" fill="#BDA88A"/><path d="M253 77h159v150H253z" fill="#E0C9AA"/><path d="M267 96h115m-115 18h107m-107 18h98m-98 18h95m-95 18h78m-78 18h62" stroke="#703545" opacity=".65" stroke-width="2"/><path d="M280 77v142m36-142v142m36-142v142" stroke="#703545" opacity=".34" stroke-width="1"/></g>
-                        <polygon points="267,76 412,76 370,169 246,218" fill="none" stroke="#F3E9D7" stroke-width="1.25" stroke-linejoin="round"/>
-                    </g>
-                    <g data-shard="35 -32 11 475 144">
-                        <g clip-path="url(#about-shard-3)"><polygon points="412,76 548,76 548,222 370,169" fill="#334E76"/><image href="/redesign/concept-document.webp" x="370" y="76" width="178" height="146" preserveAspectRatio="xMidYMid slice"/></g>
-                        <polygon points="412,76 548,76 548,222 370,169" fill="none" stroke="#F3E9D7" stroke-width="1.25" stroke-linejoin="round"/>
-                    </g>
-                    <g data-shard="-46 5 -10 157 270">
-                        <g clip-path="url(#about-shard-4)"><polygon points="92,191 246,218 222,326 92,355" fill="#334E76"/><path d="M92 191h154v164H92z" fill="#334E76"/><path d="M92 345L246 218v137H92Z" fill="#153D29"/><circle cx="142" cy="262" r="44" fill="#BDA88A" opacity=".9"/><rect x="119" y="215" width="79" height="105" fill="#F3E9D7" transform="rotate(-8 159 267)"/><image href="/redesign/concept-portrait-man.webp" x="126" y="223" width="66" height="79" preserveAspectRatio="xMidYMid slice"/></g>
-                        <polygon points="92,191 246,218 222,326 92,355" fill="none" stroke="#F3E9D7" stroke-width="1.25" stroke-linejoin="round"/>
-                    </g>
-                    <g data-shard="-4 9 14 312 250">
-                        <g clip-path="url(#about-shard-5)"><polygon points="246,218 370,169 395,320 222,326" fill="#153D29"/><rect x="222" y="169" width="173" height="157" fill="#153D29"/><circle cx="309" cy="240" r="61" fill="#703545"/><path d="M236 304L375 186v131Z" fill="#BDA88A" opacity=".72"/><rect x="265" y="206" width="79" height="104" fill="#F3E9D7" transform="rotate(7 304 258)"/><image href="/redesign/concept-portrait-man.webp" x="273" y="215" width="63" height="82" preserveAspectRatio="xMidYMid slice"/></g>
-                        <polygon points="246,218 370,169 395,320 222,326" fill="none" stroke="#F3E9D7" stroke-width="1.25" stroke-linejoin="round"/>
-                    </g>
-                    <g data-shard="46 2 -9 467 263">
-                        <g clip-path="url(#about-shard-6)"><polygon points="370,169 548,222 548,337 395,320" fill="#BDA88A"/><image href="/redesign/concept-place.webp" x="370" y="169" width="178" height="168" preserveAspectRatio="xMidYMid slice"/></g>
-                        <polygon points="370,169 548,222 548,337 395,320" fill="none" stroke="#F3E9D7" stroke-width="1.25" stroke-linejoin="round"/>
-                    </g>
-                    <g data-shard="-34 34 8 190 384">
-                        <g clip-path="url(#about-shard-7)"><polygon points="92,355 222,326 304,434 92,434" fill="#B94D32"/><rect x="92" y="326" width="212" height="108" fill="#B94D32"/><path d="M92 355L304 434H92Z" fill="#703545"/><path d="M115 362h109v63H115z" fill="#E0C9AA" transform="rotate(-6 169 392)"/><path d="M129 374h77m-77 10h84m-84 10h63m-63 10h80" stroke="#703545" stroke-width="2" opacity=".8"/></g>
-                        <polygon points="92,355 222,326 304,434 92,434" fill="none" stroke="#F3E9D7" stroke-width="1.25" stroke-linejoin="round"/>
-                    </g>
-                    <g data-shard="0 45 -8 331 382">
-                        <g clip-path="url(#about-shard-8)"><polygon points="222,326 395,320 437,434 304,434" fill="#334E76"/><rect x="222" y="320" width="215" height="114" fill="#334E76"/><path d="M222 326L437 434H304Z" fill="#153D29"/><path d="M283 346h103v69H283z" fill="#F3E9D7" transform="rotate(8 334 380)"/><path d="M299 359h71m-71 11h65m-65 11h75m-75 11h48" stroke="#334E76" stroke-width="2"/></g>
-                        <polygon points="222,326 395,320 437,434 304,434" fill="none" stroke="#F3E9D7" stroke-width="1.25" stroke-linejoin="round"/>
-                    </g>
-                    <g data-shard="35 32 12 482 380">
-                        <g clip-path="url(#about-shard-9)"><polygon points="395,320 548,337 548,434 437,434" fill="#703545"/><rect x="395" y="320" width="153" height="114" fill="#703545"/><path d="M395 320h153v114Z" fill="#BDA88A"/><image href="/redesign/concept-place.webp" x="423" y="338" width="125" height="96" preserveAspectRatio="xMidYMid slice"/></g>
-                        <polygon points="395,320 548,337 548,434 437,434" fill="none" stroke="#F3E9D7" stroke-width="1.25" stroke-linejoin="round"/>
+                    <g class="about-shards__pieces" data-shard-stage>
+                        <g data-shard="7.85 -119.75 9.11 582.26 94.53">
+                            <g clip-path="url(#about-shard-1)"><use href="#about-master"/></g>
+                        </g>
+                        <g data-shard="-85.61 -18.22 -17.67 332.40 180.97">
+                            <g clip-path="url(#about-shard-2)"><use href="#about-master"/></g>
+                        </g>
+                        <g data-shard="-173.61 -67.80 -16.93 88.67 106.84">
+                            <g clip-path="url(#about-shard-3)"><use href="#about-master"/></g>
+                        </g>
+                        <g data-shard="-164.95 97.62 14.89 111.83 378.89">
+                            <g clip-path="url(#about-shard-4)"><use href="#about-master"/></g>
+                        </g>
+                        <g data-shard="-39.74 80.52 -7.31 432.69 349.95">
+                            <g clip-path="url(#about-shard-5)"><use href="#about-master"/></g>
+                        </g>
+                        <g data-shard="-45.61 131.49 -10.09 324.42 437.59">
+                            <g clip-path="url(#about-shard-6)"><use href="#about-master"/></g>
+                        </g>
+                        <g data-shard="155.87 26.47 -10.15 923.82 271.35">
+                            <g clip-path="url(#about-shard-7)"><use href="#about-master"/></g>
+                        </g>
+                        <g data-shard="94.53 -97.87 -21.31 784.52 92.00">
+                            <g clip-path="url(#about-shard-8)"><use href="#about-master"/></g>
+                        </g>
+                        <g data-shard="68.39 83.14 -9.21 637.19 370.96">
+                            <g clip-path="url(#about-shard-9)"><use href="#about-master"/></g>
+                        </g>
+                        <g data-shard="-130.34 6.22 -18.03 119.60 257.97">
+                            <g clip-path="url(#about-shard-10)"><use href="#about-master"/></g>
+                        </g>
+                        <g data-shard="72.99 20.69 -10.12 645.56 259.03">
+                            <g clip-path="url(#about-shard-11)"><use href="#about-master"/></g>
+                        </g>
+                        <g data-shard="148.72 120.17 16.61 899.91 423.76">
+                            <g clip-path="url(#about-shard-12)"><use href="#about-master"/></g>
+                        </g>
+                        <g data-shard="107.83 -42.75 11.40 819.23 211.27">
+                            <g clip-path="url(#about-shard-13)"><use href="#about-master"/></g>
+                        </g>
+                        <g data-shard="-94.89 -126.93 21.42 241.22 57.36">
+                            <g clip-path="url(#about-shard-14)"><use href="#about-master"/></g>
+                        </g>
+                        <g data-shard="188.39 -98.87 20.45 935.58 60.95">
+                            <g clip-path="url(#about-shard-15)"><use href="#about-master"/></g>
+                        </g>
+                        <g data-shard="93.94 151.14 8.40 739.65 427.45">
+                            <g clip-path="url(#about-shard-16)"><use href="#about-master"/></g>
+                        </g>
+                        <g data-shard="-65.28 -108.38 17.43 367.01 52.41">
+                            <g clip-path="url(#about-shard-17)"><use href="#about-master"/></g>
+                        </g>
+                        <g data-shard="-39.16 -10.69 16.74 448.02 231.81">
+                            <g clip-path="url(#about-shard-18)"><use href="#about-master"/></g>
+                        </g>
+                        <g data-shard="-49.04 76.09 10.04 308.83 372.25">
+                            <g clip-path="url(#about-shard-19)"><use href="#about-master"/></g>
+                        </g>
                     </g>
                 </svg>
                 </figure>

@@ -257,14 +257,21 @@ underlying rights require verification before public release.
 
 The founder approved the opening headline “Your tools shouldn’t feel older
 than your records.” and a quiet Ivory editorial essay with art on the left,
-text on the right, no threads or puzzle-shaped pieces. Nine irregular SVG
-shards share exact edges in the assembled state; they clip existing illustrative
-archive images and original abstract geometry. Scroll progress translates and
+text on the right, no threads or puzzle-shaped pieces. The approved third generated artwork (blue/ochre photographic overhead
+research desk, 3 December 2026) is the single master, not nineteen separately
+designed collages. The outer paper field is manually masked, retaining the
+fractured glass silhouette and small tips. The optimized local 1500 × 720
+WebP is `about-research.webp` (212,368 bytes; SHA-256
+`c97b39ccac1f1fe1c591d78c1147de3e5ca133963f6471417e415cab8eb74656`).
+It is generated illustrative material, not genuine historical records.
+Nineteen unequal oblique fracture regions sample the same image in one
+coordinate system, with larger offsets and varied rotations. At rest the
+uncut master is rendered directly to prevent antialiasing seams. No
+invented family connections; provenance/rights remain #22. Scroll progress translates and
 rotates each shard reversibly; desktop uses a bounded sticky stage, mobile
 natural flow. Static/no-JS and reduced-motion states show the assembled
 composition without additional scroll travel. No scroll interception, loop,
-new assets, private records or simulated product UI. The existing artwork's
-rights review remains #22. Use Georgia/system-ui as in the homepage, visible
+private records or simulated product UI. The artwork's rights review remains #22. Use Georgia/system-ui as in the homepage, visible
 Ivory reading surface with Forest text in both themes, Burgundy accents,
 and a Cover Green closing “Make research an art again.” with localized
 demo and Research Group links. Ground direct industry criticism in personal

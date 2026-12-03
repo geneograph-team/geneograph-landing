@@ -193,7 +193,9 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
             {
                 assert.match(html, /class="about-page"/);
                 assert.match(html, /id="about-title"[^>]*>[^<]+<em>[^<]+<\/em>/);
-                assert.equal((html.match(/data-shard="/g) || []).length, 9);
+                assert.equal((html.match(/data-shard="/g) || []).length, 19);
+                assert.match(html, /href="(?:\.\.\/)*redesign\/about-research\.webp"/);
+                assert.equal((html.match(/<use href="#about-master"/g) || []).length, 20);
                 assert.match(html, /id="origins"/);
                 assert.match(html, /id="philosophy"/);
                 assert.match(html, /id="vision"/);

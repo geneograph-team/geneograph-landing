@@ -96,7 +96,7 @@ html:not([data-theme]) .editorial-appearance { display: none; }
 .editorial-header--cover .editorial-demo { background: var(--editorial-ivory); color: var(--editorial-forest); }
 .editorial-demo:hover { text-decoration: underline; text-underline-offset: .25em; }
 .editorial-header button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
-.editorial-demo--mobile, .editorial-menu-toggle { display: none; }
+.editorial-demo--mobile, .editorial-menu-toggle, .editorial-mobile-art { display: none; }
 .editorial-disclosure { position: relative; }
 .editorial-disclosure--navigation { position: static; }
 .editorial-disclosure summary, .editorial-direct {
@@ -248,7 +248,8 @@ body.header-menu-open { overflow: hidden; }
         padding-block: 13px;
         white-space: normal;
     }
-    .editorial-utilities { justify-content: flex-start; flex-wrap: wrap; gap: 18px; padding-top: 18px; }
+    .editorial-utilities { justify-content: flex-start; flex-wrap: wrap; gap: 20px; padding-top: 18px; }
+    .editorial-mobile-art { display: block; width: 100%; height: 140px; object-fit: cover; margin-top: 22px; }
     .editorial-dropdown, .editorial-header .language-options { position: static; box-shadow: none; }
     .editorial-dropdown--menu { max-height: none; overflow: visible; min-width: 0; }
     .editorial-dropdown__inner { display: block; padding: 12px; }

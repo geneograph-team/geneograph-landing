@@ -98,6 +98,7 @@ are registered in `build/navigation.js`. Do not generate or link blank pages.
 Local-test redesign may preview the full header composition with unlinked
 planned About/Resources labels and clearly identified unavailable resource
 entries; no placeholder routes are generated. Production redesign omits them.
+The resource registry derives live entries from the planned list's availability flags.
 Desktop and mobile use the same definition. Language links retain the current
 fragment when JavaScript is available. The demo retains its locale parameter.
 
@@ -105,7 +106,7 @@ The homepage header continues the Cover Green field of the integrated cover.
 Supporting pages and the header after the hero use semantic theme-aware chrome.
 Use a 1320px border-box editorial header grid with 28px inline gutters and
 three independently balanced desktop zones (brand, centered navigation,
-utilities/demo). The wordmark is 21px Manrope with tight tracking; navigation
+utilities/demo). The wordmark is 21px with tight tracking; navigation
 is regular 14px. The header deliberately uses system-ui to match the actual
 standalone reference rendering (the concept declared Manrope without loading it);
 other landing components retain the approved Manrope/EB Garamond typography.
@@ -119,7 +120,9 @@ The full-width ivory
 desktop menu has a shared inner grid, prominent overview, two-column outcome
 links and editorial artwork. Artwork rights remain to be verified before
 release. The mobile overlay restores focus and background interaction on
-dismissal; no-JavaScript navigation remains visible.
+dismissal; no-JavaScript navigation remains visible. The mobile artwork strip
+currently reuses the already transferred Product menu artwork; the concept's
+separate mobile illustration is not yet a repository asset.
 
 ## Shared redesign footer
 

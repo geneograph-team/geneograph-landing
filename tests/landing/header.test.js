@@ -36,6 +36,11 @@ document.events.keydown({ key:'Escape' }); assert.equal(detail.open,false); asse
 document.events.keydown({ key:'Escape' }); assert.equal(header.dataset.open,'false'); assert.equal(document.activeElement,toggle);
 toggle.events.click(); detail.open=true; mobile.matches=false; mobile.events.change(); assert.equal(header.dataset.open,'false'); assert.equal(detail.open,false); assert.equal(outside.inert,false);
 detail.open = true;
+const option = { closest(s) { return s === 'details' ? detail : null; } };
+header.events.click({ target: { closest(s) { return s === '[data-appearance-option]' ? option : null; } } });
+assert.equal(detail.open, false);
+assert.equal(document.activeElement, summary);
+detail.open = true;
 document.events.click({ target: outside });
 assert.equal(detail.open, false);
 const css = await readFile('build/redesign/assets/header.css', 'utf8');

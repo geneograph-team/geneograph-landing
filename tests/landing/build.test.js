@@ -159,6 +159,7 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
             assert.match(html, /class="site-header editorial-header/);
             assert.match(html, /class="editorial-dropdown language-options"/);
             assert.match(html, /class="editorial-navigation"/);
+            assert.match(html, /class="editorial-mobile-art"/);
             assert.match(html, /class="editorial-dropdown__overview"/);
             assert.match(html, /data-mode="system"/);
             assert.match(html, /data-mode="light"/);

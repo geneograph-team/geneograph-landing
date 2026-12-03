@@ -24,13 +24,11 @@
                         <div class="editorial-dropdown__inner">
                             <div class="editorial-dropdown__links">
                                 {% for item in navigation.plannedResources %}
-                                    {% set available = false %}{% for entry in navigation.resources %}{% if entry.key == item.key %}{% set available = true %}{% endif %}{% endfor %}
-                                    {% if available %}<a href="/{{ locale.prefix }}{{ item.route }}/index.html"><strong>{{ ('navigation.' + item.key) | design(locale.id) }}</strong><small>{{ ('navigation.' + item.key + 'Description') | design(locale.id) }}</small></a>
+                                    {% if item.available %}<a href="/{{ locale.prefix }}{{ item.route }}/index.html"><strong>{{ ('navigation.' + item.key) | design(locale.id) }}</strong><small>{{ ('navigation.' + item.key + 'Description') | design(locale.id) }}</small></a>
                                     {% elif buildMode == 'local-test' %}<span class="editorial-preview-link" aria-disabled="true"><strong>{{ ('navigation.' + item.key) | design(locale.id) }}</strong><small>{{ ('navigation.' + item.key + 'Description') | design(locale.id) }} · {{ 'navigation.previewOnly' | design(locale.id) }}</small></span>{% endif %}
                                 {% endfor %}
                             </div>
-                            {% set hasGettingStarted = false %}{% for item in navigation.resources %}{% if item.key == 'gettingStarted' %}{% set hasGettingStarted = true %}{% endif %}{% endfor %}
-                            {% if hasGettingStarted %}<a class="editorial-dropdown__art" href="/{{ locale.prefix }}getting-started/index.html"><img src="/redesign/nav-resources.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><span>{{ 'navigation.resourcesArtwork' | design(locale.id) }} ↗</span></a>{% elif buildMode == 'local-test' %}<div class="editorial-dropdown__art" aria-disabled="true"><img src="/redesign/nav-resources.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><span>{{ 'navigation.resourcesArtwork' | design(locale.id) }}</span></div>{% endif %}
+                            {% if navigation.gettingStarted %}<a class="editorial-dropdown__art" href="/{{ locale.prefix }}{{ navigation.gettingStarted }}/index.html"><img src="/redesign/nav-resources.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><span>{{ 'navigation.resourcesArtwork' | design(locale.id) }} ↗</span></a>{% elif buildMode == 'local-test' %}<div class="editorial-dropdown__art" aria-disabled="true"><img src="/redesign/nav-resources.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><span>{{ 'navigation.resourcesArtwork' | design(locale.id) }}</span></div>{% endif %}
                         </div>
                     </div>
                 </details>{% endif %}
@@ -51,6 +49,7 @@
                 </details>
                 <a class="editorial-demo editorial-demo--desktop" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
             </div>
+            <img class="editorial-mobile-art" src="/redesign/nav-product.webp" width="640" height="400" alt="" loading="lazy" decoding="async">
         </div>
     </div>
     <span hidden data-open-label>{{ 'header.menu' | design(locale.id) }}</span><span hidden data-close-label>{{ 'header.close' | design(locale.id) }}</span>

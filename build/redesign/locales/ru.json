@@ -52,11 +52,11 @@
         "close": "Закрыть меню",
         "appearance": "Оформление",
         "navigation": "Навигация",
-        "overviewDescription": "Обзор связанного рабочего пространства",
-        "buildDescription": "Поколения и люди",
-        "organizeDescription": "Документы, фотографии и заметки вместе",
-        "connectDescription": "Люди, места и источники",
-        "visualizeDescription": "Разместите исследование на доске",
+        "overviewDescription": "Единая среда для исследования",
+        "buildDescription": "Семейное древо и люди",
+        "organizeDescription": "Архив, альбомы и заметки",
+        "connectDescription": "Люди, источники и места",
+        "visualizeDescription": "Доска Geneograph",
         "demoInvitation": "Открыть пример в демоверсии"
     },
     "footer": {

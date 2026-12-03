@@ -4,10 +4,13 @@
 
 Approved architecture and prototype-alignment decisions, 2 December 2026.
 The hosting foundation is implemented and the founder verified the public
-Cloudflare landing after the custom-domain cutover. Localized static generation is implemented locally; founder QA and release are
-pending. Redesign remains target architecture. The first automatic deployment was verified;
-the old Pages workflow is retired by this change. Public relaunch remains
-separately authorized.
+Cloudflare landing after the custom-domain cutover. The first automatic
+Cloudflare deployment was verified and the old landing Pages workflow is retired.
+Localized static generation (#11) is implemented and released. On 3 December
+2026 the founder confirmed browser QA passed and approved acceptance. The
+[validation and deployment run](https://github.com/geneograph-team/geneograph-landing/actions/runs/47101781647)
+for revision `e52ef5f` completed successfully. The redesign remains target
+architecture; its public relaunch requires separate authorization.
 
 The landing remains a static, framework-free, multi-page website for the
 GeneoGraph prototype. The interactive prototype remains a separate static
@@ -144,8 +147,9 @@ conventions with the prototype's independent migration issue #555.
 
 Curate development updates as repository Markdown with stable IDs, dates,
 localized metadata/body and optional credited screenshots. Validate locale
-coverage, draft exclusion and safe rendered markup; finalize the schema and
-article routes during the localized build implementation. The first-release
+coverage, draft exclusion and safe rendered markup. The future curated updates
+content section below records the architecture direction; finalize the exact
+schema and implement the parser and article routes under #12. The first-release
 page scope is owned by landing issue #12.
 
 ## Design synchronization

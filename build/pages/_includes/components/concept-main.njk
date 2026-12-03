@@ -120,5 +120,15 @@
         </div>
     </div>
 </section>
-<section class="concept-practice" aria-labelledby="concept-practice-title"><figure><img src="/redesign/concept-practice.webp" width="1500" height="843" alt="" loading="lazy" decoding="async"></figure><div><h2 id="concept-practice-title">{{ 'concept.practice' | design(locale.id) }}<em>{{ 'concept.practiceEmphasis' | design(locale.id) }}</em></h2><p>{{ 'concept.practiceText' | design(locale.id) }}</p></div></section>
+<section class="concept-practice" id="practice" aria-labelledby="concept-practice-title">
+    <div class="concept-practice__inner">
+        <figure class="concept-practice__figure">
+            <img src="/redesign/concept-practice.webp" width="1500" height="843" alt="{{ 'concept.practiceAlt' | design(locale.id) }}" loading="lazy" decoding="async">
+        </figure>
+        <div class="concept-practice__copy">
+            <h2 id="concept-practice-title">{{ 'concept.practice' | design(locale.id) }}<em>{{ 'concept.practiceEmphasis' | design(locale.id) }}</em></h2>
+            <p>{{ 'concept.practiceText' | design(locale.id) }}</p>
+        </div>
+    </div>
+</section>
 <section class="concept-invitation" id="demo" aria-labelledby="concept-invite-title"><div><h2 id="concept-invite-title">{{ 'concept.invite' | design(locale.id) }}<em>{{ 'concept.inviteEmphasis' | design(locale.id) }}</em></h2><p>{{ 'concept.inviteText' | design(locale.id) }}</p></div><div><img class="concept-invitation__portrait" src="/redesign/concept-silver.webp" width="64" height="64" alt="{{ 'concept.sampleAlt' | design(locale.id) }}"><h3>{{ 'concept.sample' | design(locale.id) }}</h3><p>{{ 'concept.sampleText' | design(locale.id) }}</p><a class="cover__primary" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'cover.primary' | design(locale.id) }} ↗</a></div><div class="concept-invitation__group" id="research-group"><h3>{{ 'concept.groupTitle' | design(locale.id) }}</h3><p>{{ 'concept.groupText' | design(locale.id) }}</p>{% include 'components/concept-form.njk' %}</div></section>

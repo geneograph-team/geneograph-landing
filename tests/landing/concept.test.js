@@ -127,3 +127,8 @@ const exhibitionStyles = await readFile('build/redesign/assets/concept.css', 'ut
 assert.match(exhibitionStyles, /html\[data-theme="dark"\] \.concept-product \.story-action \{ background: var\(--ex-accent\); color: #14251C; \}/);
 assert.match(exhibitionStyles, /\.story-action \{[^}]*gap: 10px;[^}]*background: var\(--ex-base\); color: #FFFFFF; padding: 12px 14px; border-radius: 4px;/);
 assert.doesNotMatch(exhibitionStyles, /\.exhibition-note\s*\{/);
+
+assert.match(exhibitionStyles, /\.concept-practice\s*\{\s*background: var\(--editorial-burgundy\);\s*color: var\(--editorial-ivory\);/);
+assert.match(exhibitionStyles, /grid-template-columns: minmax\(0, 1\.22fr\) minmax\(0, \.82fr\)/);
+assert.match(exhibitionStyles, /aspect-ratio: 1\.55;\s*object-fit: cover;\s*object-position: 49% 52%;/);
+assert.match(exhibitionStyles, /@media \(max-width: 700px\)\s*\{\s*\.concept-practice__inner \{ grid-template-columns: 1fr;/);

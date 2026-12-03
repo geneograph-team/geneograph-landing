@@ -203,6 +203,13 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
                 assert.equal((html.match(/data-board-panel="/g) || []).length, 5);
                 assert.match(html, /class="concept-board__note-text"/);
                 assert.doesNotMatch(html, /concept-board__fallback|concept-discover__foot|concept-discover__demo/);
+                const practice = html.match(/<section class="concept-practice"[^>]*>[\s\S]*?<\/section>/)?.[0];
+                assert.ok(practice);
+                assert.match(practice, /id="practice"/);
+                assert.match(practice, /class="concept-practice__figure"/);
+                assert.match(practice, /<img[^>]*src="\/redesign\/concept-practice\.webp"[^>]*alt="[^"]+"/);
+                assert.match(practice, /id="concept-practice-title"[^>]*>[^<]+<em>[^<]+<\/em>/);
+                assert.doesNotMatch(practice, /<figcaption|<a\b|<button\b/);
                 assert.match(html, /class="exhibit-number">01</);
                 assert.match(html, /class="exhibit-number">04</);
             }

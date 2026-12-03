@@ -1,14 +1,12 @@
-.concept-practice, .concept-invitation { padding: clamp(4rem,8vw,8rem) max(1.5rem,calc((100vw - 1320px)/2)); }
-.concept-practice h2, .concept-invitation h2 { font: 400 clamp(3rem,5vw,5.5rem)/1 'EB Garamond',Georgia,serif; letter-spacing: -.025em; }
-.concept-practice h2 em, .concept-invitation h2 em { display: block; font-weight: 400; }
-.concept-practice p, .concept-invitation p { max-width: 35rem; line-height: 1.65; }
+.concept-invitation { padding: clamp(4rem,8vw,8rem) max(1.5rem,calc((100vw - 1320px)/2)); }
+.concept-invitation h2 { font: 400 clamp(3rem,5vw,5.5rem)/1 'EB Garamond',Georgia,serif; letter-spacing: -.025em; }
+.concept-invitation h2 em { display: block; font-weight: 400; }
+.concept-invitation p { max-width: 35rem; line-height: 1.65; }
 
-.concept-practice { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
-.concept-practice img { width: 100%; height: auto; }
 .concept-invitation { background: var(--editorial-cover); color: var(--editorial-ivory); display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
 .concept-invitation h2, .concept-invitation h3 { color: inherit; }
 .concept-invitation a { display: inline-flex; margin-top: 1.5rem; }
-@media (max-width: 800px) { .concept-practice, .concept-invitation { grid-template-columns: 1fr; gap: 2rem; } }
+@media (max-width: 800px) { .concept-invitation { grid-template-columns: 1fr; gap: 2rem; } }
 .concept-invitation__group { grid-column: 2; border-top: 1px solid var(--editorial-sand); padding-top: 2rem; }
 .concept-invitation__group .research-form-row input { background: var(--editorial-cover); color: var(--editorial-ivory); border-color: var(--editorial-ivory); }
 .concept-invitation__group .research-form-row input::placeholder { color: var(--editorial-ivory); }
@@ -219,4 +217,67 @@ body.capture-viewer-open { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
     .concept-board__card, .concept-board__inspect { transition: none; }
+}
+
+/* Freedom of perspective: compact editorial spread from the final concept. */
+.concept-practice {
+    background: var(--editorial-burgundy);
+    color: var(--editorial-ivory);
+    padding: clamp(44px, 5.6vw, 86px) 0;
+    isolation: isolate;
+    font: 15px/1.6 system-ui, sans-serif;
+}
+.concept-practice__inner {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1320px;
+    padding-inline: 28px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, .82fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 76px);
+}
+.concept-practice__figure { margin: 0; min-width: 0; position: relative; }
+.concept-practice__figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.55;
+    object-fit: cover;
+    object-position: 49% 52%;
+    border: 1px solid #F3E9D743;
+}
+.concept-practice__copy { min-width: 0; }
+.concept-practice h2 {
+    color: inherit;
+    max-width: none;
+    font: 400 clamp(38px, 4vw, 62px)/1.02 Georgia, serif;
+    letter-spacing: -.04em;
+    margin: 0 0 20px;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+}
+.concept-practice h2 em { display: block; font-weight: 400; }
+.concept-practice p {
+    color: inherit;
+    font-size: clamp(15px, 1.25vw, 17px);
+    line-height: 1.62;
+    margin: 0;
+    max-width: 38ch;
+}
+/* Retain the common grid gutters at the header/cover breakpoint. */
+@media (max-width: 1120px) {
+    .concept-practice__inner { padding-inline: 18px; }
+}
+@media (max-width: 900px) {
+    .concept-practice__inner { gap: 28px; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
+    .concept-practice h2 { font-size: clamp(34px, 4.7vw, 47px); }
+    .concept-practice__figure img { aspect-ratio: 1.16; }
+}
+@media (max-width: 700px) {
+    .concept-practice__inner { grid-template-columns: 1fr; gap: 26px; }
+    .concept-practice h2 { font-size: clamp(36px, 8.5vw, 52px); margin-bottom: 18px; }
+    .concept-practice__figure img { aspect-ratio: 1.55; }
+    .concept-practice p { max-width: 45ch; }
 }

@@ -1,0 +1,79 @@
+(function ()
+{
+    const header = document.querySelector('[data-header]');
+    if (!header) return;
+    const root = document.documentElement;
+    const toggle = header.querySelector('[data-menu-toggle]');
+    const panel = header.querySelector('[data-header-panel]');
+    const details = Array.from(header.querySelectorAll('details'));
+    const cover = document.querySelector('.hero');
+    const initiallyCover = header.classList.contains('editorial-header--cover');
+    const mobile = matchMedia('(max-width: 800px)');
+    let lastY = window.scrollY;
+    let locked = [];
+    function closeMenu(restore)
+    {
+        if (header.dataset.open !== 'true') return;
+        header.dataset.open = 'false';
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.querySelector('[data-menu-label]').textContent = header.querySelector('[data-open-label]').textContent;
+        document.body.classList.remove('header-menu-open');
+        for (const [element, inert] of locked) element.inert = inert;
+        locked = [];
+        if (restore) toggle.focus();
+    }
+    function closeDetails(except)
+    {
+        for (const item of details) if (item !== except) item.open = false;
+    }
+    toggle.addEventListener('click', () =>
+    {
+        if (header.dataset.open === 'true') { closeMenu(true); return; }
+        header.dataset.open = 'true';
+        header.dataset.hidden = 'false';
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.querySelector('[data-menu-label]').textContent = header.querySelector('[data-close-label]').textContent;
+        document.body.classList.add('header-menu-open');
+        locked = Array.from(document.body.children).filter(element => element !== header && !element.contains(header)).map(element => [element, element.inert]);
+        for (const [element] of locked) element.inert = true;
+        panel.querySelector('summary, a, button')?.focus();
+    });
+    for (const item of details) item.addEventListener('toggle', () => { if (item.open) closeDetails(item); });
+    document.addEventListener('click', event => { if (!header.contains(event.target)) closeDetails(); });
+    panel.addEventListener('click', event => { if (event.target.closest('a')) { closeMenu(false); closeDetails(); } });
+    document.addEventListener('keydown', event =>
+    {
+        if (event.key === 'Escape')
+        {
+            const open = details.find(item => item.open);
+            if (open) { open.open = false; open.querySelector('summary').focus(); }
+            else closeMenu(true);
+        }
+        if (event.key === 'Tab' && header.dataset.open === 'true' && mobile.matches)
+        {
+            const items = [...header.querySelectorAll('.editorial-brand, .editorial-demo'), toggle, ...panel.querySelectorAll('summary, a, select, button')].filter(item => item.getClientRects().length);
+            const first = items[0], last = items[items.length - 1];
+            if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+            else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        }
+    });
+    function updateScroll()
+    {
+        const y = window.scrollY;
+        if (initiallyCover && cover) header.classList.toggle('editorial-header--cover', cover.getBoundingClientRect().bottom > header.offsetHeight);
+        if (y < 20 || header.contains(document.activeElement) || header.dataset.open === 'true' || details.some(item => item.open)) header.dataset.hidden = 'false';
+        else if (Math.abs(y - lastY) > 4) header.dataset.hidden = y > lastY ? 'true' : 'false';
+        lastY = y;
+    }
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    header.addEventListener('focusin', () => { header.dataset.hidden = 'false'; });
+    function onResize() { if (!mobile.matches) { closeMenu(false); closeDetails(); } }
+    if (mobile.addEventListener) mobile.addEventListener('change', onResize);
+    else mobile.addListener(onResize);
+    for (const link of header.querySelectorAll('[data-language-link]'))
+    {
+        link.addEventListener('click', () => { if (location.hash) link.hash = location.hash; });
+    }
+    root.dataset.headerReady = 'true';
+    updateScroll();
+})();

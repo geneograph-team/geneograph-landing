@@ -88,3 +88,18 @@ Do not present illustrative artwork as real product UI or fictional records as
 historical evidence. Preserve license, privacy, source access and existing form
 behavior. Founder browser review and acceptance remain required before #10
 closeout.
+
+## Shared redesign header
+
+The localized header component owns the available Product destinations: Overview
+and Build link to workspace, Organize to organize, Connect to connect and
+Visualize to geneograph. Discover (#17), Resources and About (#12) remain omitted
+until their destinations exist; #16 owns the final product anchors. Desktop and
+mobile use the same definition. Language links retain the current fragment when
+JavaScript is available. The demo retains its locale parameter.
+
+The homepage uses Cover Green and an ivory mark and action as an interim boundary
+with the existing hero. #15 replaces that boundary with the real integrated cover.
+Supporting pages and the header after the hero use semantic theme-aware chrome.
+The text-only dropdown uses no unverified artwork. The mobile menu restores focus
+and background interaction on dismissal; no-JavaScript navigation remains visible.

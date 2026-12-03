@@ -42,5 +42,17 @@
         "swatchBurgundy": "Бордовый",
         "swatchBlue": "Редакционный синий",
         "swatchSand": "Тёплый песочный"
+    },
+    "header": {
+        "product": "Продукт",
+        "overview": "Обзор",
+        "build": "Создавайте",
+        "organize": "Упорядочивайте",
+        "connect": "Связывайте",
+        "visualize": "Визуализируйте",
+        "menu": "Меню",
+        "close": "Закрыть меню",
+        "appearance": "Оформление",
+        "navigation": "Навигация"
     }
 }

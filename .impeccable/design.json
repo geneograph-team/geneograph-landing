@@ -106,7 +106,8 @@
       "Real prototype evidence is distinct from illustrative artwork."
     ],
     "rules": [
-      "Legacy remains public until separately approved relaunch."
+      "Legacy remains public until separately approved relaunch.",
+      "The shared redesign header exposes only available localized destinations; the cover boundary is interim until the homepage cover is implemented."
     ],
     "dos": [
       "Keep theme and motion preferences independent of language.",

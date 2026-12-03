@@ -19,7 +19,7 @@ permalink: "{{ locale.prefix }}legal/index.html"
 {% block body %}
         <a class="skip-link" href="#main">{{ 'shared.skipToContent' | tr(locale.id) }}</a>
 
-        <header class="site-header">
+{% if siteEdition == 'redesign' %}{% set headerPage = 'legal' %}{% include 'components/header.njk' %}{% else %}        <header class="site-header">
             <div class="wrap header-inner"><a class="brand" href="index.html#top" aria-label="{{ 'shared.homeLinkLabel' | tr(locale.id) }}"><img src="{{ 'links.legal.logo_svg_176ff2' | link(locale.id) }}" alt="" width="32" height="32"><span>GeneoGraph</span></a>
                 <div class="header-actions"><a class="text-link" href="index.html">{{ 'shared.backToSite' | tr(locale.id) }}</a>
                     <nav class="language-nav" aria-label="{{ 'shared.language' | tr(locale.id) }}">
@@ -30,7 +30,7 @@ permalink: "{{ locale.prefix }}legal/index.html"
                     </nav>
                 </div>
             </div>
-        </header>
+        </header>{% endif %}
 
         <main class="privacy-main" id="main">
             <div class="wrap privacy-wrap">

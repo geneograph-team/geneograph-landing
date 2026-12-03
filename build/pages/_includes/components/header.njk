@@ -1,0 +1,18 @@
+{% set headerItems = [{ key: 'overview', anchor: 'workspace' }, { key: 'build', anchor: 'workspace' }, { key: 'organize', anchor: 'organize' }, { key: 'connect', anchor: 'connect' }, { key: 'visualize', anchor: 'geneograph' }] %}
+<header class="editorial-header{% if headerPage == 'index' %} editorial-header--cover{% endif %}" data-header>
+    <div class="editorial-header__inner">
+        <a class="editorial-brand" href="/{{ locale.prefix }}index.html#top" aria-label="{{ 'shared.homeLinkLabel' | tr(locale.id) }}"><img src="/logo.svg" width="32" height="32" alt=""><span>GeneoGraph</span></a>
+        <a class="editorial-demo" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'shared.tryDemo' | tr(locale.id) }}</a>
+        <button class="editorial-menu-toggle" type="button" aria-expanded="false" aria-controls="header-panel" data-menu-toggle><span data-menu-label>{{ 'header.menu' | design(locale.id) }}</span></button>
+        <div class="editorial-panel" id="header-panel" data-header-panel>
+            <nav aria-label="{{ 'header.navigation' | design(locale.id) }}">
+                <details class="editorial-disclosure"><summary>{{ 'header.product' | design(locale.id) }}</summary><div class="editorial-dropdown">{% for item in headerItems %}<a href="/{{ locale.prefix }}index.html#{{ item.anchor }}">{{ ('header.' + item.key) | design(locale.id) }}</a>{% endfor %}</div></details>
+            </nav>
+            <div class="editorial-utilities">
+                <details class="editorial-disclosure"><summary aria-label="{{ 'shared.currentLanguageLabel' | tr(locale.id) }}">{{ locale.id | upper }}</summary><div class="editorial-dropdown">{% for target in locales %}<a href="/{{ target.prefix }}{% if headerPage == 'contact' or headerPage == 'legal' %}{{ headerPage }}/index.html{% elif headerPage == '404' %}404.html{% else %}index.html{% endif %}" data-language-link lang="{{ target.id }}"{% if target.id == locale.id %} aria-current="page"{% endif %}>{{ target.name }}</a>{% endfor %}</div></details>
+                <details class="editorial-disclosure"><summary>{{ 'header.appearance' | design(locale.id) }}</summary><div class="editorial-dropdown editorial-preferences">{% include 'components/appearance.njk' %}</div></details>
+            </div>
+        </div>
+    </div>
+    <span hidden data-open-label>{{ 'header.menu' | design(locale.id) }}</span><span hidden data-close-label>{{ 'header.close' | design(locale.id) }}</span>
+</header>

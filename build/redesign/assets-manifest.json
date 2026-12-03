@@ -3,6 +3,8 @@
     "fonts/EBGaramond-Italic-Variable.ttf",
     "fonts/EBGaramond-Variable.ttf",
     "fonts/OFL-EBGaramond.txt",
+    "header.css",
+    "header.js",
     "palette.css",
     "theme.css"
 ]

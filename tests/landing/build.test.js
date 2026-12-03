@@ -149,9 +149,13 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
             assert.match(html, /redesign\/palette\.css/);
             assert.match(html, /data-appearance-control/);
             assert.match(html, /data-motion-control/);
+            assert.match(html, /data-header-panel/);
+            assert.match(html, /redesign\/header\.js/);
+            assert.match(html, /geneograph-prototype\/\?lang=/);
+            for (const anchor of ['workspace', 'organize', 'connect', 'geneograph']) assert.ok(html.includes('#' + anchor));
             if (file.endsWith('legal/index.html')) assert.match(html, /OFL-EBGaramond\.txt/);
         }
-        else assert.doesNotMatch(html, /redesign\/appearance\.js|data-appearance-control/);
+        else assert.doesNotMatch(html, /redesign\/appearance\.js|redesign\/header\.js|data-header-panel|data-appearance-control/);
 
         if (mode === 'local-test')
             assert.doesNotMatch(html, /api\.web3forms\.com\/submit|name="access_key"/);

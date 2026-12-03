@@ -20,7 +20,7 @@ permalink: "{{ locale.prefix }}index.html"
 {% block body %}
         <a class="skip-link" href="#main">{{ 'shared.skipToContent' | tr(locale.id) }}</a>
 
-        <header class="site-header">
+{% if siteEdition == 'redesign' %}{% set headerPage = 'index' %}{% include 'components/header.njk' %}{% else %}        <header class="site-header">
             <div class="wrap header-inner">
                 <a class="brand" href="#top" aria-label="{{ 'shared.homeLinkLabel' | tr(locale.id) }}"><img src="{{ 'links.index.logo_svg_1ee5a7' | link(locale.id) }}" alt="" width="32" height="32"><span>GeneoGraph</span></a>
                 <div class="header-actions">
@@ -33,7 +33,7 @@ permalink: "{{ locale.prefix }}index.html"
                     </nav>
                 </div>
             </div>
-        </header>
+        </header>{% endif %}
 
         <main id="main">
             <section class="hero" id="top">
@@ -72,7 +72,7 @@ permalink: "{{ locale.prefix }}index.html"
                 </div>
             </section>
 
-            <section class="section organize-section">
+            <section class="section organize-section"{% if siteEdition == "redesign" %} id="organize"{% endif %}>
                 <div class="wrap">
                     <div class="section-lead">
                         <div><span class="section-word">{{ 'shared.organize' | tr(locale.id) }}</span>
@@ -116,7 +116,7 @@ permalink: "{{ locale.prefix }}index.html"
                 </div>
             </section>
 
-            <section class="section connect-section">
+            <section class="section connect-section"{% if siteEdition == "redesign" %} id="connect"{% endif %}>
                 <div class="wrap connect-layout">
                     <div class="connect-copy"><span class="section-word">{{ 'home.connect.label' | tr(locale.id) }}</span>
                         <h2>{{ 'home.connect.title' | tr(locale.id) }}</h2>

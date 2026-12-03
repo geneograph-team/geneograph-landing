@@ -2,9 +2,9 @@
 <!doctype html>{{ '\n' -}}
 <html lang="{{ locale.id }}" dir="{{ locale.dir }}">{{ '\n' -}}
 <head>{% if siteEdition == "redesign" %}<script src="/redesign/appearance.js"></script>{% endif %}{{ '\n' -}}
-{% block head %}{% endblock %}{% if siteEdition == "redesign" %}<link rel="stylesheet" href="/redesign/palette.css"><link rel="stylesheet" href="/redesign/theme.css">{% endif %}{{ '\n' -}}
+{% block head %}{% endblock %}{% if siteEdition == "redesign" %}<link rel="stylesheet" href="/redesign/palette.css"><link rel="stylesheet" href="/redesign/theme.css"><link rel="stylesheet" href="/redesign/header.css"><script src="/redesign/header.js" defer></script>{% endif %}{{ '\n' -}}
 </head>{{ '\n' -}}
-<body>{% if siteEdition == "redesign" %}{% include "components/appearance.njk" %}{% endif %}{{ '\n' -}}
+<body>{% if siteEdition == "redesign" and page.fileSlug == "showcase" %}{% include "components/appearance.njk" %}{% endif %}{{ '\n' -}}
 {% block body %}{% endblock %}{{ '\n' -}}
 </body>{{ '\n' -}}
 </html>{{ '\n' -}}

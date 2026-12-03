@@ -42,5 +42,17 @@
         "swatchBurgundy": "Burgundy",
         "swatchBlue": "Editorial Blue",
         "swatchSand": "Warm Sand"
+    },
+    "header": {
+        "product": "Product",
+        "overview": "Overview",
+        "build": "Build",
+        "organize": "Organize",
+        "connect": "Connect",
+        "visualize": "Visualize",
+        "menu": "Menu",
+        "close": "Close menu",
+        "appearance": "Appearance",
+        "navigation": "Navigation"
     }
 }

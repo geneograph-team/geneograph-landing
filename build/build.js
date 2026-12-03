@@ -59,20 +59,17 @@ try
     const pseudo = process.env.GENEOGRAPH_PSEUDO_LOCALE === '1';
     if (pseudo && (mode !== 'local-test' || !path.resolve(process.cwd()).includes(path.join('tests', 'temp') + path.sep)))
         throw new Error('Pseudo builds are restricted to disposable test fixtures');
-    if (pseudo)
-    {
-        const expand = (value) => typeof value === 'string'
-            ? value + ' [expanded]'
-            : Object.fromEntries(Object.entries(value).map(([key, item]) => [key, expand(item)]));
-        catalogs.ar = expand(catalogs.en);
-    }
+    const expand = (value) => typeof value === 'string'
+        ? value + ' [expanded]'
+        : Object.fromEntries(Object.entries(value).map(([key, item]) => [key, expand(item)]));
+    if (pseudo) catalogs.ar = expand(catalogs.en);
     const translators = await createTranslators(catalogs);
     let designTranslators = {};
     if (siteEdition === 'redesign')
     {
         const designCatalogs = Object.fromEntries(await Promise.all(languages.map(async ({ id }) =>
             [id, JSON.parse(await readFile(`build/redesign/locales/${id}.json`, 'utf8'))])));
-        if (pseudo) designCatalogs.ar = designCatalogs.en;
+        if (pseudo) designCatalogs.ar = expand(designCatalogs.en);
         designTranslators = await createTranslators(designCatalogs);
     }
     const links = JSON.parse(await readFile('build/links.json', 'utf8'));
@@ -86,7 +83,6 @@ try
             config.setNunjucksEnvironmentOptions({ autoescape: true });
             config.addGlobalData('locales', locales);
             config.addGlobalData('navigation', navigation);
-            config.addGlobalData('placeholderPages', locales.flatMap(locale => [...navigation.resources.map(item => ({ locale, ...item })), { locale, key: 'about', route: navigation.about }]));
             config.addGlobalData('siteEdition', siteEdition);
             config.addGlobalData('buildMode', mode);
             config.addFilter('design', (key, locale) => { if (!designTranslators[locale]) throw new Error('Unsupported design locale'); return designTranslators[locale](key); });

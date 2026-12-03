@@ -105,7 +105,6 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
     }
     if (mode === 'local-test') expected.push('_headers');
     if (mode === 'local-test' && edition === 'redesign') expected.push('design-system/index.html', 'ru/design-system/index.html', 'redesign/showcase.css');
-    if (edition === 'redesign') for (const prefix of ['', 'ru/']) for (const route of ['about', 'getting-started', 'help', 'whats-new']) expected.push(prefix + route + '/index.html');
     assert.deepEqual(output, expected.sort());
     assert.ok(output.includes('sitemap.xml'));
     assert.doesNotMatch(await readFile('bin/sitemap.xml', 'utf8'), /design-system/);
@@ -130,6 +129,11 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
         const errorPage = await readFile(path.join('bin', file), 'utf8');
         assert.ok(errorPage.includes('href="/Main.css"'));
         assert.ok(errorPage.includes('href="' + home + '"'));
+        if (edition === 'redesign')
+        {
+            assert.match(errorPage, /class="editorial-navigation"/);
+            assert.doesNotMatch(errorPage, /href="[^"]*\/(?:about|getting-started|help|whats-new)\/index\.html"/);
+        }
     }
 
     assert.ok(!output.some(name => /(?:^|\/)(?:node_modules|locales|pages)\//.test(name)));
@@ -154,6 +158,12 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
             assert.match(html, /data-header-panel/);
             assert.match(html, /class="site-header editorial-header/);
             assert.match(html, /class="editorial-dropdown language-options"/);
+            assert.match(html, /class="editorial-navigation"/);
+            assert.match(html, /class="editorial-dropdown__overview"/);
+            assert.match(html, /data-mode="system"/);
+            assert.match(html, /data-mode="light"/);
+            assert.match(html, /data-mode="dark"/);
+            assert.doesNotMatch(html, /href="[^"]*\/(?:about|getting-started|help|whats-new)\/index\.html"/);
             assert.match(html, /redesign\/header\.js/);
             assert.match(html, /geneograph-prototype\/\?lang=/);
             for (const anchor of ['workspace', 'organize', 'connect', 'geneograph']) assert.ok(html.includes('#' + anchor));

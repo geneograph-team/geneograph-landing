@@ -1,9 +1,0 @@
----
-pagination:
-    data: placeholderPages
-    size: 1
-    alias: item
----
-{% set locale = item.locale %}{% extends "layouts/base.njk" %}
-{% block head %}{% if siteEdition == "redesign" %}<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>{{ ('navigation.' + item.key) | design(locale.id) }} — GeneoGraph</title><link rel="stylesheet" href="/Main.css"><script src="/Language.js" defer></script>{% endif %}{% endblock %}
-{% block body %}{% if siteEdition == "redesign" %}<a class="skip-link" href="#main">{{ 'shared.skipToContent' | tr(locale.id) }}</a>{% set headerPage = item.route %}{% include 'components/header.njk' %}<main id="main" class="wrap section"><h1>{{ ('navigation.' + item.key) | design(locale.id) }}</h1></main>{% set footerPage = item.route %}{% include 'components/footer.njk' %}{% endif %}{% endblock %}

@@ -8,7 +8,7 @@
     const details = Array.from(header.querySelectorAll('details'));
     const cover = document.querySelector('.hero');
     const initiallyCover = header.classList.contains('editorial-header--cover');
-    const mobile = matchMedia('(max-width: 800px)');
+    const mobile = matchMedia('(max-width: 1120px)');
     let lastY = window.scrollY;
     let locked = [];
     function closeMenu(restore)
@@ -40,8 +40,15 @@
         panel.querySelector('summary, a, button')?.focus();
     });
     for (const item of details) item.addEventListener('toggle', () => { if (item.open) closeDetails(item); });
-    document.addEventListener('click', event => { if (!header.contains(event.target)) closeDetails(); });
-    panel.addEventListener('click', event => { if (event.target.closest('a')) { closeMenu(false); closeDetails(); } });
+    document.addEventListener('click', event =>
+    {
+        for (const item of details) if (item.open && !item.contains(event.target)) item.open = false;
+    });
+    document.addEventListener('focusin', event => { if (!header.contains(event.target)) closeDetails(); });
+    header.addEventListener('click', event =>
+    {
+        if (event.target.closest('a')) { closeMenu(false); closeDetails(); }
+    });
     document.addEventListener('keydown', event =>
     {
         if (event.key === 'Escape')
@@ -52,7 +59,7 @@
         }
         if (event.key === 'Tab' && header.dataset.open === 'true' && mobile.matches)
         {
-            const items = [...header.querySelectorAll('.editorial-brand, .editorial-demo'), toggle, ...panel.querySelectorAll('summary, a, select, button')].filter(item => item.getClientRects().length);
+            const items = Array.from(header.querySelectorAll('a[href], button, summary, select')).filter(item => !item.disabled && item.getClientRects().length);
             const first = items[0], last = items[items.length - 1];
             if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
             else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
@@ -68,7 +75,16 @@
     }
     window.addEventListener('scroll', updateScroll, { passive: true });
     header.addEventListener('focusin', () => { header.dataset.hidden = 'false'; });
-    function onResize() { if (!mobile.matches) { closeMenu(false); closeDetails(); } }
+    function onResize()
+    {
+        const focus = document.activeElement;
+        closeMenu(false);
+        closeDetails();
+        if (focus && header.contains(focus) && !focus.getClientRects().length)
+            header.querySelector('.editorial-brand').focus();
+        measureHeader();
+        updateScroll();
+    }
     if (mobile.addEventListener) mobile.addEventListener('change', onResize);
     else mobile.addListener(onResize);
     function measureHeader()
@@ -77,7 +93,7 @@
     }
     if (typeof ResizeObserver === 'function') new ResizeObserver(measureHeader).observe(header);
     window.addEventListener('resize', measureHeader);
-    measureHeader();
     root.dataset.headerReady = 'true';
+    measureHeader();
     updateScroll();
 })();

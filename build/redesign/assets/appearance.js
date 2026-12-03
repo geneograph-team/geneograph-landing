@@ -16,6 +16,7 @@
     function apply()
     {
         const dark = appearance === 'dark' || (appearance === 'system' && darkQuery?.matches);
+        root.dataset.appearance = appearance;
         root.dataset.theme = dark ? 'dark' : 'light';
         root.dataset.motion = motionQuery?.matches ? 'reduce' : 'system';
         for (const meta of document.querySelectorAll('meta[name="theme-color"]'))

@@ -1,4 +1,4 @@
-// Destinations are enabled here only when their localized pages or sections exist.
+// Enable destinations only after their localized pages or sections exist.
 export const navigation = {
     product: [
         { key: 'overview', anchor: 'workspace' },
@@ -7,11 +7,9 @@ export const navigation = {
         { key: 'connect', anchor: 'connect' },
         { key: 'visualize', anchor: 'geneograph' }
     ],
+    discover: 'discover',
     researchGroup: 'research-group',
-    resources: [
-        { key: 'gettingStarted', route: 'getting-started' },
-        { key: 'help', route: 'help' },
-        { key: 'whatsNew', route: 'whats-new' }
-    ],
-    about: 'about'
+    // #31–#34 enable the completed About and resource pages here.
+    resources: [],
+    about: null
 };

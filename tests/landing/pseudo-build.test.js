@@ -16,6 +16,8 @@ try
     const output = await readFile(path.join(fixture, 'bin/qa/contact/index.html'), 'utf8');
     assert.match(output, /lang="ar" dir="rtl"/);
     assert.match(output, /\[expanded\]/);
+    assert.match(output, /Product \[expanded\]/);
+    assert.doesNotMatch(output, /href="[^"]*\/(?:about|getting-started|help|whats-new)\/index\.html"/);
     assert.doesNotMatch(output, /api\.web3forms\.com\/submit|name="access_key"/);
     assert.match(await readFile(path.join(fixture, 'bin/sitemap.xml'), 'utf8'), /\/qa\//);
 

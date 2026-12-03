@@ -107,7 +107,7 @@
     ],
     "rules": [
       "Legacy remains public until separately approved relaunch.",
-      "The shared redesign header exposes only available localized destinations; the cover boundary is interim until the homepage cover is implemented."
+      "The shared redesign header uses a 1320px border-box grid with 28px gutters, independently centered navigation, compact utilities and full-width ivory menus. Only completed localized destinations are exposed. The cover boundary follows the homepage hero."
     ],
     "dos": [
       "Keep appearance preference independent of language.",

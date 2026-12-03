@@ -93,22 +93,31 @@ closeout.
 The localized header component owns the available Product destinations: Overview
 and Build link to workspace, Organize to organize, Connect to connect and
 Visualize to geneograph. Discover links to the fictional interactive example.
-Resources and About lead to localized blank placeholder pages until their content
-is built. Desktop and
-mobile use the same definition. Language links retain the current fragment when
-JavaScript is available. The demo retains its locale parameter.
+Resources and About remain unavailable until their completed localized routes
+are registered in `build/navigation.js`. Do not generate or link blank pages.
+Desktop and mobile use the same definition. Language links retain the current
+fragment when JavaScript is available. The demo retains its locale parameter.
 
 The homepage header continues the Cover Green field of the integrated cover.
 Supporting pages and the header after the hero use semantic theme-aware chrome.
-The dropdown uses artwork extracted from the supplied concept; its underlying
-rights remain to be verified before release. The mobile menu restores focus
-and background interaction on dismissal; no-JavaScript navigation remains visible.
+Use a 1320px border-box editorial header grid with 28px inline gutters and
+three independently balanced desktop zones (brand, centered navigation,
+utilities/demo). The wordmark is 21px Manrope with tight tracking; navigation
+is regular 14px. The 76px desktop bar transitions to a compact 64px mobile bar
+at 1120px to accommodate localized labels. The compact language and selected
+appearance-mode icons have accessible names; the existing appearance engine
+exposes the selected mode separately from resolved theme. The full-width ivory
+desktop menu has a shared inner grid, prominent overview, two-column outcome
+links and editorial artwork. Artwork rights remain to be verified before
+release. The mobile overlay restores focus and background interaction on
+dismissal; no-JavaScript navigation remains visible.
 
 ## Shared redesign footer
 
 The shared footer continues the future #19 invitation in Cover Green with an
 ivory mark and type. Product, About and Project columns expose only existing
-destinations, including blank placeholder routes for Resources and About.
+destinations. Resources and Our vision appear only when their bilingual pages
+are complete.
 The footer uses the header navigation definition, the language registry and the
 same appearance engine. Its compact mobile directory retains visible links.
 

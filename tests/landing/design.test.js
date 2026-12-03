@@ -129,14 +129,19 @@ function scenario(initial={}, dark=false, reduced=false, unavailable=false)
 }
 const system=scenario({},false,false);
 assert.equal(system.root.dataset.theme,'light');
+assert.equal(system.root.dataset.appearance,'system');
 assert.equal(system.meta.content,'#F2F3F4');
 system.queries.dark.matches=true;system.listeners.dark();assert.equal(system.root.dataset.theme,'dark');
+assert.equal(system.root.dataset.appearance,'system');
 assert.equal(system.meta.content,'#0D1112');
 system.controls.appearance.value='light';system.listeners.appearance();assert.equal(system.root.dataset.theme,'light');
 assert.equal(system.meta.content,'#F2F3F4');
 assert.equal(system.values.get('geneograph-landing-appearance'),'light');
 assert.equal(system.controls.footer.value,'light');
+assert.equal(system.root.dataset.appearance,'light');
 system.controls.footer.value='dark';system.listeners.footer();assert.equal(system.controls.appearance.value,'dark');
+assert.equal(system.root.dataset.appearance,'dark');
+assert.equal(scenario({'geneograph-landing-appearance':'dark'},false).root.dataset.appearance,'dark');
 system.controls.appearance.value='light';system.listeners.appearance();
 system.queries.dark.matches=false;system.listeners.dark();assert.equal(system.root.dataset.theme,'light');
 assert.equal(system.meta.content,'#F2F3F4');

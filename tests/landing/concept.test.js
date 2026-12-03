@@ -40,5 +40,8 @@ assert.equal(bridge.style.values['--thread-connection'],'1');
 media.matches=false;media.change();assert.equal(bridge.style.values['--thread-connection'], String(250 / 460));
 const coverStyles = await readFile('build/redesign/assets/cover.css', 'utf8');
 assert.match(coverStyles, /--cover-serif: Georgia, serif/);
+assert.match(coverStyles, /html:lang\(ru\) \.cover__copy\s*\{\s*width: 73%;\s*max-width: 920px;/);
+assert.match(coverStyles, /html:lang\(ru\) \.cover h1\s*\{[^}]*overflow-wrap: normal;[^}]*word-break: normal;/);
+assert.match(coverStyles, /html:lang\(ru\) \.cover h1 \{ font-size: clamp\(29px, 8\.8vw, 51px\); \}/);
 assert.match(coverStyles, /stroke-dashoffset: calc\(1 - var\(--thread-connection\)\)/);
 assert.match(coverStyles, /@media \(prefers-reduced-motion: no-preference\)/);

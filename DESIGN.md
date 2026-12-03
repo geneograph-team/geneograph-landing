@@ -116,6 +116,8 @@ appearance-mode icons have accessible names; the existing appearance engine
 exposes the selected mode separately from resolved theme. Its direct System,
 Light and Dark icon buttons share the same state and persistence as footer
 selects; the active row is highlighted and selection dismisses the disclosure.
+Ivory utility dropdowns explicitly use Forest text on the pale green hover,
+focus and selected surface, independent of the resolved appearance.
 The full-width ivory
 desktop menu has a shared inner grid, prominent overview, two-column outcome
 links and editorial artwork. Artwork rights remain to be verified before
@@ -141,8 +143,10 @@ the header, this matches the standalone concept's font fallback; other
 sections retain the approved EB Garamond/Manrope defaults. Both chapters use
 the header's 1320px border-box grid and matching gutters. The sticky header
 occupies normal flow, so cover height subtracts its measured height. Preserve
-the two-line editorial headline where space permits, allowing localized and
-narrow layouts to wrap. Retain the translucent artwork overlay, exact CTA
+the two-line editorial headline where space permits. Russian uses a wider
+headline measure and locale-scoped responsive type sizing, with normal word
+boundaries and a slightly stronger artwork fade for contrast. Keep body
+copy measure unchanged; narrow or enlarged-text layouts may wrap naturally. Retain the translucent artwork overlay, exact CTA
 hierarchy, italic Thread heading, continuous vector path and fine footer rule.
 The localized cover links to the real demo and workspace; #16 owns the final
 exhibition destination. The Thread reveals along the path length on scroll

@@ -172,9 +172,13 @@ discovery board, editorial chapter and closing invitation. The exhibition follow
 the reference's numbered horizontal index, theme-aware neutral surface, printed
 accent planes, large screenshot and adjacent story/detail/CTA column. It uses
 Georgia and system-ui to match the reference rendering. Existing genuine prior
-prototype screenshots are clearly identified as earlier captures, not current
-theme-specific evidence; replace them with reviewed Light/Dark captures under
-#16. Manual outcome links retain stable fragments; no-JS shows all four spreads.
+prototype screenshots are interim assets, not current theme-specific evidence;
+their status is recorded in the capture brief and #16 rather than an on-page
+development notice. The main-image caption identifies the fictional sample
+only; module names appear once in the story column. The outcome CTA uses the
+base accent with white text in Light and the lighter accent with dark text in
+Dark, including the OS fallback without JavaScript. Replace the interim
+images with reviewed Light/Dark captures under #16. Manual outcome links retain stable fragments; no-JS shows all four spreads.
 The native modal viewer enhances direct image links with fit/actual-size,
 Escape and focus restoration. No mocked interface is presented as real software. The existing Research Group form keeps production submission and
 local simulation behavior. Extracted artwork came from the supplied concept; its

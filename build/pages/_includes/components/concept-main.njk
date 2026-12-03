@@ -30,7 +30,7 @@
                         </a>
                         <span class="capture-number" aria-hidden="true">{{ item.number }}</span>
                     </div>
-                    <figcaption class="spread-caption"><span>{{ ('exhibition.' + item.key + 'Modules') | design(locale.id) }}</span><span>{{ 'exhibition.sampleCaption' | design(locale.id) }}</span></figcaption>
+                    <figcaption class="spread-caption">{{ 'exhibition.sampleCaption' | design(locale.id) }}</figcaption>
                 </figure>
                 <div class="concept-exhibition__copy">
                     <div>
@@ -51,7 +51,6 @@
                 </div>
             </article>
             {% endfor %}
-            <p class="exhibition-note">{{ 'exhibition.priorCapture' | design(locale.id) }}</p>
         </div>
     </div>
     <dialog class="capture-dialog" data-capture-dialog aria-labelledby="capture-dialog-title">

@@ -30,7 +30,8 @@ For a later coordinated capture:
 
 The existing landing screenshots are prior assets and remain unchanged. The
 first reference-aligned exhibition uses those genuine Whiskerfield captures
-as interim main/detail images, labeled as earlier prototype captures. They
+as interim main/detail images. The on-page development notice has been
+removed at the founder's request; the fictional sample caption remains. They
 are not current or theme-specific, and the supplemental views are examples,
 not verified crops of the main view. New paired captures remain mandatory
 before #16 acceptance and public relaunch. Replace the template's capture

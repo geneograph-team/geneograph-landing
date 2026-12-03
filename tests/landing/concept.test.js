@@ -74,3 +74,8 @@ assert.match(coverStyles, /html:lang\(ru\) \.cover h1\s*\{[^}]*overflow-wrap: no
 assert.match(coverStyles, /html:lang\(ru\) \.cover h1 \{ font-size: clamp\(29px, 8\.8vw, 51px\); \}/);
 assert.match(coverStyles, /stroke-dashoffset: calc\(1 - var\(--thread-connection\)\)/);
 assert.match(coverStyles, /@media \(prefers-reduced-motion: no-preference\)/);
+
+const exhibitionStyles = await readFile('build/redesign/assets/concept.css', 'utf8');
+assert.match(exhibitionStyles, /html\[data-theme="dark"\] \.concept-product \.story-action \{ background: var\(--ex-accent\); color: #14251C; \}/);
+assert.match(exhibitionStyles, /\.story-action \{[^}]*gap: 10px;[^}]*background: var\(--ex-base\); color: #FFFFFF; padding: 12px 14px; border-radius: 4px;/);
+assert.doesNotMatch(exhibitionStyles, /\.exhibition-note\s*\{/);

@@ -1,1 +1,8 @@
-[]
+[
+    "appearance.js",
+    "fonts/EBGaramond-Italic-Variable.ttf",
+    "fonts/EBGaramond-Variable.ttf",
+    "fonts/OFL-EBGaramond.txt",
+    "palette.css",
+    "theme.css"
+]

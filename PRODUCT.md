@@ -33,7 +33,7 @@ Researchers often work across a family tree, scans, photographs, notes, spreadsh
 
 ## Brand Commitments
 
-Retain the charcoal/near-black and GeneoGraph green identity, modern sans-serif typography, and a serious, calm research-workspace tone. Show meaningful genealogical relationships rather than decorative networks, fake dashboards or generic startup motifs.
+Keep the current charcoal and green legacy edition until release. The approved redesign uses The Art of Discovery: expressive editorial typography and fixed mineral-color fields alongside prototype-aligned UI colors. Show meaningful genealogical relationships rather than fake dashboards or generic startup motifs.
 
 ## Evidence on Hand
 

@@ -104,8 +104,22 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
         expected.push(...redesign.map(name => 'redesign/' + name));
     }
     if (mode === 'local-test') expected.push('_headers');
+    if (mode === 'local-test' && edition === 'redesign') expected.push('design-system/index.html', 'ru/design-system/index.html', 'redesign/showcase.css');
     assert.deepEqual(output, expected.sort());
     assert.ok(output.includes('sitemap.xml'));
+    assert.doesNotMatch(await readFile('bin/sitemap.xml', 'utf8'), /design-system/);
+    if (mode === 'local-test' && edition === 'redesign')
+    {
+        for (const locale of ['', 'ru/'])
+        {
+            const showcase = await readFile('bin/' + locale + 'design-system/index.html', 'utf8');
+            assert.match(showcase, /data-appearance-control/);
+            assert.match(showcase, /data-motion-control/);
+            assert.doesNotMatch(showcase, /<form\b|api\.web3forms\.com|name="access_key"/);
+        }
+    }
+    else { assert.ok(!output.some(name => name.includes('design-system/'))); assert.ok(!output.includes('redesign/showcase.css')); }
+
     assert.ok(output.includes('404.html') && output.includes('ru/404.html'));
     const redirects = await readFile('bin/_redirects', 'utf8');
     assert.match(redirects, /^\/legal\.html \/legal\/ 301$/m);
@@ -129,6 +143,16 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
         assert.doesNotMatch(html, /<style\b|\son[a-z]+\s*=|\sstyle\s*=/i);
         assert.doesNotMatch(html, /<script\b(?![^>]*\bsrc=)[^>]*>/i);
         assert.match(html, /<main\b/);
+        if (edition === 'redesign')
+        {
+            assert.match(html, /redesign\/appearance\.js/);
+            assert.match(html, /redesign\/palette\.css/);
+            assert.match(html, /data-appearance-control/);
+            assert.match(html, /data-motion-control/);
+            if (file.endsWith('legal/index.html')) assert.match(html, /OFL-EBGaramond\.txt/);
+        }
+        else assert.doesNotMatch(html, /redesign\/appearance\.js|data-appearance-control/);
+
         if (mode === 'local-test')
             assert.doesNotMatch(html, /api\.web3forms\.com\/submit|name="access_key"/);
         else

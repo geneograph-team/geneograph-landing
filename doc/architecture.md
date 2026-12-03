@@ -152,6 +152,33 @@ content section below records the architecture direction; finalize the exact
 schema and implement the parser and article routes under #12. The first-release
 page scope is owned by landing issue #12.
 
+## Redesign foundation (#10)
+
+The local redesign foundation pins prototype palette v3.3.0 at commit
+`9bfcb00e9f94423c618d385bfafd98a704375111`. Its JSON and CSS snapshots live
+in `build/redesign/palette-source/`; `node scripts/sync-redesign-palette.js
+--verify` checks source parity and generated CSS. The pinned source hashes are
+`248f86c455d68d9c03423891c1e81e2d74002652135ee5857798a733c27adede`
+(JSON) and `9290955c81c932c6436a8f5e80037a3ea28bfa3fc8fb0e2d5a1f66c704651fde`
+(CSS). To update, review an approved prototype revision, replace both snapshots,
+change the pinned revision in the sync script, run `--write` and verify all
+roles and contrast. The unapproved #557 accent experiment remains excluded.
+
+Redesign assets use the existing explicit allowlist. EB Garamond variable
+roman and italic are locally hosted from Google Fonts revision
+`f8c1d3d6cc75e30d77130bdcbfbff27e3b6233fe`, with SIL OFL 1.1 notice.
+Manrope and its existing OFL notice remain unchanged. The local-only EN/RU
+showcases use the same semantic roles and controls and are excluded from both
+production editions, legacy output, public navigation and sitemap. No new
+hosting or analytics is involved.
+
+Appearance and motion preferences are separate from locale. The early local
+script applies System/Light/Dark and System/Reduced; reduced OS motion always
+wins. With no script or unavailable storage, System applies. The prototype
+uses its own origin-local preference and has no supported theme URL handoff;
+locale handoff remains supported. Capture status is recorded in
+[the capture brief](redesign-capture-brief.md).
+
 ## Design synchronization
 
 Share semantic design roles and product terminology, not a runtime asset
@@ -161,8 +188,7 @@ version and approval status before design implementation; pin the source
 commit/version and validate the local role mapping. Keep website editorial
 colors separate from product UI/status semantics. Prototype issue #557 is an
 experimental accent proposal, not production palette approval.
-The existing landing design files continue to describe the current website
-until the scoped design-system migration.
+DESIGN.md and its sidecar distinguish the implemented redesign foundation from the still-public legacy edition.
 
 ## Deployment and rollout boundaries
 

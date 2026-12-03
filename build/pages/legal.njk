@@ -9,7 +9,7 @@ permalink: "{{ locale.prefix }}legal/index.html"
 {% block head %}
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#0b100e">
+        {% if siteEdition == "redesign" %}<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F3F4"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1112">{% else %}<meta name="theme-color" content="#0b100e">{% endif %}
         <meta name="description" content="{{ 'legal.seo.description' | tr(locale.id) }}">
         <title>{{ 'legal.seo.title' | tr(locale.id) }}</title>
         <link rel="icon" href="{{ 'links.legal.logo_svg_0ac98c' | link(locale.id) }}" type="image/svg+xml">
@@ -59,7 +59,7 @@ permalink: "{{ locale.prefix }}legal/index.html"
                         <section>
                             <h3>{{ 'legal.hosting.title' | tr(locale.id) }}</h3>
                             <p>{{ 'legal.hosting.websiteProviderIntro' | tr(locale.id) }}<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>{{ 'legal.hosting.demoProviderIntro' | tr(locale.id) }}<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a>{{ 'legal.hosting.providerProcessing' | tr(locale.id) }}</p>
-                            <p>{{ 'legal.hosting.trackingAndSecurityIntro' | tr(locale.id) }}<a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/">{{ 'legal.hosting.securityCookiesLink' | tr(locale.id) }}</a>{{ 'legal.hosting.securityAndLanguageStorage' | tr(locale.id) }}</p>
+                            <p>{{ 'legal.hosting.trackingAndSecurityIntro' | tr(locale.id) }}<a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/">{{ 'legal.hosting.securityCookiesLink' | tr(locale.id) }}</a>{{ 'legal.hosting.securityAndLanguageStorage' | tr(locale.id) }}</p>{% if siteEdition == "redesign" %}<p>{{ 'appearance.privacyNotice' | design(locale.id) }}</p>{% endif %}
                             <p><a href="https://web3forms.com/privacy">Web3Forms</a>{{ 'legal.hosting.web3FormsIntro' | tr(locale.id) }}<a href="https://web3forms.com/dpa">{{ 'legal.hosting.dataProcessingAgreement' | tr(locale.id) }}</a>{{ 'legal.hosting.web3FormsProcessing' | tr(locale.id) }}<a href="https://policies.google.com/privacy">{{ 'legal.hosting.googlePrivacyLink' | tr(locale.id) }}</a>{{ 'legal.hosting.formRetention' | tr(locale.id) }}</p>
                         </section>
                         <section>
@@ -106,7 +106,7 @@ permalink: "{{ locale.prefix }}legal/index.html"
                         </section>
                         <section>
                             <h3>{{ 'legal.font.title' | tr(locale.id) }}</h3>
-                            <p>{{ 'legal.font.description' | tr(locale.id) }}<a href="{{ 'links.legal.fonts_ofl_txt_4d0291' | link(locale.id) }}">SIL Open Font License 1.1</a>.</p>
+                            <p>{{ 'legal.font.description' | tr(locale.id) }}<a href="{{ 'links.legal.fonts_ofl_txt_4d0291' | link(locale.id) }}">SIL Open Font License 1.1</a>.</p>{% if siteEdition == "redesign" %}<p>{{ 'appearance.fontCredit' | design(locale.id) }} <a href="/redesign/fonts/OFL-EBGaramond.txt">{{ 'appearance.fontLicense' | design(locale.id) }}</a>.</p>{% endif %}
                         </section>
                         <section>
                             <h3>{{ 'legal.thirdParty.title' | tr(locale.id) }}</h3>

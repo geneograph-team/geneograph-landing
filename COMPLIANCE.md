@@ -107,6 +107,20 @@ session duration alone does not establish an EU exemption. Confirm the
 applicable jurisdiction and exception with qualified counsel before treating
 the assessment as legal clearance. No analytics or tracking banner was added.
 
+## Redesign appearance and typography
+
+The redesign loads EB Garamond locally from the pinned Google Fonts source and
+distributes its SIL OFL 1.1 notice alongside the existing Manrope notice.
+The redesign Legal pages provide the font credit and license link. Build-only
+tools are not distributed as browser libraries.
+
+Only an explicit appearance or motion selection writes persistent browser
+localStorage; the redesign privacy notices disclose this and the absence of
+tracking. The earlier language-suggestion setting remains session-only.
+Determine applicable consent requirements with qualified counsel for the
+intended jurisdictions before public relaunch; do not treat this technical
+record as legal certification.
+
 ## Ongoing requirements
 
 Track the following in landing issue #4 and applicable prototype issues.

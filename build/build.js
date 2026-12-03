@@ -48,6 +48,8 @@ try
             throw new Error('Redesign assets differ from the build allowlist');
         if (actual.length)
             await cp('build/redesign/assets', 'bin/redesign', { recursive: true });
+        if (mode === 'local-test')
+            await cp('build/redesign/showcase.css', 'bin/redesign/showcase.css');
     }
 
     // Runtime form text is generated from the same locale catalogs as page content.
@@ -64,6 +66,14 @@ try
         catalogs.ar = expand(catalogs.en);
     }
     const translators = await createTranslators(catalogs);
+    let designTranslators = {};
+    if (siteEdition === 'redesign')
+    {
+        const designCatalogs = Object.fromEntries(await Promise.all(languages.map(async ({ id }) =>
+            [id, JSON.parse(await readFile(`build/redesign/locales/${id}.json`, 'utf8'))])));
+        if (pseudo) designCatalogs.ar = designCatalogs.en;
+        designTranslators = await createTranslators(designCatalogs);
+    }
     const links = JSON.parse(await readFile('build/links.json', 'utf8'));
 
     const locales = pseudo ? [...languages, { id: 'ar', name: 'Pseudo', prefix: 'qa/', sourcePrefix: '', dir: 'rtl' }] : languages;
@@ -75,6 +85,8 @@ try
             config.setNunjucksEnvironmentOptions({ autoescape: true });
             config.addGlobalData('locales', locales);
             config.addGlobalData('siteEdition', siteEdition);
+            config.addGlobalData('buildMode', mode);
+            config.addFilter('design', (key, locale) => { if (!designTranslators[locale]) throw new Error('Unsupported design locale'); return designTranslators[locale](key); });
             config.addFilter('link', (key, locale) =>
             {
                 const parts = key.split('.');

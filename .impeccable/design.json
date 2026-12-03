@@ -1,44 +1,120 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-09-23T19:00:00Z",
+  "generatedAt": "2026-12-03T12:50:46.523Z",
   "title": "Design System: GeneoGraph landing",
   "extensions": {
     "colorMeta": {
-      "primary": {"role":"primary","displayName":"GeneoGraph green","canonical":"#66d58f","tonalRamp":["#0e2416","#173c25","#205b36","#2f7f4b","#46ac68","#66d58f","#a1ebba","#defae6"]},
-      "background": {"role":"neutral","displayName":"Workspace charcoal","canonical":"#0b100e","tonalRamp":["#0b100e","#17221b","#2b3b30","#46604e","#6c8973","#9eb2a2","#cbd7ce","#f2f5ef"]},
-      "possible": {"role":"tertiary","displayName":"Possible relationship amber","canonical":"#e3b579","tonalRamp":["#2a1d0d","#493018","#6b4623","#916337","#b88a52","#e3b579","#f0d4aa","#fbefdb"]}
+      "primary": {
+        "role": "primary",
+        "displayName": "Heritage Green",
+        "light": "#1C6B46",
+        "dark": "#2FAE74"
+      },
+      "forest": {
+        "role": "editorial",
+        "displayName": "Forest",
+        "canonical": "#153D29"
+      },
+      "cover": {
+        "role": "editorial",
+        "displayName": "Cover Green",
+        "canonical": "#143B2E"
+      },
+      "ivory": {
+        "role": "editorial",
+        "displayName": "Ivory",
+        "canonical": "#F3E9D7"
+      },
+      "terracotta": {
+        "role": "editorial",
+        "displayName": "Terracotta",
+        "canonical": "#B94D32"
+      },
+      "burgundy": {
+        "role": "editorial",
+        "displayName": "Burgundy",
+        "canonical": "#703545"
+      },
+      "editorialBlue": {
+        "role": "editorial",
+        "displayName": "Editorial Blue",
+        "canonical": "#334E76"
+      },
+      "warmSand": {
+        "role": "editorial",
+        "displayName": "Warm Sand",
+        "canonical": "#BDA88A"
+      }
     },
     "typographyMeta": {
-      "display": {"displayName":"Display","purpose":"Hero and major page statements."},
-      "body": {"displayName":"Body","purpose":"Explanatory copy and research context."}
+      "display": {
+        "displayName": "EB Garamond",
+        "purpose": "Editorial display and italic."
+      },
+      "body": {
+        "displayName": "Manrope",
+        "purpose": "Body, navigation, controls and product explanations."
+      }
     },
-    "shadows": [{"name":"action-offset","value":"0 9px 25px rgba(4, 23, 12, .28)","purpose":"Primary CTA only."}],
-    "motion": [{"name":"state","value":"background .2s ease, transform .2s ease","purpose":"Restrained button feedback."}],
-    "breakpoints": [{"name":"tablet","value":"1120px"},{"name":"mobile","value":"760px"},{"name":"small-mobile","value":"480px"}]
+    "paletteSource": {
+      "version": "3.3.0",
+      "revision": "9bfcb00e9f94423c618d385bfafd98a704375111"
+    },
+    "legacy": {
+      "status": "Public legacy edition remains unchanged until relaunch.",
+      "background": "#0b100e",
+      "primary": "#66d58f"
+    },
+    "motion": [
+      {
+        "name": "reduced",
+        "value": "System or user preference",
+        "purpose": "Keep all content understandable without animation."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "fluid",
+        "value": "1320px maximum content width"
+      }
+    ]
   },
   "components": [
     {
-      "name":"Primary demo action","kind":"button","refersTo":"button-primary","description":"Dominant green link to the interactive prototype.",
-      "html":"<a class=\"ds-button\" href=\"#\">Try Demo ↗</a>",
-      "css":".ds-button{display:inline-flex;align-items:center;min-height:52px;padding:13px 23px;border-radius:8px;background:#66d58f;color:#082012;text-decoration:none;font:800 14px Manrope,sans-serif;transition:background .2s ease,transform .2s ease}.ds-button:hover{background:#85e5a4;transform:translateY(-2px)}.ds-button:focus-visible{outline:3px solid #66d58f;outline-offset:5px}"
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "gg-button",
+      "description": "Semantic primary action with focus and disabled states.",
+      "html": "<button class=\"gg-button\" type=\"button\">Try Demo</button>",
+      "css": ".gg-button uses --gg-primary and --gg-on-primary from theme.css."
     },
     {
-      "name":"Person record","kind":"custom","refersTo":"family-person","description":"Compact named genealogy record used in relationship diagrams.",
-      "html":"<div class=\"ds-person\"><strong>Helen Bennett</strong><span>1918–2004</span></div>",
-      "css":".ds-person{display:flex;flex-direction:column;gap:3px;width:174px;padding:13px 16px;border:1px solid #69d990;border-radius:10px;background:#224734;color:#f2f5ef;font-family:Manrope,sans-serif}.ds-person strong{font-size:15px}.ds-person span{font-size:12px;color:#c2d1c4}"
-    },
-    {
-      "name":"Secondary text action","kind":"button","refersTo":"text-action","description":"Quiet alternative to the demo CTA.",
-      "html":"<a class=\"ds-text-action\" href=\"#\">See how it works ↓</a>",
-      "css":".ds-text-action{color:#f2f5ef;text-decoration:none;border-bottom:1px solid #96a799;padding-bottom:4px;font:800 14px Manrope,sans-serif}.ds-text-action:hover{color:#66d58f;border-color:#66d58f}.ds-text-action:focus-visible{outline:3px solid #66d58f;outline-offset:5px}"
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "gg-control",
+      "description": "Labeled native input with semantic field and focus roles.",
+      "html": "<label class=\"gg-control\">Email<input type=\"email\"></label>",
+      "css": ".gg-control uses --gg-field, --gg-text and --gg-outline."
     }
   ],
   "narrative": {
-    "northStar":"Different research spaces, one connected project.",
-    "overview":"The page feels like a calm, capable genealogy workspace. Its first product view demonstrates Family Tree and connected person information together; later sections give Archive, Albums, Notes and Geneograph distinct space. The established charcoal and green identity remains intact.",
-    "keyCharacteristics":["Whole-application proof before individual module detail.","Meaningful geometry rather than decorative networks.","Distinct module views inside a connected visual system.","Restrained containment and clear conversion hierarchy."],
-    "rules":[],
-    "dos":["Do use one consistent sample project across all module views.","Do connect every line to meaningful endpoints and every research object to a person or question.","Do distinguish the interactive prototype from future product direction."],
-    "donts":["Don't let Geneograph stand in for the whole product.","Don't use floating cards, decorative connectors, or unsupported product claims."]
+    "northStar": "The Art of Discovery",
+    "overview": "A contemporary editorial exhibition of a connected genealogy research workspace. Fixed artistic fields complement prototype-aligned, theme-aware interface roles.",
+    "keyCharacteristics": [
+      "EB Garamond editorial display and Manrope interface text.",
+      "Rich fixed editorial colors with accessible semantic UI roles.",
+      "Real prototype evidence is distinct from illustrative artwork."
+    ],
+    "rules": [
+      "Legacy remains public until separately approved relaunch."
+    ],
+    "dos": [
+      "Keep theme and motion preferences independent of language.",
+      "Use genuine Whiskerfield sample records and maintain semantic status colors."
+    ],
+    "donts": [
+      "Do not imply unshipped prototype capabilities.",
+      "Do not use editorial accents as error or warning colors."
+    ]
   }
 }

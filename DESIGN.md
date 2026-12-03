@@ -1,84 +1,90 @@
 ---
 name: GeneoGraph landing
-description: One connected genealogy research workspace
-colors:
-  background: "#0b100e"
-  surface: "#111915"
-  raised-surface: "#17211b"
-  text: "#f2f5ef"
-  secondary-text: "#bdc9be"
-  muted-text: "#96a799"
-  primary: "#66d58f"
-  possible: "#e3b579"
-  border: "#304238"
-typography:
-  display:
-    fontFamily: "Manrope, system-ui, sans-serif"
-    fontSize: "clamp(3rem, 6.4vw, 6rem)"
-    fontWeight: 700
-    lineHeight: 1.03
-    letterSpacing: "-0.035em"
-  body:
-    fontFamily: "Manrope, system-ui, sans-serif"
-    fontSize: "16px"
-    fontWeight: 400
-    lineHeight: 1.72
-rounded:
-  action: "8px"
-  board: "14px"
-components:
-  button-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.background}"
-    rounded: "{rounded.action}"
-    padding: "13px 23px"
+description: The Art of Discovery — design-system foundation
 ---
 
-# Design System: GeneoGraph landing
+# GeneoGraph landing design
 
-## Overview
+The active public edition remains the existing charcoal and green landing.
+The separately gated redesign follows the founder-approved **Art of Discovery**:
+contemporary editorial composition, confident typography and rich fixed color
+fields that introduce a connected genealogy research workspace. This foundation
+does not implement the later homepage sections or change prototype behavior.
 
-This document and its front matter describe the currently implemented landing. The approved target architecture calls for version-pinned semantic palette synchronization with the prototype and a separate editorial presentation layer; see [doc/architecture.md](doc/architecture.md) and [design-system issue #10](https://github.com/geneograph-team/geneograph-landing/issues/10). The prototype CSS and JSON identified v3.3.0 at review. Verify the approved source again during design implementation; no token changes are made by this documentation update.
+## Palette
 
-The creative north star is **"Different research spaces, one connected project."**
+The redesign UI uses semantic roles from the prototype's GeneoGraph v3.3.0
+palette at commit `9bfcb00e9f94423c618d385bfafd98a704375111`.
+`build/redesign/palette-source/` stores the pinned JSON and CSS;
+`scripts/sync-redesign-palette.js --verify` compares both sources and the
+generated `build/redesign/assets/palette.css`. Use `--write` to regenerate
+after a separately reviewed source update. UI surfaces, foregrounds, borders,
+primary/on-primary, selections, controls, status and category accents use these
+roles. Heritage Green is #1C6B46 in light and #2FAE74 in dark. The proposed
+prototype accent experiment #557 is not part of this palette.
 
-The page feels like a calm, capable genealogy workspace. Its first product view is a real prototype capture of Family Tree and connected person information together; later sections give People, Archive, Albums, Notes and Geneograph distinct space. The established charcoal and green identity remains intact.
+Editorial fields are independent of appearance preference:
 
-Key characteristics:
+| Role | Value | Accessible pairing |
+| --- | --- | --- |
+| Forest | #153D29 | Ivory, 10.08:1 |
+| Cover Green | #143B2E | Ivory, 10.29:1 |
+| Ivory | #F3E9D7 | Forest, 10.08:1 |
+| Terracotta | #B94D32 | White, 5.04:1 |
+| Burgundy | #703545 | Ivory, 7.64:1 |
+| Editorial Blue | #334E76 | Ivory, 7.00:1 |
+| Warm Sand | #BDA88A | Forest, 5.27:1 |
 
-- Whole-application proof from the actual prototype before individual module detail.
-- Meaningful geometry rather than decorative networks.
-- Distinct module views inside a connected visual system.
-- Restrained containment and clear conversion hierarchy.
+Ivory on Terracotta is approximately 4.18:1 and is not approved for normal
+text. Editorial fields are not substitutes for UI status colors.
 
-## Colors
+## Typography and components
 
-Green identifies the primary action, selected people and confirmed connections. Amber is reserved for possible relationships. Charcoal surfaces create a small depth hierarchy without glow or glass effects.
+Use locally hosted EB Garamond variable roman and italic for editorial display;
+use Manrope for body, navigation, controls and product explanation. The EB
+Garamond files and OFL notice come from Google Fonts revision
+`f8c1d3d6cc75e30d77130bdcbfbff27e3b6233fe`, and the existing Manrope font
+and OFL notice remain in `src/fonts/`. Both typefaces were checked for the
+English and Russian alphabets. Display text uses Georgia and body copy uses
+system sans-serif as fallbacks.
 
-## Typography
+The layout baseline is 1320px. Reusable redesign styles live in
+`build/redesign/assets/theme.css`; `.gg-button`, `.gg-control`, status
+messages, the editorial section, grid and surface roles are exercised in the
+local showcase. Keep native controls, meaningful labels, keyboard focus,
+readable contrast, no inline CSS/JS and complete static content when motion is
+reduced. Existing legacy styles remain authoritative only for the public legacy
+edition.
 
-Manrope carries both display and body copy. Display headings are large but restrained; smaller copy remains readable and secondary rather than faint.
+## Appearance and motion
 
-## Layout
+The initial appearance is System. Light and Dark are explicit overrides saved
+independently of language and shared across landing pages. System follows changes
+to the operating-system preference. An early external script applies the
+preference; CSS media queries provide a System fallback without JavaScript.
+Unavailable browser storage falls back to System. Motion may follow System or be
+reduced explicitly; an operating-system reduced-motion preference always wins.
+Controls use native labeled selects and the public redesign privacy notice
+discloses persistent appearance and motion settings.
 
-The content width is capped at 1320px. Wide desktop sections move from an application overview into distinct Build, Organize, Connect and Visualize compositions, then a compact summary and demo close. At narrow widths prose stacks and prototype captures scroll within keyboard-focusable, labeled regions so desktop UI is not shrunk to illegibility.
+Appearance preferences cannot be handed to the separately hosted prototype:
+the two origins do not share local storage and the prototype exposes no theme
+URL contract. Its existing `?lang=` handoff remains unchanged.
 
-## Elevation & Depth
+## Local review
 
-Prototype captures use one quiet edge and no imitation application frame. The primary action alone uses a soft offset shadow.
+Run `npm run build:local` followed by `npm run serve:bin`. The English and
+Russian local-only showcases are at `http://127.0.0.1:8787/design-system/`
+and `http://127.0.0.1:8787/ru/design-system/`. The showcase is non-submitting
+and excluded from both production editions and their sitemap. Final header
+placement belongs to #14 and product exhibition/screenshot selection to #16.
+The prototype captures in the current landing are prior assets; fresh approved
+light and dark captures remain pending with provenance documented separately.
 
-## Shapes
+## Boundaries
 
-Buttons use an 8px radius; screenshot regions use a quiet 12px radius. The product's own interface provides the visual detail.
-
-## Components
-
-The primary demo link is a filled green button. Secondary navigation and Research Group use text links. Static, optimized prototype captures are identified as sample-project views rather than interactive controls; their captions and explanations remain HTML. The Connect section uses a semantic record-to-view ledger rather than decorative network lines.
-
-## Do's and Don'ts
-
-- Do use the real Whiskerfield sample project consistently across all module views.
-- Do connect every line to meaningful endpoints and every research object to a person or question.
-- Do distinguish the interactive prototype from future product direction.
-- Don't let Geneograph stand in for the whole product.
-- Don't use floating cards, decorative connectors, or unsupported product claims.
+Keep the public legacy edition unchanged until separately authorized relaunch.
+Do not present illustrative artwork as real product UI or fictional records as
+historical evidence. Preserve license, privacy, source access and existing form
+behavior. Founder browser review and acceptance remain required before #10
+closeout.

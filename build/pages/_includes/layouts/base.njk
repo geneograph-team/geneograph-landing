@@ -1,9 +1,10 @@
-<!doctype html>
-<html lang="{{ locale.id }}" dir="{{ locale.dir }}">
-<head>
-{% block head %}{% endblock %}
-</head>
-<body>
-{% block body %}{% endblock %}
-</body>
-</html>
+{# Preserve legacy output across LF/CRLF checkouts. -#}
+<!doctype html>{{ '\n' -}}
+<html lang="{{ locale.id }}" dir="{{ locale.dir }}">{{ '\n' -}}
+<head>{% if siteEdition == "redesign" %}<script src="/redesign/appearance.js"></script>{% endif %}{{ '\n' -}}
+{% block head %}{% endblock %}{% if siteEdition == "redesign" %}<link rel="stylesheet" href="/redesign/palette.css"><link rel="stylesheet" href="/redesign/theme.css">{% endif %}{{ '\n' -}}
+</head>{{ '\n' -}}
+<body>{% if siteEdition == "redesign" %}{% include "components/appearance.njk" %}{% endif %}{{ '\n' -}}
+{% block body %}{% endblock %}{{ '\n' -}}
+</body>{{ '\n' -}}
+</html>{{ '\n' -}}

@@ -66,9 +66,9 @@ The project must stay a decomposed static site at all times — during refactors
 - The interactive application is a prototype. Never present planned capabilities as shipped; distinguish prototype behavior from product direction.
 - Public privacy and license notices must use concise, professional, user-facing language. Include applicable rights, legal terms, material data flows, required notices and attribution; keep audit records, issue/PR references, internal deliberations, account/billing details and provenance discussions outside the website. Do not make unsupported claims about permissions or compliance. Preserve legally necessary disclosures, attribution and effective source access. Obtain approval before changing source-distribution or hosting arrangements.
 - Use the Whiskerfield sample project (Silver Whiskerfield, Luna Purrington, the Meowbridge marriage record) consistently across module views. This is sample data, not historical records.
-- Keep the charcoal/near-black + GeneoGraph green identity (`#0b100e` background, `#66d58f` primary, `#e3b579` for "possible" relationships). Amber is reserved for possible/uncertain relationships only.
-- Typography: Manrope for display and body; content width capped at 1320px.
-- No floating cards, decorative connectors, fake dashboards, glass/glow effects, or generic startup motifs.
+- Preserve the existing charcoal/green palette in the public legacy edition. The redesign uses the pinned prototype semantic palette and the separately approved editorial colors documented in DESIGN.md. Keep relationship and status semantics independent.
+- Typography: the legacy edition uses Manrope throughout; redesign editorial display uses EB Garamond and interface/body text uses Manrope. Content width is capped at 1320px.
+- Preserve the restrained legacy presentation. In the redesign, follow the approved Art of Discovery editorial direction and meaningful relationship visuals; do not introduce fake dashboards, glass/glow effects or generic startup motifs.
 - Prototype captures are static images identified as sample-project views; wrap wide ones in keyboard-focusable scroll regions (`.image-scroll` with `tabindex="0"`, `role="group"`, descriptive `aria-label`).
 
 ## Accessibility Requirements

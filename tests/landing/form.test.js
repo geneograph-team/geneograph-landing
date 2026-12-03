@@ -4,6 +4,7 @@ import vm from 'node:vm';
 
 const source = await readFile('bin/ResearchGroup.js', 'utf8');
 for (const language of ['en', 'ru'])
+for (const formKind of ['contact', 'research'])
 {
     const handlers = {};
     const button = { textContent: 'Submit', disabled: true };
@@ -20,7 +21,7 @@ for (const language of ['en', 'ru'])
     };
     const document = {
         documentElement: { lang: language },
-        getElementById(id) { return ({ 'contact-form':form, 'contact-status':status, 'contact-error':error })[id] || null; }
+        getElementById(id) { return ({ [formKind + '-form']:form, [formKind + '-status']:status, [formKind + '-error']:error })[id] || null; }
     };
     vm.runInNewContext(source, { document });
     assert.equal(button.disabled, false);

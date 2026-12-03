@@ -9,7 +9,7 @@ permalink: "{{ locale.prefix }}index.html"
 {% block head %}
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#0b100e">
+        {% if siteEdition == "redesign" %}<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F3F4"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1112">{% else %}<meta name="theme-color" content="#0b100e">{% endif %}
         <meta name="description" content="{{ 'home.seo.description' | tr(locale.id) }}">
         <title>{{ 'home.seo.title' | tr(locale.id) }}</title>
         <link rel="icon" href="{{ 'links.index.logo_svg_0ac98c' | link(locale.id) }}" type="image/svg+xml">

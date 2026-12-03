@@ -1,0 +1,10 @@
+.gg-swatch { padding: 1.2rem; min-height: 7rem; display: flex; align-items: end; }
+.gg-swatch--forest { background: var(--editorial-forest); color: var(--editorial-ivory); }
+.gg-swatch--cover { background: var(--editorial-cover); color: var(--editorial-ivory); }
+.gg-swatch--ivory { background: var(--editorial-ivory); color: var(--editorial-forest); }
+.gg-swatch--terracotta { background: var(--editorial-terracotta); color: #FFFFFF; }
+.gg-swatch--burgundy { background: var(--editorial-burgundy); color: var(--editorial-ivory); }
+.gg-swatch--blue { background: var(--editorial-blue); color: var(--editorial-ivory); }
+.gg-swatch--sand { background: var(--editorial-sand); color: var(--editorial-forest); }
+.gg-motion-example { transition: transform .3s ease-out; }
+.gg-motion-example:hover { transform: translateY(-.3rem); }

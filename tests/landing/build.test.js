@@ -197,6 +197,15 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
         assert.doesNotMatch(html, /<style\b|\son[a-z]+\s*=|\sstyle\s*=/i);
         assert.doesNotMatch(html, /<script\b(?![^>]*\bsrc=)[^>]*>/i);
         assert.match(html, /<main\b/);
+        if (file.endsWith('legal/index.html'))
+        {
+            for (const component of ['DOMPurify 3.5.0', 'PDF.js 6.5.438', 'PixiJS 8.14.2'])
+                assert.ok(html.includes(component));
+            assert.doesNotMatch(html, /DOMPurify 3\.3\.0|PDF\.js 5\.6\.205/);
+            assert.match(html, /third-party-licenses\/dompurify-LICENSE-MPL\.txt/);
+            assert.match(html, /third-party-licenses\/pixi-LICENSE\.txt/);
+            assert.match(html, /geneograph-prototype\/THIRD-PARTY-NOTICES\.txt/);
+        }
         if (edition === 'redesign')
         {
             assert.match(html, /redesign\/appearance\.js/);

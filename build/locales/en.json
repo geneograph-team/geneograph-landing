@@ -265,7 +265,11 @@
         },
         "libraries": {
             "title": "Interactive demo libraries",
-            "description": "The interactive demo uses the following libraries. Their license terms and copyright notices are available below."
+            "description": "The interactive demo uses the following libraries. Their license terms and copyright notices are available below.",
+            "noticesIntro": "For the full notices for the demo build, including bundled dependencies, see ",
+            "noticesLink": "third-party notices",
+            "sourceIntro": "The demo’s source code is available in the ",
+            "sourceLink": "GeneoGraph prototype repository"
         },
         "maps": {
             "title": "Maps and data",

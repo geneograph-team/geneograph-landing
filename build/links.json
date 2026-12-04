@@ -41,6 +41,10 @@
         "third_party_licenses_map_styles_license_md_78d75d": "/third-party-licenses/map-styles-LICENSE.md",
         "fonts_ofl_txt_4d0291": "/fonts/OFL.txt",
         "logo_svg_79f798": "/logo.svg",
-        "https_geneograph_team_github_io_geneograph_prototype_20bfe0": "https://geneograph-team.github.io/geneograph-prototype/?lang={locale}"
+        "https_geneograph_team_github_io_geneograph_prototype_20bfe0": "https://geneograph-team.github.io/geneograph-prototype/?lang={locale}",
+        "dompurifyMpl": "/third-party-licenses/dompurify-LICENSE-MPL.txt",
+        "pixiLicense": "/third-party-licenses/pixi-LICENSE.txt",
+        "prototypeNotices": "https://geneograph-team.github.io/geneograph-prototype/THIRD-PARTY-NOTICES.txt",
+        "prototypeSource": "https://github.com/geneograph-team/geneograph-prototype"
     }
 }

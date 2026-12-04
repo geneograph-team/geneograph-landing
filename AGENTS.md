@@ -22,12 +22,14 @@ Before making content or design changes, read:
 - `build/languages.js` owns language IDs, native names, direction and route prefixes; `build/links.json` owns nontranslated links and asset paths.
 - `build/locales/{en,ru}.json` — landing translation catalogs, separate from the prototype. Update both locales and preserve interpolation and plural contracts.
 - `build/build.js`, `build/localization.js` — Eleventy rendering, strict locale validation, asset allowlist and production/local-test artifact creation.
-- `build/site-edition.js` — checked-in production edition and independent legacy/redesign selector. Keep redesign-only templates gated by `siteEdition` and assets in `build/redesign/assets/`, explicitly listed in `build/redesign/assets-manifest.json` (production-safe) or `build/redesign/local-assets-manifest.json` (local-test-only drafts).
+- `build/site-edition.js` — checked-in production edition and independent legacy/redesign selector. Keep redesign-only templates gated by `siteEdition` and assets in `build/redesign/assets/`, explicitly listed in `build/redesign/assets-manifest.json`.
 - Prototype screenshots and brand assets are binary source assets; do not edit them.
 - `.github/workflows/validate-landing.yml` — validation, immutable artifact retention and automatic Cloudflare deployment from `default` through `cloudflare-production`, with a manual retry on `default`.
 - `DESIGN.md`, `PRODUCT.md`, `.impeccable/design.json` — design and product sources of truth.
 
 ## Engineering workflow
+
+- Keep solutions proportionate to the current project and actual users. Do not invent speculative safeguards, extra build modes, feature gates, layers or abstractions for hypothetical risks. The existing legacy/redesign edition boundary and explicitly approved relaunch are sufficient for unfinished redesign work; make implemented redesign pages directly accessible in its navigation. Ask before adding restrictions or infrastructure beyond the agreed scope. Preserve established protections for real data, forms and deployment.
 
 - Review-only and planning tasks do not authorize implementation. Keep authorized assignments focused; verify current source and relevant issues, and finish all in-scope work before handoff. Preserve unrelated edits and report blockers and unverified checks.
 - Connected GitHub implementation uses focused `feature/<short-name>` or `fix/<short-name>` branches from `default`, lowercase hyphenated names (maximum 30 characters), one commit per logical change with a capitalized imperative subject (maximum 72 characters, no conventional-commit prefix), and a reviewed PR. Batch related file changes; do not commit directly to `default`, force-push or merge without explicit authorization. Local workspace Git mutations require the founder's authorization.

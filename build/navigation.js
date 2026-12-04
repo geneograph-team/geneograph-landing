@@ -1,7 +1,7 @@
 // Enable destinations only after their localized pages or sections exist.
 const resources = [
     { key: 'help', route: 'help', available: false },
-    { key: 'gettingStarted', route: 'getting-started', available: false },
+    { key: 'gettingStarted', route: 'getting-started', available: true },
     { key: 'whatsNew', route: 'whats-new', available: false }
 ];
 

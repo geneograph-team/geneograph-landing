@@ -5,10 +5,9 @@ pagination:
     alias: locale
 ---
 {% extends "layouts/base.njk" %}
-{% block head %}{% if siteEdition == "redesign" and buildMode == "local-test" %}
+{% block head %}{% if siteEdition == "redesign" %}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F3F4">
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1112">
     <title>{{ 'gettingStarted.title' | design(locale.id) }} — GeneoGraph</title>
@@ -17,7 +16,7 @@ pagination:
     <link rel="stylesheet" href="/redesign/getting-started.css">
     <script src="/Language.js" defer></script>
 {% endif %}{% endblock %}
-{% block body %}{% if siteEdition == "redesign" and buildMode == "local-test" %}
+{% block body %}{% if siteEdition == "redesign" %}
     <a class="skip-link" href="#main">{{ 'shared.skipToContent' | tr(locale.id) }}</a>
     {% set headerPage = 'getting-started' %}{% include 'components/header.njk' %}
     {% set demoUrl = 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) %}
@@ -38,14 +37,16 @@ pagination:
             </div>
         </section>
         <section class="start-wrap start-tour" aria-labelledby="start-tour-title">
-            <div>
-                <p class="start-eyebrow">{{ 'gettingStarted.optional' | design(locale.id) }}</p>
-                <h2 id="start-tour-title">{{ 'gettingStarted.tourTitle' | design(locale.id) }}</h2>
-            </div>
-            <div>
-                <p lang="la">{{ 'gettingStarted.tourCopy' | design(locale.id) }}</p>
-                <p class="start-tour__path">{{ 'gettingStarted.tourPath' | design(locale.id) }}</p>
-                <a class="start-text-link" href="{{ demoUrl }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
+            <div class="start-tour__inner">
+                <div class="start-tour__mark" aria-hidden="true">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="38" height="29" rx="2"/><path d="M5 14h38M18 42h12M24 36v6"/><path d="m22 19 8 6-8 6z"/></svg>
+                </div>
+                <div class="start-tour__copy">
+                    <h2 id="start-tour-title">{{ 'gettingStarted.tourTitle' | design(locale.id) }}</h2>
+                    <p>{{ 'gettingStarted.tourCopy' | design(locale.id) }}</p>
+                    <p class="start-tour__path">{{ 'gettingStarted.tourPath' | design(locale.id) }}</p>
+                </div>
+                <a class="start-tour__action" href="{{ demoUrl }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
             </div>
         </section>
         <section class="start-wrap start-journeys" aria-labelledby="start-journeys-title">

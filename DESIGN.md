@@ -315,18 +315,19 @@ About is a real localized redesign-only route. Canonical URLs, hreflang,
 sitemap and shared language/navigation derive from the existing registry.
 Unfinished Resources destinations remain unavailable.
 
-## Getting started — local layout study (#32)
+## Getting started (#32)
 
-The founder deferred scenario writing and walkthrough validation. The bilingual
-local-test redesign routes `/getting-started/` and `/ru/getting-started/` use a
-compact Forest introduction with an accurate session-only notice, an optional
-product tour invitation and four independently expandable research journeys.
-The approved generated illustrations are supplied as unmodified WebP originals
-(1672 × 941), not historical evidence or prototype captures. Use alternating
-diagonal art/text cards, a two-by-two desktop grid and stacked narrow layouts.
-Lorem ipsum approximates body-copy lengths; neutral screenshot slots are
-explicitly labeled. Native details controls require no script. Semantic colors
-follow appearance; artistic accents remain fixed. The local-only asset manifest
-and route gate exclude the draft from both production editions and sitemap.
-Resource navigation remains unavailable until finalized bilingual content and
-verified captures are approved; the local routes can be opened directly.
+The founder deferred scenario writing and walkthrough validation. Both redesign
+editions expose the bilingual `/getting-started/` and `/ru/getting-started/`
+routes in shared Resources navigation. The existing legacy production edition
+remains unchanged until the approved relaunch. No additional draft gate.
+
+Use a compact Forest introduction with an accurate session-only notice, then
+a compact optional product-tour invitation with an icon, real instructions and
+one action. The reading surface is fixed Ivory with Forest text in either
+appearance. Each of the four journeys occupies its own full-width editorial
+row with alternating art/text sides, diagonal crop, fixed scenario accents
+and stacked narrow layouts. The approved generated WebP illustrations are not
+historical evidence or prototype captures. Lorem ipsum approximates scenario
+copy; neutral screenshot slots are labeled. Native details require no script.
+Final content, captures and release review remain outstanding.

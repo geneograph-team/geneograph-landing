@@ -95,7 +95,7 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
 {
     execFileSync(process.execPath, ['build/build.js', mode, edition]);
     const output = await files('bin');
-    const routes = edition === 'redesign' ? [...legacyRoutes, ['about/index.html', 'en', '/about/'], ['ru/about/index.html', 'ru', '/ru/about/']] : legacyRoutes;
+    const routes = edition === 'redesign' ? [...legacyRoutes, ['about/index.html', 'en', '/about/'], ['ru/about/index.html', 'ru', '/ru/about/'], ['getting-started/index.html', 'en', '/getting-started/'], ['ru/getting-started/index.html', 'ru', '/ru/getting-started/']] : legacyRoutes;
     const sitemap = await readFile('bin/sitemap.xml', 'utf8');
     assert.equal(sitemap.includes('https://geneograph.com/about/'), edition === 'redesign');
     assert.equal(sitemap.includes('https://geneograph.com/ru/about/'), edition === 'redesign');
@@ -108,15 +108,12 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
         expected.push(...redesign.map(name => 'redesign/' + name));
     }
     if (mode === 'local-test') expected.push('_headers');
-    if (mode === 'local-test' && edition === 'redesign')
-    {
-        const localAssets = JSON.parse(await readFile('build/redesign/local-assets-manifest.json', 'utf8'));
-        expected.push(...localAssets.map(name => 'redesign/' + name));
-        expected.push('design-system/index.html', 'ru/design-system/index.html', 'redesign/showcase.css', 'getting-started/index.html', 'ru/getting-started/index.html');
-    }
+    if (mode === 'local-test' && edition === 'redesign') expected.push('design-system/index.html', 'ru/design-system/index.html', 'redesign/showcase.css');
     assert.deepEqual(output, expected.sort());
     assert.ok(output.includes('sitemap.xml'));
-    assert.doesNotMatch(await readFile('bin/sitemap.xml', 'utf8'), /design-system|getting-started/);
+    assert.doesNotMatch(await readFile('bin/sitemap.xml', 'utf8'), /design-system/);
+    assert.equal(sitemap.includes('https://geneograph.com/getting-started/'), edition === 'redesign');
+    assert.equal(sitemap.includes('https://geneograph.com/ru/getting-started/'), edition === 'redesign');
     if (mode === 'local-test' && edition === 'redesign')
     {
         for (const locale of ['', 'ru/'])
@@ -125,10 +122,17 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
             assert.match(showcase, /data-appearance-control/);
             assert.doesNotMatch(showcase, /data-motion-control/);
             assert.doesNotMatch(showcase, /<form\b|api\.web3forms\.com|name="access_key"/);
+
+        }
+    }
+    else { assert.ok(!output.some(name => name.includes('design-system/'))); assert.ok(!output.includes('redesign/showcase.css')); }
+    if (edition === 'redesign')
+    {
+        for (const locale of ['', 'ru/'])
+        {
             const draft = await readFile('bin/' + locale + 'getting-started/index.html', 'utf8');
             assert.match(draft, /class="getting-started"/);
-            assert.match(draft, /name="robots" content="noindex, nofollow"/);
-            assert.doesNotMatch(draft, /rel="canonical"|hreflang=|<style\b|\son[a-z]+\s*=|\sstyle\s*=/i);
+            assert.doesNotMatch(draft, /<style\b|\son[a-z]+\s*=|\sstyle\s*=/i);
             assert.equal((draft.match(/class="start-card start-card--/g) || []).length, 4);
             assert.equal((draft.match(/<details class="start-walkthrough">/g) || []).length, 4);
             assert.equal((draft.match(/class="start-capture__slot"/g) || []).length, 8);
@@ -147,7 +151,11 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
             }
         }
     }
-    else { assert.ok(!output.some(name => name.includes('design-system/') || name.includes('getting-started/'))); assert.ok(!output.includes('redesign/showcase.css')); assert.ok(!output.includes('redesign/getting-started.css')); }
+    else
+    {
+        assert.ok(!output.some(name => name.includes('getting-started/')));
+        assert.ok(!output.includes('redesign/getting-started.css'));
+    }
 
     assert.ok(output.includes('404.html') && output.includes('ru/404.html'));
     const redirects = await readFile('bin/_redirects', 'utf8');
@@ -161,7 +169,7 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
         if (edition === 'redesign')
         {
             assert.match(errorPage, /class="editorial-navigation"/);
-            assert.doesNotMatch(errorPage, /href="[^"]*\/(?:getting-started|help|whats-new)\/index\.html"/);
+            assert.doesNotMatch(errorPage, /href="[^"]*\/(?:help|whats-new)\/index\.html"/);
         }
     }
 
@@ -209,8 +217,8 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
             if (mode === 'local-test')
                 assert.match(html, /class="editorial-preview-link" aria-disabled="true"/);
             else
-                assert.doesNotMatch(html, /editorial-preview-link|nav-resources\.webp/);
-            assert.doesNotMatch(html, /href="[^"]*\/(?:getting-started|help|whats-new)\/index\.html"/);
+                assert.doesNotMatch(html, /editorial-preview-link/);
+            assert.doesNotMatch(html, /href="[^"]*\/(?:help|whats-new)\/index\.html"/);
             assert.match(html, /redesign\/header\.js/);
             assert.match(html, /geneograph-prototype\/\?lang=/);
             for (const anchor of ['workspace', 'build', 'organize', 'connect', 'geneograph']) assert.ok(html.includes('#' + anchor));

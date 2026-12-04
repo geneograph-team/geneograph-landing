@@ -104,7 +104,7 @@ const sections = {};
 for (const [id, y] of [['workspace', 800], ['discover', 1800], ['research-group', 3000]])
     sections[id] = { focus() { document.activeElement = this; }, getBoundingClientRect() { return { top: y - window.scrollY }; } };
 const attention = { active: false, setAttribute() { this.active = true; }, removeAttribute() { this.active = false; } };
-document.querySelector = s => s === '[data-header]' ? header : s === '.concept-product' ? sections.workspace : s === '.concept-invitation .research-submit' ? attention : null;
+document.querySelector = s => s === '[data-header]' ? header : s === '.concept-product' ? sections.workspace : s === '.editorial-footer' ? { getBoundingClientRect: () => ({ height: 240 }) } : s === '.concept-invitation .research-submit' ? attention : null;
 document.getElementById = id => sections[id];
 document.documentElement.scrollHeight = 4200;
 window.innerHeight = 800;
@@ -124,6 +124,7 @@ function follow(hash, modifiers = {})
     document.events.click({ target: { closest() { return anchor; } }, button: 0, preventDefault() { prevented = true; }, ...modifiers });
     return prevented;
 }
+assert.equal(document.documentElement.style['--homepage-footer-height'], '240px');
 assert.equal(follow('#discover'), true);
 assert.equal(scrollCalls.at(-1).top, 1800);
 assert.equal(scrollCalls.at(-1).behavior, 'smooth');
@@ -133,6 +134,7 @@ scrollTo(1700); scrollTo(1800);
 assert.equal(header.dataset.hidden, 'true');
 for (const hash of ['#workspace', '#build', '#organize', '#connect', '#geneograph'])
 {
+    scrollTo(1500);
     assert.equal(follow(hash), true);
     assert.equal(scrollCalls.at(-1).top, 800);
     scrollTo(1000); scrollTo(800);
@@ -146,6 +148,7 @@ assert.equal(attention.active, true);
 assert.equal(follow('#research-group'), true);
 assert.equal(attention.active, true);
 assert.equal(follow('#discover', { ctrlKey: true }), false);
+assert.equal(scrollCalls.at(-1).top, 3000);
 reduced.matches = true;
 assert.equal(follow('#discover'), true);
 assert.equal(scrollCalls.at(-1).behavior, 'instant');

@@ -104,7 +104,7 @@ Desktop and mobile use the same definition. Language links retain the current
 fragment when JavaScript is available. The demo retains its locale parameter.
 Homepage header and footer section links use fragment-only URLs, including
 the logo and back-to-top, so the browser scrolls directly from the current
-position instead of navigating to an index.html alias. Native smooth
+position instead of navigating to an index.html alias. Smooth
 scrolling to homepage sections uses their document positions with the
 header hidden in either direction, rather than the measured sticky-header
 offset. Discover and Overview align to their section starts; outcome links
@@ -113,7 +113,10 @@ tabs still switch in place. Research Group targets the start of the final
 invitation and gives its signup button a brief one-time emphasis once
 visible (static outline with reduced motion). Preserve ordinary scroll
 visibility, keyboard focus, native fallback links, hashes and locale routes.
-All navigation honors OS reduced motion, avoiding duplicate scrolls.
+All navigation honors OS reduced motion, avoiding duplicate scrolls. On
+other pages, homepage links retain their localized destination; legal
+footer links use local fragments. The final invitation only gains minimum
+height when needed for its start to reach the top of a tall viewport.
 
 The homepage header continues the Cover Green field of the integrated cover.
 Supporting pages and the header after the hero use semantic theme-aware chrome.

@@ -8,6 +8,7 @@
     const details = Array.from(header.querySelectorAll('details'));
     const cover = document.querySelector('.hero');
     const homepage = document.querySelector('.concept-product');
+    const footer = homepage && document.querySelector('.editorial-footer');
     const initiallyCover = header.classList.contains('editorial-header--cover');
     const aboutVision = header.classList.contains('editorial-header--about') ? document.querySelector('.about-vision') : null;
     const mobile = matchMedia('(max-width: 1120px)');
@@ -254,8 +255,16 @@
     function measureHeader()
     {
         root.style.setProperty('--header-height', header.getBoundingClientRect().height + 'px');
+        // If the invitation and footer are shorter than the viewport, make
+        // just enough room for the invitation's start to reach the top.
+        if (footer) root.style.setProperty('--homepage-footer-height', footer.getBoundingClientRect().height + 'px');
     }
-    if (typeof ResizeObserver === 'function') new ResizeObserver(measureHeader).observe(header);
+    if (typeof ResizeObserver === 'function')
+    {
+        const observer = new ResizeObserver(measureHeader);
+        observer.observe(header);
+        if (footer) observer.observe(footer);
+    }
     window.addEventListener('resize', () => { measureHeader(); updateScroll(); });
     root.dataset.headerReady = 'true';
     measureHeader();

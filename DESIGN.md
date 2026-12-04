@@ -137,6 +137,13 @@ dismissal; no-JavaScript navigation remains visible. The mobile artwork strip
 currently reuses the already transferred Product menu artwork; the concept's
 separate mobile illustration is not yet a repository asset.
 
+The shared header slides through its measured sticky top offset rather than
+transforming the sticky element. Scroll updates coalesce per animation frame;
+a 12px reversal threshold prevents small direction changes from restarting
+visibility transitions. Editorial tones change immediately. Preserve menu,
+focus and reduced-motion behavior. Rapid-scroll visual verification remains
+required in the browser.
+
 ## Shared redesign footer
 
 The shared footer continues the #19 invitation in Cover Green with an

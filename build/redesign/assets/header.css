@@ -8,7 +8,9 @@
     background: var(--gg-panel);
     color: var(--gg-text);
     border-bottom: 1px solid var(--gg-border);
-    transition: transform .28s ease, background-color .25s ease, color .25s ease;
+    /* Slide the sticky offset, not a separately transformed sticky layer.
+       Editorial tone changes are immediate to avoid concurrent repaint transitions. */
+    transition: top .28s ease;
 }
 .editorial-header--cover {
     background: var(--editorial-cover);
@@ -22,7 +24,7 @@
     color: var(--editorial-forest);
     border-color: color-mix(in srgb, var(--editorial-burgundy) 15%, transparent);
 }
-.editorial-header[data-hidden="true"] { transform: translateY(-100%); }
+.editorial-header[data-hidden="true"] { top: calc(0px - var(--header-height, 76px)); }
 .editorial-header__inner {
     width: 100%;
     max-width: 1320px;

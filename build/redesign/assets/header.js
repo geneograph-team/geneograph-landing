@@ -10,7 +10,8 @@
     const initiallyCover = header.classList.contains('editorial-header--cover');
     const aboutVision = header.classList.contains('editorial-header--about') ? document.querySelector('.about-vision') : null;
     const mobile = matchMedia('(max-width: 1120px)');
-    let lastY = window.scrollY;
+    let scrollAnchor = Math.max(0, window.scrollY);
+    let scrollFrame = null;
     let locked = [];
     function closeMenu(restore)
     {
@@ -77,17 +78,48 @@
             else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
         }
     });
+    function setHidden(hidden)
+    {
+        const value = String(hidden);
+        if (header.dataset.hidden !== value) header.dataset.hidden = value;
+    }
     function updateScroll()
     {
-        const y = window.scrollY;
+        const y = Math.max(0, window.scrollY);
         if (initiallyCover && cover) header.classList.toggle('editorial-header--cover', cover.getBoundingClientRect().bottom > header.offsetHeight);
         if (aboutVision) header.classList.toggle('editorial-header--cover', aboutVision.getBoundingClientRect().top <= header.offsetHeight);
-        if (y < 20 || header.contains(document.activeElement) || header.dataset.open === 'true' || details.some(item => item.open)) header.dataset.hidden = 'false';
-        else if (Math.abs(y - lastY) > 4) header.dataset.hidden = y > lastY ? 'true' : 'false';
-        lastY = y;
+
+        if (y < 20 || header.contains(document.activeElement) || header.dataset.open === 'true' || details.some(item => item.open))
+        {
+            setHidden(false);
+            scrollAnchor = y;
+            return;
+        }
+
+        // Measure from the last direction's extreme, not individual scroll events.
+        // Small reversals should not restart the header transition.
+        const hidden = header.dataset.hidden === 'true';
+        scrollAnchor = hidden ? Math.max(scrollAnchor, y) : Math.min(scrollAnchor, y);
+        if (Math.abs(y - scrollAnchor) >= 12)
+        {
+            setHidden(!hidden);
+            scrollAnchor = y;
+        }
     }
-    window.addEventListener('scroll', updateScroll, { passive: true });
-    header.addEventListener('focusin', () => { header.dataset.hidden = 'false'; });
+    window.addEventListener('scroll', () =>
+    {
+        if (scrollFrame !== null) return;
+        scrollFrame = window.requestAnimationFrame(() =>
+        {
+            scrollFrame = null;
+            updateScroll();
+        });
+    }, { passive: true });
+    header.addEventListener('focusin', () =>
+    {
+        setHidden(false);
+        scrollAnchor = Math.max(0, window.scrollY);
+    });
     function onResize()
     {
         const focus = document.activeElement;

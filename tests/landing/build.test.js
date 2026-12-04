@@ -197,6 +197,20 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
         assert.doesNotMatch(html, /<style\b|\son[a-z]+\s*=|\sstyle\s*=/i);
         assert.doesNotMatch(html, /<script\b(?![^>]*\bsrc=)[^>]*>/i);
         assert.match(html, /<main\b/);
+        if (file === 'index.html' || file === 'ru/index.html')
+        {
+            const title = edition === 'redesign'
+                ? (language === 'en' ? 'GeneoGraph — The Art of Discovery' : 'GeneoGraph — Искусство открывать')
+                : (language === 'en' ? 'GeneoGraph - One connected genealogy research workspace' : 'GeneoGraph - единое пространство для генеалогических исследований');
+            assert.ok(html.includes('<title>' + title + '</title>'));
+            if (edition === 'redesign')
+            {
+                const description = language === 'en'
+                    ? "Discover your family history with GeneoGraph — an intuitive, creative workspace for exploring people, memories and connections."
+                    : "Откройте историю своей семьи с GeneoGraph — удобным пространством для творчества, изучения семейных связей и сохранения воспоминаний.";
+                assert.ok(html.includes('<meta name="description" content="' + description + '">'));
+            }
+        }
         if (file.endsWith('legal/index.html'))
         {
             assert.doesNotMatch(html, /class="legal-license-list"|DOMPurify \d|PDF\.js \d|PixiJS \d/);

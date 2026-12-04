@@ -237,15 +237,20 @@ a sculptural Art Deco installation on 4 December 2026: deep navy, directional
 sunlight, burgundy and terracotta curves, smooth glass, stone platforms and a
 bronze podium. Use the approved 1672 × 941 architectural base and a separately
 masked foreground arch, with four transparent archival images and a paper note
-as independent native controls. Captions, question, note and context stay
-localized HTML. The illustrative marriage record contains invented period
+as independent native controls. Feather all four edges of the decorative
+raster layers into Editorial Blue; keep evidence and live text unfaded.
+Captions, question, note and context stay localized HTML. The illustrative marriage record contains invented period
 details; do not treat them as new facts or make the possible portrait identity
 certain.
 
 Place Anna on the left stone ledge, the record against the central glass,
 Emil's possible portrait on the right burgundy pedestal, the town on the lower
-platform and the note on the bronze podium. Use contact shadows, subtle hover
-lift and an illuminated selected edge with a check. Highlight related evidence,
+platform and the note on the bronze podium. Place the town card in front of
+the foreground arch so its full caption remains legible. Align the note's
+live text with the slanted paper plane, preserving its aspect ratio and
+inner margins. Use contact shadows, subtle hover lift and an illuminated
+selected edge with a check. The selected and keyboard-focused evidence
+stays above decorative layers, including when hovered. Highlight related evidence,
 remember which objects have been inspected during the visit and briefly reveal
 only relevant light traces on selection. Tentative portrait connections are
 dashed. Do not use permanent strings, pins, or a required discovery sequence.
@@ -259,9 +264,8 @@ as a backdrop. No JS shows all clues and explanatory text in flow. OS reduced
 motion disables lifting, parallax and connection animation. Keep visible
 keyboard focus and explicit uncertainty language. No extra demo CTA or new
 dependencies. The new generated images are illustrative, not historical
-evidence. Seven optimized WebP binaries are supplied for local import to
-`build/redesign/assets/` before the PR is merged; the allowlist names them
-explicitly. Existing unrelated artwork and the hero and Thread remain intact.
+evidence. Seven optimized WebP binaries are included in
+`build/redesign/assets/` and named explicitly in the asset allowlist. Existing unrelated artwork and the hero and Thread remain intact.
 
 ## Freedom of perspective
 

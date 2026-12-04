@@ -115,7 +115,7 @@ body.capture-viewer-open { overflow: hidden; }
 .concept-discover__head p { max-width: 37ch; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.6; }
 .concept-board {
     position: relative; isolation: isolate; max-width: 1600px; margin-inline: auto;
-    background: #101E29; border-block: 1px solid #F3E9D730;
+    background: var(--editorial-blue);
     display: grid; grid-template-columns: minmax(230px, 26%) minmax(0, 1fr);
     overflow: hidden;
 }
@@ -123,7 +123,7 @@ body.capture-viewer-open { overflow: hidden; }
     grid-column: 1; grid-row: 1; z-index: 2; min-width: 0;
     padding: clamp(26px, 3vw, 48px) 12px clamp(28px, 3vw, 48px) clamp(26px, 4vw, 64px);
     display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
-    background: linear-gradient(90deg, #101E29C9, #101E2980 68%, transparent);
+    text-shadow: 0 1px 5px #101E29CC;
 }
 .concept-board__question small, .concept-board__context small { font-size: 11px; color: #E8D0A8; letter-spacing: .04em; }
 .concept-board__question h3 { font: italic 400 clamp(25px, 2.7vw, 39px)/1.08 Georgia, serif; margin: 10px 0 12px; }
@@ -141,12 +141,29 @@ body.capture-viewer-open { overflow: hidden; }
     position: absolute; inset: 0; width: 100%; height: 100%;
     object-fit: fill; pointer-events: none; user-select: none;
 }
+.concept-board__back, .concept-board__foreground, .concept-board__cards::before {
+    /* Feather only decorative layers, not evidence, labels or controls. */
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
+        linear-gradient(180deg, transparent, #000 7%, #000 88%, transparent);
+    mask-composite: intersect;
+}
 .concept-board__back { z-index: -1; }
 .concept-board__foreground { z-index: 4; }
+@media (min-width: 1101px) {
+    .concept-board__cards::before {
+        content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+        background: linear-gradient(90deg, #101E29CC, #101E2999 18%, transparent 32%);
+    }
+}
 .concept-board__card {
     position: absolute; left: var(--x); bottom: var(--bottom); width: var(--w);
     transform: rotate(var(--angle)); transform-origin: center bottom; z-index: 2;
 }
+/* Place stands in front of the arch; selected and focused evidence remains
+   above all decorative layers, including during hover and parallax. */
+.concept-board__card--place { z-index: 5; }
+.concept-board__card:has(.concept-board__inspect[aria-pressed="true"]),
+.concept-board__card:focus-within { z-index: 6; }
 .concept-board__inspect {
     box-sizing: border-box; position: relative; display: block; width: 100%;
     border: 0; background: transparent; color: #30271E; padding: 0;
@@ -172,7 +189,8 @@ body.capture-viewer-open { overflow: hidden; }
     filter: drop-shadow(0 0 7px #F8D8A7B3) drop-shadow(5px 12px 8px #160D0AB8) brightness(1.06);
 }
 .concept-board__inspect[aria-pressed="true"]::after {
-    content: '✓'; position: absolute; inset-inline-end: 6px; top: 6px;
+    content: '✓'; position: absolute; inset-inline-end: 8px; top: 8px;
+    z-index: 1; pointer-events: none;
     width: 19px; height: 19px; display: grid; place-items: center;
     border-radius: 50%; background: #334E76; color: #F3E9D7; font: 600 12px/1 system-ui, sans-serif;
 }
@@ -180,6 +198,8 @@ body.capture-viewer-open { overflow: hidden; }
 @media (hover: hover) and (pointer: fine) {
     .concept-board__inspect:not(:disabled):hover {
         transform: translateY(-5px);
+    }
+    .concept-board__inspect:not(:disabled):not([aria-pressed="true"]):hover {
         filter: drop-shadow(5px 15px 9px #160D0AC9) brightness(1.06);
     }
 }
@@ -188,13 +208,18 @@ body.capture-viewer-open { overflow: hidden; }
 .concept-board__card--anna { --x: 27%; --bottom: 31%; --w: 16%; --angle: -5deg; }
 .concept-board__card--record { --x: 45%; --bottom: 55%; --w: 26%; --angle: 1.5deg; }
 .concept-board__card--spouse { --x: 73%; --bottom: 51%; --w: 15%; --angle: 4deg; }
-.concept-board__card--place { --x: 45%; --bottom: 19%; --w: 22%; --angle: -2deg; }
+.concept-board__card--place { --x: 48%; --bottom: 21%; --w: 20%; --angle: -2deg; }
 .concept-board__card--note { --x: 72%; --bottom: 25%; --w: 20%; --angle: 3deg; }
 .concept-board__card--note .concept-board__inspect {
     background: url('research-note-card.webp') center / 100% 100% no-repeat;
-    padding: clamp(14px, 1.6vw, 24px); min-height: 112px;
+    aspect-ratio: 1100 / 737; padding: 12% 11% 11%; min-height: 112px;
+    display: flex; flex-direction: column; justify-content: center;
 }
+/* Follow the actual paper's diagonal upper edge and tapered sides. */
+.concept-board__note-content { display: block; transform: skew(-2deg, -2.5deg); transform-origin: center; }
 .concept-board__card--note .concept-board__inspect strong { font-style: italic; padding: 5px 0 7px; }
+.concept-board__card--note .concept-board__inspect small { padding-top: 0; padding-inline-end: 18px; }
+.concept-board__card--note .concept-board__inspect[aria-pressed="true"]::after { top: 10%; inset-inline-end: 9%; }
 .concept-board__note-text { display: block; font-size: clamp(10px, .9vw, 13px); line-height: 1.45; }
 .concept-board__connections { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: hidden; }
 .concept-board__connection {

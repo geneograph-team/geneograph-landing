@@ -94,9 +94,11 @@
             <div class="concept-board__card concept-board__card--{{ key }}">
                 <button class="concept-board__inspect" type="button" data-board-card="{{ key }}" aria-pressed="false" disabled>
                     {% if key == 'note' %}
-                        <small>{{ 'concept.noteType' | design(locale.id) }}</small>
-                        <strong>{{ 'concept.note' | design(locale.id) }}</strong>
-                        <span class="concept-board__note-text">{{ 'concept.notePaper' | design(locale.id) }}</span>
+                        <span class="concept-board__note-content">
+                            <small>{{ 'concept.noteType' | design(locale.id) }}</small>
+                            <strong>{{ 'concept.note' | design(locale.id) }}</strong>
+                            <span class="concept-board__note-text">{{ 'concept.notePaper' | design(locale.id) }}</span>
+                        </span>
                     {% else %}
                         {% if key == 'anna' %}<img src="/redesign/anna-portrait-card.webp" width="807" height="1100" alt="" draggable="false" loading="lazy" decoding="async">
                         {% elif key == 'record' %}<img src="/redesign/marriage-record-1908.webp" width="1100" height="672" alt="" draggable="false" loading="lazy" decoding="async">

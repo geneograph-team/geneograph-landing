@@ -380,6 +380,7 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
                     assert.ok(output.includes('redesign/' + name));
                 assert.equal((html.match(/data-board-card="[^"]+" aria-pressed="false" disabled/g) || []).length, 5);
                 assert.equal((html.match(/data-board-panel="/g) || []).length, 5);
+                assert.match(html, /class="concept-board__note-content"/);
                 assert.match(html, /class="concept-board__note-text"/);
                 assert.doesNotMatch(html, /concept-board__fallback|concept-discover__foot|concept-discover__demo/);
                 const practice = html.match(/<section class="concept-practice"[^>]*>[\s\S]*?<\/section>/)?.[0];

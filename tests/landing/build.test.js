@@ -199,11 +199,11 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
         assert.match(html, /<main\b/);
         if (file.endsWith('legal/index.html'))
         {
-            for (const component of ['DOMPurify 3.5.0', 'PDF.js 6.5.438', 'PixiJS 8.14.2'])
-                assert.ok(html.includes(component));
-            assert.doesNotMatch(html, /DOMPurify 3\.3\.0|PDF\.js 5\.6\.205/);
-            assert.match(html, /third-party-licenses\/dompurify-LICENSE-MPL\.txt/);
-            assert.match(html, /third-party-licenses\/pixi-LICENSE\.txt/);
+            assert.doesNotMatch(html, /class="legal-license-list"|DOMPurify \d|PDF\.js \d|PixiJS \d/);
+            assert.doesNotMatch(html, /No optional form integrations|Дополнительные интеграции форм не включены|Workers Static Assets|Quill and MapLibre|Quill и MapLibre/);
+            assert.doesNotMatch(html, /The demo’s source code is available|Исходный код демоверсии доступен/);
+            assert.match(html, /third-party-licenses\/map-styles-LICENSE\.md/);
+            assert.ok(output.filter(name => name.startsWith('third-party-licenses/')).length === 1);
             assert.match(html, /geneograph-prototype\/THIRD-PARTY-NOTICES\.txt/);
         }
         if (edition === 'redesign')
@@ -300,6 +300,9 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
             {
                 assert.match(html, /editorial-header--legal/);
                 assert.match(html, /class="privacy-main privacy-main--editorial"/);
+                assert.match(html, /class="legal-layout"/);
+                assert.match(html, /class="legal-nav"[^>]*>[\s\S]*?href="#privacy"[\s\S]*?href="#licenses"/);
+                assert.match(html, /class="legal-content"/);
                 assert.match(html, /redesign\/supporting\.css/);
                 assert.match(html, /OFL-EBGaramond\.txt/);
                 const footer = html.match(/<footer class="editorial-footer"[^>]*>[\s\S]*?<\/footer>/)?.[0];

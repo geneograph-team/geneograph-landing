@@ -362,8 +362,11 @@ FAQ content and scope. Final browser review and QA remain outstanding.
 Contact uses the fixed Forest/Ivory header and compact introduction,
 then a restrained theme-aware form using existing field and status roles.
 Legal uses a fixed Ivory reading surface and Forest typography/header in
-both appearances; readable single-column sections, Sand dividers and
-underlined links. Retain the privacy and license anchors, localized notices,
+both appearances; a left-hand sticky contents navigation matching Help
+Center, with the two existing privacy/license anchors. Readable sections,
+Sand dividers and underlined links; contents navigation stacks on small
+screens and is not sticky on short viewports. Retain the privacy and license anchors, localized notices,
 form contracts, and compatibility redirects. No artwork or runtime script.
-The visual changes are redesign-only; current library credits are shared
-with the legacy Legal page. See COMPLIANCE.md for source verification.
+The visual changes are redesign-only; concise legal text and the link to
+the prototype's build-generated notices are shared with the legacy Legal
+page. Keep local landing GPL, font and map credits. See COMPLIANCE.md.

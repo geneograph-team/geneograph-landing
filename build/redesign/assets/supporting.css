@@ -39,21 +39,52 @@
     overflow-wrap: anywhere;
 }
 .privacy-main--editorial .privacy-wrap {
-    max-width: 860px;
-    width: min(100% - 40px, 860px);
-    padding: 0;
+    box-sizing: border-box;
+    max-width: 1320px;
+    width: 100%;
+    padding-inline: clamp(20px, 3vw, 28px);
 }
-.privacy-main--editorial .legal-nav { gap: 12px 28px; margin-block: 24px 0; padding-block-end: 20px; border-block-end: 1px solid var(--editorial-sand); }
-.privacy-main--editorial .legal-nav a { font-weight: 650; display: inline-flex; align-items: center; min-height: 44px; }
-.privacy-main--editorial .legal-section { margin-top: 40px; }
+.legal-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.8fr);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: start;
+    margin-block-start: clamp(32px, 4vw, 52px);
+}
+.privacy-main--editorial .legal-nav {
+    position: sticky;
+    top: 100px;
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    margin: 0;
+    min-width: 0;
+}
+.privacy-main--editorial .legal-nav a {
+    display: block;
+    padding: 10px 0;
+    color: var(--editorial-forest);
+    font-size: 15px;
+    line-height: 1.45;
+    border-block-end: 1px solid var(--editorial-sand);
+    text-decoration: none;
+}
+.privacy-main--editorial .legal-nav a:hover { text-decoration: underline; }
+.legal-content { min-width: 0; max-width: 860px; }
+.privacy-main--editorial .legal-section { margin-top: 0; }
+.privacy-main--editorial .legal-section + .legal-section { margin-block-start: clamp(40px, 5vw, 64px); }
+@media (max-width: 800px), (max-height: 600px) {
+    .privacy-main--editorial .legal-nav { position: static; }
+}
+@media (max-width: 800px) {
+    .legal-layout { grid-template-columns: minmax(0, 1fr); }
+}
 .privacy-main--editorial .legal-section > h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; scroll-margin-top: 12px; }
 .privacy-main--editorial .privacy-intro { font-size: 17px; line-height: 1.65; color: inherit; }
 .privacy-main--editorial .privacy-date { font-size: 14px; color: inherit; }
 .privacy-main--editorial .privacy-copy { border-color: var(--editorial-sand); }
 .privacy-main--editorial .privacy-copy section { padding-block: 24px; border-color: var(--editorial-sand); }
 .privacy-main--editorial .privacy-copy h3 { font: 500 clamp(24px, 3vw, 32px)/1.2 'EB Garamond', Georgia, serif; }
-.privacy-main--editorial .privacy-copy p,
-.privacy-main--editorial .legal-license-list { color: inherit; font-size: 16px; line-height: 1.75; }
-.privacy-main--editorial .legal-license-list { padding-inline-start: 24px; padding-inline-end: 0; }
+.privacy-main--editorial .privacy-copy p { color: inherit; font-size: 16px; line-height: 1.75; }
 .privacy-main--editorial a { color: var(--editorial-forest); text-decoration: underline; text-underline-offset: 3px; }
 .privacy-main--editorial a:focus-visible { outline: 3px solid var(--editorial-forest); outline-offset: 3px; }

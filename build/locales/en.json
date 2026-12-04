@@ -207,8 +207,8 @@
         "overview": {
             "title": "Legal",
             "navigationLabel": "Legal information sections",
-            "description": "This notice covers the GeneoGraph website, contact form, Research Group signup and\n                        interactive demo.",
-            "updated": "Updated 2 December 2026"
+            "description": "This notice explains how personal information is handled when you use the GeneoGraph website, contact form, Research Group signup or interactive demo.",
+            "updated": "Updated 4 December 2026"
         },
         "controller": {
             "title": "Who handles your information",
@@ -225,16 +225,16 @@
         "hosting": {
             "title": "Hosting and form services",
             "websiteProviderIntro": "The website is hosted by ",
-            "demoProviderIntro": " using Workers Static\n                                Assets. The separate online demo is hosted by ",
-            "providerProcessing": ".\n                                These providers process IP addresses and technical request information to deliver, maintain and protect their\n                                services. We use hosting services based on our legitimate interest in making the website and demo available,\n                                reliable and secure (GDPR Article 6(1)(f)). Hosting providers retain technical information according to the\n                                purposes of service delivery, security and applicable legal obligations, as described in their privacy notices.",
-            "trackingAndSecurityIntro": "We do not use advertising or install visitor analytics scripts or tracking cookies on the website. Cloudflare\n                                may use ",
+            "demoProviderIntro": ". The interactive demo is hosted by ",
+            "providerProcessing": ". These providers process IP addresses and technical request information to provide and protect their services. Our legal basis for using hosting services is our legitimate interest in keeping the website and demo available, reliable and secure (GDPR Article 6(1)(f)). Providers retain this information according to their privacy policies, service and security needs, and legal obligations.",
+            "trackingAndSecurityIntro": "We do not use advertising, visitor analytics or tracking cookies on the website. Cloudflare may use ",
             "securityCookiesLink": "security-related cookies",
-            "securityAndLanguageStorage": "\n                                when necessary to protect the website or respond to security challenges. Your language choice or dismissal of the language suggestion is stored in this browser tab for the current session to avoid showing the suggestion again. It is not used for tracking.",
-            "web3FormsIntro": ", operated by Web3Creative, receives form submissions and\n                                technical metadata and delivers messages to the GeneoGraph email inbox. Its published\n                                ",
+            "securityAndLanguageStorage": " to protect the website. Your language choice or dismissal of the language suggestion is remembered in the current browser tab for the session, not for tracking.",
+            "web3FormsIntro": ", operated by Web3Creative, processes form submissions and technical request information to deliver messages to our inbox. Its ",
             "dataProcessingAgreement": "data processing agreement",
-            "web3FormsProcessing": " describes processing on behalf of the form\n                                operator, infrastructure providers and anti-spam processing. Its service may send submitter IP and email\n                                information to spam-prevention providers. Web3Forms submission retention is set to 30 days.\n                                Messages are delivered to our Gmail inbox (",
+            "web3FormsProcessing": " describes its processing, infrastructure providers and spam prevention. It may share the sender’s IP address and email with spam-prevention providers. The submission retention period in Web3Forms is 30 days. Messages are delivered to our Gmail inbox (",
             "googlePrivacyLink": "Google privacy policy",
-            "formRetention": ").\n                                No optional form integrations are enabled. The 30-day setting applies to Web3Forms submissions, not the separate\n                                retention of email correspondence, service logs or residual backups."
+            "formRetention": "). Email correspondence, service logs and residual backups are subject to separate retention periods."
         },
         "internationalTransfers": {
             "title": "International processing",
@@ -244,12 +244,12 @@
         },
         "demo": {
             "title": "Interactive demo",
-            "mapServicesIntro": "The online demo serves Quill and MapLibre software files from the demo's own host. Map styles, tiles, icons and fonts are\n                                loaded from ",
-            "mapAndAutocompleteDetails": "; tile requests reflect the displayed map\n                                area. External requests may reveal IP addresses and ordinary browser/request metadata. Place autocomplete sends\n                                entered place text and interface language to ",
-            "fallbackProviderIntro": "\n                                and, when needed, ",
-            "manualEntryAndPhotos": ". Manual place entry does not require\n                                autocomplete. If an imported GEDCOM file contains supported links to photographs, the demo may retrieve those\n                                photographs from an external service at your request.",
+            "mapServicesIntro": "Map resources are provided by ",
+            "mapAndAutocompleteDetails": ". Requests for map tiles reflect the area you are viewing. External requests may reveal IP addresses and technical browser information. Place autocomplete sends the entered place name and interface language to ",
+            "fallbackProviderIntro": " and, when needed, ",
+            "manualEntryAndPhotos": ". You can enter places manually without autocomplete. At your request, the demo may retrieve photographs from external services using supported links in an imported GEDCOM file.",
             "linkLabel": "The interactive demo",
-            "privacyDetails": " processes project\n                                records and imported files in your browser, without a GeneoGraph project storage backend. Research changes are\n                                session-based and reset on reload; files you explicitly download remain on your device. Browser storage can\n                                retain language, theme, last-project information, tree display settings and tour status. You can clear these\n                                using your browser settings."
+            "privacyDetails": " processes project records and imported files in your browser. GeneoGraph does not store your projects on a server. Research changes last only for the current session and are lost when you reload or close the demo; any files you download remain on your device. Your browser may remember language, appearance, last-project information, tree display settings and tour progress. You can clear these in your browser settings."
         },
         "rights": {
             "title": "Your rights and choices",
@@ -264,12 +264,9 @@
             "rights": ".\n                                The license sets out your rights to use, modify and redistribute the software."
         },
         "libraries": {
-            "title": "Interactive demo libraries",
-            "description": "The interactive demo uses the following libraries. Their license terms and copyright notices are available below.",
-            "noticesIntro": "For the full notices for the demo build, including bundled dependencies, see ",
-            "noticesLink": "third-party notices",
-            "sourceIntro": "The demo’s source code is available in the ",
-            "sourceLink": "GeneoGraph prototype repository"
+            "title": "Third-party software",
+            "noticesIntro": "The interactive demo includes third-party software under its respective licenses. See the accompanying ",
+            "noticesLink": "third-party license and copyright notices"
         },
         "maps": {
             "title": "Maps and data",
@@ -281,7 +278,7 @@
             "providerSeparator": " and "
         },
         "font": {
-            "title": "Font",
+            "title": "Fonts",
             "description": "Manrope — copyright © 2019 the Manrope Project Authors. Licensed under the\n                                "
         },
         "thirdParty": {

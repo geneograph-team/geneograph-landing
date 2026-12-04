@@ -18,16 +18,5 @@
     "prototype-notes.webp",
     "prototype-people-profile-updated.png",
     "prototype-people-profile.webp",
-    "third-party-licenses/d3-7.9.0-LICENSE.txt",
-    "third-party-licenses/dompurify-LICENSE-MPL.txt",
-    "third-party-licenses/dompurify-LICENSE.txt",
-    "third-party-licenses/elkjs-0.12.1-LICENSE.md",
-    "third-party-licenses/html-to-image-LICENSE.txt",
-    "third-party-licenses/mammoth-LICENSE.txt",
-    "third-party-licenses/map-styles-LICENSE.md",
-    "third-party-licenses/maplibre-gl-6.16.0-LICENSE.txt",
-    "third-party-licenses/papaparse-LICENSE.txt",
-    "third-party-licenses/pdfjs-LICENSE.txt",
-    "third-party-licenses/pixi-LICENSE.txt",
-    "third-party-licenses/quill-2.0.3-LICENSE.txt"
+    "third-party-licenses/map-styles-LICENSE.md"
 ]

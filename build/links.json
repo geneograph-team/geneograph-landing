@@ -29,22 +29,10 @@
         "main_css_e08687": "/Main.css",
         "logo_svg_176ff2": "/logo.svg",
         "license_txt_a5f50d": "/LICENSE.txt",
-        "third_party_licenses_d3_7_9_0_4264ad": "/third-party-licenses/d3-7.9.0-LICENSE.txt",
-        "third_party_licenses_elkjs_0_12_1_5d23d8": "/third-party-licenses/elkjs-0.12.1-LICENSE.md",
-        "third_party_licenses_html_to_image_license_3cba7c": "/third-party-licenses/html-to-image-LICENSE.txt",
-        "third_party_licenses_papaparse_license_txt_28ea4d": "/third-party-licenses/papaparse-LICENSE.txt",
-        "third_party_licenses_mammoth_license_txt_5b0fd2": "/third-party-licenses/mammoth-LICENSE.txt",
-        "third_party_licenses_dompurify_license_txt_428178": "/third-party-licenses/dompurify-LICENSE.txt",
-        "third_party_licenses_pdfjs_license_txt_110a13": "/third-party-licenses/pdfjs-LICENSE.txt",
-        "third_party_licenses_quill_2_0_3_f84528": "/third-party-licenses/quill-2.0.3-LICENSE.txt",
-        "third_party_licenses_maplibre_gl_6_16_265c4d": "/third-party-licenses/maplibre-gl-6.16.0-LICENSE.txt",
         "third_party_licenses_map_styles_license_md_78d75d": "/third-party-licenses/map-styles-LICENSE.md",
         "fonts_ofl_txt_4d0291": "/fonts/OFL.txt",
         "logo_svg_79f798": "/logo.svg",
         "https_geneograph_team_github_io_geneograph_prototype_20bfe0": "https://geneograph-team.github.io/geneograph-prototype/?lang={locale}",
-        "dompurifyMpl": "/third-party-licenses/dompurify-LICENSE-MPL.txt",
-        "pixiLicense": "/third-party-licenses/pixi-LICENSE.txt",
-        "prototypeNotices": "https://geneograph-team.github.io/geneograph-prototype/THIRD-PARTY-NOTICES.txt",
-        "prototypeSource": "https://github.com/geneograph-team/geneograph-prototype"
+        "prototypeNotices": "https://geneograph-team.github.io/geneograph-prototype/THIRD-PARTY-NOTICES.txt"
     }
 }

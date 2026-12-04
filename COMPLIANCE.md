@@ -46,37 +46,31 @@ decisions and confidential legal assessments in restricted records.
 
 ## Shared website and demo notices
 
-The EN/RU Legal pages cover the website and interactive demo. The
-`src/third-party-licenses/` directory contains byte-identical copies of the
-prototype's original nine primary library license files and map-style license notice (historical inventory).
-The prototype retains its original distributed license files. When updating a
-prototype vendor version, reconcile the published component index and copied
-license text with the corresponding original. Keep upstream notices intact.
-The landing owns user-facing privacy and license content; the demo links to
-its localized sections. Publish landing changes before dependent demo updates.
+Founder decision, 4 December 2026 (#35): the prototype owns its runtime
+library license and copyright notices. Its Rollup build generates
+`bin/THIRD-PARTY-NOTICES.txt` from bundled dependencies and supplemental
+notices, and distributes required license files with the copied runtime
+assets. Source review at prototype
+[91da636](https://github.com/geneograph-team/geneograph-prototype/commit/91da636f60bfb9f15b8de8289b6aee166d442377)
+confirms the generation and dependency-presence checks. The website links
+to that artifact rather than keeping a manually maintained package index
+and duplicate library license texts. Preserve the landing's own GPL text,
+Manrope and EB Garamond licenses, and map-style notice/attribution used by
+the landing. The prototype's existing source-distribution arrangements are
+unchanged; no new source-code announcement on Legal.
 
-## Current prototype library credits — 4 December 2026
+The public link to the generated notices and completeness of the exact
+deployed notices still require verification. A build check for dependency
+names is not a legal review of all applicable notice obligations.
 
-Compared all ten runtime dependency pins and SPDX declarations in prototype
-[f9941ce](https://github.com/geneograph-team/geneograph-prototype/commit/f9941ce1b8b259828a89b50613c1129b2d64d9ed)
-(package.json and package-lock.json). Both website editions update the
-library index: DOMPurify 3.5.0, PDF.js 6.5.438, PixiJS 8.14.2.
-Other direct library versions remain unchanged. The updated index links to
-the demo build's THIRD-PARTY-NOTICES.txt (including bundled dependencies
-and supplemental notices) and prototype source. Build-only tools are not
-browser runtime libraries.
-
-Updated local license copies from the exact upstream tags:
-- [cure53/DOMPurify 3.5.0 LICENSE](https://github.com/cure53/DOMPurify/blob/3.5.0/LICENSE) — `dompurify-LICENSE.txt`, upstream blob `d645695673349e3947e8e5ae42332d0ac3164cd7`.
-- [cure53/DOMPurify 3.5.0 LICENSE-MPL](https://github.com/cure53/DOMPurify/blob/3.5.0/LICENSE-MPL) — `dompurify-LICENSE-MPL.txt`, upstream blob `14e2f777f6c395e7e04ab4aa306bbcc4b0c1120e`.
-- [mozilla/pdf.js v6.5.438 LICENSE](https://github.com/mozilla/pdf.js/blob/v6.5.438/LICENSE) — `pdfjs-LICENSE.txt`, upstream blob `f433b1a53f5b830a205fd2df78e2b34974656c7b`.
-- [pixijs/pixijs v8.14.2 LICENSE](https://github.com/pixijs/pixijs/blob/v8.14.2/LICENSE) — `pixi-LICENSE.txt`, upstream blob `13f706e9d211dabcd69c80951b0f834f9c70f6c6`.
-DOMPurify's upstream source header identifies Cure53 and contributors
-and its dual Apache/MPL license. Both upstream texts are available locally.
-These are upstream tag texts; exact installed npm-package bytes and the
-deployed generated notice file still require verification. The privacy
-policy text and its update date are unchanged; no hosting or processing
-change is made. This is a technical inventory update, not legal clearance.
+The public privacy notice is edited for clarity in both languages and both
+editions. Remove internal form-integration status, hosting product names,
+library-hosting mechanics and administrative wording; retain recipient,
+retention, storage, external request, international transfer, legal-basis
+and rights disclosures. No actual processing or service configuration is
+changed. The existing controller description still requires confirmation
+of the legally required identity and contact information before relaunch;
+do not infer personal identifying details. This is not a legal clearance.
 
 ## Privacy and service evidence (reviewed 26 Nov 2026)
 

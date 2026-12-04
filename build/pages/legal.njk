@@ -37,10 +37,12 @@ permalink: "{{ locale.prefix }}legal/index.html"
         <main class="privacy-main{% if siteEdition == 'redesign' %} privacy-main--editorial{% endif %}" id="main">
             <div class="wrap privacy-wrap">
                 <h1>{{ 'legal.overview.title' | tr(locale.id) }}</h1>
+                {% if siteEdition == 'redesign' %}<div class="legal-layout">{% endif %}
                 <nav class="legal-nav" aria-label="{{ 'legal.overview.navigationLabel' | tr(locale.id) }}">
                     <a href="#privacy">{{ 'shared.privacyPolicy' | tr(locale.id) }}</a>
                     <a href="#licenses">{{ 'shared.licensesAndCredits' | tr(locale.id) }}</a>
                 </nav>
+                {% if siteEdition == 'redesign' %}<div class="legal-content">{% endif %}
                 <section class="legal-section" aria-labelledby="privacy">
                     <h2 id="privacy">{{ 'shared.privacyPolicy' | tr(locale.id) }}</h2>
                     <p class="privacy-intro">{{ 'legal.overview.description' | tr(locale.id) }}</p>
@@ -88,21 +90,7 @@ permalink: "{{ locale.prefix }}legal/index.html"
                         </section>
                         <section>
                             <h3>{{ 'legal.libraries.title' | tr(locale.id) }}</h3>
-                            <p>{{ 'legal.libraries.description' | tr(locale.id) }}</p>
-                            <ul class="legal-license-list">
-                                <li>D3.js 7.9.0 — <a href="{{ 'links.legal.third_party_licenses_d3_7_9_0_4264ad' | link(locale.id) }}">ISC</a></li>
-                                <li>ELK.js 0.12.1 — <a href="{{ 'links.legal.third_party_licenses_elkjs_0_12_1_5d23d8' | link(locale.id) }}">EPL-2.0 OR GPL-3.0-or-later</a></li>
-                                <li>html-to-image 1.11.13 — <a href="{{ 'links.legal.third_party_licenses_html_to_image_license_3cba7c' | link(locale.id) }}">MIT</a></li>
-                                <li>Papa Parse 5.5.3 — <a href="{{ 'links.legal.third_party_licenses_papaparse_license_txt_28ea4d' | link(locale.id) }}">MIT</a></li>
-                                <li>Mammoth 1.13.0 — <a href="{{ 'links.legal.third_party_licenses_mammoth_license_txt_5b0fd2' | link(locale.id) }}">BSD-2-Clause</a></li>
-                                <li>DOMPurify 3.5.0 — <a href="{{ 'links.legal.third_party_licenses_dompurify_license_txt_428178' | link(locale.id) }}">Apache-2.0</a> OR <a href="{{ 'links.legal.dompurifyMpl' | link(locale.id) }}">MPL-2.0</a></li>
-                                <li>PDF.js 6.5.438 — <a href="{{ 'links.legal.third_party_licenses_pdfjs_license_txt_110a13' | link(locale.id) }}">Apache-2.0</a></li>
-                                <li>PixiJS 8.14.2 — <a href="{{ 'links.legal.pixiLicense' | link(locale.id) }}">MIT</a></li>
-                                <li>Quill 2.0.3 — <a href="{{ 'links.legal.third_party_licenses_quill_2_0_3_f84528' | link(locale.id) }}">BSD-3-Clause</a></li>
-                                <li>MapLibre GL JS 6.16.0 — <a href="{{ 'links.legal.third_party_licenses_maplibre_gl_6_16_265c4d' | link(locale.id) }}">BSD-3-Clause</a></li>
-                            </ul>
                             <p>{{ 'legal.libraries.noticesIntro' | tr(locale.id) }}<a href="{{ 'links.legal.prototypeNotices' | link(locale.id) }}">{{ 'legal.libraries.noticesLink' | tr(locale.id) }}</a>.</p>
-                            <p>{{ 'legal.libraries.sourceIntro' | tr(locale.id) }}<a href="{{ 'links.legal.prototypeSource' | link(locale.id) }}">{{ 'legal.libraries.sourceLink' | tr(locale.id) }}</a>.</p>
                         </section>
                         <section>
                             <h3>{{ 'legal.maps.title' | tr(locale.id) }}</h3>
@@ -120,6 +108,7 @@ permalink: "{{ locale.prefix }}legal/index.html"
                         </section>
                     </div>
                 </section>
+                {% if siteEdition == 'redesign' %}</div></div>{% endif %}
             </div>
         </main>
 

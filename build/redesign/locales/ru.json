@@ -251,7 +251,7 @@
         "capturePlaceholder": "Место для снимка экрана прототипа",
         "intro": "У каждого открытия есть своё начало. Следуйте за нитями семейной истории, находите связи между людьми и воспоминаниями, открывайте новые способы изучения прошлого.",
         "tourCopy": "Познакомьтесь с рабочим пространством в удобном темпе с помощью необязательного обзора приложения.",
-        "journeysCopy": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin interdum, magna vel suscipit tincidunt, sapien erat malesuada justo.",
+        "journeysCopy": "От знакомых лиц до забытых историй — каждое путешествие открывает новый взгляд на прошлое. Выберите то, что вас вдохновляет.",
         "walkthroughIntro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus in quam vitae ipsum pretium feugiat, non facilisis lectus.",
         "steps": {
             "one": {
@@ -270,19 +270,19 @@
         "scenarios": {
             "explore": {
                 "title": "Исследуйте семью",
-                "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean vitae neque eget arcu dictum tempor."
+                "summary": "Семейное древо — лишь начало. Познакомьтесь с судьбами людей, стоящих за его ветвями, исследуйте их родственные связи и узнайте, как отдельные истории складываются в единое целое."
             },
             "evidence": {
                 "title": "Следуйте за доказательствами",
-                "summary": "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Donec id elit non mi porta gravida."
+                "summary": "Откройте истории, скрытые в семейных архивах. Объедините фотографии, исторические документы и исследовательские заметки, чтобы глубже понять прошлое."
             },
             "perspective": {
                 "title": "Взгляните по-новому",
-                "summary": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+                "summary": "Выйдите за пределы семейного древа и взгляните на историю с другой стороны. Соберите фрагменты прошлого в визуальную картину, отражающую ваше собственное понимание истории."
             },
             "personal": {
                 "title": "Начните со своей истории",
-                "summary": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+                "summary": "У каждой семьи есть история, которую стоит исследовать. Перенесите результаты своих исследований в GeneoGraph и взгляните на собственную историю по-новому."
             }
         },
         "introContinuation": "Узнайте, как GeneoGraph объединяет эти фрагменты, и следуйте за своим любопытством, исследуя семейную историю на практике.",

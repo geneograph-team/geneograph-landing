@@ -333,6 +333,6 @@ Continue directly into the Ivory scenario section. The reading surface is
 fixed Ivory with Forest text in either appearance. Each of the four journeys occupies its own full-width editorial
 row with alternating art/text sides, diagonal crop, fixed scenario accents
 and stacked narrow layouts. Scenario cards have no sequence numbers. The approved generated WebP illustrations are not
-historical evidence or prototype captures. Lorem ipsum approximates scenario
-copy; neutral screenshot slots are labeled. Native details require no script.
+historical evidence or prototype captures. The approved EN/RU scenario descriptions introduce independent journeys.
+Lorem ipsum remains in the walkthroughs; neutral screenshot slots are labeled. Native details require no script.
 Final content, captures and release review remain outstanding.

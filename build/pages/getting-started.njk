@@ -52,7 +52,7 @@ pagination:
         <section class="start-wrap start-journeys" aria-labelledby="start-journeys-title">
             <div class="start-journeys__heading">
                 <h2 id="start-journeys-title">{{ 'gettingStarted.journeysTitle' | design(locale.id) }}</h2>
-                <p lang="la">{{ 'gettingStarted.journeysCopy' | design(locale.id) }}</p>
+                <p>{{ 'gettingStarted.journeysCopy' | design(locale.id) }}</p>
             </div>
             {% set scenarios = [
                 { slug: 'explore-a-family', key: 'explore', color: 'forest' },
@@ -70,7 +70,7 @@ pagination:
                         </div>
                         <div class="start-card__copy">
                             <h3 id="{{ scenario.slug }}-title">{{ scenarioTitle }}</h3>
-                            <p lang="la">{{ ('gettingStarted.scenarios.' + scenario.key + '.summary') | design(locale.id) }}</p>
+                            <p>{{ ('gettingStarted.scenarios.' + scenario.key + '.summary') | design(locale.id) }}</p>
                         </div>
                     </div>
                     <details class="start-walkthrough">

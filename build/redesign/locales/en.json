@@ -251,7 +251,7 @@
         "capturePlaceholder": "Prototype screenshot placeholder",
         "intro": "Every discovery begins somewhere. Follow the threads of a family story, uncover connections between people and memories, and find new ways to explore the past.",
         "tourCopy": "Explore the workspace at your own pace with the optional in-app product tour.",
-        "journeysCopy": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin interdum, magna vel suscipit tincidunt, sapien erat malesuada justo.",
+        "journeysCopy": "From familiar faces to forgotten stories, each journey opens a different window into the past. Choose the one that inspires you.",
         "walkthroughIntro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus in quam vitae ipsum pretium feugiat, non facilisis lectus.",
         "steps": {
             "one": {
@@ -270,19 +270,19 @@
         "scenarios": {
             "explore": {
                 "title": "Explore a family",
-                "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean vitae neque eget arcu dictum tempor."
+                "summary": "A family tree is only the beginning. Explore the lives behind its branches, discover their relationships and see how individual stories become part of a greater whole."
             },
             "evidence": {
                 "title": "Follow the evidence",
-                "summary": "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Donec id elit non mi porta gravida."
+                "summary": "Discover the stories hidden within family archives. Bring photographs, historical records and research notes together to build a deeper understanding of the past."
             },
             "perspective": {
                 "title": "See things differently",
-                "summary": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+                "summary": "Step beyond the family tree and explore history from a different perspective. Arrange the fragments of the past into a visual landscape that reflects your own understanding."
             },
             "personal": {
                 "title": "Bring your own history",
-                "summary": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+                "summary": "Every family has a story worth exploring. Bring your existing research into GeneoGraph and discover your own history from a fresh perspective."
             }
         },
         "introContinuation": "Discover how GeneoGraph brings these fragments together, and follow your curiosity through a series of practical explorations.",

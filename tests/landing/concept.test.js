@@ -127,17 +127,19 @@ assert.equal(imageContainer.children.length, 0);
 // Motion follows scroll and the live OS preference; no stored override is read.
 const media={matches:false,addEventListener(name,fn){this.change=fn;}};
 const styles=()=>({values:{},setProperty(key,value){this.values[key]=value;}});
-let sceneTop=700, sceneHeight=300;
+let trackTop=700, bandHeight=420, sceneHeight=300, sceneOffset=60, runway=320;
 const svgNode = () => ({ attrs: {}, setAttribute(name, value) { this.attrs[name] = value; } });
 const trace = svgNode(), dot = svgNode(), trails = [svgNode(), svgNode(), svgNode()];
-trails[0].getTotalLength = () => 800;
-trails[0].getPointAtLength = distance => ({ x: distance - 16, y: 185 });
+const route = { getTotalLength: () => 800, getPointAtLength: distance => ({ x: distance - 16, y: 185 }) };
+const bandTop = () => Math.min(Math.max(trackTop, Math.min(0, view.innerHeight - bandHeight)), trackTop + runway);
 const sceneMotion={
-    getBoundingClientRect:()=>({top:sceneTop,height:sceneHeight}),
-    querySelector: selector => selector === '[data-thread-trace]' ? trace : selector === '[data-thread-dot]' ? dot : null,
+    getBoundingClientRect:()=>({top:bandTop()+sceneOffset,height:sceneHeight}),
+    querySelector: selector => selector === '[data-thread-trace]' ? trace : selector === '[data-thread-dot]' ? dot : selector === '[data-thread-route]' ? route : null,
     querySelectorAll: selector => selector === '[data-thread-trail]' ? trails : []
 };
-const cover={style:styles()}, bridge={style:styles(),querySelector:selector=>selector==='.thread__scene'?sceneMotion:null};
+const bandMotion={getBoundingClientRect:()=>({top:bandTop(),height:bandHeight})};
+const trackMotion={getBoundingClientRect:()=>({top:trackTop,height:bandHeight+runway})};
+const cover={style:styles()}, bridge={style:styles(),querySelector:selector=>selector==='.thread__scene'?sceneMotion:selector==='.thread__band'?bandMotion:selector==='.thread__track'?trackMotion:null};
 const listeners={};
 const page={documentElement:{dataset:{}},querySelector:selector=>selector==='.cover'?cover:selector==='.thread'?bridge:null};
 const view={matchMedia:()=>media,innerHeight:800,scrollY:100,addEventListener:(name,fn)=>{listeners[name]=fn;},requestAnimationFrame:fn=>fn()};
@@ -146,41 +148,59 @@ assert.equal(cover.style.values['--cover-scroll'],'4.5px');
 assert.equal(bridge.style.values['--thread-connection'], '0');
 assert.equal(bridge.style.values['--thread-factor'], '1');
 const progress=()=>Number(bridge.style.values['--thread-connection']);
-const start=800*.92-300*.20;
-const travel=800*.62;
-sceneTop=start+1; listeners.scroll(); assert.equal(progress(),0);
-sceneTop=start-travel/2; listeners.scroll(); assert.ok(Math.abs(progress()-.5)<.000001);
+const start=800-420;
+const travel=800*.78;
+// The artwork is fully visible before the band has entered completely.
+trackTop=start+30; listeners.scroll(); assert.equal(progress(),0);
+trackTop=start; listeners.scroll(); assert.equal(progress(),0);
+trackTop=start-travel/2; listeners.scroll(); assert.ok(Math.abs(progress()-.5)<.000001);
 assert.equal(bridge.style.values['--thread-factor'], '0');
 assert.equal(trace.attrs.opacity, '1');
 const headProgress = (.5 - .15) / .85;
 assert.ok(Math.abs(Number(dot.attrs.cx) - (headProgress * 800 - 16)) < .000001);
+function assertConnected()
+{
+    for (const trail of trails)
+        assert.ok(trail.attrs.d.endsWith(' L' + dot.attrs.cx + ' ' + dot.attrs.cy));
+}
+assertConnected();
 for (const [index, span] of [.14, .09, .04].entries())
 {
-    const dash = trails[index].attrs['stroke-dasharray'].split(' ').map(Number);
-    const offset = Number(trails[index].attrs['stroke-dashoffset']);
-    assert.ok(Math.abs(dash[0] - span) < .000001);
-    assert.equal(dash[1], 2);
-    assert.ok(Math.abs(-offset + dash[0] - headProgress) < .000001);
+    const first = Number(trails[index].attrs.d.slice(1).split(' ')[0]);
+    assert.ok(Math.abs(first - ((headProgress-span)*800-16)) < .000001);
 }
-sceneTop=start-travel; listeners.scroll(); assert.ok(Math.abs(progress()-1)<.000001);
+// Progress must continue when the band is pinned at the viewport top.
+trackTop=-100; listeners.scroll();
+const heldProgress=progress();
+assert.equal(bandTop(),0);
+trackTop=-150; listeners.scroll();
+assert.equal(bandTop(),0);
+assert.ok(progress()>heldProgress);
+assertConnected();
+trackTop=start-travel; listeners.scroll(); assert.ok(Math.abs(progress()-1)<.000001);
 assert.equal(trace.attrs.opacity, '0');
-sceneTop=700; listeners.scroll(); assert.equal(progress(),0);
+trackTop=700; listeners.scroll(); assert.equal(progress(),0);
 assert.equal(trace.attrs.opacity, '0');
-sceneTop=start-travel*.075; listeners.scroll();
+trackTop=start-travel*.075; listeners.scroll();
 assert.ok(Math.abs(Number(bridge.style.values['--thread-factor'])-.5)<.000001);
 assert.equal(trace.attrs.opacity, '0');
-sceneTop=start-travel*.175; listeners.scroll();
+trackTop=start-travel*.175; listeners.scroll();
 assert.ok(Number(trace.attrs.opacity)>0);
-assert.equal(trails[0].attrs['stroke-dashoffset'], '0');
-sceneTop=700; listeners.scroll();
+assert.ok(trails[0].attrs.d.startsWith('M-16 185'));
+assertConnected();
+trackTop=700; listeners.scroll();
 media.matches=true;media.change();assert.equal(cover.style.values['--cover-scroll'],'0px');assert.equal(bridge.style.values['--thread-factor'],'0');
 assert.equal(bridge.style.values['--thread-connection'],'1');
 assert.equal(trace.attrs.opacity, '0');
 media.matches=false;media.change();assert.equal(progress(),0);
-// Compact layouts follow the artwork itself, not the preceding stacked copy.
-view.innerHeight=500; sceneHeight=200; sceneTop=421; listeners.resize(); assert.equal(progress(),0);
-sceneTop=265; listeners.scroll(); assert.ok(Math.abs(progress()-.5)<.000001);
-sceneTop=110; listeners.scroll(); assert.equal(progress(),1);
+// Stacked content taller than the viewport starts when the artwork is visible.
+view.innerHeight=500; bandHeight=540; sceneHeight=200; sceneOffset=300; runway=200;
+trackTop=1; listeners.resize(); assert.equal(progress(),0);
+assert.equal(bridge.style.values['--thread-sticky-top'],'-40px');
+trackTop=-195; listeners.scroll(); assert.ok(Math.abs(progress()-.5)<.000001);
+assertConnected();
+trackTop=-390; listeners.scroll(); assert.equal(progress(),1);
+assert.ok(sceneMotion.getBoundingClientRect().top>=0);
 const coverStyles = await readFile('build/redesign/assets/cover.css', 'utf8');
 assert.match(coverStyles, /--cover-serif: Georgia, serif/);
 assert.match(coverStyles, /html:lang\(ru\) \.cover__copy\s*\{\s*width: 73%;\s*max-width: 920px;/);
@@ -197,6 +217,8 @@ assert.match(coverStyles, /\.thread__scene::after \{[^}]*z-index: 3;[^}]*linear-
 assert.match(coverStyles, /\.thread__grid \{[^}]*min-height: 420px;[^}]*padding-block:/);
 assert.match(coverStyles, /\.thread__trail \{[^}]*stroke: var\(--editorial-ivory\);[^}]*stroke-width: 2\.3;/);
 assert.match(coverStyles, /\.thread__trail--head \{ opacity: \.65; \}/);
+assert.match(coverStyles, /html\[data-concept-ready\] \.thread__track \{ padding-bottom: min\(40vh, 320px\); \}/);
+assert.match(coverStyles, /html\[data-concept-ready\] \.thread__band \{ position: sticky; top: var\(--thread-sticky-top, 0px\); \}/);
 assert.match(coverStyles, /\.thread__dot \{ fill: #FFF4DC;/);
 assert.doesNotMatch(coverStyles, /thread__line-edge|stroke-dashoffset: calc/);
 assert.match(coverStyles, /@media \(prefers-reduced-motion: reduce\) \{\s*\.thread__line \{ display: none; \}/);

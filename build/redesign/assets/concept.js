@@ -4,42 +4,62 @@
     const cover = document.querySelector('.cover');
     const bridge = document.querySelector('.thread');
     const scene = bridge?.querySelector('.thread__scene');
-    if (cover && bridge && scene && typeof window.matchMedia === 'function')
+    const track = bridge?.querySelector('.thread__track');
+    const band = bridge?.querySelector('.thread__band');
+    if (cover && bridge && scene && track && band && typeof window.matchMedia === 'function')
     {
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
         const trace = scene.querySelector('[data-thread-trace]');
         const trails = Array.from(scene.querySelectorAll('[data-thread-trail]'));
         const dot = scene.querySelector('[data-thread-dot]');
-        const path = trails[0];
+        const path = scene.querySelector('[data-thread-route]');
         const pathLength = path?.getTotalLength() || 0;
         const trailSpans = [.14, .09, .04];
         let pending = false;
         function updateTrace(progress)
         {
             if (!trace || !dot || !pathLength) return;
-            // Each dash starts behind the head; the oversized gap prevents
-            // the repeating SVG dash pattern from appearing at the far end.
+            // Build the visible trail directly from the route geometry.
+            // The stroke and dot share the exact same endpoint, regardless
+            // of SVG scaling or non-scaling-stroke dash behavior.
             const opacity = Math.max(0, Math.min(1, progress / .035, (1 - progress) / .065));
             trace.setAttribute('opacity', String(opacity));
             if (opacity === 0) return;
+            const distance = progress * pathLength;
+            const point = path.getPointAtLength(distance);
             for (const [index, trail] of trails.entries())
             {
-                const start = Math.max(0, progress - trailSpans[index]);
-                trail.setAttribute('stroke-dasharray', (progress - start) + ' 2');
-                trail.setAttribute('stroke-dashoffset', String(-start));
+                const start = Math.max(0, distance - trailSpans[index] * pathLength);
+                const first = path.getPointAtLength(start);
+                let segment = 'M' + first.x + ' ' + first.y;
+                for (let at = start + 2; at < distance; at += 2)
+                {
+                    const sample = path.getPointAtLength(at);
+                    segment += ' L' + sample.x + ' ' + sample.y;
+                }
+                trail.setAttribute('d', segment + ' L' + point.x + ' ' + point.y);
             }
-            const point = path.getPointAtLength(progress * pathLength);
             dot.setAttribute('cx', String(point.x));
             dot.setAttribute('cy', String(point.y));
         }
         function updateMotion()
         {
-            // Start when a substantial part of the artwork is in view, not
-            // when the section's text or outer edge first enters the viewport.
+            // Wait for the full band, or the full artwork if stacked content
+            // is taller than the viewport. Measure the non-sticky track so
+            // progress continues while the band is briefly held in view.
+            const viewport = window.innerHeight;
             const rect = scene.getBoundingClientRect();
-            const start = window.innerHeight * .92 - Math.min(rect.height * .20, 80);
-            const travel = Math.max(100, Math.min(window.innerHeight * .62, 540));
-            const progress = reduced.matches ? 1 : Math.max(0, Math.min(1, (start - rect.top) / travel));
+            const bandRect = band.getBoundingClientRect();
+            const trackRect = track.getBoundingClientRect();
+            const sceneOffset = rect.top - bandRect.top;
+            const stickyTop = Math.min(0, viewport - bandRect.height);
+            bridge.style.setProperty('--thread-sticky-top', stickyTop + 'px');
+            const start = viewport - (bandRect.height <= viewport
+                ? bandRect.height : sceneOffset + rect.height);
+            const runway = Math.max(0, trackRect.height - bandRect.height);
+            const available = start + runway + sceneOffset;
+            const travel = Math.max(1, Math.min(Math.max(100, Math.min(viewport * .78, 660)), available));
+            const progress = reduced.matches ? 1 : Math.max(0, Math.min(1, (start - trackRect.top) / travel));
             // Assemble the three crops before the light starts its journey.
             const assembly = Math.min(1, progress / .15);
             const traceProgress = Math.max(0, (progress - .15) / .85);

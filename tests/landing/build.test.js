@@ -279,8 +279,19 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
                 assert.ok(localeLinks.length >= 4);
                 for (const link of localeLinks) assert.match(link[1], /about\/index\.html|^index\.html$/);
             }
+            if (file.endsWith('contact/index.html'))
+            {
+                assert.match(html, /editorial-header--contact/);
+                assert.match(html, /class="contact-main contact-main--editorial"/);
+                assert.match(html, /class="contact-heading"/);
+                assert.match(html, /redesign\/supporting\.css/);
+                assert.equal((html.match(/<form\b/g) || []).length, 1);
+            }
             if (file.endsWith('legal/index.html'))
             {
+                assert.match(html, /editorial-header--legal/);
+                assert.match(html, /class="privacy-main privacy-main--editorial"/);
+                assert.match(html, /redesign\/supporting\.css/);
                 assert.match(html, /OFL-EBGaramond\.txt/);
                 const footer = html.match(/<footer class="editorial-footer"[^>]*>[\s\S]*?<\/footer>/)?.[0];
                 assert.ok(footer);

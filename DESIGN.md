@@ -356,3 +356,14 @@ Use existing bilingual routes and registry, including equivalent locale
 links. Keep What's new unlinked until its actual routes are implemented.
 Current-demo limitations and future plans are distinct; #33 owns approved
 FAQ content and scope. Final browser review and QA remain outstanding.
+
+## Contact and Legal (#35)
+
+Contact uses the fixed Forest/Ivory header and compact introduction,
+then a restrained theme-aware form using existing field and status roles.
+Legal uses a fixed Ivory reading surface and Forest typography/header in
+both appearances; readable single-column sections, Sand dividers and
+underlined links. Retain the privacy and license anchors, localized notices,
+form contracts, and compatibility redirects. No artwork or runtime script.
+The visual changes are redesign-only; current library credits are shared
+with the legacy Legal page. See COMPLIANCE.md for source verification.

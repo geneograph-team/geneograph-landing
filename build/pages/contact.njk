@@ -14,7 +14,8 @@ permalink: "{{ locale.prefix }}contact/index.html"
         <title>{{ 'contact.seo.title' | tr(locale.id) }}</title>
         <link rel="icon" href="{{ 'links.contact.logo_svg_0ac98c' | link(locale.id) }}" type="image/svg+xml">
         <link rel="stylesheet" href="{{ 'links.contact.main_css_e08687' | link(locale.id) }}">
-        <script src="{{ 'links.contact.researchgroup_js_1b1dbb' | link(locale.id) }}" defer=""></script>
+{% if siteEdition == "redesign" %}        <link rel="stylesheet" href="/redesign/supporting.css">
+{% endif %}        <script src="{{ 'links.contact.researchgroup_js_1b1dbb' | link(locale.id) }}" defer=""></script>
     <script src="/Language.js" defer></script>
     {% endblock %}
 {% block body %}
@@ -33,10 +34,14 @@ permalink: "{{ locale.prefix }}contact/index.html"
             </div>
         </header>{% endif %}
 
-        <main class="contact-main" id="main">
-            <div class="wrap contact-wrap">
-                <h1>{{ 'contact.intro.title' | tr(locale.id) }}</h1>
-                <p class="contact-intro">{{ 'contact.intro.description' | tr(locale.id) }}</p>
+        <main class="contact-main{% if siteEdition == 'redesign' %} contact-main--editorial{% endif %}" id="main">
+            {% if siteEdition == 'redesign' %}<section class="contact-heading" aria-labelledby="contact-title">
+                <div class="support-wrap">{% else %}<div class="wrap contact-wrap">{% endif %}
+                <h1{% if siteEdition == 'redesign' %} id="contact-title"{% endif %}>{{ 'contact.intro.title' | tr(locale.id) }}</h1>
+                <p class="contact-intro">{{ 'contact.intro.description' | tr(locale.id) }}</p>{% if siteEdition == 'redesign' %}
+                </div>
+            </section>
+            <div class="wrap contact-wrap">{% endif %}
                 <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
                     <input type="hidden" name="access_key" value="8d2841ff-8e3b-4c2c-bb1f-46b208ffa89e">
                     <div class="research-botcheck" aria-hidden="true"><label for="contact-website">{{ 'contact.form.botcheckLabel' | tr(locale.id) }}</label><input id="contact-website" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>

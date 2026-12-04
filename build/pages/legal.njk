@@ -14,6 +14,8 @@ permalink: "{{ locale.prefix }}legal/index.html"
         <title>{{ 'legal.seo.title' | tr(locale.id) }}</title>
         <link rel="icon" href="{{ 'links.legal.logo_svg_0ac98c' | link(locale.id) }}" type="image/svg+xml">
         <link rel="stylesheet" href="{{ 'links.legal.main_css_e08687' | link(locale.id) }}">
+{% if siteEdition == "redesign" %}        <link rel="stylesheet" href="/redesign/supporting.css">
+{% endif %}
     <script src="/Language.js" defer></script>
     {% endblock %}
 {% block body %}
@@ -32,7 +34,7 @@ permalink: "{{ locale.prefix }}legal/index.html"
             </div>
         </header>{% endif %}
 
-        <main class="privacy-main" id="main">
+        <main class="privacy-main{% if siteEdition == 'redesign' %} privacy-main--editorial{% endif %}" id="main">
             <div class="wrap privacy-wrap">
                 <h1>{{ 'legal.overview.title' | tr(locale.id) }}</h1>
                 <nav class="legal-nav" aria-label="{{ 'legal.overview.navigationLabel' | tr(locale.id) }}">

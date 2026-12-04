@@ -322,12 +322,13 @@ editions expose the bilingual `/getting-started/` and `/ru/getting-started/`
 routes in shared Resources navigation. The existing legacy production edition
 remains unchanged until the approved relaunch. No additional draft gate.
 
-Use a compact Forest introduction with an accurate session-only notice, then
-a compact optional product-tour invitation with an icon, real instructions and
-one action. The reading surface is fixed Ivory with Forest text in either
+Use a compact Forest introduction with an accurate session-only notice and
+matching fixed Forest header with Ivory controls. Keep the hero demo action
+and shared navigation; omit duplicate demo links in the tour and walkthroughs.
+The compact optional product-tour invitation uses an icon and real instructions. The reading surface is fixed Ivory with Forest text in either
 appearance. Each of the four journeys occupies its own full-width editorial
 row with alternating art/text sides, diagonal crop, fixed scenario accents
-and stacked narrow layouts. The approved generated WebP illustrations are not
+and stacked narrow layouts. Scenario cards have no sequence numbers. The approved generated WebP illustrations are not
 historical evidence or prototype captures. Lorem ipsum approximates scenario
 copy; neutral screenshot slots are labeled. Native details require no script.
 Final content, captures and release review remain outstanding.

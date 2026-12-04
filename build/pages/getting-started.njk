@@ -46,7 +46,6 @@ pagination:
                     <p>{{ 'gettingStarted.tourCopy' | design(locale.id) }}</p>
                     <p class="start-tour__path">{{ 'gettingStarted.tourPath' | design(locale.id) }}</p>
                 </div>
-                <a class="start-tour__action" href="{{ demoUrl }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
             </div>
         </section>
         <section class="start-wrap start-journeys" aria-labelledby="start-journeys-title">
@@ -55,10 +54,10 @@ pagination:
                 <p lang="la">{{ 'gettingStarted.journeysCopy' | design(locale.id) }}</p>
             </div>
             {% set scenarios = [
-                { slug: 'explore-a-family', key: 'explore', number: '01', color: 'forest' },
-                { slug: 'follow-the-evidence', key: 'evidence', number: '02', color: 'burgundy' },
-                { slug: 'see-things-differently', key: 'perspective', number: '03', color: 'blue' },
-                { slug: 'bring-your-own-history', key: 'personal', number: '04', color: 'terracotta' }
+                { slug: 'explore-a-family', key: 'explore', color: 'forest' },
+                { slug: 'follow-the-evidence', key: 'evidence', color: 'burgundy' },
+                { slug: 'see-things-differently', key: 'perspective', color: 'blue' },
+                { slug: 'bring-your-own-history', key: 'personal', color: 'terracotta' }
             ] %}
             <div class="start-scenarios">
                 {% for scenario in scenarios %}
@@ -69,7 +68,6 @@ pagination:
                             <img src="/redesign/{{ scenario.slug }}.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
                         </div>
                         <div class="start-card__copy">
-                            <span class="start-card__number" aria-hidden="true">{{ scenario.number }}</span>
                             <h3 id="{{ scenario.slug }}-title">{{ scenarioTitle }}</h3>
                             <p lang="la">{{ ('gettingStarted.scenarios.' + scenario.key + '.summary') | design(locale.id) }}</p>
                         </div>
@@ -95,7 +93,6 @@ pagination:
                                 </li>
                                 {% endfor %}
                             </ol>
-                            <a class="start-text-link" href="{{ demoUrl }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
                         </div>
                     </details>
                 </article>

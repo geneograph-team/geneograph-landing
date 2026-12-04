@@ -15,6 +15,7 @@
     color: var(--editorial-ivory);
     border-color: color-mix(in srgb, var(--editorial-ivory) 17%, transparent);
 }
+.editorial-header--getting-started { background: var(--editorial-forest); }
 .editorial-header--about:not(.editorial-header--cover) {
     background: var(--editorial-ivory);
     color: var(--editorial-forest);

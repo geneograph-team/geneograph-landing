@@ -132,6 +132,11 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
         {
             const draft = await readFile('bin/' + locale + 'getting-started/index.html', 'utf8');
             assert.match(draft, /class="getting-started"/);
+            assert.match(draft, /class="site-header editorial-header editorial-header--cover editorial-header--getting-started"/);
+            assert.doesNotMatch(draft, /start-card__number|start-tour__action|start-text-link/);
+            const startMain = draft.match(/<main id="main" class="getting-started">[\s\S]*?<\/main>/)?.[0];
+            assert.ok(startMain);
+            assert.equal((startMain.match(/geneograph-prototype\/\?lang=/g) || []).length, 1);
             assert.doesNotMatch(draft, /<style\b|\son[a-z]+\s*=|\sstyle\s*=/i);
             assert.equal((draft.match(/class="start-card start-card--/g) || []).length, 4);
             assert.equal((draft.match(/<details class="start-walkthrough">/g) || []).length, 4);

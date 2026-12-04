@@ -165,74 +165,79 @@
     {
         const cards = Array.from(board.querySelectorAll('[data-board-card]'));
         const panels = Array.from(board.querySelectorAll('[data-board-panel]'));
-        const scene = board.querySelector?.('.concept-board__cards');
-        const thread = board.querySelector?.('[data-board-thread]');
+        const scene = board.querySelector('.concept-board__cards');
+        const connections = board.querySelector('[data-board-connections]');
         const order = ['anna', 'record', 'spouse', 'note', 'place'];
-        let selected = 'anna';
-        function select(id)
+        // Evidence relations, not a prescribed reading order. A tentative
+        // connection to the portrait must never imply a verified identity.
+        const edges = [
+            ['anna', 'record', false],
+            ['record', 'spouse', true],
+            ['record', 'place', false],
+            ['record', 'note', false],
+            ['spouse', 'note', true],
+            ['note', 'place', false]
+        ];
+        const inspected = new Set();
+        function select(id, reveal = false)
         {
-            selected = id;
+            inspected.add(id);
+            const related = edges.filter(edge => edge[0] === id || edge[1] === id);
             for (const card of cards)
             {
+                const key = card.dataset.boardCard;
                 card.disabled = false;
-                card.setAttribute('aria-pressed', String(card.dataset.boardCard === id));
+                card.setAttribute('aria-pressed', String(key === id));
+                card.setAttribute('data-related', String(related.some(edge => edge.includes(key) && key !== id)));
+                card.setAttribute('data-inspected', String(inspected.has(key)));
             }
             for (const panel of panels) panel.hidden = panel.dataset.boardPanel !== id;
-            drawThread();
+            connections.replaceChildren();
+            if (reveal) drawConnections(id, related);
         }
-        function drawThread()
+        function drawConnections(id, related)
         {
-            if (!thread || !scene || !scene.clientWidth || !scene.clientHeight) return;
+            if (!scene.clientWidth || !scene.clientHeight || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
             const bounds = scene.getBoundingClientRect();
-            const points = order.map(id => {
-                const rect = cards.find(card => card.dataset.boardCard === id).querySelector('.concept-board__anchor').getBoundingClientRect();
-                return [rect.left - bounds.left, rect.top - bounds.top];
-            });
-            const curve = (a, b) => 'Q' + ((a[0] + b[0]) / 2) + ' ' + ((a[1] + b[1]) / 2 + Math.min(7, Math.hypot(b[0] - a[0], b[1] - a[1]) * .025)) + ' ' + b.join(' ');
-            let path = 'M' + points[0].join(' ');
-            for (let i = 1; i < points.length; i++) path += ' ' + curve(points[i - 1], points[i]);
-            thread.setAttribute('viewBox', '0 0 ' + scene.clientWidth + ' ' + scene.clientHeight);
-            thread.replaceChildren();
-            const ns = 'http://www.w3.org/2000/svg';
-            function element(name, attributes)
+            const center = key =>
             {
-                const node = document.createElementNS(ns, name);
-                for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
-                return node;
+                const rect = cards.find(card => card.dataset.boardCard === key).getBoundingClientRect();
+                return [rect.left + rect.width / 2 - bounds.left, rect.top + rect.height / 2 - bounds.top];
+            };
+            const from = center(id);
+            connections.setAttribute('viewBox', '0 0 ' + scene.clientWidth + ' ' + scene.clientHeight);
+            for (const [a, b, tentative] of related)
+            {
+                const to = center(a === id ? b : a);
+                const bend = Math.min(24, Math.hypot(to[0] - from[0], to[1] - from[1]) * .08);
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', 'M' + from.join(' ') + ' Q' + ((from[0] + to[0]) / 2) + ' ' + ((from[1] + to[1]) / 2 - bend) + ' ' + to.join(' '));
+                path.setAttribute('class', 'concept-board__connection' + (tentative ? ' concept-board__connection--tentative' : ''));
+                connections.append(path);
             }
-            const defs = element('defs', {});
-            const gradient = element('radialGradient', { id: 'board-pin-face', cx: '30%', cy: '24%', r: '80%' });
-            for (const [offset, color] of [['0%', '#F6BE9E'], ['30%', '#B95B46'], ['100%', '#702B24']])
-                gradient.append(element('stop', { offset, 'stop-color': color }));
-            defs.append(gradient);
-            thread.append(defs);
-            const index = order.indexOf(selected), from = Math.max(0, index - 1), to = Math.min(points.length - 1, index + 1);
-            let highlight = 'M' + points[from].join(' ');
-            for (let i = from + 1; i <= to; i++) highlight += ' ' + curve(points[i - 1], points[i]);
-            thread.append(element('path', { d: highlight, class: 'concept-board__highlight' }));
-            for (const style of ['shadow', 'cord', 'shine', 'fiber']) thread.append(element('path', { d: path, class: 'concept-board__' + style }));
-            points.forEach((point, index) => {
-                const [x, y] = point;
-                thread.append(element('ellipse', { cx: x + 1.6, cy: y + 2.6, rx: 5.7, ry: 4.4, fill: '#0A102A', opacity: '.48' }));
-                const active = order[index] === selected;
-                thread.append(element('circle', { cx: x, cy: y, r: active ? 5.8 : 5, fill: 'url(#board-pin-face)', stroke: active ? '#FFF8EB' : '#E1A78B', 'stroke-width': active ? 1.15 : .65 }));
-                thread.append(element('path', { d: 'M' + (x - 4) + ' ' + (y + 1) + ' Q' + x + ' ' + (y + 5) + ' ' + (x + 4) + ' ' + (y + 1), stroke: '#F2A086', 'stroke-width': '.7' }));
-            });
         }
-        if (thread && scene && order.every(id => cards.some(card => card.dataset.boardCard === id)))
+        if (connections && scene && order.every(id => cards.some(card => card.dataset.boardCard === id)))
         {
             board.dataset.boardReady = 'true';
-            for (const card of cards) card.addEventListener('click', () => select(card.dataset.boardCard));
-            if (typeof ResizeObserver === 'function')
+            for (const card of cards) card.addEventListener('click', () => select(card.dataset.boardCard, true));
+            window.addEventListener('resize', () => connections.replaceChildren());
+            // Only the architectural raster layers move, by at most two
+            // pixels; the actual evidence controls remain stable.
+            const parallax = window.matchMedia?.('(min-width: 1101px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+            scene.addEventListener('pointermove', event =>
             {
-                const observer = new ResizeObserver(drawThread);
-                observer.observe(scene);
-                for (const card of cards) observer.observe(card);
-            }
-            window.addEventListener('load', drawThread);
-            window.addEventListener('resize', drawThread);
-            document.fonts?.ready.then(drawThread);
-            select(selected);
+                if (!parallax?.matches || event.pointerType !== 'mouse') return;
+                const rect = scene.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+                scene.style.setProperty('--scene-x', ((event.clientX - rect.left) / rect.width * 4 - 2) + 'px');
+                scene.style.setProperty('--scene-y', ((event.clientY - rect.top) / rect.height * 4 - 2) + 'px');
+            });
+            scene.addEventListener('pointerleave', () =>
+            {
+                scene.style.setProperty('--scene-x', '0px');
+                scene.style.setProperty('--scene-y', '0px');
+            });
+            select('anna');
         }
     }
 })();

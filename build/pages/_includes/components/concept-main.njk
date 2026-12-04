@@ -70,15 +70,6 @@
         <p>{{ 'concept.discoveryIntro' | design(locale.id) }}</p>
     </div>
     <div class="concept-board" data-board>
-        <svg class="concept-board__back" viewBox="0 0 1400 650" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <defs><pattern id="board-weave" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 1H5M1 0V5" stroke="#F3E9D7" stroke-width=".35" opacity=".05"/></pattern></defs>
-            <rect width="1400" height="650" fill="#273E59"/>
-            <path d="M0 0H330L158 650H0Z" fill="#334E76"/>
-            <circle cx="1310" cy="590" r="330" fill="#703545" opacity=".43"/>
-            <path d="M0 650V490L280 650Z" fill="#153D29" opacity=".73"/>
-            <path d="M1120 0H1400V120Z" fill="#B94D32" opacity=".6"/>
-            <rect width="1400" height="650" fill="url(#board-weave)"/>
-        </svg>
         <div class="concept-board__margin">
             <div class="concept-board__question">
                 <small>{{ 'concept.researchLabel' | design(locale.id) }}</small>
@@ -97,6 +88,8 @@
             </div>
         </div>
         <div class="concept-board__cards" role="group" aria-label="{{ 'concept.boardLabel' | design(locale.id) }}">
+            <img class="concept-board__back" src="/redesign/installation-base.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" draggable="false">
+            <svg class="concept-board__connections" data-board-connections aria-hidden="true" focusable="false"></svg>
             {% for key in ['anna','record','spouse','note','place'] %}
             <div class="concept-board__card concept-board__card--{{ key }}">
                 <button class="concept-board__inspect" type="button" data-board-card="{{ key }}" aria-pressed="false" disabled>
@@ -105,18 +98,19 @@
                         <strong>{{ 'concept.note' | design(locale.id) }}</strong>
                         <span class="concept-board__note-text">{{ 'concept.notePaper' | design(locale.id) }}</span>
                     {% else %}
-                        {% if key == 'anna' %}<img src="/redesign/concept-portrait-woman.webp" alt="" draggable="false" loading="lazy" decoding="async">
-                        {% elif key == 'record' %}<img src="/redesign/concept-document.webp" alt="" draggable="false" loading="lazy" decoding="async">
-                        {% elif key == 'spouse' %}<img src="/redesign/concept-portrait-man.webp" alt="" draggable="false" loading="lazy" decoding="async">
-                        {% elif key == 'place' %}<img src="/redesign/concept-place.webp" alt="" draggable="false" loading="lazy" decoding="async">{% endif %}
-                        <strong>{{ ('concept.' + key) | design(locale.id) }}</strong>
-                        <small>{{ ('concept.' + key + 'Type') | design(locale.id) }}</small>
+                        {% if key == 'anna' %}<img src="/redesign/anna-portrait-card.webp" width="807" height="1100" alt="" draggable="false" loading="lazy" decoding="async">
+                        {% elif key == 'record' %}<img src="/redesign/marriage-record-1908.webp" width="1100" height="672" alt="" draggable="false" loading="lazy" decoding="async">
+                        {% elif key == 'spouse' %}<img src="/redesign/emil-portrait-card.webp" width="794" height="1100" alt="" draggable="false" loading="lazy" decoding="async">
+                        {% elif key == 'place' %}<img src="/redesign/riverside-town-photo.webp" width="1100" height="805" alt="" draggable="false" loading="lazy" decoding="async">{% endif %}
+                        <span class="concept-board__caption">
+                            <strong>{{ ('concept.' + key) | design(locale.id) }}</strong>
+                            <small>{{ ('concept.' + key + 'Type') | design(locale.id) }}</small>
+                        </span>
                     {% endif %}
-                    <span class="concept-board__anchor" aria-hidden="true"></span>
                 </button>
             </div>
             {% endfor %}
-            <svg class="concept-board__thread" data-board-thread aria-hidden="true" focusable="false"></svg>
+            <img class="concept-board__foreground" src="/redesign/installation-foreground.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" draggable="false">
         </div>
     </div>
 </section>

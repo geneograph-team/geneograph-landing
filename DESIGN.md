@@ -229,26 +229,39 @@ images with reviewed Light/Dark captures under #16. Manual outcome links retain 
 The native modal viewer enhances direct image links with fit/actual-size,
 Escape and focus restoration. No mocked interface is presented as real software.
 
-## Discovery board
+## The Anatomy of Discovery
 
-Match the supplied concept's fixed Editorial Blue chapter, 1320px heading
-grid and full-width (up to 1600px) geometric woven backdrop. Georgia/system-ui
-typography, separate question and context, rotated ivory photographs and
-document, warm paper note, and one layered terracotta cord reproduce the
-reference. Draw the cord from the actual rotated pin coordinates in the
-approved Anna → record → possible portrait → note → place order. Keep the
-selected adjacent highlight, dimensional pin shading, non-color check and
-visible keyboard focus. Five native controls select one localized live
-context; Anna Keller (person) is the initial selection. Below 900px context
-follows the board; below 600px use a content-sized two-column composition rather than
-overlapping fixed-height cards. With no successful enhancement, render the
-five illustrative cards and their context once in reading order, with
-disabled controls and a static red reading rule instead of a misaligned
-dynamic cord. No pointer-following, dragging, auto-selection or new motion
-preference. The question label has no sequence number. The board identifies
-its fictional research example within the existing instruction and accessible
-name; the standalone disclaimer and section-level demo CTA are removed at
-the founder's request. The site's other demo entry points remain available.
+Keep the fixed Editorial Blue chapter, existing heading “A connection changes
+everything”, and fictional Anna Keller research question. The founder approved
+a sculptural Art Deco installation on 4 December 2026: deep navy, directional
+sunlight, burgundy and terracotta curves, smooth glass, stone platforms and a
+bronze podium. Use the approved 1672 × 941 architectural base and a separately
+masked foreground arch, with four transparent archival images and a paper note
+as independent native controls. Captions, question, note and context stay
+localized HTML. The illustrative marriage record contains invented period
+details; do not treat them as new facts or make the possible portrait identity
+certain.
+
+Place Anna on the left stone ledge, the record against the central glass,
+Emil's possible portrait on the right burgundy pedestal, the town on the lower
+platform and the note on the bronze podium. Use contact shadows, subtle hover
+lift and an illuminated selected edge with a check. Highlight related evidence,
+remember which objects have been inspected during the visit and briefly reveal
+only relevant light traces on selection. Tentative portrait connections are
+dashed. Do not use permanent strings, pins, or a required discovery sequence.
+All five clues are available from the beginning. Keep the existing live
+localized context and initial Anna selection. Subtle pointer parallax affects
+only the background and foreground together, never the controls.
+
+Below 1100px, move the question above the scene and context below it. Below
+700px, use an accessible two-column archival arrangement with the installation
+as a backdrop. No JS shows all clues and explanatory text in flow. OS reduced
+motion disables lifting, parallax and connection animation. Keep visible
+keyboard focus and explicit uncertainty language. No extra demo CTA or new
+dependencies. The new generated images are illustrative, not historical
+evidence. Seven optimized WebP binaries are supplied for local import to
+`build/redesign/assets/` before the PR is merged; the allowlist names them
+explicitly. Existing unrelated artwork and the hero and Thread remain intact.
 
 ## Freedom of perspective
 

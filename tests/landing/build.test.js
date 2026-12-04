@@ -372,7 +372,12 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
                 assert.equal((html.match(/class="spread-caption">[^<]+<\/figcaption>/g) || []).length, 4);
                 assert.doesNotMatch(html, /class="exhibition-note"/);
                 assert.match(html, /<dialog class="capture-dialog"/);
-                assert.match(html, /class="concept-board__back"/);
+                assert.match(html, /class="concept-board__back" src="\/redesign\/installation-base\.webp"/);
+                assert.match(html, /class="concept-board__foreground" src="\/redesign\/installation-foreground\.webp"/);
+                assert.match(html, /data-board-connections/);
+                assert.doesNotMatch(html, /data-board-thread|concept-board__anchor/);
+                for (const name of ['installation-base.webp', 'installation-foreground.webp', 'anna-portrait-card.webp', 'marriage-record-1908.webp', 'emil-portrait-card.webp', 'riverside-town-photo.webp', 'research-note-card.webp'])
+                    assert.ok(output.includes('redesign/' + name));
                 assert.equal((html.match(/data-board-card="[^"]+" aria-pressed="false" disabled/g) || []).length, 5);
                 assert.equal((html.match(/data-board-panel="/g) || []).length, 5);
                 assert.match(html, /class="concept-board__note-text"/);

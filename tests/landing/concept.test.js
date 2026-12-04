@@ -154,7 +154,7 @@ bandTop=start; listeners.scroll(); assert.equal(progress(),0);
 bandTop=start-travel/2; listeners.scroll(); assert.ok(Math.abs(progress()-.5)<.000001);
 assert.equal(bridge.style.values['--thread-factor'], '0');
 assert.equal(trace.attrs.opacity, '1');
-const headProgress = (.5 - .15) / .85;
+const headProgress = (.5 - .30) / .70;
 assert.ok(Math.abs(Number(dot.attrs.cx) - (headProgress * 800 - 16)) < .000001);
 function assertConnected()
 {
@@ -177,10 +177,13 @@ bandTop=start-travel; listeners.scroll(); assert.ok(Math.abs(progress()-1)<.0000
 assert.equal(trace.attrs.opacity, '0');
 bandTop=700; listeners.scroll(); assert.equal(progress(),0);
 assert.equal(trace.attrs.opacity, '0');
-bandTop=start-travel*.075; listeners.scroll();
+bandTop=start-travel*.15; listeners.scroll();
 assert.ok(Math.abs(Number(bridge.style.values['--thread-factor'])-.5)<.000001);
 assert.equal(trace.attrs.opacity, '0');
-bandTop=start-travel*.175; listeners.scroll();
+bandTop=start-travel*.30; listeners.scroll();
+assert.ok(Math.abs(Number(bridge.style.values['--thread-factor']))<.000001);
+assert.equal(trace.attrs.opacity, '0');
+bandTop=start-travel*.325; listeners.scroll();
 assert.ok(Number(trace.attrs.opacity)>0);
 assert.ok(trails[0].attrs.d.startsWith('M-16 185'));
 assertConnected();
@@ -207,6 +210,8 @@ assert.match(coverStyles, /background-size: 100% 100%;/);
 assert.match(coverStyles, /\.thread__fragment--document \{[^}]*clip-path: polygon\(0 0, 38\.15% 0, 28\.15% 100%, 0 100%\);/);
 assert.match(coverStyles, /\.thread__fragment--portrait \{[^}]*clip-path: polygon\(38% 0, 72\.15% 0, 62\.15% 100%, 28% 100%\);/);
 assert.match(coverStyles, /\.thread__fragment--place \{[^}]*clip-path: polygon\(72% 0, 100% 0, 100% 100%, 62% 100%\);/);
+assert.match(coverStyles, /\.thread__fragment--document \{[^}]*--thread-shift: calc\(-1 \* min\(50px, 8vw\)\);/);
+assert.match(coverStyles, /\.thread__fragment--place \{[^}]*--thread-shift: min\(50px, 8vw\);/);
 assert.match(coverStyles, /filter: saturate\(\.88\) brightness\(\.96\);/);
 assert.match(coverStyles, /\.thread__scene::after \{[^}]*z-index: 3;[^}]*linear-gradient/);
 assert.match(coverStyles, /\.thread__grid \{[^}]*min-height: 420px;[^}]*padding-block:/);

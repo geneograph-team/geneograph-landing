@@ -191,8 +191,9 @@ with translucent geometry and localized archival textures. Use the full
 artwork, preserving its aspect ratio and leaving the separate Discovery
 illustrations unchanged. Slightly desaturate and darken the artwork and
 use a soft Cover Green edge overlay below the trace, echoing the hero.
-The crops assemble during the first 15% of scroll progress; then a single
-warm Ivory light travels along a graceful two-loop SVG path from outside
+The outer crops begin up to 50px apart from their assembled positions
+(capped at 8vw on narrow screens). They assemble during the first 30% of
+the existing scroll progress; then a single warm Ivory light travels along a graceful two-loop SVG path from outside
 the left edge to beyond the right edge, with a short, progressively fading
 trail. The 2.3px Ivory trail uses stronger graduated opacity and a soft
 glow. No pins, static full cord or timer-driven repetition. A more generous

@@ -189,7 +189,7 @@ html:lang(ru) .cover__art::after {
 }
 .thread__fragment--document {
     clip-path: polygon(0 0, 38.15% 0, 28.15% 100%, 0 100%);
-    --thread-shift: -18px;
+    --thread-shift: calc(-1 * min(50px, 8vw));
 }
 .thread__fragment--portrait {
     clip-path: polygon(38% 0, 72.15% 0, 62.15% 100%, 28% 100%);
@@ -197,7 +197,7 @@ html:lang(ru) .cover__art::after {
 }
 .thread__fragment--place {
     clip-path: polygon(72% 0, 100% 0, 100% 100%, 62% 100%);
-    --thread-shift: 18px;
+    --thread-shift: min(50px, 8vw);
 }
 .thread__scene::after {
     content: '';

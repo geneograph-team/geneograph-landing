@@ -53,8 +53,8 @@
             const travel = Math.max(1, Math.min(viewport * .78, 660, start));
             const progress = reduced.matches ? 1 : Math.max(0, Math.min(1, (start - rect.top) / travel));
             // Assemble the three crops before the light starts its journey.
-            const assembly = Math.min(1, progress / .15);
-            const traceProgress = Math.max(0, (progress - .15) / .85);
+            const assembly = Math.min(1, progress / .30);
+            const traceProgress = Math.max(0, (progress - .30) / .70);
             bridge.style.setProperty('--thread-factor', String(1 - assembly));
             bridge.style.setProperty('--thread-connection', String(progress));
             updateTrace(reduced.matches ? 0 : Math.min(1, traceProgress));

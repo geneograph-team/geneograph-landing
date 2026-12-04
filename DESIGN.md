@@ -140,7 +140,8 @@ separate mobile illustration is not yet a repository asset.
 The shared header slides through its measured sticky top offset rather than
 transforming the sticky element. Scroll updates coalesce per animation frame;
 a 12px reversal threshold prevents small direction changes from restarting
-visibility transitions. Editorial tones change immediately. Preserve menu,
+visibility transitions. Keep the header fully shown until the page has
+scrolled at least one header height. Editorial tones change immediately. Preserve menu,
 focus and reduced-motion behavior. Rapid-scroll visual verification remains
 required in the browser.
 

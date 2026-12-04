@@ -56,6 +56,7 @@ scrollTo(137); assert.equal(header.dataset.hidden,'false');
 scrollTo(140); assert.equal(header.dataset.hidden,'true');
 scrollTo(0); assert.equal(header.dataset.hidden,'false');
 scrollTo(-10); assert.equal(header.dataset.hidden,'false');
+scrollTo(50); assert.equal(header.dataset.hidden,'false');
 scrollTo(100); assert.equal(header.dataset.hidden,'true');
 header.events.focusin(); assert.equal(header.dataset.hidden,'false');
 scrollTo(105); assert.equal(header.dataset.hidden,'false');

@@ -89,7 +89,8 @@
         if (initiallyCover && cover) header.classList.toggle('editorial-header--cover', cover.getBoundingClientRect().bottom > header.offsetHeight);
         if (aboutVision) header.classList.toggle('editorial-header--cover', aboutVision.getBoundingClientRect().top <= header.offsetHeight);
 
-        if (y < 20 || header.contains(document.activeElement) || header.dataset.open === 'true' || details.some(item => item.open))
+        // Sticky positioning cannot move above its natural position near the page top.
+        if (y < header.offsetHeight || header.contains(document.activeElement) || header.dataset.open === 'true' || details.some(item => item.open))
         {
             setHidden(false);
             scrollAnchor = y;

@@ -4,7 +4,7 @@
     { key: 'connect', anchor: 'connect', number: '03', main: 'links.index.prototype_people_profile_updated_png_107e1a', mainAlt: 'home.workspace.profile.imageAlt', width: 1908, height: 1180, detail: 'links.index.prototype_archive_expanded_png_4caa52', detailAlt: 'home.organize.archive.imageAlt', detailWidth: 1448, detailHeight: 853 },
     { key: 'visualize', anchor: 'geneograph', number: '04', main: 'links.index.prototype_geneograph_household_png_4f63d1', mainAlt: 'home.geneograph.imageAlt', width: 1498, height: 899, detail: 'links.index.prototype_albums_expanded_png_6a3f24', detailAlt: 'home.organize.albums.imageAlt', detailWidth: 1505, detailHeight: 1134 }
 ] %}
-<section class="concept-product" id="workspace" aria-labelledby="concept-product-title">
+<section class="concept-product" id="workspace" aria-labelledby="concept-product-title" tabindex="-1">
     <div class="concept-product__inner">
         <div class="concept-product__intro">
             <h2 id="concept-product-title">{{ 'concept.complex' | design(locale.id) }}<em>{{ 'concept.simple' | design(locale.id) }}</em></h2>
@@ -64,7 +64,7 @@
         <div class="capture-dialog__image" tabindex="0" role="group" aria-label="{{ 'exhibition.viewer' | design(locale.id) }}"><div data-capture-image></div></div>
     </dialog>
 </section>
-<section class="concept-discover" id="discover" aria-labelledby="concept-discovery-title">
+<section class="concept-discover" id="discover" aria-labelledby="concept-discovery-title" tabindex="-1">
     <div class="concept-discover__head">
         <h2 id="concept-discovery-title">{{ 'concept.discoveryTitle' | design(locale.id) }}<em>{{ 'concept.discoveryEmphasis' | design(locale.id) }}</em></h2>
         <p>{{ 'concept.discoveryIntro' | design(locale.id) }}</p>
@@ -131,7 +131,7 @@
         </div>
     </div>
 </section>
-<section class="concept-invitation" id="demo" aria-labelledby="concept-invite-title">
+<section class="concept-invitation" id="research-group" aria-labelledby="concept-invite-title" tabindex="-1">
     <div class="concept-invitation__art" aria-hidden="true">
         <svg viewBox="0 0 360 280" preserveAspectRatio="xMaxYMin meet" focusable="false">
             <path d="M360 0H120L360 200Z" fill="#703545"/>
@@ -141,7 +141,7 @@
             <circle cx="207" cy="99" r="4" fill="#BDA88A"/>
         </svg>
     </div>
-    <div class="concept-invitation__inner">
+    <div class="concept-invitation__inner" id="demo">
         <div class="concept-invitation__heading">
             <h2 id="concept-invite-title">{{ 'concept.invite' | design(locale.id) }}<em>{{ 'concept.inviteEmphasis' | design(locale.id) }}</em></h2>
             <p>{{ 'concept.inviteText' | design(locale.id) }}</p>
@@ -164,7 +164,7 @@
                     <p><strong>{{ 'concept.exploreStart' | design(locale.id) }}</strong> {{ 'concept.exploreText' | design(locale.id) }}</p>
                 </div>
             </div>
-            <div class="concept-invitation__group" id="research-group">
+            <div class="concept-invitation__group">
                 <h3>{{ 'concept.groupTitle' | design(locale.id) }} <em>{{ 'concept.groupEmphasis' | design(locale.id) }}</em></h3>
                 <p>{{ 'concept.groupText' | design(locale.id) }}</p>
                 {% include 'components/concept-form.njk' %}

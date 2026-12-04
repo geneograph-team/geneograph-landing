@@ -99,6 +99,66 @@ assert.equal(header.classList.contains('editorial-header--cover'), true);
 assert.match(css, /\.editorial-header--about:not\(\.editorial-header--cover\)\s*\{\s*background: var\(--editorial-ivory\);\s*color: var\(--editorial-forest\);/);
 console.log('Header overlay, focus, scroll visibility, section tones and resize behavior passed');
 
+// Homepage destinations use the section start, not the native header offset.
+const sections = {};
+for (const [id, y] of [['workspace', 800], ['discover', 1800], ['research-group', 3000]])
+    sections[id] = { focus() { document.activeElement = this; }, getBoundingClientRect() { return { top: y - window.scrollY }; } };
+const attention = { active: false, setAttribute() { this.active = true; }, removeAttribute() { this.active = false; } };
+document.querySelector = s => s === '[data-header]' ? header : s === '.concept-product' ? sections.workspace : s === '.concept-invitation .research-submit' ? attention : null;
+document.getElementById = id => sections[id];
+document.documentElement.scrollHeight = 4200;
+window.innerHeight = 800;
+const scrollCalls = [];
+window.scrollTo = options => { scrollCalls.push(options); };
+const location = { href: 'https://geneograph.test/ru/', origin: 'https://geneograph.test', pathname: '/ru/', search: '', hash: '' };
+const history = { pushState(_state, _title, hash) { location.hash = hash; } };
+const reduced = { matches: false };
+header.classList.remove('editorial-header--about');
+document.activeElement = null;
+window.scrollY = 1500;
+vm.runInNewContext(source, { document, window, matchMedia: s => s.includes('reduced-motion') ? reduced : mobile, location, history, URL });
+function follow(hash, modifiers = {})
+{
+    const anchor = { href: location.href + hash, target: '', closest() { return null; }, hasAttribute() { return false; } };
+    let prevented = false;
+    document.events.click({ target: { closest() { return anchor; } }, button: 0, preventDefault() { prevented = true; }, ...modifiers });
+    return prevented;
+}
+assert.equal(follow('#discover'), true);
+assert.equal(scrollCalls.at(-1).top, 1800);
+assert.equal(scrollCalls.at(-1).behavior, 'smooth');
+assert.equal(header.dataset.hidden, 'true');
+assert.equal(document.activeElement, sections.discover);
+scrollTo(1700); scrollTo(1800);
+assert.equal(header.dataset.hidden, 'true');
+for (const hash of ['#workspace', '#build', '#organize', '#connect', '#geneograph'])
+{
+    assert.equal(follow(hash), true);
+    assert.equal(scrollCalls.at(-1).top, 800);
+    scrollTo(1000); scrollTo(800);
+    assert.equal(header.dataset.hidden, 'true');
+}
+assert.equal(follow('#research-group'), true);
+assert.equal(scrollCalls.at(-1).top, 3000);
+assert.equal(attention.active, false);
+scrollTo(3000);
+assert.equal(attention.active, true);
+assert.equal(follow('#research-group'), true);
+assert.equal(attention.active, true);
+assert.equal(follow('#discover', { ctrlKey: true }), false);
+reduced.matches = true;
+assert.equal(follow('#discover'), true);
+assert.equal(scrollCalls.at(-1).behavior, 'instant');
+assert.equal(attention.active, false);
+scrollTo(1800);
+scrollTo(1780);
+assert.equal(header.dataset.hidden, 'false');
+location.hash = '#organize';
+window.events.hashchange();
+assert.equal(scrollCalls.at(-1).top, 800);
+assert.equal(scrollCalls.at(-1).behavior, 'instant');
+console.log('Homepage section navigation targets, repeated links, focus and reduced motion passed');
+
 // Footer language select delegates to the existing localized links.
 const footerLink = { lang: 'ru', clicked: false, click() { this.clicked = true; } };
 const footerLinks = { hidden: false, querySelectorAll() { return [footerLink]; } };

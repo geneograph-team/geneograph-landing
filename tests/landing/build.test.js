@@ -369,7 +369,11 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
                 assert.match(invitation, /class="concept-invitation__paths"/);
                 assert.match(invitation, /class="concept-invitation__expectations"/);
                 assert.match(invitation, /class="invite-primary" href="https:\/\/geneograph-team\.github\.io\/geneograph-prototype\/\?lang=/);
-                assert.match(invitation, /class="concept-invitation__group" id="research-group"/);
+                assert.match(invitation, /<section class="concept-invitation" id="research-group"[^>]*tabindex="-1"/);
+                assert.match(invitation, /class="concept-invitation__inner" id="demo"/);
+                assert.match(invitation, /class="concept-invitation__group"/);
+                assert.match(html, /<section class="concept-product" id="workspace"[^>]*tabindex="-1"/);
+                assert.match(html, /<section class="concept-discover" id="discover"[^>]*tabindex="-1"/);
                 assert.equal((invitation.match(/<form\b/g) || []).length, 1);
                 assert.match(invitation, /id="research-email"[^>]*aria-describedby="research-privacy"/);
                 assert.match(invitation, /id="research-privacy"/);

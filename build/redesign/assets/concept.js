@@ -51,15 +51,7 @@
         {
             const id = location.hash.slice(1);
             const panel = panels.find(item => item.id === id);
-            if (panel)
-            {
-                const wasHidden = panel.hidden;
-                select(panel.dataset.exhibitPanel);
-                // Only recover a fragment that the browser could not reach because
-                // its panel was hidden (direct entry or history). Ordinary clicks
-                // already reveal the panel before native smooth navigation.
-                if (wasHidden) panel.scrollIntoView?.({ block: 'start', behavior: 'instant' });
-            }
+            if (panel) select(panel.dataset.exhibitPanel);
             else if (!id || id === 'workspace') select('build');
         }
         select('build');
@@ -71,7 +63,7 @@
             const panel = panels.find(item => item.dataset.exhibitPanel === button.dataset.exhibit);
             if (panel && typeof history !== 'undefined') history.replaceState(null, '', '#' + panel.id);
         });
-        // Select before native anchor navigation, including repeated same-hash links.
+        // Select before the shared header's section navigation, including repeated same-hash links.
         document.addEventListener?.('click', event =>
         {
             if (event.defaultPrevented || event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

@@ -7,12 +7,15 @@
     const panel = header.querySelector('[data-header-panel]');
     const details = Array.from(header.querySelectorAll('details'));
     const cover = document.querySelector('.hero');
+    const homepage = document.querySelector('.concept-product');
     const initiallyCover = header.classList.contains('editorial-header--cover');
     const aboutVision = header.classList.contains('editorial-header--about') ? document.querySelector('.about-vision') : null;
     const mobile = matchMedia('(max-width: 1120px)');
     let scrollAnchor = Math.max(0, window.scrollY);
     let scrollFrame = null;
     let locked = [];
+    let navigation = null;
+    let attentionObserver = null;
     function closeMenu(restore)
     {
         if (header.dataset.open !== 'true') return;
@@ -45,6 +48,17 @@
     document.addEventListener('click', event =>
     {
         for (const item of details) if (item.open && !item.contains(event.target)) item.open = false;
+        if (!homepage || event.defaultPrevented || event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const link = event.target.closest?.('a[href]');
+        if (!link || link.closest('[data-exhibit]') || link.hasAttribute('download') ||
+            (link.target && link.target.toLowerCase() !== '_self')) return;
+        const url = new URL(link.href, location.href);
+        if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search) return;
+        const target = homeDestination(url.hash);
+        if (!target) return;
+        event.preventDefault();
+        if (location.hash !== url.hash) history.pushState(null, '', url.hash);
+        navigateHome(target, url.hash);
     });
     document.addEventListener('focusin', event => { if (!header.contains(event.target)) closeDetails(); });
     header.addEventListener('click', event =>
@@ -83,11 +97,82 @@
         const value = String(hidden);
         if (header.dataset.hidden !== value) header.dataset.hidden = value;
     }
+    function homeDestination(hash)
+    {
+        if (!homepage) return null;
+        if (['#workspace', '#build', '#organize', '#connect', '#geneograph'].includes(hash)) return homepage;
+        if (hash === '#discover') return document.getElementById('discover');
+        if (hash === '#research-group' || hash === '#demo') return document.getElementById('research-group');
+        return null;
+    }
+    function clearAttention()
+    {
+        attentionObserver?.disconnect();
+        attentionObserver = null;
+        document.querySelector('.concept-invitation .research-submit')?.removeAttribute('data-attention');
+    }
+    function highlightResearchGroup()
+    {
+        const button = document.querySelector('.concept-invitation .research-submit');
+        if (!button) return;
+        function highlight()
+        {
+            attentionObserver?.disconnect();
+            attentionObserver = null;
+            button.setAttribute('data-attention', '');
+        }
+        // On narrow layouts the form may be below the section heading.
+        // Begin the one-time emphasis only when the button is in view.
+        if (typeof IntersectionObserver === 'function')
+        {
+            attentionObserver = new IntersectionObserver(entries =>
+            {
+                if (entries.some(entry => entry.isIntersecting)) highlight();
+            }, { threshold: .5 });
+            attentionObserver.observe(button);
+        }
+        else highlight();
+    }
+    function finishNavigation()
+    {
+        if (!navigation) return;
+        const research = navigation.research;
+        navigation = null;
+        scrollAnchor = Math.max(0, window.scrollY);
+        if (research) highlightResearchGroup();
+    }
+    function navigateHome(target, hash, instant = false)
+    {
+        closeMenu(false);
+        closeDetails();
+        clearAttention();
+        target.focus({ preventScroll: true });
+        const top = Math.max(0, Math.min(
+            window.scrollY + target.getBoundingClientRect().top,
+            root.scrollHeight - window.innerHeight
+        ));
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        navigation = { top, research: hash === '#research-group' };
+        setHidden(true);
+        scrollAnchor = Math.max(0, window.scrollY);
+        // Use the section's document position, not scrollIntoView's global
+        // sticky-header padding. Keep the header hidden in either direction.
+        window.scrollTo({ top, behavior: instant || reduced ? 'instant' : 'smooth' });
+        if (Math.abs(window.scrollY - top) <= 1) finishNavigation();
+    }
     function updateScroll()
     {
         const y = Math.max(0, window.scrollY);
         if (initiallyCover && cover) header.classList.toggle('editorial-header--cover', cover.getBoundingClientRect().bottom > header.offsetHeight);
         if (aboutVision) header.classList.toggle('editorial-header--cover', aboutVision.getBoundingClientRect().top <= header.offsetHeight);
+
+        if (navigation)
+        {
+            setHidden(true);
+            scrollAnchor = y;
+            if (Math.abs(y - navigation.top) <= 1) finishNavigation();
+            return;
+        }
 
         // Sticky positioning cannot move above its natural position near the page top.
         if (y < header.offsetHeight || header.contains(document.activeElement) || header.dataset.open === 'true' || details.some(item => item.open))
@@ -116,8 +201,41 @@
             updateScroll();
         });
     }, { passive: true });
+    if (homepage)
+    {
+        // Explicit user input restores the ordinary direction-sensitive header.
+        function interruptNavigation()
+        {
+            if (!navigation) return;
+            navigation = null;
+            scrollAnchor = Math.max(0, window.scrollY);
+        }
+        window.addEventListener('wheel', interruptNavigation, { passive: true });
+        window.addEventListener('touchstart', interruptNavigation, { passive: true });
+        window.addEventListener('keydown', interruptNavigation);
+        document.addEventListener('scrollend', finishNavigation);
+        window.addEventListener('hashchange', () =>
+        {
+            const target = homeDestination(location.hash);
+            if (target) navigateHome(target, location.hash, true);
+            else { interruptNavigation(); clearAttention(); }
+        });
+        // The exhibition selects the initial outcome in concept.js. Correct
+        // the browser's initial fragment placement after resources load.
+        const initialHash = location.hash;
+        if (homeDestination(initialHash))
+            window.addEventListener('load', () =>
+            {
+                if (location.hash !== initialHash) return;
+                window.requestAnimationFrame(() =>
+                {
+                    if (location.hash === initialHash) navigateHome(homeDestination(initialHash), initialHash, true);
+                });
+            }, { once: true });
+    }
     header.addEventListener('focusin', () =>
     {
+        navigation = null;
         setHidden(false);
         scrollAnchor = Math.max(0, window.scrollY);
     });

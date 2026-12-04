@@ -335,6 +335,18 @@ body.capture-viewer-open { overflow: hidden; }
 .concept-invitation .research-submit { width: 100%; border: 1px solid var(--editorial-ivory); background: transparent; color: var(--editorial-ivory); }
 .concept-invitation .research-submit::after { content: '↗' / ''; flex: 0 0 auto; }
 .concept-invitation .research-submit:hover:not(:disabled) { background: var(--editorial-ivory); color: var(--editorial-forest); }
+.concept-invitation .research-submit[data-attention] { animation: research-attention 1.6s ease-out; }
+@keyframes research-attention {
+    0%, 100% { box-shadow: 0 0 0 0 transparent; }
+    30% { box-shadow: 0 0 0 4px var(--editorial-sand); background: var(--editorial-ivory); color: var(--editorial-forest); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .concept-invitation .research-submit[data-attention] {
+        animation: none !important;
+        outline: 2px solid var(--editorial-sand);
+        outline-offset: 4px;
+    }
+}
 .concept-invitation .research-form .research-privacy { margin-top: 12px; font-size: 14px; line-height: 1.6; color: #E3E5D7; }
 .concept-invitation .research-privacy a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .concept-invitation .research-form .research-status, .concept-invitation .research-form .research-error { font-size: 14px; line-height: 1.6; }

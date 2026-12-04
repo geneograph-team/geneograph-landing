@@ -72,8 +72,8 @@ for (const card of cards)
 location.hash='#organize'; handlers.hashchange(); assert.equal(exhibits[1].hidden,false);
 location.hash='#workspace'; handlers.hashchange(); assert.equal(exhibits[0].hidden,false); assert.equal(exhibits[1].hidden,true);
 location.hash='#build'; handlers.hashchange(); assert.equal(tabs[0].attrs['aria-current'],'true');
-// Header/footer fragment navigation reveals a hidden outcome without taking
-// over native navigation or scheduling a second scroll after hashchange.
+// Header/footer fragment navigation selects the outcome; the shared
+// header controller owns scrolling, including direct entry and history.
 function activateFragment(href, modifiers = {})
 {
     const anchor = { href, target: '', hasAttribute() { return false; } };
@@ -93,8 +93,7 @@ activateFragment('http://127.0.0.1:8787/#organize');
 assert.equal(exhibits[1].hidden,true);
 location.hash='#organize'; handlers.hashchange();
 assert.equal(exhibits[1].hidden,false);
-assert.equal(exhibits[1].scrolls.length,previousScrolls+1);
-assert.equal(exhibits[1].scrolls.at(-1).behavior,'instant');
+assert.equal(exhibits[1].scrolls.length,previousScrolls);
 console.log('Exhibition and fictional discovery selection passed');
 
 // Native modal viewer enhancement leaves the underlying full-image href usable.

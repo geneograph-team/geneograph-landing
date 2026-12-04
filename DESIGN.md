@@ -105,11 +105,15 @@ fragment when JavaScript is available. The demo retains its locale parameter.
 Homepage header and footer section links use fragment-only URLs, including
 the logo and back-to-top, so the browser scrolls directly from the current
 position instead of navigating to an index.html alias. Native smooth
-scrolling uses the measured sticky-header offset and honors OS reduced
-motion. On other pages, homepage links retain their localized destination;
-legal footer links use local fragments on the legal page. The exhibition
-reveals a hidden outcome before native fragment navigation, and only
-recovers a hidden target on direct entry/history, avoiding duplicate scrolls.
+scrolling to homepage sections uses their document positions with the
+header hidden in either direction, rather than the measured sticky-header
+offset. Discover and Overview align to their section starts; outcome links
+select the requested panel and align to the product section start. Gallery
+tabs still switch in place. Research Group targets the start of the final
+invitation and gives its signup button a brief one-time emphasis once
+visible (static outline with reduced motion). Preserve ordinary scroll
+visibility, keyboard focus, native fallback links, hashes and locale routes.
+All navigation honors OS reduced motion, avoiding duplicate scrolls.
 
 The homepage header continues the Cover Green field of the integrated cover.
 Supporting pages and the header after the hero use semantic theme-aware chrome.

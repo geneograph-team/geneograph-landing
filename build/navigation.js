@@ -1,6 +1,6 @@
 // Enable destinations only after their localized pages or sections exist.
 const resources = [
-    { key: 'help', route: 'help', available: false },
+    { key: 'help', route: 'help', available: true },
     { key: 'gettingStarted', route: 'getting-started', available: true },
     { key: 'whatsNew', route: 'whats-new', available: false }
 ];
@@ -19,5 +19,6 @@ export const navigation = {
     plannedResources: resources,
     resources: resources.filter(item => item.available),
     gettingStarted: resources.find(item => item.key === 'gettingStarted' && item.available)?.route ?? null,
+    help: resources.find(item => item.key === 'help' && item.available)?.route ?? null,
     about: 'about'
 };

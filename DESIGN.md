@@ -336,3 +336,15 @@ and stacked narrow layouts. Scenario cards have no sequence numbers. The approve
 historical evidence or prototype captures. The approved EN/RU scenario descriptions introduce independent journeys.
 Lorem ipsum remains in the walkthroughs; neutral screenshot slots are labeled. Native details require no script.
 Final content, captures and release review remain outstanding.
+
+## Help Center (#33)
+
+Product-focused FAQ, not module documentation. Fixed Editorial Blue header
+and compact hero, Ivory/Forest reading field, five linked categories and
+20 native independent disclosures. Desktop category navigation sits beside
+answers; narrow or short viewports use natural flow. Forest closing with a
+single Contact action. No artwork, search, new script, service or dependency.
+Use existing bilingual routes and registry, including equivalent locale
+links. Keep What's new unlinked until its actual routes are implemented.
+Current-demo limitations and future plans are distinct; #33 owns approved
+FAQ content and scope. Final browser review and QA remain outstanding.

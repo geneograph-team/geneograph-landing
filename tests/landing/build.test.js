@@ -95,7 +95,7 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
 {
     execFileSync(process.execPath, ['build/build.js', mode, edition]);
     const output = await files('bin');
-    const routes = edition === 'redesign' ? [...legacyRoutes, ['about/index.html', 'en', '/about/'], ['ru/about/index.html', 'ru', '/ru/about/'], ['getting-started/index.html', 'en', '/getting-started/'], ['ru/getting-started/index.html', 'ru', '/ru/getting-started/']] : legacyRoutes;
+    const routes = edition === 'redesign' ? [...legacyRoutes, ['about/index.html', 'en', '/about/'], ['ru/about/index.html', 'ru', '/ru/about/'], ['getting-started/index.html', 'en', '/getting-started/'], ['ru/getting-started/index.html', 'ru', '/ru/getting-started/'], ['help/index.html', 'en', '/help/'], ['ru/help/index.html', 'ru', '/ru/help/']] : legacyRoutes;
     const sitemap = await readFile('bin/sitemap.xml', 'utf8');
     assert.equal(sitemap.includes('https://geneograph.com/about/'), edition === 'redesign');
     assert.equal(sitemap.includes('https://geneograph.com/ru/about/'), edition === 'redesign');
@@ -114,6 +114,8 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
     assert.doesNotMatch(await readFile('bin/sitemap.xml', 'utf8'), /design-system/);
     assert.equal(sitemap.includes('https://geneograph.com/getting-started/'), edition === 'redesign');
     assert.equal(sitemap.includes('https://geneograph.com/ru/getting-started/'), edition === 'redesign');
+    assert.equal(sitemap.includes('https://geneograph.com/help/'), edition === 'redesign');
+    assert.equal(sitemap.includes('https://geneograph.com/ru/help/'), edition === 'redesign');
     if (mode === 'local-test' && edition === 'redesign')
     {
         for (const locale of ['', 'ru/'])
@@ -163,6 +165,8 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
     {
         assert.ok(!output.some(name => name.includes('getting-started/')));
         assert.ok(!output.includes('redesign/getting-started.css'));
+        assert.ok(!output.some(name => name.includes('help/')));
+        assert.ok(!output.includes('redesign/help.css'));
     }
 
     assert.ok(output.includes('404.html') && output.includes('ru/404.html'));
@@ -177,7 +181,7 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
         if (edition === 'redesign')
         {
             assert.match(errorPage, /class="editorial-navigation"/);
-            assert.doesNotMatch(errorPage, /href="[^"]*\/(?:help|whats-new)\/index\.html"/);
+            assert.doesNotMatch(errorPage, /href="[^"]*\/whats-new\/index\.html"/);
         }
     }
 
@@ -226,10 +230,32 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
                 assert.match(html, /class="editorial-preview-link" aria-disabled="true"/);
             else
                 assert.doesNotMatch(html, /editorial-preview-link/);
-            assert.doesNotMatch(html, /href="[^"]*\/(?:help|whats-new)\/index\.html"/);
+            assert.doesNotMatch(html, /href="[^"]*\/whats-new\/index\.html"/);
             assert.match(html, /redesign\/header\.js/);
             assert.match(html, /geneograph-prototype\/\?lang=/);
             for (const anchor of ['workspace', 'build', 'organize', 'connect', 'geneograph']) assert.ok(html.includes('#' + anchor));
+            if (file.endsWith('help/index.html'))
+            {
+                assert.match(html, /class="site-header editorial-header editorial-header--cover editorial-header--help"/);
+                const faq = html.match(/<main id="main" class="help-page">[\s\S]*?<\/main>/)?.[0];
+                assert.ok(faq);
+                assert.equal((faq.match(/class="help-category"/g) || []).length, 5);
+                assert.equal((faq.match(/<details class="help-question">/g) || []).length, 20);
+                assert.equal((faq.match(/<summary>/g) || []).length, 20);
+                for (const id of ['about-geneograph', 'availability', 'product-vision', 'your-data', 'community'])
+                {
+                    assert.ok(faq.includes('href="#' + id + '"'));
+                    assert.ok(faq.includes('id="' + id + '"'));
+                }
+                assert.match(faq, /GEDCOM 5\.5\.1/);
+                assert.match(faq, /Windows, macOS/);
+                assert.match(faq, /getting-started\/index\.html/);
+                assert.match(faq, /contact\/index\.html/);
+                assert.doesNotMatch(faq, /Lorem ipsum|<form\b|<script\b/);
+                const localeLinks = [...html.matchAll(/href="([^"]*)" (?:data-language-link )?lang="(?:en|ru)"/g)];
+                assert.ok(localeLinks.length >= 4);
+                for (const link of localeLinks) assert.match(link[1], /help\/index\.html|^index\.html$/);
+            }
             if (file.endsWith('about/index.html'))
             {
                 assert.match(html, /class="site-header editorial-header editorial-header--about"/);

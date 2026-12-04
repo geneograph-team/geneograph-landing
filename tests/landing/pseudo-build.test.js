@@ -17,7 +17,7 @@ try
     assert.match(output, /lang="ar" dir="rtl"/);
     assert.match(output, /\[expanded\]/);
     assert.match(output, /Product \[expanded\]/);
-    assert.doesNotMatch(output, /href="[^"]*\/(?:help|whats-new)\/index\.html"/);
+    assert.doesNotMatch(output, /href="[^"]*\/whats-new\/index\.html"/);
     assert.doesNotMatch(output, /api\.web3forms\.com\/submit|name="access_key"/);
     assert.match(await readFile(path.join(fixture, 'bin/sitemap.xml'), 'utf8'), /\/qa\//);
     const about = await readFile(path.join(fixture, 'bin/qa/about/index.html'), 'utf8');
@@ -25,6 +25,12 @@ try
     assert.match(about, /class="about-page"/);
     assert.match(about, /\[expanded\]/);
     assert.match(about, /href="https:\/\/geneograph\.com\/qa\/about\/"/);
+
+    const help = await readFile(path.join(fixture, 'bin/qa/help/index.html'), 'utf8');
+    assert.match(help, /lang="ar" dir="rtl"/);
+    assert.match(help, /class="help-page"/);
+    assert.match(help, /\[expanded\]/);
+    assert.equal((help.match(/<details class="help-question">/g) || []).length, 20);
 
     // Register a third real locale in the isolated checkout without changing page templates.
     const registry = path.join(fixture, 'build/languages.js');

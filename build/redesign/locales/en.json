@@ -289,5 +289,114 @@
         "tourPrefix": "In the demo:",
         "tourHelp": "Help",
         "tourAction": "Take the tour"
+    },
+    "helpCenter": {
+        "title": "Help Center",
+        "intro": "Discover more about GeneoGraph, our vision for family history research and the possibilities of a connected workspace.",
+        "categories": "Explore topics",
+        "visionIntro": "The following describes the direction of GeneoGraph beyond the current interactive demo.",
+        "closingTitle": "Still have questions?",
+        "closingCopy": "We would love to hear from you, whether you have a question about GeneoGraph, an idea to share or a story about your own research.",
+        "contact": "Contact us",
+        "about": {
+            "title": "About GeneoGraph",
+            "purpose": {
+                "question": "What is GeneoGraph?",
+                "answer": "GeneoGraph is a connected workspace for exploring, organizing, visualizing and preserving family history. It brings family trees, photographs, documents, personal memories, places and research together in one project."
+            },
+            "audience": {
+                "question": "Who is GeneoGraph designed for?",
+                "answer": "Anyone interested in preserving and exploring their family history — from people organizing inherited photographs and memories to experienced genealogists conducting extensive research."
+            },
+            "difference": {
+                "question": "How is GeneoGraph different from traditional genealogy software?",
+                "answer": "Rather than treating the family tree as the center of everything, GeneoGraph makes it one of several perspectives on your family history. Each type of research material has its own dedicated space while remaining connected to the rest of your project."
+            },
+            "records": {
+                "question": "Is GeneoGraph a historical records database?",
+                "answer": "No. GeneoGraph is a workspace for your own research, rather than a provider of historical records. It is designed to help you organize and explore information gathered from different sources."
+            }
+        },
+        "availability": {
+            "title": "Availability and getting started",
+            "demo": {
+                "question": "Can I try GeneoGraph today?",
+                "answer": "GeneoGraph is still in development. You can explore its interactive demo today to discover the workspace and experiment with its features. The demo does not save your projects or changes between sessions."
+            },
+            "sample": {
+                "question": "Do I need my own family tree to get started?",
+                "answer": "No. The demo includes the fictional Whiskerfield family project, complete with family relationships, photographs, documents and other research materials."
+            },
+            "start": {
+                "question": "How can I familiarize myself with GeneoGraph?",
+                "answer": "Explore our Getting started page or follow the guided tour within the demo. For the best experience, we recommend using a desktop or laptop."
+            }
+        },
+        "vision": {
+            "title": "Product vision",
+            "desktop": {
+                "question": "Will GeneoGraph be a desktop application?",
+                "answer": "GeneoGraph is being developed with a desktop-first approach, targeting Windows, macOS and Linux."
+            },
+            "mobile": {
+                "question": "Will GeneoGraph be available on mobile devices?",
+                "answer": "Our initial focus is on the desktop experience. Mobile support is part of our long-term direction, allowing you to explore your family history, access your research and capture new memories wherever you are."
+            },
+            "offline": {
+                "question": "Will GeneoGraph work offline?",
+                "answer": "Local-first functionality is a fundamental product principle. You should be able to organize, edit, explore and visualize your family history without depending on an internet connection or an online account."
+            },
+            "collaboration": {
+                "question": "Will GeneoGraph support online collaboration?",
+                "answer": "Optional online services are part of our long-term plans, including collaboration, sharing, synchronization and backup. Working locally will remain an equally valid choice."
+            },
+            "ai": {
+                "question": "Will GeneoGraph work with AI assistants?",
+                "answer": "GeneoGraph aims to become a workspace that your chosen AI assistant can use to work with your family history.",
+                "examples": "An assistant could help transcribe historical documents, translate records, interpret photographs, organize research materials or explore connections within your project.",
+                "choice": "These integrations will be entirely optional, with you deciding whether to use AI, which assistant to use and what information it can access."
+            }
+        },
+        "data": {
+            "title": "Working with your data",
+            "create": {
+                "question": "Can I create my own family project in the demo?",
+                "answer": "Yes. You can create a project from scratch, add people, establish family relationships and experiment with organizing your research materials. However, the demo is intended for exploration, not permanent record keeping."
+            },
+            "import": {
+                "question": "Can I import an existing family tree?",
+                "answer": "Yes. The demo supports GEDCOM 5.5.1 import, allowing you to explore your existing family tree within GeneoGraph. Your original GEDCOM file remains unchanged."
+            },
+            "save": {
+                "question": "Can I save or export my research?",
+                "answer": "The current demo does not support saving or exporting a complete family project. All projects and changes are temporary and will be lost when you reload or close the demo.",
+                "future": "The final product will offer a broader range of import, export and backup options extending beyond traditional genealogy formats."
+            },
+            "privacy": {
+                "question": "Is my family history uploaded to a server?",
+                "answer": "The interactive demo processes your imported family tree directly in your browser and does not store your project on GeneoGraph servers.",
+                "sample": "For exploring the workspace, you can also use the fictional Whiskerfield family project."
+            }
+        },
+        "community": {
+            "title": "Community and participation",
+            "group": {
+                "question": "What is the Research Group?",
+                "answer": "The Research Group brings together people interested in shaping the future of GeneoGraph through their experience, ideas and practical family history research."
+            },
+            "participate": {
+                "question": "How can I influence the development of GeneoGraph?",
+                "answer": "By sharing your research workflows, challenges and expectations, you can help us understand what matters to genealogists and family historians. Research Group participants may also be invited to explore and test new features."
+            },
+            "feedback": {
+                "question": "How can I share feedback or report an issue?",
+                "answer": "We welcome observations, suggestions and feedback about your experience with GeneoGraph. You can reach us through the Contact page."
+            },
+            "updates": {
+                "question": "Where can I follow the project's progress?",
+                "answer": "Visit our What's new page for updates on development, new capabilities and the evolving vision behind GeneoGraph.",
+                "planned": "Our upcoming What's new page will bring together updates on development, new capabilities and the evolving vision behind GeneoGraph."
+            }
+        }
     }
 }

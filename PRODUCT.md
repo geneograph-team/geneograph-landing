@@ -27,7 +27,8 @@ Researchers often work across a family tree, scans, photographs, notes, spreadsh
 - Product/company capitalization: **GeneoGraph**. Board/workspace capitalization: **Geneograph**.
 - The interactive application is a prototype, not a finished production product. The landing should not present planned capabilities as shipped.
 - The landing is a static site hosted on Cloudflare Workers Static Assets. Its demo CTA points to `https://geneograph-team.github.io/geneograph-prototype/`. The [approved architecture](doc/architecture.md) keeps the prototype capabilities and hosting independent.
-- Local-first projects, portable data and optional future online services are product direction, not a claim of completed functionality.
+- Local-first desktop projects (Windows, macOS and Linux), offline/account-independent core functionality, portable data with import/export beyond GEDCOM, and optional online services are product direction, not a claim of completed functionality. Mobile support is a longer-term direction.
+- Optional future AI integrations should enable the user's chosen assistant to work with research under user-controlled access; GeneoGraph remains usable without AI. No specific integration, provider or delivery-date promise. Public FAQ excludes pricing, business model and open-source strategy.
 - Family Tree and People, Archive and Albums and Notes, connected records, and Geneograph are the four primary landing outcomes: Build, Organize, Connect, Visualize.
 - Geneograph supports flexible presentation and advanced investigation. Hypothesis work is a differentiator, not the main acquisition message.
 

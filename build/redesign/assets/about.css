@@ -118,8 +118,8 @@ html:lang(ru) .about-page h1 { font-size: clamp(40px, 4.4vw, 66px); }
     gap: clamp(36px, 6vw, 88px);
     align-items: start;
 }
-.about-principles__art { margin: 0; background: var(--editorial-burgundy); }
-.about-principles__art img { display: block; width: 100%; height: auto; aspect-ratio: 1.1; object-fit: cover; object-position: 45% 50%; }
+.about-principles__art { margin: 0; align-self: center; background: var(--editorial-burgundy); }
+.about-principles__art img { display: block; width: 100%; height: auto; }
 .about-principles__items > div { padding-block: 0 24px; }
 .about-principles__items > div + div { border-top: 1px solid var(--about-rule); padding-top: 24px; }
 .about-principles__items > div:last-child { padding-bottom: 0; }
@@ -179,7 +179,6 @@ html:lang(ru) .about-page h1 { font-size: clamp(40px, 4.4vw, 66px); }
     .about-page h1, html:lang(ru) .about-page h1 { font-size: clamp(39px, 8.5vw, 57px); }
     .about-page h2 { font-size: clamp(37px, 8vw, 52px); }
     .about-page .about-hero__intro { margin-top: 18px; }
-    .about-principles__art img { aspect-ratio: 1.55; }
     .about-vision__actions a { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {

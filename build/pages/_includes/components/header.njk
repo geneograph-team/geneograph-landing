@@ -13,7 +13,7 @@
                                 {% for item in navigation.product %}<a{% if item.key == 'overview' %} class="editorial-dropdown__overview"{% endif %} href="{% if headerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ item.anchor }}"><strong>{{ ('header.' + item.key) | design(locale.id) }}</strong><small>{{ ('header.' + item.key + 'Description') | design(locale.id) }}</small></a>{% endfor %}
                                 <a class="editorial-dropdown__demo" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'header.demoInvitation' | design(locale.id) }} <span aria-hidden="true">↗</span></a>
                             </div>
-                            <a class="editorial-dropdown__art" href="{% if headerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#workspace"><img src="/redesign/nav-product.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><span>{{ 'navigation.productArtwork' | design(locale.id) }} ↗</span></a>
+                            <a class="editorial-dropdown__art" href="{% if headerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#workspace"><img src="/redesign/nav-product.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"><span>{{ 'navigation.productArtwork' | design(locale.id) }} ↗</span></a>
                         </div>
                     </div>
                 </details>
@@ -28,7 +28,7 @@
                                     {% elif buildMode == 'local-test' %}<span class="editorial-preview-link" aria-disabled="true"><strong>{{ ('navigation.' + item.key) | design(locale.id) }}</strong><small>{{ ('navigation.' + item.key + 'Description') | design(locale.id) }} · {{ 'navigation.previewOnly' | design(locale.id) }}</small></span>{% endif %}
                                 {% endfor %}
                             </div>
-                            {% if navigation.gettingStarted %}<a class="editorial-dropdown__art" href="/{{ locale.prefix }}{{ navigation.gettingStarted }}/index.html"><img src="/redesign/nav-resources.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><span>{{ 'navigation.resourcesArtwork' | design(locale.id) }} ↗</span></a>{% elif buildMode == 'local-test' %}<div class="editorial-dropdown__art" aria-disabled="true"><img src="/redesign/nav-resources.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><span>{{ 'navigation.resourcesArtwork' | design(locale.id) }}</span></div>{% endif %}
+                            {% if navigation.gettingStarted %}<a class="editorial-dropdown__art" href="/{{ locale.prefix }}{{ navigation.gettingStarted }}/index.html"><img src="/redesign/nav-resources.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"><span>{{ 'navigation.resourcesArtwork' | design(locale.id) }} ↗</span></a>{% elif buildMode == 'local-test' %}<div class="editorial-dropdown__art" aria-disabled="true"><img src="/redesign/nav-resources.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"><span>{{ 'navigation.resourcesArtwork' | design(locale.id) }}</span></div>{% endif %}
                         </div>
                     </div>
                 </details>{% endif %}
@@ -49,7 +49,7 @@
                 </details>
                 <a class="editorial-demo editorial-demo--desktop" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
             </div>
-            <img class="editorial-mobile-art" src="/redesign/nav-product.webp" width="640" height="400" alt="" loading="lazy" decoding="async">
+            <img class="editorial-mobile-art" src="/redesign/nav-product.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
         </div>
     </div>
     <span hidden data-open-label>{{ 'header.menu' | design(locale.id) }}</span><span hidden data-close-label>{{ 'header.close' | design(locale.id) }}</span>

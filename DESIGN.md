@@ -145,7 +145,10 @@ selected option has the pale green fill and selection check. Keyboard focus
 retains a visible outline.
 The full-width ivory desktop menu has a shared inner grid, prominent
 overview, two-column outcome
-links and editorial artwork. Artwork rights remain to be verified before
+links and editorial artwork. Show both desktop menu images in their natural
+1672 × 941 proportions with the caption in a separate Cover Green band below;
+center the artwork card alongside the links. Preserve the full image in
+the mobile artwork strip too. Artwork rights remain to be verified before
 release. The mobile overlay restores focus and background interaction on
 dismissal; no-JavaScript navigation remains visible. The mobile artwork strip
 currently reuses the already transferred Product menu artwork; the concept's
@@ -184,8 +187,12 @@ the header's 1320px border-box grid and matching gutters. The sticky header
 occupies normal flow, so cover height subtracts its measured height. Preserve
 the two-line editorial headline where space permits. Russian uses a wider
 headline measure and locale-scoped responsive type sizing, with normal word
-boundaries and a slightly stronger artwork fade for contrast. Keep body
-copy measure unchanged; narrow or enlarged-text layouts may wrap naturally. Retain the translucent artwork overlay, exact CTA
+boundaries and a slightly stronger artwork fade for contrast. Frame the
+2172 × 724 hero panorama at 94% of normal cover scale, approximately 11%
+smaller than the previous animated framing. Keep the existing focal
+anchors, feather the image edges into Cover Green, and retain only subtle
+vertical scroll translation. Use the same framing without motion.
+Keep body copy measure unchanged; narrow or enlarged-text layouts may wrap naturally. Retain the translucent artwork overlay, exact CTA
 hierarchy, italic Thread heading, continuous vector path and fine footer rule.
 Keep the localized “People, evidence and ideas — together. One discovery
 leads to another.” as one paragraph with unified typography in the Thread
@@ -358,7 +365,9 @@ menu and scroll visibility; other pages are unaffected.
 Align the three reading chapters to a consistent two-column grid. The
 origins question sits beneath its headline on desktop with reduced section
 padding; the philosophy introduction uses shorter copy and smaller sans-serif
-type aligned with the title. The three principles and artwork remain paired.
+type aligned with the title. The three principles and artwork remain paired;
+show the full landscape artwork at its natural 1672 × 941 proportions,
+vertically centered beside the principles on wider screens.
 Place the vision CTAs beneath the closing headline on desktop. In stacked
 layouts the question and actions follow the supporting prose in reading order.
 Ground direct industry criticism in personal research experience and

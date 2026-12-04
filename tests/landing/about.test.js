@@ -4,7 +4,11 @@ import vm from 'node:vm';
 
 const source = await readFile('build/redesign/assets/about.js', 'utf8');
 const css = await readFile('build/redesign/assets/about.css', 'utf8');
+assert.match(css, /\.about-principles__art \{[^}]*align-self: center;/);
+assert.match(css, /\.about-principles__art img \{ display: block; width: 100%; height: auto; \}/);
+assert.doesNotMatch(css, /\.about-principles__art img \{[^}]*aspect-ratio:/);
 const template = await readFile('build/pages/about.njk', 'utf8');
+assert.match(template, /concept-practice\.webp" width="1672" height="941"/);
 function scenario(initialReduced = false, initialDesktop = true, initialWide = false)
 {
     const nodes = [...template.matchAll(/data-shard="([^"]+)" data-shard-wide="([^"]+)"/g)].map(match =>

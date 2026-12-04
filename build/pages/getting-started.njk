@@ -18,8 +18,8 @@ pagination:
     <script src="/Language.js" defer></script>
 {% endif %}{% endblock %}
 {% block body %}{% if siteEdition == "redesign" and buildMode == "local-test" %}
-    {% set headerPage = 'getting-started' %}{% include 'components/header.njk' %}
     <a class="skip-link" href="#main">{{ 'shared.skipToContent' | tr(locale.id) }}</a>
+    {% set headerPage = 'getting-started' %}{% include 'components/header.njk' %}
     {% set demoUrl = 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) %}
     <main id="main" class="getting-started">
         <section class="start-intro" aria-labelledby="start-title">

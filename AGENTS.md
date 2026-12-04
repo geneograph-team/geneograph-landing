@@ -25,6 +25,7 @@ Before making content or design changes, read:
 - `build/site-edition.js` — checked-in production edition and independent legacy/redesign selector. Keep redesign-only templates gated by `siteEdition` and assets in `build/redesign/assets/`, explicitly listed in `build/redesign/assets-manifest.json`.
 - Prototype screenshots and brand assets are binary source assets; do not edit them.
 - `.github/workflows/validate-landing.yml` — validation, immutable artifact retention and automatic Cloudflare deployment from `default` through `cloudflare-production`, with a manual retry on `default`.
+- `.github/workflows/deploy-preview.yml` — independent redesign local-test deployment to `geneograph-preview` through `cloudflare-preview`, from `default` only. Keep simulated forms and noindex headers; use `wrangler.preview.jsonc`. Never deploy the preview artifact to the production Worker.
 - `DESIGN.md`, `PRODUCT.md`, `.impeccable/design.json` — design and product sources of truth.
 
 ## Engineering workflow
@@ -87,7 +88,7 @@ Maintain on every change:
 ## Deployment
 
 - Pushes to `default` trigger Cloudflare build, validation and deployment. Keep `default` release-ready. Cloudflare is the only landing deployment workflow; the prototype's GitHub Pages deployment is independent. Keep `route` and `routes` absent from Wrangler configuration; domain bindings are managed separately, and routine CI must not edit DNS or routes.
-- Cloudflare serves the production `bin/` artifact. Run `npm run build:local` and open `bin/index.html` for non-submitting local review; use local HTTP/Wrangler dev for routing checks. The production build contains the live form configuration and requires controlled, authorized submission tests. Hosted previews are retired. Production deployment, cutover and rollback requirements are in `doc/architecture.md` and #21/#22.
+- Cloudflare serves the production `bin/` artifact. Run `npm run build:local` and open `bin/index.html` for non-submitting local review; use local HTTP/Wrangler dev for routing checks. The production build contains the live form configuration and requires controlled, authorized submission tests. The approved hosted redesign preview uses the same local-test output at `preview.geneograph.com`; no branch previews or live preview forms. Production deployment, cutover and rollback requirements are in `doc/architecture.md` and #21/#22.
 - Local builds and watch default to redesign; append `-- legacy` to review the old edition. CI tests both editions and production deploys only the checked-in edition. Do not change the production edition without explicit #22 relaunch authorization. New redesign-only routes, content and runtime messages must be gated at build time; never expose drafts in legacy output.
 - The non-deployed `design-backups/` directory (if present) holds prior illustrative designs; do not link it into the live site.
 

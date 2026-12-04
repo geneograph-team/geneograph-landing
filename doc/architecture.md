@@ -28,7 +28,7 @@ application with its own releases, Rollup build and direct-file compatibility.
 | Toolchain | Node.js, npm, ES-module build tooling | Common version and package conventions |
 | CI/CD | GitHub Actions + Wrangler | Common build/validation approach; provider-specific deployment |
 | Hosting | Cloudflare Workers Static Assets | Prototype stays on GitHub Pages |
-| Review | Founder-led local testing; no hosted previews | Independent release permissions |
+| Review | Founder-led local testing and separate hosted redesign preview | Independent release permissions |
 | Production | Automatic validated deployment from `default` after cutover | Same release-ready default-branch principle |
 
 Use asset-only Workers; no application Worker script, server runtime, new paid
@@ -192,9 +192,11 @@ DESIGN.md and its sidecar distinguish the implemented redesign foundation from t
 
 ## Deployment and rollout boundaries
 
-Use founder-led local review and short-lived branches. Local-test output must not submit forms or contain live endpoints or keys; use a local HTTP server or Wrangler dev for routing checks. There are no hosted previews or privileged PR deployments. Historical feasibility evidence is in [the superseded investigation](historical-preview-investigation.md).
+Use founder-led local review and short-lived branches. Local-test output must not submit forms or contain live endpoints or keys; use a local HTTP server or Wrangler dev for routing checks. The founder approved one public, non-indexed redesign preview on 4 December 2026. Reuse the existing local-test redesign build; simulated forms, no live submission endpoint or key, and the existing `X-Robots-Tag: noindex, nofollow` header remain intact. No additional build mode, branch previews or privileged PR deployments. The preview is not the public relaunch. Historical feasibility evidence is in [the superseded investigation](historical-preview-investigation.md).
 
 Production deployment is a push to `default`, followed by GitHub Actions validation, an immutable artifact and Wrangler deployment through the `cloudflare-production` environment. A manual dispatch on `default` retries the same flow. Serialize workflow runs, reject stale revisions before upload and check again afterward. The deploy job consumes the build's immutable artifact by ID and checks digest and Git revision. `workers.dev` and version URLs stay disabled. The apex custom domain is managed in Cloudflare independently of the workflow; omit `route` and `routes` rather than manage the binding through Wrangler. The environment and API token must be restricted to the intended Worker and `default`; do not store credentials in source or logs. Recover using the retained known-good Worker version or verified release archive. The old landing Pages workflow can be restored from Git history only as an explicitly authorized disaster-recovery measure. See [the deployment runbook](cloudflare-cutover-draft.md).
+
+The preview has an independent workflow, immutable artifact, `cloudflare-preview` GitHub environment, and separate `geneograph-preview` Worker using `wrangler.preview.jsonc`. It builds `npm run build:local -- redesign` after the existing test suite. Its deployment cannot target `geneograph-landing`; both alternative Worker URLs stay disabled. The `preview.geneograph.com` custom domain is attached separately after the first successful upload. Production configuration and the legacy edition remain unchanged. Set up preview credentials independently; do not broaden or reuse the production token. The same noindex local-test canonical/sitemap behavior is retained; no additional indexing or access infrastructure. See the runbook for activation and verification.
 
 1. Hosting migration (#21): verify unchanged output locally, inventory DNS and domain configuration, prepare an artifact and rollback plan, and obtain separate approval for production activation and cutover.
 2. Localization foundation (#11): introduce Eleventy, Nunjucks and i18next without redesigning the public site.

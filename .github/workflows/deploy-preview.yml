@@ -1,0 +1,144 @@
+# Publish the simulated-form redesign independently of the live landing.
+name: Deploy redesign preview to Cloudflare
+on:
+    push:
+        branches: [default]
+    workflow_dispatch:
+permissions:
+    contents: read
+concurrency:
+    group: cloudflare-preview-${{ github.ref }}
+    cancel-in-progress: false
+jobs:
+    build:
+        if: ${{ github.ref == 'refs/heads/default' }}
+        runs-on: ubuntu-24.04
+        outputs:
+            artifact-id: ${{ steps.artifact.outputs.artifact-id }}
+        steps:
+            - name: Checkout full history
+              uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+                  persist-credentials: false
+            - name: Set up Node.js
+              uses: actions/setup-node@v5
+              with:
+                  node-version-file: .node-version
+                  cache: npm
+            - name: Install dependencies
+              run: npm ci
+            - name: Validate production and local-test builds
+              run: npm test
+            - name: Build redesign preview artifact
+              run: npm run build:local -- redesign
+            - name: Verify preview does not index or submit forms
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  grep -Fx '  X-Robots-Tag: noindex, nofollow' bin/_headers
+                  if grep -R -E 'api\.web3forms\.com/submit|name="access_key"' --include='*.html' --include='ResearchGroup.js' bin; then
+                      echo 'Unexpected live form configuration in preview.'
+                      exit 1
+                  fi
+            - name: Record identity and package artifact
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+                  mkdir -p release
+                  node scripts/generate-build-info.cjs release/build-info.json
+                  tar -cf release/preview.tar -C bin .
+                  (cd release && sha256sum preview.tar > preview.tar.sha256)
+            - name: Retain immutable build artifact
+              id: artifact
+              uses: actions/upload-artifact@v7
+              with:
+                  name: preview-build-${{ github.run_id }}-${{ github.run_attempt }}
+                  path: release/
+                  if-no-files-found: error
+                  retention-days: 90
+    deploy:
+        if: ${{ github.ref == 'refs/heads/default' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+        needs: build
+        runs-on: ubuntu-24.04
+        environment: cloudflare-preview
+        steps:
+            - name: Checkout the validated revision
+              uses: actions/checkout@v7
+              with:
+                  ref: ${{ github.sha }}
+                  persist-credentials: false
+            - name: Set up Node.js
+              uses: actions/setup-node@v5
+              with:
+                  node-version-file: .node-version
+                  cache: npm
+            - name: Install pinned deployment dependency
+              run: npm ci
+            - name: Download this run's immutable build artifact
+              uses: actions/download-artifact@v8
+              with:
+                  artifact-ids: ${{ needs.build.outputs.artifact-id }}
+                  path: release/
+                  digest-mismatch: error
+            - name: Verify artifact and reconstruct output
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+                  node --input-type=module -e 'import assert from "node:assert/strict"; import fs from "node:fs"; assert.equal(JSON.parse(fs.readFileSync("release/build-info.json", "utf8")).revision, process.env.GITHUB_SHA)'
+                  (cd release && sha256sum --strict -c preview.tar.sha256)
+                  rm -rf bin
+                  mkdir bin
+                  tar -xf release/preview.tar -C bin
+            - name: Verify deployment does not manage public routes
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  node --input-type=module -e 'import assert from "node:assert/strict"; import fs from "node:fs"; const config = JSON.parse(fs.readFileSync("wrangler.preview.jsonc", "utf8")); assert.equal(config.name, "geneograph-preview"); assert.equal(config.workers_dev, false); assert.equal(config.preview_urls, false); assert.equal(config.assets.directory, "./bin"); for (const key of ["route", "routes", "main", "env", "previews"]) assert.ok(!Object.hasOwn(config, key), "Unexpected deployment setting: " + key)'
+                  WRANGLER_SEND_METRICS=false ./node_modules/.bin/wrangler deploy --config wrangler.preview.jsonc --dry-run
+            - name: Reject stale default revision
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  current="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/default" --jq '.object.sha')"
+                  test "$current" = "$GITHUB_SHA" || { echo 'Default advanced; skipping stale deployment.'; exit 1; }
+            - name: Deploy validated artifact
+              env:
+                  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+                  WRANGLER_SEND_METRICS: 'false'
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  test -n "$CLOUDFLARE_API_TOKEN"
+                  test -n "$CLOUDFLARE_ACCOUNT_ID"
+                  ./node_modules/.bin/wrangler deploy --config wrangler.preview.jsonc
+            - name: Record deployment metadata
+              env:
+                  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+                  WRANGLER_SEND_METRICS: 'false'
+              run: ./node_modules/.bin/wrangler deploy --config wrangler.preview.jsoncments list --json > release/deployments.json
+            - name: Retain deployment evidence
+              uses: actions/upload-artifact@v7
+              with:
+                  name: preview-deployment-${{ github.run_id }}-${{ github.run_attempt }}
+                  path: |
+                      release/build-info.json
+                      release/preview.tar.sha256
+                      release/deployments.json
+                  if-no-files-found: error
+                  retention-days: 90
+            - name: Detect default advancing during deployment
+              if: ${{ always() }}
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  current="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/default" --jq '.object.sha')"
+                  test "$current" = "$GITHUB_SHA" || { echo 'Default advanced; inspect the active deployment and confirm that the newest default run succeeds. Dispatch current default if needed.'; exit 1; }

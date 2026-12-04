@@ -74,7 +74,7 @@
         "language": "Язык",
         "taglineStart": "Новый взгляд",
         "taglineEnd": "на прошлое.",
-        "planned": "Запланировано"
+        "planned": "Скоро"
     },
     "cover": {
         "category": "Пространство для генеалогических исследований",
@@ -105,7 +105,7 @@
         "whatsNewDescription": "Новости разработки",
         "productArtwork": "Другой подход к исследованию.",
         "resourcesArtwork": "Каждое открытие с чего-то начинается.",
-        "previewOnly": "Пока недоступно"
+        "previewOnly": "Скоро"
     },
     "concept": {
         "complex": "Сложная история.",

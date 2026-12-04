@@ -19,7 +19,7 @@
 }
 .editorial-header--getting-started { background: var(--editorial-forest); }
 .editorial-header--help { background: var(--editorial-blue); }
-.editorial-header--contact { background: var(--editorial-forest); }
+.editorial-header--contact { background: var(--editorial-cover); }
 .editorial-header--legal {
     background: var(--editorial-ivory);
     color: var(--editorial-forest);

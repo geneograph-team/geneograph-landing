@@ -358,8 +358,8 @@ FAQ content and scope. Final browser review and QA remain outstanding.
 
 ## Contact and Legal (#35)
 
-Contact uses a continuous fixed Forest/Ivory field in both appearances,
-including the compact introduction and form. Sand field outlines, Ivory
+Contact uses the footer’s fixed Cover Green (#143B2E)/Ivory field in both appearances,
+including the header, compact introduction and form. Sand field outlines, Ivory
 text and submit button follow the editorial signup treatment; status
 messages retain their semantic success/error colors. The redesign omits
 the local-test notice on Contact as well as the homepage, preserving mock

@@ -8,7 +8,7 @@
 }
 body:has(.contact-main--editorial),
 .contact-main--editorial {
-    background: var(--editorial-forest);
+    background: var(--editorial-cover);
     color: var(--editorial-ivory);
 }
 .contact-main--editorial {
@@ -16,7 +16,7 @@ body:has(.contact-main--editorial),
     color-scheme: dark;
 }
 .contact-heading {
-    background: var(--editorial-forest);
+    background: var(--editorial-cover);
     color: var(--editorial-ivory);
     padding-block: clamp(36px, 4vw, 60px);
 }
@@ -35,7 +35,7 @@ body:has(.contact-main--editorial),
 .contact-main--editorial .contact-form { margin-top: clamp(32px, 4vw, 52px); }
 .contact-main--editorial .contact-field :is(input, textarea) {
     font-size: 16px;
-    background: var(--editorial-forest);
+    background: var(--editorial-cover);
     color: var(--editorial-ivory);
     border: 1px solid var(--editorial-sand);
     border-radius: 4px;

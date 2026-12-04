@@ -163,49 +163,60 @@ html:lang(ru) .cover__art::after {
 }
 .thread__copy h2 em { font-weight: 400; }
 .thread__message { font-size: 15px; line-height: 1.6; color: #E3E5D7; margin: 0; max-width: none; }
-.thread__scene { height: 300px; position: relative; isolation: isolate; overflow: hidden; min-width: 0; }
+.thread__scene {
+    width: 100%;
+    aspect-ratio: 1981 / 793;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-width: 0;
+}
 .thread__fragment {
     position: absolute;
     top: 0;
     bottom: 0;
-    background-size: cover;
-    background-position: center;
-    border-left: 1px solid #BDA88A77;
+    width: calc(100% / 3);
+    background-image: url('thread-concept.webp');
+    background-size: 300% 100%;
+    background-repeat: no-repeat;
 }
 .thread__fragment--document {
     left: 0;
-    width: 39%;
-    background-image: url('concept-document.webp');
-    clip-path: polygon(0 0, 100% 0, 75% 100%, 0 100%);
-    --thread-shift: -50px;
+    background-position: left center;
+    --thread-shift: -18px;
 }
 .thread__fragment--portrait {
-    left: 29%;
-    width: 45%;
-    background-image: url('concept-portrait-woman.webp');
-    clip-path: polygon(18% 0, 100% 0, 80% 100%, 0 100%);
-    --thread-shift: 30px;
+    left: calc(100% / 3);
+    background-position: center;
+    --thread-shift: 0px;
 }
 .thread__fragment--place {
-    left: 63%;
-    width: 45%;
-    background-image: url('concept-place.webp');
-    clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
-    --thread-shift: 65px;
+    left: calc(200% / 3);
+    background-position: right center;
+    --thread-shift: 18px;
 }
-.thread__line { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; overflow: visible; }
-.thread__line path { fill: none; stroke: var(--editorial-burgundy); stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; }
-/* A fine pale edge preserves the Burgundy cord against dark photographs. */
-.thread__line .thread__line-edge { stroke: var(--editorial-ivory); stroke-width: 4.5; opacity: .8; }
-.thread__line circle { fill: var(--editorial-burgundy); stroke: var(--editorial-ivory); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.thread__line { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; overflow: hidden; }
+.thread__trail {
+    fill: none;
+    stroke: var(--editorial-ivory);
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 0 2px #F3E9D766);
+}
+.thread__trail--tail { opacity: .14; }
+.thread__trail--middle { opacity: .26; }
+.thread__trail--head { opacity: .48; }
+.thread__dot { fill: #FFF4DC; filter: drop-shadow(0 0 3px #F3E9D7AA); }
 .thread__footer { display: flex; align-items: center; justify-content: flex-end; padding-block: 18px 16px; }
 .thread__footer-rule { display: block; width: 24%; height: 1px; flex-shrink: 0; background: var(--editorial-sand); transform-origin: left; }
 @media (prefers-reduced-motion: no-preference) {
     html[data-concept-ready] .cover__art img { transform: scale(1.055) translate3d(0, var(--cover-scroll, 0px), 0); transition: transform .65s cubic-bezier(.15, .7, .25, 1); }
     html[data-concept-ready] .thread__fragment { transform: translateX(calc(var(--thread-factor) * var(--thread-shift))); }
-    html[data-concept-ready] .thread__line path { stroke-dashoffset: calc(1 - var(--thread-connection)); }
-    html[data-concept-ready] .thread__line circle { opacity: var(--thread-connection); }
     html[data-concept-ready] .thread__footer-rule { transform: scaleX(var(--thread-connection)); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .thread__line { display: none; }
 }
 @media (max-width: 1120px) {
     .cover { --cover-header-height: var(--header-height, 65px); }
@@ -227,7 +238,6 @@ html:lang(ru) .cover__art::after {
     .thread__grid { grid-template-columns: 1fr; min-height: 0; }
     .thread__copy { padding: 28px 0 18px; }
     .thread__copy h2 { font-size: clamp(42px, 8vw, 64px); margin: 13px 0; }
-    .thread__scene { height: clamp(175px, 40vw, 260px); }
     .thread__footer { font-size: 11px; }
 }
 @media (max-width: 600px) {

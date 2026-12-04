@@ -184,19 +184,24 @@ Keep the localized “People, evidence and ideas — together. One discovery
 leads to another.” as one paragraph with unified typography in the Thread
 copy, wrapping naturally at narrower widths, not in the footer.
 The localized cover links to the real demo and workspace; #16 owns the final
-exhibition destination. The Thread reveals along the path length on scroll
-(rather than clipping a rectangular region). Begin only when the artwork
-itself is substantially visible, including in the stacked mobile layout,
-and finish while it is still in view. A 2.5px Burgundy cord and matching
-markers use a fine Ivory contrast edge; both strokes share the same reveal.
-OS reduced motion or no JS shows the complete static composition. Three identical image copies have
-been replaced with references to the already allowlisted Discovery artwork.
-The cover and Thread artwork are extracted without visual modification from the
-founder-supplied `GeneoGraph_Complete_Homepage_Concept.html`. The concept does not
-include independent provenance or licensing information for its embedded images;
-verify rights before public release. The fragments are illustrative, not product
-screenshots or verified historical records. The static composition remains
-complete when reduced motion is requested.
+exhibition destination. The founder approved the second generated Art Deco
+Thread artwork on 4 December 2026: document, portrait and riverside town,
+with translucent geometry and localized archival textures. Use the full
+1981×793 WebP as three precisely aligned background crops, preserving its
+aspect ratio and leaving the separate Discovery illustrations unchanged.
+The crops assemble during the first 15% of scroll progress; then a single
+warm Ivory light travels along a graceful two-loop SVG path from outside
+the left edge to beyond the right edge, with a short, progressively fading
+trail. No pins, static full cord or timer-driven repetition. Start when
+the artwork itself is substantially visible, including on mobile; finish
+while still in view. Reduced motion and no JS show the complete artwork
+without a moving trace. The cover artwork remains unchanged. The original
+concept's embedded images lack independent provenance or licensing
+information; verify rights before public release. The new artwork is
+illustrative, not a product screenshot or verified historical record.
+The generated Thread artwork is supplied separately for the founder's
+local binary import; add `build/redesign/assets/thread-concept.webp` to
+the PR branch before merging.
 
 ## Homepage concept implementation
 

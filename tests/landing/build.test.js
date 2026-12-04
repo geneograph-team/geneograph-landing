@@ -351,7 +351,11 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
                 assert.match(html, /class="thread"/);
                 assert.match(html, /id="thread-title"[^>]*>[^<]+<em>[^<]+<\/em>/);
                 assert.match(html, /class="thread__line"[^>]*preserveAspectRatio="none"/);
-                assert.match(html, /pathLength="1"/);
+                assert.equal((html.match(/data-thread-trail\b/g) || []).length, 3);
+                assert.equal((html.match(/data-thread-dot\b/g) || []).length, 1);
+                assert.match(html, /data-thread-trace opacity="0"/);
+                assert.doesNotMatch(html, /thread__line-edge/);
+                assert.ok(output.includes('redesign/thread-concept.webp'));
                 assert.match(html, /class="thread__footer-rule"/);
                 assert.match(html, /class="thread__message">[^<]+<\/p>/);
                 assert.equal((html.match(/class="thread__message"/g) || []).length, 1);

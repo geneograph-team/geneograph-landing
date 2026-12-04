@@ -128,7 +128,15 @@ assert.equal(imageContainer.children.length, 0);
 const media={matches:false,addEventListener(name,fn){this.change=fn;}};
 const styles=()=>({values:{},setProperty(key,value){this.values[key]=value;}});
 let sceneTop=700, sceneHeight=300;
-const sceneMotion={getBoundingClientRect:()=>({top:sceneTop,height:sceneHeight})};
+const svgNode = () => ({ attrs: {}, setAttribute(name, value) { this.attrs[name] = value; } });
+const trace = svgNode(), dot = svgNode(), trails = [svgNode(), svgNode(), svgNode()];
+trails[0].getTotalLength = () => 800;
+trails[0].getPointAtLength = distance => ({ x: distance - 16, y: 185 });
+const sceneMotion={
+    getBoundingClientRect:()=>({top:sceneTop,height:sceneHeight}),
+    querySelector: selector => selector === '[data-thread-trace]' ? trace : selector === '[data-thread-dot]' ? dot : null,
+    querySelectorAll: selector => selector === '[data-thread-trail]' ? trails : []
+};
 const cover={style:styles()}, bridge={style:styles(),querySelector:selector=>selector==='.thread__scene'?sceneMotion:null};
 const listeners={};
 const page={documentElement:{dataset:{}},querySelector:selector=>selector==='.cover'?cover:selector==='.thread'?bridge:null};
@@ -141,11 +149,32 @@ const progress=()=>Number(bridge.style.values['--thread-connection']);
 const start=800*.82-300*.35;
 sceneTop=start+1; listeners.scroll(); assert.equal(progress(),0);
 sceneTop=start-168; listeners.scroll(); assert.ok(Math.abs(progress()-.5)<.000001);
-assert.ok(Math.abs(Number(bridge.style.values['--thread-factor'])-.5)<.000001);
+assert.equal(bridge.style.values['--thread-factor'], '0');
+assert.equal(trace.attrs.opacity, '1');
+const headProgress = (.5 - .15) / .85;
+assert.ok(Math.abs(Number(dot.attrs.cx) - (headProgress * 800 - 16)) < .000001);
+for (const [index, span] of [.14, .09, .04].entries())
+{
+    const dash = trails[index].attrs['stroke-dasharray'].split(' ').map(Number);
+    const offset = Number(trails[index].attrs['stroke-dashoffset']);
+    assert.ok(Math.abs(dash[0] - span) < .000001);
+    assert.equal(dash[1], 2);
+    assert.ok(Math.abs(-offset + dash[0] - headProgress) < .000001);
+}
 sceneTop=start-336; listeners.scroll(); assert.ok(Math.abs(progress()-1)<.000001);
+assert.equal(trace.attrs.opacity, '0');
 sceneTop=700; listeners.scroll(); assert.equal(progress(),0);
+assert.equal(trace.attrs.opacity, '0');
+sceneTop=start-336*.075; listeners.scroll();
+assert.ok(Math.abs(Number(bridge.style.values['--thread-factor'])-.5)<.000001);
+assert.equal(trace.attrs.opacity, '0');
+sceneTop=start-336*.175; listeners.scroll();
+assert.ok(Number(trace.attrs.opacity)>0);
+assert.equal(trails[0].attrs['stroke-dashoffset'], '0');
+sceneTop=700; listeners.scroll();
 media.matches=true;media.change();assert.equal(cover.style.values['--cover-scroll'],'0px');assert.equal(bridge.style.values['--thread-factor'],'0');
 assert.equal(bridge.style.values['--thread-connection'],'1');
+assert.equal(trace.attrs.opacity, '0');
 media.matches=false;media.change();assert.equal(progress(),0);
 // Compact layouts follow the artwork itself, not the preceding stacked copy.
 view.innerHeight=500; sceneHeight=200; sceneTop=380; listeners.resize(); assert.equal(progress(),0);
@@ -156,10 +185,13 @@ assert.match(coverStyles, /--cover-serif: Georgia, serif/);
 assert.match(coverStyles, /html:lang\(ru\) \.cover__copy\s*\{\s*width: 73%;\s*max-width: 920px;/);
 assert.match(coverStyles, /html:lang\(ru\) \.cover h1\s*\{[^}]*overflow-wrap: normal;[^}]*word-break: normal;/);
 assert.match(coverStyles, /html:lang\(ru\) \.cover h1 \{ font-size: clamp\(29px, 8\.8vw, 51px\); \}/);
-assert.match(coverStyles, /stroke-dashoffset: calc\(1 - var\(--thread-connection\)\)/);
-assert.match(coverStyles, /\.thread__line path \{[^}]*stroke: var\(--editorial-burgundy\); stroke-width: 2\.5;/);
-assert.match(coverStyles, /\.thread__line \.thread__line-edge \{[^}]*stroke: var\(--editorial-ivory\); stroke-width: 4\.5;/);
-assert.match(coverStyles, /\.thread__line circle \{[^}]*fill: var\(--editorial-burgundy\); stroke: var\(--editorial-ivory\);/);
+assert.match(coverStyles, /aspect-ratio: 1981 \/ 793;/);
+assert.match(coverStyles, /background-image: url\('thread-concept\.webp'\);/);
+assert.match(coverStyles, /background-size: 300% 100%;/);
+assert.match(coverStyles, /\.thread__trail \{[^}]*stroke: var\(--editorial-ivory\);[^}]*stroke-width: 1\.65;/);
+assert.match(coverStyles, /\.thread__dot \{ fill: #FFF4DC;/);
+assert.doesNotMatch(coverStyles, /thread__line-edge|stroke-dashoffset: calc/);
+assert.match(coverStyles, /@media \(prefers-reduced-motion: reduce\) \{\s*\.thread__line \{ display: none; \}/);
 assert.match(coverStyles, /@media \(prefers-reduced-motion: no-preference\)/);
 
 const exhibitionStyles = await readFile('build/redesign/assets/concept.css', 'utf8');

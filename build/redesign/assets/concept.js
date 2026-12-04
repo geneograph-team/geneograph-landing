@@ -7,7 +7,31 @@
     if (cover && bridge && scene && typeof window.matchMedia === 'function')
     {
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const trace = scene.querySelector('[data-thread-trace]');
+        const trails = Array.from(scene.querySelectorAll('[data-thread-trail]'));
+        const dot = scene.querySelector('[data-thread-dot]');
+        const path = trails[0];
+        const pathLength = path?.getTotalLength() || 0;
+        const trailSpans = [.14, .09, .04];
         let pending = false;
+        function updateTrace(progress)
+        {
+            if (!trace || !dot || !pathLength) return;
+            // Each dash starts behind the head; the oversized gap prevents
+            // the repeating SVG dash pattern from appearing at the far end.
+            const opacity = Math.max(0, Math.min(1, progress / .035, (1 - progress) / .065));
+            trace.setAttribute('opacity', String(opacity));
+            if (opacity === 0) return;
+            for (const [index, trail] of trails.entries())
+            {
+                const start = Math.max(0, progress - trailSpans[index]);
+                trail.setAttribute('stroke-dasharray', (progress - start) + ' 2');
+                trail.setAttribute('stroke-dashoffset', String(-start));
+            }
+            const point = path.getPointAtLength(progress * pathLength);
+            dot.setAttribute('cx', String(point.x));
+            dot.setAttribute('cy', String(point.y));
+        }
         function updateMotion()
         {
             // Start when a substantial part of the artwork is in view, not
@@ -16,8 +40,12 @@
             const start = window.innerHeight * .82 - Math.min(rect.height * .35, 120);
             const travel = Math.max(100, Math.min(window.innerHeight * .42, 360));
             const progress = reduced.matches ? 1 : Math.max(0, Math.min(1, (start - rect.top) / travel));
-            bridge.style.setProperty('--thread-factor', String(1 - progress));
+            // Assemble the three crops before the light starts its journey.
+            const assembly = Math.min(1, progress / .15);
+            const traceProgress = Math.max(0, (progress - .15) / .85);
+            bridge.style.setProperty('--thread-factor', String(1 - assembly));
             bridge.style.setProperty('--thread-connection', String(progress));
+            updateTrace(reduced.matches ? 0 : Math.min(1, traceProgress));
             cover.style.setProperty('--cover-scroll', (reduced.matches ? 0 : Math.min(22, Math.max(0, window.scrollY) * .045)) + 'px');
         }
         function scheduleMotion()

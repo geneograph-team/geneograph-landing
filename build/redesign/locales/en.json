@@ -242,17 +242,15 @@
     },
     "gettingStarted": {
         "title": "Getting started",
-        "eyebrow": "GeneoGraph · Quick start",
         "sessionTitle": "Before you begin",
         "sessionNotice": "The interactive preview is session-only. Imported projects and research edits are lost when you reload or close the preview. Keep your original files.",
         "deviceNotice": "For the best experience, use a desktop or laptop.",
         "tourTitle": "Take a guided tour",
-        "tourPath": "In the demo: Help → Take the tour",
         "journeysTitle": "Four ways to explore",
         "instructions": "View walkthrough",
         "capturePlaceholder": "Prototype screenshot placeholder",
-        "intro": "Every discovery begins somewhere. Follow the threads of a family story, uncover connections between people and memories, and find new ways to explore the past. Discover how GeneoGraph brings these fragments together, and follow your curiosity through a series of practical explorations.",
-        "tourCopy": "Prefer a guided introduction? Explore the workspace at your own pace with the optional in-app product tour.",
+        "intro": "Every discovery begins somewhere. Follow the threads of a family story, uncover connections between people and memories, and find new ways to explore the past.",
+        "tourCopy": "Explore the workspace at your own pace with the optional in-app product tour.",
         "journeysCopy": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin interdum, magna vel suscipit tincidunt, sapien erat malesuada justo.",
         "walkthroughIntro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus in quam vitae ipsum pretium feugiat, non facilisis lectus.",
         "steps": {
@@ -286,6 +284,10 @@
                 "title": "Bring your own history",
                 "summary": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
             }
-        }
+        },
+        "introContinuation": "Discover how GeneoGraph brings these fragments together, and follow your curiosity through a series of practical explorations.",
+        "tourPrefix": "In the demo:",
+        "tourHelp": "Help",
+        "tourAction": "Take the tour"
     }
 }

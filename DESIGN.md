@@ -325,8 +325,12 @@ remains unchanged until the approved relaunch. No additional draft gate.
 Use a compact Forest introduction with an accurate session-only notice and
 matching fixed Forest header with Ivory controls. Keep the hero demo action
 and shared navigation; omit duplicate demo links in the tour and walkthroughs.
-The compact optional product-tour invitation uses an icon and real instructions. The reading surface is fixed Ivory with Forest text in either
-appearance. Each of the four journeys occupies its own full-width editorial
+Remove the Quick Start eyebrow. The approved hero copy uses two paragraphs
+on the left, with the optional tour and session notice grouped on the right.
+Vertically center the columns and reduce hero padding. The tour path uses the
+actual prototype Help and compass icons (app-shell.js and icons.js at a9d0d96).
+Continue directly into the Ivory scenario section. The reading surface is
+fixed Ivory with Forest text in either appearance. Each of the four journeys occupies its own full-width editorial
 row with alternating art/text sides, diagonal crop, fixed scenario accents
 and stacked narrow layouts. Scenario cards have no sequence numbers. The approved generated WebP illustrations are not
 historical evidence or prototype captures. Lorem ipsum approximates scenario

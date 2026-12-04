@@ -242,17 +242,15 @@
     },
     "gettingStarted": {
         "title": "С чего начать",
-        "eyebrow": "GeneoGraph · Быстрый старт",
         "sessionTitle": "Прежде чем начать",
         "sessionNotice": "Интерактивная демоверсия работает в пределах одного сеанса. Импортированные проекты и изменения теряются при обновлении страницы или закрытии демоверсии. Сохраните исходные файлы.",
         "deviceNotice": "Для удобной работы используйте компьютер или ноутбук.",
         "tourTitle": "Знакомство с приложением",
-        "tourPath": "В демоверсии: Помощь → Пройти обзор",
         "journeysTitle": "Четыре пути к открытию",
         "instructions": "Посмотреть инструкции",
         "capturePlaceholder": "Место для снимка экрана прототипа",
-        "intro": "У каждого открытия есть своё начало. Следуйте за нитями семейной истории, находите связи между людьми и воспоминаниями, открывайте новые способы изучения прошлого. Узнайте, как GeneoGraph объединяет эти фрагменты, и следуйте за своим любопытством, исследуя семейную историю на практике.",
-        "tourCopy": "Хотите сначала познакомиться с интерфейсом? Пройдите необязательный обзор приложения в удобном темпе.",
+        "intro": "У каждого открытия есть своё начало. Следуйте за нитями семейной истории, находите связи между людьми и воспоминаниями, открывайте новые способы изучения прошлого.",
+        "tourCopy": "Познакомьтесь с рабочим пространством в удобном темпе с помощью необязательного обзора приложения.",
         "journeysCopy": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin interdum, magna vel suscipit tincidunt, sapien erat malesuada justo.",
         "walkthroughIntro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus in quam vitae ipsum pretium feugiat, non facilisis lectus.",
         "steps": {
@@ -286,6 +284,10 @@
                 "title": "Начните со своей истории",
                 "summary": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
             }
-        }
+        },
+        "introContinuation": "Узнайте, как GeneoGraph объединяет эти фрагменты, и следуйте за своим любопытством, исследуя семейную историю на практике.",
+        "tourPrefix": "В демоверсии:",
+        "tourHelp": "Помощь",
+        "tourAction": "Пройти обзор"
     }
 }

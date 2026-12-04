@@ -136,6 +136,9 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
             assert.doesNotMatch(draft, /start-card__number|start-tour__action|start-text-link/);
             const startMain = draft.match(/<main id="main" class="getting-started">[\s\S]*?<\/main>/)?.[0];
             assert.ok(startMain);
+            assert.equal((startMain.match(/class="start-intro__copy"/g) || []).length, 2);
+            assert.match(startMain, /class="start-intro__aside">\s*<section class="start-tour"[\s\S]*?<aside class="start-notice"/);
+            assert.equal((startMain.match(/class="start-tour__item"/g) || []).length, 2);
             assert.equal((startMain.match(/geneograph-prototype\/\?lang=/g) || []).length, 1);
             assert.doesNotMatch(draft, /<style\b|\son[a-z]+\s*=|\sstyle\s*=/i);
             assert.equal((draft.match(/class="start-card start-card--/g) || []).length, 4);

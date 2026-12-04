@@ -199,12 +199,12 @@ glow. No pins, static full cord or timer-driven repetition. A more generous
 420px desktop band and responsive padding give the chapter room to breathe.
 Wait until the whole green band is visible (or the whole artwork for
 taller stacked content). Scroll progress spans 78% of viewport height,
-capped at 660px and the available visible travel. A short sticky interval
-(up to 40vh/320px of added scroll space) keeps the artwork in view.
-Derive the dot and all visible trail segments from the same SVG route
-geometry so the trail always meets the dot. Reduced motion and no JS show
-the complete artwork without the sticky interval, extra scroll space
-or moving trace. The cover artwork remains unchanged. The original
+capped at 660px and the natural visible travel before the artwork reaches
+the viewport top. No sticky interval or extra scroll spacer: the green
+band ends immediately after its normal content padding. Derive the dot
+and all visible trail segments from the same SVG route geometry so the
+trail always meets the dot. Reduced motion and no JS show the complete
+artwork without a moving trace. The cover artwork remains unchanged. The original
 concept's embedded images lack independent provenance or licensing
 information; verify rights before public release. The new artwork is
 illustrative, not a product screenshot or verified historical record.

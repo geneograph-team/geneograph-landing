@@ -353,7 +353,8 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
                 assert.match(html, /class="thread__line"[^>]*preserveAspectRatio="none"/);
                 assert.equal((html.match(/data-thread-route\b/g) || []).length, 1);
                 assert.equal((html.match(/data-thread-trail\b/g) || []).length, 3);
-                assert.match(html, /class="thread__track">\s*<div class="thread__band">/);
+                assert.match(html, /class="thread"[^>]*>\s*<div class="thread__band">/);
+                assert.doesNotMatch(html, /class="thread__track"/);
                 assert.doesNotMatch(html, /data-thread-trail[^>]*pathLength=/);
                 assert.equal((html.match(/data-thread-dot\b/g) || []).length, 1);
                 assert.match(html, /data-thread-trace opacity="0"/);

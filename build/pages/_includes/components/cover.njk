@@ -20,29 +20,27 @@
     </div>
 </section>
 <section class="thread" id="transition-study" aria-labelledby="thread-title">
-    <div class="thread__track">
-        <div class="thread__band">
-            <div class="thread__grid">
-                <div class="thread__copy">
-                    <p class="thread__label">{{ 'cover.artOfDiscovery' | design(locale.id) }}</p>
-                    <h2 id="thread-title">{{ 'cover.threadStart' | design(locale.id) }} <em>{{ 'cover.threadEnd' | design(locale.id) }}</em></h2>
-                    <p class="thread__message">{{ 'cover.footer' | design(locale.id) }} {{ 'cover.threadDescription' | design(locale.id) }}</p>
-                </div>
-                <div class="thread__scene" aria-hidden="true">
-                    <div class="thread__fragment thread__fragment--document"></div>
-                    <div class="thread__fragment thread__fragment--portrait"></div>
-                    <div class="thread__fragment thread__fragment--place"></div>
-                    {% set tracePath = 'M-16 185 C45 185 70 128 118 120 C165 112 172 64 140 65 C104 66 103 112 151 143 C197 173 230 216 300 210 S405 156 435 127 C467 97 513 98 514 131 C515 163 472 160 473 135 C475 106 550 86 680 116' %}
-                    <svg class="thread__line" viewBox="0 0 620 248" preserveAspectRatio="none" focusable="false">
-                        <g data-thread-trace opacity="0">
-                            <path data-thread-route d="{{ tracePath }}" fill="none" stroke="none"/>
-                            <path class="thread__trail thread__trail--tail" data-thread-trail/>
-                            <path class="thread__trail thread__trail--middle" data-thread-trail/>
-                            <path class="thread__trail thread__trail--head" data-thread-trail/>
-                            <circle class="thread__dot" data-thread-dot cx="-16" cy="185" r="3.6"/>
-                        </g>
-                    </svg>
-                </div>
+    <div class="thread__band">
+        <div class="thread__grid">
+            <div class="thread__copy">
+                <p class="thread__label">{{ 'cover.artOfDiscovery' | design(locale.id) }}</p>
+                <h2 id="thread-title">{{ 'cover.threadStart' | design(locale.id) }} <em>{{ 'cover.threadEnd' | design(locale.id) }}</em></h2>
+                <p class="thread__message">{{ 'cover.footer' | design(locale.id) }} {{ 'cover.threadDescription' | design(locale.id) }}</p>
+            </div>
+            <div class="thread__scene" aria-hidden="true">
+                <div class="thread__fragment thread__fragment--document"></div>
+                <div class="thread__fragment thread__fragment--portrait"></div>
+                <div class="thread__fragment thread__fragment--place"></div>
+                {% set tracePath = 'M-16 185 C45 185 70 128 118 120 C165 112 172 64 140 65 C104 66 103 112 151 143 C197 173 230 216 300 210 S405 156 435 127 C467 97 513 98 514 131 C515 163 472 160 473 135 C475 106 550 86 680 116' %}
+                <svg class="thread__line" viewBox="0 0 620 248" preserveAspectRatio="none" focusable="false">
+                    <g data-thread-trace opacity="0">
+                        <path data-thread-route d="{{ tracePath }}" fill="none" stroke="none"/>
+                        <path class="thread__trail thread__trail--tail" data-thread-trail/>
+                        <path class="thread__trail thread__trail--middle" data-thread-trail/>
+                        <path class="thread__trail thread__trail--head" data-thread-trail/>
+                        <circle class="thread__dot" data-thread-dot cx="-16" cy="185" r="3.6"/>
+                    </g>
+                </svg>
             </div>
         </div>
     </div>

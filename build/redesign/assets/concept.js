@@ -4,9 +4,8 @@
     const cover = document.querySelector('.cover');
     const bridge = document.querySelector('.thread');
     const scene = bridge?.querySelector('.thread__scene');
-    const track = bridge?.querySelector('.thread__track');
     const band = bridge?.querySelector('.thread__band');
-    if (cover && bridge && scene && track && band && typeof window.matchMedia === 'function')
+    if (cover && bridge && scene && band && typeof window.matchMedia === 'function')
     {
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
         const trace = scene.querySelector('[data-thread-trace]');
@@ -45,21 +44,14 @@
         function updateMotion()
         {
             // Wait for the full band, or the full artwork if stacked content
-            // is taller than the viewport. Measure the non-sticky track so
-            // progress continues while the band is briefly held in view.
+            // is taller than the viewport. Use only its natural scroll range.
             const viewport = window.innerHeight;
             const rect = scene.getBoundingClientRect();
             const bandRect = band.getBoundingClientRect();
-            const trackRect = track.getBoundingClientRect();
-            const sceneOffset = rect.top - bandRect.top;
-            const stickyTop = Math.min(0, viewport - bandRect.height);
-            bridge.style.setProperty('--thread-sticky-top', stickyTop + 'px');
             const start = viewport - (bandRect.height <= viewport
-                ? bandRect.height : sceneOffset + rect.height);
-            const runway = Math.max(0, trackRect.height - bandRect.height);
-            const available = start + runway + sceneOffset;
-            const travel = Math.max(1, Math.min(Math.max(100, Math.min(viewport * .78, 660)), available));
-            const progress = reduced.matches ? 1 : Math.max(0, Math.min(1, (start - trackRect.top) / travel));
+                ? bandRect.height - (rect.top - bandRect.top) : rect.height);
+            const travel = Math.max(1, Math.min(viewport * .78, 660, start));
+            const progress = reduced.matches ? 1 : Math.max(0, Math.min(1, (start - rect.top) / travel));
             // Assemble the three crops before the light starts its journey.
             const assembly = Math.min(1, progress / .15);
             const traceProgress = Math.max(0, (progress - .15) / .85);

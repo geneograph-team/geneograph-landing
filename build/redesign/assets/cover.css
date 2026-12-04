@@ -148,7 +148,6 @@ html:lang(ru) .cover__art::after {
     --thread-connection: 1;
     --thread-factor: 0;
 }
-.thread__track { background: var(--editorial-cover); }
 .thread__band { background: var(--editorial-cover); color: var(--editorial-ivory); overflow: hidden; }
 .thread__grid {
     display: grid;
@@ -227,8 +226,6 @@ html:lang(ru) .cover__art::after {
 .thread__footer-rule { display: block; width: 24%; height: 1px; flex-shrink: 0; background: var(--editorial-sand); transform-origin: left; }
 @media (prefers-reduced-motion: no-preference) {
     html[data-concept-ready] .cover__art img { transform: scale(1.055) translate3d(0, var(--cover-scroll, 0px), 0); transition: transform .65s cubic-bezier(.15, .7, .25, 1); }
-    html[data-concept-ready] .thread__track::after { content: ''; display: block; height: min(40vh, 320px); }
-    html[data-concept-ready] .thread__band { position: sticky; top: var(--thread-sticky-top, 0px); }
     html[data-concept-ready] .thread__fragment { transform: translateX(calc(var(--thread-factor) * var(--thread-shift))); }
     html[data-concept-ready] .thread__footer-rule { transform: scaleX(var(--thread-connection)); }
 }

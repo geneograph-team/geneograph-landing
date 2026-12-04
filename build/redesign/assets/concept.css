@@ -142,9 +142,13 @@ body.capture-viewer-open { overflow: hidden; }
     object-fit: fill; pointer-events: none; user-select: none;
 }
 .concept-board__back, .concept-board__foreground, .concept-board__cards::before {
-    /* Feather only decorative layers, not evidence, labels or controls. */
-    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
-        linear-gradient(180deg, transparent, #000 7%, #000 88%, transparent);
+    /* Wider asymmetric feathering with gentle alpha near the perimeter.
+       Keep the same mask on the base, arch and atmospheric scrim. */
+    mask-image:
+        linear-gradient(90deg, transparent 0%, #00000014 2%, #00000073 5%, #000 12%,
+            #000 88%, #00000073 94%, #00000014 98%, transparent 100%),
+        linear-gradient(180deg, transparent 0%, #00000014 2%, #00000059 5%, #000000D9 10%, #000 14%,
+            #000 84%, #000000A6 91%, #0000001F 97%, transparent 100%);
     mask-composite: intersect;
 }
 .concept-board__back { z-index: -1; }
@@ -152,7 +156,9 @@ body.capture-viewer-open { overflow: hidden; }
 @media (min-width: 1101px) {
     .concept-board__cards::before {
         content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-        background: linear-gradient(90deg, #101E29CC, #101E2999 18%, transparent 32%);
+        background:
+            linear-gradient(90deg, #101E29E6, #101E29B8 18%, transparent 34%),
+            linear-gradient(180deg, #101E2966, transparent 18%);
     }
 }
 .concept-board__card {

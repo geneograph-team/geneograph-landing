@@ -215,8 +215,13 @@ const exhibitionStyles = await readFile('build/redesign/assets/concept.css', 'ut
 assert.match(exhibitionStyles, /\.concept-board__cards\s*\{[^}]*aspect-ratio: 1672 \/ 941/);
 assert.match(exhibitionStyles, /\.concept-board__foreground \{ z-index: 4; \}/);
 assert.match(exhibitionStyles, /\.concept-board\s*\{[^}]*background: var\(--editorial-blue\);/);
-assert.match(exhibitionStyles, /mask-image: linear-gradient\(90deg, transparent, #000 7%/);
-assert.match(exhibitionStyles, /mask-composite: intersect;/);
+const discoveryMask = exhibitionStyles.match(/\.concept-board__back, \.concept-board__foreground, \.concept-board__cards::before\s*\{([^}]+)\}/)?.[1];
+assert.ok(discoveryMask);
+assert.match(discoveryMask, /linear-gradient\(90deg, transparent 0%, #00000014 2%, #00000073 5%, #000 12%,\s*#000 88%, #00000073 94%, #00000014 98%, transparent 100%\)/);
+assert.match(discoveryMask, /linear-gradient\(180deg, transparent 0%, #00000014 2%, #00000059 5%, #000000D9 10%, #000 14%,\s*#000 84%, #000000A6 91%, #0000001F 97%, transparent 100%\)/);
+assert.match(discoveryMask, /mask-composite: intersect;/);
+assert.match(exhibitionStyles, /linear-gradient\(90deg, #101E29E6, #101E29B8 18%, transparent 34%\),\s*linear-gradient\(180deg, #101E2966, transparent 18%\)/);
+assert.doesNotMatch(exhibitionStyles, /\.concept-board__inspect\s*\{[^}]*mask-image:|\.concept-board__cards\s*\{[^}]*mask-image:/);
 assert.match(exhibitionStyles, /\.concept-board__card--place \{ z-index: 5; \}/);
 assert.match(exhibitionStyles, /\.concept-board__card:has\(\.concept-board__inspect\[aria-pressed="true"\]\),\s*\.concept-board__card:focus-within \{ z-index: 6; \}/);
 assert.match(exhibitionStyles, /\.concept-board__inspect\[aria-pressed="true"\]::after \{[^}]*z-index: 1; pointer-events: none;/);

@@ -252,7 +252,11 @@ sunlight, burgundy and terracotta curves, smooth glass, stone platforms and a
 bronze podium. Use the approved 1672 × 941 architectural base and a separately
 masked foreground arch, with four transparent archival images and a paper note
 as independent native controls. Feather all four edges of the decorative
-raster layers into Editorial Blue; keep evidence and live text unfaded.
+raster layers into Editorial Blue using wider, graduated alpha stops
+(12% on the sides, 14% at the top and 16% at the bottom). Apply identical
+masks to the architectural base, foreground arch and atmospheric scrim;
+the desktop scrim gently darkens the left and upper field. Keep evidence
+and live text unfaded, without a rectangular image boundary.
 Captions, question, note and context stay localized HTML. The illustrative marriage record contains invented period
 details; do not treat them as new facts or make the possible portrait identity
 certain.

@@ -190,8 +190,8 @@ try
             const notice = translators[locale.id]('form.localTestNotice')
                 .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
             html = html.replace('type="submit"', 'type="submit" disabled');
-            // The redesigned homepage omits the visual testing notice; isolation is unchanged.
-            if (siteEdition !== 'redesign' || page !== locale.prefix + 'index.html')
+            // The redesign omits visual testing notices; mock submission behavior is unchanged.
+            if (siteEdition !== 'redesign')
                 html = html.replace('</form>', `<p role="status">${notice}</p></form>`);
             await writeFile(filename, html);
         }

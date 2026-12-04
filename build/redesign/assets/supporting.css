@@ -6,10 +6,14 @@
     margin-inline: auto;
     padding-inline: clamp(20px, 3vw, 28px);
 }
+body:has(.contact-main--editorial),
+.contact-main--editorial {
+    background: var(--editorial-forest);
+    color: var(--editorial-ivory);
+}
 .contact-main--editorial {
     padding: 0 0 clamp(40px, 6vw, 80px);
-    background: var(--gg-background);
-    color: var(--gg-text);
+    color-scheme: dark;
 }
 .contact-heading {
     background: var(--editorial-forest);
@@ -29,9 +33,37 @@
     padding: 0;
 }
 .contact-main--editorial .contact-form { margin-top: clamp(32px, 4vw, 52px); }
-.contact-main--editorial .contact-field :is(input, textarea) { font-size: 16px; }
-.contact-main--editorial .contact-privacy { font-size: 14px; color: var(--gg-text-secondary); }
-.contact-main--editorial .contact-submit { min-height: 48px; }
+.contact-main--editorial .contact-field :is(input, textarea) {
+    font-size: 16px;
+    background: var(--editorial-forest);
+    color: var(--editorial-ivory);
+    border: 1px solid var(--editorial-sand);
+    border-radius: 4px;
+}
+.contact-main--editorial .contact-privacy { font-size: 14px; color: #E3E5D7; }
+.contact-main--editorial .contact-privacy a { color: inherit; text-decoration-color: currentColor; }
+.contact-main--editorial .contact-submit {
+    min-height: 48px;
+    background: var(--editorial-ivory);
+    color: var(--editorial-forest);
+    border-radius: 4px;
+}
+.contact-main--editorial .contact-submit:hover:not(:disabled) { background: #FFF8EB; color: var(--editorial-forest); }
+.contact-main--editorial :is(a, button, input, textarea):focus-visible {
+    outline: 3px solid #FFF8EB;
+    outline-offset: 3px;
+}
+.contact-main--editorial .research-status:empty { display: none; }
+.contact-main--editorial .research-status:not(:empty) {
+    background: var(--gg-status-success-container);
+    color: var(--gg-status-success-on-container);
+    padding: .75rem;
+}
+.contact-main--editorial .research-error:not([hidden]) {
+    background: var(--gg-status-error-container);
+    color: var(--gg-status-error-on-container);
+    padding: .75rem;
+}
 .privacy-main--editorial {
     background: var(--editorial-ivory);
     color: var(--editorial-forest);

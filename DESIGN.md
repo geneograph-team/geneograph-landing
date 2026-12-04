@@ -256,8 +256,7 @@ and direct-contact fallback, no-JS production behavior, and non-submitting
 local-test simulation. Do not copy the concept's design-preview notice;
 the founder also removed the build-generated safety notice from the redesign
 homepage. Local-test still strips live form configuration, disables submission
-until the mock script initializes and simulates success/error; contact and
-legacy local-test notices remain unchanged.
+until the mock script initializes and simulates success/error; legacy local-test notices remain unchanged.
 A fine divider at the invitation/footer boundary uses the same content
 gutters. Retain the prototype's verified no-account sample exploration and
 temporary session expectations, advising against using private records.
@@ -359,8 +358,12 @@ FAQ content and scope. Final browser review and QA remain outstanding.
 
 ## Contact and Legal (#35)
 
-Contact uses the fixed Forest/Ivory header and compact introduction,
-then a restrained theme-aware form using existing field and status roles.
+Contact uses a continuous fixed Forest/Ivory field in both appearances,
+including the compact introduction and form. Sand field outlines, Ivory
+text and submit button follow the editorial signup treatment; status
+messages retain their semantic success/error colors. The redesign omits
+the local-test notice on Contact as well as the homepage, preserving mock
+submission behavior and the legacy edition's notices.
 Legal uses a fixed Ivory reading surface and Forest typography/header in
 both appearances; a left-hand sticky contents navigation matching Help
 Center, with the two existing privacy/license anchors. Readable sections,

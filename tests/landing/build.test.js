@@ -295,6 +295,14 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
                 assert.match(html, /class="contact-heading"/);
                 assert.match(html, /redesign\/supporting\.css/);
                 assert.equal((html.match(/<form\b/g) || []).length, 1);
+                const contactForm = html.match(/<form\b[^>]*id="contact-form"[\s\S]*?<\/form>/)?.[0];
+                assert.ok(contactForm);
+                assert.doesNotMatch(contactForm, /<p role="status">/);
+                if (mode === 'local-test')
+                {
+                    assert.match(contactForm, /action="#" method="GET"/);
+                    assert.match(contactForm, /type="submit" disabled/);
+                }
             }
             if (file.endsWith('legal/index.html'))
             {

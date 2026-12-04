@@ -217,7 +217,7 @@ assert.match(coverStyles, /\.thread__scene::after \{[^}]*z-index: 3;[^}]*linear-
 assert.match(coverStyles, /\.thread__grid \{[^}]*min-height: 420px;[^}]*padding-block:/);
 assert.match(coverStyles, /\.thread__trail \{[^}]*stroke: var\(--editorial-ivory\);[^}]*stroke-width: 2\.3;/);
 assert.match(coverStyles, /\.thread__trail--head \{ opacity: \.65; \}/);
-assert.match(coverStyles, /html\[data-concept-ready\] \.thread__track \{ padding-bottom: min\(40vh, 320px\); \}/);
+assert.match(coverStyles, /html\[data-concept-ready\] \.thread__track::after \{ content: ''; display: block; height: min\(40vh, 320px\); \}/);
 assert.match(coverStyles, /html\[data-concept-ready\] \.thread__band \{ position: sticky; top: var\(--thread-sticky-top, 0px\); \}/);
 assert.match(coverStyles, /\.thread__dot \{ fill: #FFF4DC;/);
 assert.doesNotMatch(coverStyles, /thread__line-edge|stroke-dashoffset: calc/);

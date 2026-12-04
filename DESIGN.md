@@ -203,8 +203,8 @@ capped at 660px and the available visible travel. A short sticky interval
 (up to 40vh/320px of added scroll space) keeps the artwork in view.
 Derive the dot and all visible trail segments from the same SVG route
 geometry so the trail always meets the dot. Reduced motion and no JS show
-the complete artwork without the sticky interval or extra scroll space,
-without a moving trace. The cover artwork remains unchanged. The original
+the complete artwork without the sticky interval, extra scroll space
+or moving trace. The cover artwork remains unchanged. The original
 concept's embedded images lack independent provenance or licensing
 information; verify rights before public release. The new artwork is
 illustrative, not a product screenshot or verified historical record.

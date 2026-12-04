@@ -149,7 +149,13 @@ html:lang(ru) .cover__art::after {
     --thread-factor: 0;
 }
 .thread__band { background: var(--editorial-cover); color: var(--editorial-ivory); overflow: hidden; }
-.thread__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.38fr); align-items: center; min-height: 295px; }
+.thread__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.38fr);
+    align-items: center;
+    min-height: 420px;
+    padding-block: clamp(32px, 4vw, 64px);
+}
 .thread__copy { padding: 35px 20px 35px 0; position: relative; z-index: 2; min-width: 0; }
 .thread__label { font-size: 12px; font-weight: 400; line-height: 1.6; letter-spacing: .065em; margin: 0; color: #E3E5D7; }
 .thread__copy h2 {
@@ -171,42 +177,49 @@ html:lang(ru) .cover__art::after {
     overflow: hidden;
     min-width: 0;
 }
+/* Each mask uses the same full-size artwork so diagonal seams align
+   exactly after assembly. A tiny overlap avoids antialiasing gaps. */
 .thread__fragment {
     position: absolute;
-    top: 0;
-    bottom: 0;
-    width: calc(100% / 3);
+    inset: 0;
     background-image: url('thread-concept.webp');
-    background-size: 300% 100%;
+    background-size: 100% 100%;
     background-repeat: no-repeat;
+    filter: saturate(.88) brightness(.96);
 }
 .thread__fragment--document {
-    left: 0;
-    background-position: left center;
+    clip-path: polygon(0 0, 38.15% 0, 28.15% 100%, 0 100%);
     --thread-shift: -18px;
 }
 .thread__fragment--portrait {
-    left: calc(100% / 3);
-    background-position: center;
+    clip-path: polygon(38% 0, 72.15% 0, 62.15% 100%, 28% 100%);
     --thread-shift: 0px;
 }
 .thread__fragment--place {
-    left: calc(200% / 3);
-    background-position: right center;
+    clip-path: polygon(72% 0, 100% 0, 100% 100%, 62% 100%);
     --thread-shift: 18px;
+}
+.thread__scene::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: linear-gradient(90deg, #143B2E66 0%, #143B2E18 18%, #143B2E0A 70%, #143B2E26 100%),
+        linear-gradient(0deg, #143B2E40 0%, transparent 28%);
+    pointer-events: none;
 }
 .thread__line { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; overflow: hidden; }
 .thread__trail {
     fill: none;
     stroke: var(--editorial-ivory);
-    stroke-width: 1.65;
+    stroke-width: 2.3;
     stroke-linecap: round;
     vector-effect: non-scaling-stroke;
-    filter: drop-shadow(0 0 2px #F3E9D766);
+    filter: drop-shadow(0 0 3px #F3E9D788);
 }
-.thread__trail--tail { opacity: .14; }
-.thread__trail--middle { opacity: .26; }
-.thread__trail--head { opacity: .48; }
+.thread__trail--tail { opacity: .25; }
+.thread__trail--middle { opacity: .38; }
+.thread__trail--head { opacity: .65; }
 .thread__dot { fill: #FFF4DC; filter: drop-shadow(0 0 3px #F3E9D7AA); }
 .thread__footer { display: flex; align-items: center; justify-content: flex-end; padding-block: 18px 16px; }
 .thread__footer-rule { display: block; width: 24%; height: 1px; flex-shrink: 0; background: var(--editorial-sand); transform-origin: left; }
@@ -235,7 +248,7 @@ html:lang(ru) .cover__art::after {
     html:lang(ru) .cover h1 { font-size: clamp(38px, 6.4vw, 74px); }
 }
 @media (max-width: 800px) {
-    .thread__grid { grid-template-columns: 1fr; min-height: 0; }
+    .thread__grid { grid-template-columns: 1fr; min-height: 0; padding-block: 20px 36px; }
     .thread__copy { padding: 28px 0 18px; }
     .thread__copy h2 { font-size: clamp(42px, 8vw, 64px); margin: 13px 0; }
     .thread__footer { font-size: 11px; }

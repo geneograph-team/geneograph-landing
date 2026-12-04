@@ -187,21 +187,25 @@ The localized cover links to the real demo and workspace; #16 owns the final
 exhibition destination. The founder approved the second generated Art Deco
 Thread artwork on 4 December 2026: document, portrait and riverside town,
 with translucent geometry and localized archival textures. Use the full
-1981×793 WebP as three precisely aligned background crops, preserving its
-aspect ratio and leaving the separate Discovery illustrations unchanged.
+1981×793 WebP as three precisely aligned diagonal masks of the full
+artwork, preserving its aspect ratio and leaving the separate Discovery
+illustrations unchanged. Slightly desaturate and darken the artwork and
+use a soft Cover Green edge overlay below the trace, echoing the hero.
 The crops assemble during the first 15% of scroll progress; then a single
 warm Ivory light travels along a graceful two-loop SVG path from outside
 the left edge to beyond the right edge, with a short, progressively fading
-trail. No pins, static full cord or timer-driven repetition. Start when
-the artwork itself is substantially visible, including on mobile; finish
-while still in view. Reduced motion and no JS show the complete artwork
+trail. The 2.3px Ivory trail uses stronger graduated opacity and a soft
+glow. No pins, static full cord or timer-driven repetition. A more generous
+420px desktop band and responsive padding give the chapter room to breathe.
+Scroll progress spans 62% of viewport height, capped at 540px, instead of
+the former 42%/360px range. Start as the artwork becomes substantially
+visible, including on mobile; finish while still in view. Reduced motion and no JS show the complete artwork
 without a moving trace. The cover artwork remains unchanged. The original
 concept's embedded images lack independent provenance or licensing
 information; verify rights before public release. The new artwork is
 illustrative, not a product screenshot or verified historical record.
-The generated Thread artwork is supplied separately for the founder's
-local binary import; add `build/redesign/assets/thread-concept.webp` to
-the PR branch before merging.
+The approved Thread artwork is stored at
+`build/redesign/assets/thread-concept.webp`; its binary is unchanged.
 
 ## Homepage concept implementation
 

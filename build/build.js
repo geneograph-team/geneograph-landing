@@ -38,6 +38,7 @@ try
     if (siteEdition === 'redesign')
     {
         const redesignAssets = JSON.parse(await readFile('build/redesign/assets-manifest.json', 'utf8'));
+        const localAssets = JSON.parse(await readFile('build/redesign/local-assets-manifest.json', 'utf8'));
         let actual;
         try { actual = await sourceFiles('build/redesign/assets'); }
         catch (error)
@@ -45,10 +46,12 @@ try
             if (error.code !== 'ENOENT') throw error;
             actual = [];
         }
-        if (JSON.stringify(actual) !== JSON.stringify(redesignAssets))
+        const allAssets = [...redesignAssets, ...localAssets].sort();
+        if (JSON.stringify(actual) !== JSON.stringify(allAssets))
             throw new Error('Redesign assets differ from the build allowlist');
-        if (actual.length)
-            await cp('build/redesign/assets', 'bin/redesign', { recursive: true });
+        const includedAssets = mode === 'local-test' ? allAssets : redesignAssets;
+        for (const name of includedAssets)
+            await cp(path.join('build/redesign/assets', name), path.join('bin/redesign', name));
         if (mode === 'local-test')
             await cp('build/redesign/showcase.css', 'bin/redesign/showcase.css');
     }
@@ -104,9 +107,11 @@ try
 
     const publicOrigin = 'https://geneograph.com';
     const publicPages = ['index', 'contact', 'legal', ...(siteEdition === 'redesign' && navigation.about ? [navigation.about] : [])];
+    const renderedPages = mode === 'local-test' && siteEdition === 'redesign'
+        ? [...publicPages, 'getting-started'] : publicPages;
     for (const locale of locales)
     {
-        for (const page of publicPages)
+        for (const page of renderedPages)
         {
             const outputDirectory = locale.prefix + (page === 'index' ? '' : page + '/');
             const outputFile = path.join('bin', outputDirectory, 'index.html');
@@ -131,6 +136,12 @@ try
                 const resolved = relative + parsed.search + parsed.hash;
                 return attribute + '="' + resolved.replaceAll('&', '&amp;').replaceAll('"', '&quot;') + '"';
             });
+            // Local-only drafts get relative links, but no public SEO metadata.
+            if (!publicPages.includes(page))
+            {
+                await writeFile(outputFile, html);
+                continue;
+            }
             const canonicalPath = '/' + outputDirectory;
             const alternates = locales.map(({ id: lang, prefix: localePrefix }) => {
                 const prefix = '/' + localePrefix;

@@ -1,0 +1,106 @@
+---
+pagination:
+    data: locales
+    size: 1
+    alias: locale
+---
+{% extends "layouts/base.njk" %}
+{% block head %}{% if siteEdition == "redesign" and buildMode == "local-test" %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F3F4">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1112">
+    <title>{{ 'gettingStarted.title' | design(locale.id) }} — GeneoGraph</title>
+    <link rel="icon" href="/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/Main.css">
+    <link rel="stylesheet" href="/redesign/getting-started.css">
+    <script src="/Language.js" defer></script>
+{% endif %}{% endblock %}
+{% block body %}{% if siteEdition == "redesign" and buildMode == "local-test" %}
+    {% set headerPage = 'getting-started' %}{% include 'components/header.njk' %}
+    <a class="skip-link" href="#main">{{ 'shared.skipToContent' | tr(locale.id) }}</a>
+    {% set demoUrl = 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) %}
+    <main id="main" class="getting-started">
+        <section class="start-intro" aria-labelledby="start-title">
+            <div class="start-wrap start-intro__grid">
+                <div>
+                    <p class="start-eyebrow">{{ 'gettingStarted.eyebrow' | design(locale.id) }}</p>
+                    <h1 id="start-title">{{ 'gettingStarted.title' | design(locale.id) }}</h1>
+                    <p class="start-intro__copy" lang="la">{{ 'gettingStarted.intro' | design(locale.id) }}</p>
+                    <a class="start-demo" href="{{ demoUrl }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
+                </div>
+                <aside class="start-notice" aria-labelledby="start-notice-title">
+                    <p class="start-eyebrow" id="start-notice-title">{{ 'gettingStarted.sessionTitle' | design(locale.id) }}</p>
+                    <p>{{ 'gettingStarted.sessionNotice' | design(locale.id) }}</p>
+                    <p>{{ 'gettingStarted.deviceNotice' | design(locale.id) }}</p>
+                </aside>
+            </div>
+        </section>
+        <section class="start-wrap start-tour" aria-labelledby="start-tour-title">
+            <div>
+                <p class="start-eyebrow">{{ 'gettingStarted.optional' | design(locale.id) }}</p>
+                <h2 id="start-tour-title">{{ 'gettingStarted.tourTitle' | design(locale.id) }}</h2>
+            </div>
+            <div>
+                <p lang="la">{{ 'gettingStarted.tourCopy' | design(locale.id) }}</p>
+                <p class="start-tour__path">{{ 'gettingStarted.tourPath' | design(locale.id) }}</p>
+                <a class="start-text-link" href="{{ demoUrl }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+        <section class="start-wrap start-journeys" aria-labelledby="start-journeys-title">
+            <div class="start-journeys__heading">
+                <h2 id="start-journeys-title">{{ 'gettingStarted.journeysTitle' | design(locale.id) }}</h2>
+                <p lang="la">{{ 'gettingStarted.journeysCopy' | design(locale.id) }}</p>
+            </div>
+            {% set scenarios = [
+                { slug: 'explore-a-family', key: 'explore', number: '01', color: 'forest' },
+                { slug: 'follow-the-evidence', key: 'evidence', number: '02', color: 'burgundy' },
+                { slug: 'see-things-differently', key: 'perspective', number: '03', color: 'blue' },
+                { slug: 'bring-your-own-history', key: 'personal', number: '04', color: 'terracotta' }
+            ] %}
+            <div class="start-scenarios">
+                {% for scenario in scenarios %}
+                {% set scenarioTitle = ('gettingStarted.scenarios.' + scenario.key + '.title') | design(locale.id) %}
+                <article class="start-card start-card--{{ scenario.color }}" id="{{ scenario.slug }}" aria-labelledby="{{ scenario.slug }}-title">
+                    <div class="start-card__lead">
+                        <div class="start-card__art">
+                            <img src="/redesign/{{ scenario.slug }}.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
+                        </div>
+                        <div class="start-card__copy">
+                            <span class="start-card__number" aria-hidden="true">{{ scenario.number }}</span>
+                            <h3 id="{{ scenario.slug }}-title">{{ scenarioTitle }}</h3>
+                            <p lang="la">{{ ('gettingStarted.scenarios.' + scenario.key + '.summary') | design(locale.id) }}</p>
+                        </div>
+                    </div>
+                    <details class="start-walkthrough">
+                        <summary aria-label="{{ 'gettingStarted.instructions' | design(locale.id) }} — {{ scenarioTitle }}">
+                            <span>{{ 'gettingStarted.instructions' | design(locale.id) }}</span>
+                            <span class="start-walkthrough__indicator" aria-hidden="true"></span>
+                        </summary>
+                        <div class="start-walkthrough__body">
+                            <p lang="la">{{ 'gettingStarted.walkthroughIntro' | design(locale.id) }}</p>
+                            <ol class="start-steps">
+                                {% for step in ['one', 'two', 'three'] %}
+                                <li>
+                                    <h4 lang="la">{{ ('gettingStarted.steps.' + step + '.title') | design(locale.id) }}</h4>
+                                    <p lang="la">{{ ('gettingStarted.steps.' + step + '.body') | design(locale.id) }}</p>
+                                    {% if step != 'two' %}
+                                    <figure class="start-capture">
+                                        <div class="start-capture__slot" aria-hidden="true"></div>
+                                        <figcaption>{{ 'gettingStarted.capturePlaceholder' | design(locale.id) }}</figcaption>
+                                    </figure>
+                                    {% endif %}
+                                </li>
+                                {% endfor %}
+                            </ol>
+                            <a class="start-text-link" href="{{ demoUrl }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </details>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+    {% set footerPage = 'getting-started' %}{% include 'components/footer.njk' %}
+{% endif %}{% endblock %}

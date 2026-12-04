@@ -239,5 +239,54 @@
         "visionInvite": "GeneoGraph ещё развивается. Попробуйте интерактивный прототип или присоединитесь к исследовательской группе и помогите нам понять, каким должно быть новое исследовательское пространство.",
         "demo": "Попробовать GeneoGraph",
         "join": "Присоединиться к группе"
+    },
+    "gettingStarted": {
+        "title": "С чего начать",
+        "eyebrow": "GeneoGraph · Быстрый старт",
+        "sessionTitle": "Прежде чем начать",
+        "sessionNotice": "Интерактивная демоверсия работает в пределах одного сеанса. Импортированные проекты и изменения теряются при обновлении страницы или закрытии демоверсии. Сохраните исходные файлы.",
+        "deviceNotice": "Для удобной работы используйте компьютер или ноутбук.",
+        "optional": "По желанию",
+        "tourTitle": "Обзор приложения",
+        "tourPath": "В демоверсии: Помощь → Пройти обзор",
+        "journeysTitle": "Четыре пути к открытию",
+        "instructions": "Посмотреть инструкции",
+        "capturePlaceholder": "Место для снимка экрана прототипа",
+        "intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo nec lorem tincidunt consequat. Curabitur vitae augue a magna posuere facilisis.",
+        "tourCopy": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel mauris sed elit vestibulum commodo, vitae volutpat neque.",
+        "journeysCopy": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin interdum, magna vel suscipit tincidunt, sapien erat malesuada justo.",
+        "walkthroughIntro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus in quam vitae ipsum pretium feugiat, non facilisis lectus.",
+        "steps": {
+            "one": {
+                "title": "Lorem ipsum dolor sit amet",
+                "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium."
+            },
+            "two": {
+                "title": "Consectetur adipiscing elit",
+                "body": "Integer ac mi non mauris faucibus laoreet. Donec vulputate, urna non interdum viverra, magna nisl feugiat sem, in pellentesque enim lorem id nisl."
+            },
+            "three": {
+                "title": "Ut enim ad minim veniam",
+                "body": "Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+            }
+        },
+        "scenarios": {
+            "explore": {
+                "title": "Исследуйте семью",
+                "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean vitae neque eget arcu dictum tempor."
+            },
+            "evidence": {
+                "title": "Следуйте за доказательствами",
+                "summary": "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Donec id elit non mi porta gravida."
+            },
+            "perspective": {
+                "title": "Взгляните по-новому",
+                "summary": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+            },
+            "personal": {
+                "title": "Начните со своей истории",
+                "summary": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+            }
+        }
     }
 }

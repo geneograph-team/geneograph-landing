@@ -239,5 +239,54 @@
         "visionInvite": "GeneoGraph is still taking shape. Explore the interactive prototype or join our Research Group and help us understand what a better research experience should be.",
         "demo": "Experience GeneoGraph",
         "join": "Join the Research Group"
+    },
+    "gettingStarted": {
+        "title": "Getting started",
+        "eyebrow": "GeneoGraph · Quick start",
+        "sessionTitle": "Before you begin",
+        "sessionNotice": "The interactive preview is session-only. Imported projects and research edits are lost when you reload or close the preview. Keep your original files.",
+        "deviceNotice": "For the best experience, use a desktop or laptop.",
+        "optional": "Optional",
+        "tourTitle": "Product tour",
+        "tourPath": "In the demo: Help → Take the tour",
+        "journeysTitle": "Four ways to explore",
+        "instructions": "View walkthrough",
+        "capturePlaceholder": "Prototype screenshot placeholder",
+        "intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo nec lorem tincidunt consequat. Curabitur vitae augue a magna posuere facilisis.",
+        "tourCopy": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel mauris sed elit vestibulum commodo, vitae volutpat neque.",
+        "journeysCopy": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin interdum, magna vel suscipit tincidunt, sapien erat malesuada justo.",
+        "walkthroughIntro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus in quam vitae ipsum pretium feugiat, non facilisis lectus.",
+        "steps": {
+            "one": {
+                "title": "Lorem ipsum dolor sit amet",
+                "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium."
+            },
+            "two": {
+                "title": "Consectetur adipiscing elit",
+                "body": "Integer ac mi non mauris faucibus laoreet. Donec vulputate, urna non interdum viverra, magna nisl feugiat sem, in pellentesque enim lorem id nisl."
+            },
+            "three": {
+                "title": "Ut enim ad minim veniam",
+                "body": "Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+            }
+        },
+        "scenarios": {
+            "explore": {
+                "title": "Explore a family",
+                "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean vitae neque eget arcu dictum tempor."
+            },
+            "evidence": {
+                "title": "Follow the evidence",
+                "summary": "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Donec id elit non mi porta gravida."
+            },
+            "perspective": {
+                "title": "See things differently",
+                "summary": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+            },
+            "personal": {
+                "title": "Bring your own history",
+                "summary": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+            }
+        }
     }
 }

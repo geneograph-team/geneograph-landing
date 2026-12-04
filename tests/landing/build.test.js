@@ -108,10 +108,15 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
         expected.push(...redesign.map(name => 'redesign/' + name));
     }
     if (mode === 'local-test') expected.push('_headers');
-    if (mode === 'local-test' && edition === 'redesign') expected.push('design-system/index.html', 'ru/design-system/index.html', 'redesign/showcase.css');
+    if (mode === 'local-test' && edition === 'redesign')
+    {
+        const localAssets = JSON.parse(await readFile('build/redesign/local-assets-manifest.json', 'utf8'));
+        expected.push(...localAssets.map(name => 'redesign/' + name));
+        expected.push('design-system/index.html', 'ru/design-system/index.html', 'redesign/showcase.css', 'getting-started/index.html', 'ru/getting-started/index.html');
+    }
     assert.deepEqual(output, expected.sort());
     assert.ok(output.includes('sitemap.xml'));
-    assert.doesNotMatch(await readFile('bin/sitemap.xml', 'utf8'), /design-system/);
+    assert.doesNotMatch(await readFile('bin/sitemap.xml', 'utf8'), /design-system|getting-started/);
     if (mode === 'local-test' && edition === 'redesign')
     {
         for (const locale of ['', 'ru/'])
@@ -120,9 +125,29 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
             assert.match(showcase, /data-appearance-control/);
             assert.doesNotMatch(showcase, /data-motion-control/);
             assert.doesNotMatch(showcase, /<form\b|api\.web3forms\.com|name="access_key"/);
+            const draft = await readFile('bin/' + locale + 'getting-started/index.html', 'utf8');
+            assert.match(draft, /class="getting-started"/);
+            assert.match(draft, /name="robots" content="noindex, nofollow"/);
+            assert.doesNotMatch(draft, /rel="canonical"|hreflang=|<style\b|\son[a-z]+\s*=|\sstyle\s*=/i);
+            assert.equal((draft.match(/class="start-card start-card--/g) || []).length, 4);
+            assert.equal((draft.match(/<details class="start-walkthrough">/g) || []).length, 4);
+            assert.equal((draft.match(/class="start-capture__slot"/g) || []).length, 8);
+            for (const slug of ['explore-a-family', 'follow-the-evidence', 'see-things-differently', 'bring-your-own-history'])
+                assert.ok(draft.includes('redesign/' + slug + '.webp'));
+            assert.match(draft, /Lorem ipsum/);
+            assert.match(draft, /geneograph-prototype\/\?lang=/);
+            assert.match(draft, /href="(?:\.\.\/)+.*getting-started\/index\.html"[^>]*lang=/);
+            assert.ok(draft.includes('lang="' + (locale ? 'ru' : 'en') + '"'));
+            for (const link of draft.matchAll(/\b(?:src|href)="([^"]+)"/g))
+            {
+                const value = link[1];
+                if (/^(?:https:|mailto:|#)/.test(value)) continue;
+                const target = value.split(/[?#]/)[0];
+                if (target) await access(path.resolve('bin', locale, 'getting-started', target));
+            }
         }
     }
-    else { assert.ok(!output.some(name => name.includes('design-system/'))); assert.ok(!output.includes('redesign/showcase.css')); }
+    else { assert.ok(!output.some(name => name.includes('design-system/') || name.includes('getting-started/'))); assert.ok(!output.includes('redesign/showcase.css')); assert.ok(!output.includes('redesign/getting-started.css')); }
 
     assert.ok(output.includes('404.html') && output.includes('ru/404.html'));
     const redirects = await readFile('bin/_redirects', 'utf8');

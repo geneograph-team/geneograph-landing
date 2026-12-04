@@ -280,7 +280,8 @@ The manifesto follows the exact reference's compact Burgundy/Ivory split
 spread, using the common 1320px grid, 1.22:.82 column ratio, artwork crop
 (1.55 aspect ratio and 49%/52% focal point), Georgia heading and system-ui
 body. At tablet widths the artwork crop becomes closer to square; at 700px
-and below the figure and copy stack. The original artwork has a localized
+and below the figure and copy stack. Use `geneograph-prism-of-history.webp`
+for the replacement artwork. The artwork has a localized
 accessible description, but no visible artwork caption, as requested by the
 founder. Keep the approved short bilingual message and italic second
 headline; no CTA, sample invitation or prototype instructions. Those belong

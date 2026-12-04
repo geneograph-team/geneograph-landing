@@ -387,7 +387,7 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
                 assert.ok(practice);
                 assert.match(practice, /id="practice"/);
                 assert.match(practice, /class="concept-practice__figure"/);
-                assert.match(practice, /<img[^>]*src="(?:\.\.\/)*\/?redesign\/concept-practice\.webp"[^>]*alt="[^"]+"/);
+                assert.match(practice, /<img[^>]*src="(?:\.\.\/)*\/?redesign\/geneograph-prism-of-history\.webp"[^>]*alt="[^"]+"/);
                 assert.match(practice, /id="concept-practice-title"[^>]*>[^<]+<em>[^<]+<\/em>/);
                 assert.doesNotMatch(practice, /<figcaption|<a\b|<button\b/);
                 const invitation = html.match(/<section class="concept-invitation"[^>]*>[\s\S]*?<\/section>/)?.[0];

@@ -107,7 +107,7 @@
     ],
     "rules": [
       "Legacy remains public until separately approved relaunch.",
-      "The shared redesign header uses a 1320px border-box grid with 28px gutters, independently centered navigation, compact utilities with direct appearance choices and full-width ivory menus. Header typography matches the reference system-ui rendering. Only completed localized destinations are linked; local-test can preview noninteractive planned labels. The cover boundary follows the homepage hero."
+      "The shared redesign header uses a 1320px border-box grid with 28px gutters, independently centered navigation, compact utilities with direct appearance choices and full-width ivory menus. Header typography matches the reference system-ui rendering. Only completed localized destinations are linked; local-test can preview noninteractive planned labels. Homepage header tones follow the chapter at the measured lower edge of the sticky bar: Cover Green, theme-aware neutral, Editorial Blue, Burgundy and Cover Green again."
     ],
     "dos": [
       "Keep appearance preference independent of language.",

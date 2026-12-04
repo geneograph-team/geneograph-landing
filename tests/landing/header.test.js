@@ -101,10 +101,10 @@ console.log('Header overlay, focus, scroll visibility, section tones and resize 
 
 // Homepage destinations use the section start, not the native header offset.
 const sections = {};
-for (const [id, y] of [['workspace', 800], ['discover', 1800], ['research-group', 3000]])
+for (const [id, y] of [['thread-footer', 700], ['workspace', 800], ['discover', 1800], ['practice', 2500], ['research-group', 3000]])
     sections[id] = { focus() { document.activeElement = this; }, getBoundingClientRect() { return { top: y - window.scrollY }; } };
 const attention = { active: false, setAttribute() { this.active = true; }, removeAttribute() { this.active = false; } };
-document.querySelector = s => s === '[data-header]' ? header : s === '.concept-product' ? sections.workspace : s === '.editorial-footer' ? { getBoundingClientRect: () => ({ height: 240 }) } : s === '.concept-invitation .research-submit' ? attention : null;
+document.querySelector = s => s === '[data-header]' ? header : s === '.concept-product' ? sections.workspace : s === '.thread__footer' ? sections['thread-footer'] : s === '.concept-discover' ? sections.discover : s === '.concept-practice' ? sections.practice : s === '.concept-invitation' ? sections['research-group'] : s === '.editorial-footer' ? { getBoundingClientRect: () => ({ height: 240 }) } : s === '.concept-invitation .research-submit' ? attention : null;
 document.getElementById = id => sections[id];
 document.documentElement.scrollHeight = 4200;
 window.innerHeight = 800;
@@ -125,6 +125,43 @@ function follow(hash, modifiers = {})
     return prevented;
 }
 assert.equal(document.documentElement.style['--homepage-footer-height'], '240px');
+// Resolve tones at the visible header's measured lower edge, regardless of
+// scrolling direction or whether the header is momentarily hidden.
+function assertTone(y, tone)
+{
+    scrollTo(y);
+    assert.equal(header.dataset.homeTone, tone);
+    assert.equal(header.classList.contains('editorial-header--cover'), tone !== 'neutral');
+}
+assert.equal(header.dataset.homeTone, 'neutral');
+assertTone(0, 'cover');
+assertTone(607, 'cover');
+assertTone(608, 'neutral');
+assertTone(800, 'neutral');
+assertTone(1707, 'neutral');
+assertTone(1708, 'blue');
+assertTone(2407, 'blue');
+assertTone(2408, 'burgundy');
+assertTone(2907, 'burgundy');
+assertTone(2908, 'cover');
+assertTone(3950, 'cover');
+assertTone(2907, 'burgundy');
+assertTone(2407, 'blue');
+assertTone(1707, 'neutral');
+assertTone(607, 'cover');
+header.offsetHeight = 64;
+assertTone(1735, 'neutral');
+assertTone(1736, 'blue');
+header.offsetHeight = 92;
+window.events.resize();
+assert.equal(header.dataset.homeTone, 'blue');
+window.scrollY = 2500;
+window.events.load();
+assert.equal(header.dataset.homeTone, 'burgundy');
+assertTone(1500, 'neutral');
+assert.match(css, /\.editorial-header\[data-home-tone="neutral"\] \{ background: var\(--gg-background\); \}/);
+assert.match(css, /\.editorial-header\[data-home-tone="blue"\] \{ background: var\(--editorial-blue\); \}/);
+assert.match(css, /\.editorial-header\[data-home-tone="burgundy"\] \{ background: var\(--editorial-burgundy\); \}/);
 assert.equal(follow('#discover'), true);
 assert.equal(scrollCalls.at(-1).top, 1800);
 assert.equal(scrollCalls.at(-1).behavior, 'smooth');

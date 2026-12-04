@@ -9,6 +9,15 @@
     const cover = document.querySelector('.hero');
     const homepage = document.querySelector('.concept-product');
     const footer = homepage && document.querySelector('.editorial-footer');
+    // Homepage chapters follow their actual background fields, including
+    // the neutral reading-rule band immediately after the Thread artwork.
+    const homeTones = homepage ? [
+        [document.querySelector('.thread__footer'), 'neutral'],
+        [homepage, 'neutral'],
+        [document.querySelector('.concept-discover'), 'blue'],
+        [document.querySelector('.concept-practice'), 'burgundy'],
+        [document.querySelector('.concept-invitation'), 'cover']
+    ] : [];
     const initiallyCover = header.classList.contains('editorial-header--cover');
     const aboutVision = header.classList.contains('editorial-header--about') ? document.querySelector('.about-vision') : null;
     const mobile = matchMedia('(max-width: 1120px)');
@@ -161,10 +170,24 @@
         window.scrollTo({ top, behavior: instant || reduced ? 'instant' : 'smooth' });
         if (Math.abs(window.scrollY - top) <= 1) finishNavigation();
     }
+    function updateHomeTone()
+    {
+        let tone = 'cover';
+        for (const [section, sectionTone] of homeTones)
+        {
+            if (section && section.getBoundingClientRect().top <= header.offsetHeight)
+                tone = sectionTone;
+        }
+        if (header.dataset.homeTone !== tone) header.dataset.homeTone = tone;
+        // Reuse the fixed editorial foreground, logo, CTA and focus colors
+        // on all dark chapters; the neutral spread follows the active theme.
+        header.classList.toggle('editorial-header--cover', tone !== 'neutral');
+    }
     function updateScroll()
     {
         const y = Math.max(0, window.scrollY);
-        if (initiallyCover && cover) header.classList.toggle('editorial-header--cover', cover.getBoundingClientRect().bottom > header.offsetHeight);
+        if (homepage) updateHomeTone();
+        else if (initiallyCover && cover) header.classList.toggle('editorial-header--cover', cover.getBoundingClientRect().bottom > header.offsetHeight);
         if (aboutVision) header.classList.toggle('editorial-header--cover', aboutVision.getBoundingClientRect().top <= header.offsetHeight);
 
         if (navigation)
@@ -204,6 +227,8 @@
     }, { passive: true });
     if (homepage)
     {
+        // Recheck the section after fonts/images and restored scroll settle.
+        window.addEventListener('load', updateHomeTone, { once: true });
         // Explicit user input restores the ordinary direction-sensitive header.
         function interruptNavigation()
         {

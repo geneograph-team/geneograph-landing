@@ -118,8 +118,15 @@ other pages, homepage links retain their localized destination; legal
 footer links use local fragments. The final invitation only gains minimum
 height when needed for its start to reach the top of a tall viewport.
 
-The homepage header continues the Cover Green field of the integrated cover.
-Supporting pages and the header after the hero use semantic theme-aware chrome.
+The homepage header follows the current chapter at the measured lower edge
+of the sticky bar, in both scroll directions. Cover and Thread artwork use
+Cover Green; the Thread reading-rule band and product spread use the exact
+theme-aware background and text tokens; Discovery uses Editorial Blue;
+Freedom of Perspective uses Burgundy; the closing invitation and footer
+return to Cover Green. Reuse Ivory logo, controls and focus colors on the
+fixed dark fields. Update tones immediately without changing the existing
+hide-on-scroll behavior, dropdown surfaces or mobile menu. Supporting-page
+header treatments remain unchanged.
 Use a 1320px border-box editorial header grid with 28px inline gutters and
 three independently balanced desktop zones (brand, centered navigation,
 utilities/demo). The wordmark is 21px with tight tracking; navigation

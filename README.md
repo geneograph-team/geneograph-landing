@@ -49,6 +49,27 @@ separately coordinated update. Other legacy URLs are not supported.
 
 Pushes to `default` validate and deploy the immutable production artifact through `cloudflare-production`; a manual dispatch from `default` retries deployment. The separate preview workflow builds the redesign in local-test mode, retaining simulated forms and noindex headers. It deploys through `cloudflare-preview` once that environment is configured. Cloudflare is the sole routine landing deployment provider. The former GitHub Pages workflow has been removed; keep the version and archived artifact as the primary recovery path. See the [deployment and rollback runbook](doc/cloudflare-cutover-draft.md) for operational instructions, evidence and remaining migration checks.
 
+## Adding a language
+
+1. Add the canonical locale ID, native name, route prefix and `ltr` or `rtl`
+   direction to `build/languages.js`. The English default uses the root;
+   other locales use their lowercased ID as the first URL segment.
+2. Add complete catalogs to `build/locales/<id>.json` and
+   `build/redesign/locales/<id>.json`. Keep semantic keys and interpolation
+   placeholders aligned. Use the locale's CLDR categories for plural keys.
+3. Set `demoLanguage` to a verified prototype language code, or `null` to use
+   the default prototype language. The prototype maintains its own language
+   settings and can use partial catalogs. The landing requires complete catalogs
+   for every published locale.
+4. Run `npm test` and `npm run build:local`. Review the generated locale in a
+   browser for glyph coverage, text wrapping and direction, navigation and
+   equivalent anchors, screenshot descriptions, forms, and nested 404s through
+   the local hosting configuration. Verify the demo handoff and coordinate the
+   prototype's website links separately when it supports the new language.
+
+The expanded RTL fixture and extra French build fixture test build integration.
+A new language still needs genuine reviewed translations and browser checks.
+
 ## License
 
 First-party website software remains licensed under GNU GPL 3; see

@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { languages, validateLanguages } from '../../build/languages.js';
 import { createTranslators, validateCatalogs } from '../../build/localization.js';
+
+validateLanguages(languages);
+assert.throws(() => validateLanguages([...languages, languages[0]]), /Duplicate locale ID/);
+assert.throws(() => validateLanguages([languages[0], { ...languages[1], prefix: '../' }]), /Invalid or duplicate locale prefix/);
+assert.throws(() => validateLanguages([languages[0], { ...languages[1], dir: 'auto' }]), /Invalid locale display metadata/);
 
 const catalogs = { en: { greeting: 'Hello {{name}}' }, ru: { greeting: 'Привет, {{name}}' } };
 const translators = await createTranslators(catalogs);
@@ -22,7 +28,7 @@ assert.throws(() => validateCatalogs({ en: plurals.en, ru: { ...plurals.ru, item
 const incomplete = { ...plurals.ru };
 delete incomplete.item_many;
 assert.throws(() => validateCatalogs({ en: plurals.en, ru: incomplete }), /missing translation/);
-const landingCatalogs = Object.fromEntries(await Promise.all(['en', 'ru'].map(async locale =>
+const landingCatalogs = Object.fromEntries(await Promise.all(languages.map(async ({ id: locale }) =>
     [locale, JSON.parse(await readFile(`build/locales/${locale}.json`, 'utf8'))])));
 function checkSemanticKeys(value, prefix = '')
 {

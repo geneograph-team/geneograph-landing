@@ -22,14 +22,15 @@ assert.match(pseudo, /\[expanded\]/);
 assert.match(pseudo, /<main\b/);
 assert.ok(!(await readFile('bin/sitemap.xml','utf8')).includes('/qa/'));
 
-const source = (await readFile('src/Language.js','utf8')).replace('__GENEO_LANGUAGES__', JSON.stringify(['en', 'ru'])).replace('__GENEO_LANGUAGE_MESSAGES__', JSON.stringify({
+const source = (await readFile('src/Language.js','utf8')).replace('__GENEO_LANGUAGES__', JSON.stringify({ en: 'ltr', ru: 'ltr', 'zh-Hant': 'ltr' })).replace('__GENEO_LANGUAGE_MESSAGES__', JSON.stringify({
     en: { label:'English', suggestion:'English?', action:'English', dismiss:'Close' },
-    ru: { label:'Русский', suggestion:'Русский?', action:'Русский', dismiss:'Закрыть' }
+    ru: { label:'Русский', suggestion:'Русский?', action:'Русский', dismiss:'Закрыть' },
+    'zh-Hant': { label:'繁體中文', suggestion:'繁體中文？', action:'繁體中文', dismiss:'關閉' }
 }));
-function run(initial = {})
+function run(initial = {}, requested = ['ru-RU'])
 {
     const storage = new Map(Object.entries(initial));
-    const links = ['en','ru'].map(lang => ({ lang, href: 'https://test/' + lang, handlers: {}, addEventListener(name, fn) { this.handlers[name] = fn; } }));
+    const links = ['en','ru','zh-Hant'].map(lang => ({ lang, href: 'https://test/' + lang, handlers: {}, addEventListener(name, fn) { this.handlers[name] = fn; } }));
     let inserted;
     const elements = [];
     function element(tag)
@@ -40,11 +41,14 @@ function run(initial = {})
     const document = { documentElement: { lang:'en' }, querySelectorAll: () => links, createElement: element, querySelector: () => ({ after(node) { inserted = node; } }) };
     const sessionStorage = { getItem: key => storage.get(key) || null, setItem: (key, value) => storage.set(key, value) };
     const location = { hash:'#privacy' };
-    vm.runInNewContext(source, { document, sessionStorage, location, navigator:{ languages:['ru-RU'] } });
+    vm.runInNewContext(source, { document, sessionStorage, location, navigator:{ languages:requested } });
     return { links, inserted, storage, location };
 }
 const first = run();
 assert.ok(first.inserted, 'Eligible initial visit shows a suggestion');
+assert.equal(first.inserted.lang, 'ru');
+assert.equal(first.inserted.dir, 'ltr');
+assert.equal(run({}, ['zh-Hant-TW-u-nu-hanidec']).inserted.lang, 'zh-Hant');
 assert.equal(first.location.hash, '#privacy');
 first.inserted.children[2].handlers.click();
 assert.equal(first.storage.get('geneograph-landing-language-dismissed'), '1');

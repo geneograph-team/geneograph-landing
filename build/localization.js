@@ -64,7 +64,8 @@ export async function createTranslators(catalogs)
     await instance.init({
         resources,
         supportedLngs: Object.keys(catalogs),
-        fallbackLng: defaultLanguage,
+        fallbackLng: false,
+        load: 'currentOnly',
         returnEmptyString: false,
         initAsync: false,
         interpolation: { escapeValue: false }

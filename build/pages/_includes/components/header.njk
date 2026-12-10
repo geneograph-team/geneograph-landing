@@ -17,7 +17,8 @@
                         </div>
                     </div>
                 </details>
-                {% if navigation.discover %}<a class="editorial-direct" href="{% if headerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ navigation.discover }}">{{ 'navigation.discover' | design(locale.id) }}</a>{% endif %}
+                {% if navigation.discover %}<a class="editorial-direct" href="{% if headerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ navigation.product[0].anchor }}">{{ 'navigation.discover' | design(locale.id) }}</a>{% endif %}
+                {% if navigation.gettingStarted %}<a class="editorial-direct" href="/{{ locale.prefix }}{{ navigation.gettingStarted }}/index.html"{% if headerPage == navigation.gettingStarted %} aria-current="page"{% endif %}>{{ 'navigation.gettingStarted' | design(locale.id) }}</a>{% endif %}
                 {% if navigation.resources.length or buildMode == 'local-test' %}<details class="editorial-disclosure editorial-disclosure--navigation">
                     <summary>{{ 'navigation.resources' | design(locale.id) }} <svg class="editorial-icon editorial-icon--chevron" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></summary>
                     <div class="editorial-dropdown editorial-dropdown--menu">

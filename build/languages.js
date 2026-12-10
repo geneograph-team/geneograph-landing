@@ -1,5 +1,27 @@
 export const languages = [
-    { id: 'en', name: 'English', prefix: '', dir: 'ltr', sampleProjectBadge: true },
-    { id: 'ru', name: 'Русский', prefix: 'ru/', dir: 'ltr', sampleProjectBadge: false }
+    { id: 'en', name: 'English', prefix: '', dir: 'ltr', demoLanguage: 'en', sampleProjectBadge: true },
+    { id: 'ru', name: 'Русский', prefix: 'ru/', dir: 'ltr', demoLanguage: 'ru', sampleProjectBadge: false }
 ];
 export const defaultLanguage = 'en';
+
+export function validateLanguages(registry)
+{
+    const ids = new Set();
+    const prefixes = new Set();
+    for (const { id, name, prefix, dir, demoLanguage } of registry)
+    {
+        if (!/^[a-z]{2,3}(?:-[a-zA-Z0-9]{2,8})*$/.test(id) || Intl.getCanonicalLocales(id)[0] !== id)
+            throw new Error('Invalid locale ID: ' + id);
+        if (ids.has(id)) throw new Error('Duplicate locale ID: ' + id);
+        ids.add(id);
+        if (prefix !== (id === defaultLanguage ? '' : id.toLowerCase() + '/') || prefixes.has(prefix))
+            throw new Error('Invalid or duplicate locale prefix: ' + prefix);
+        if (typeof name !== 'string' || !name.trim() || !['ltr', 'rtl'].includes(dir))
+            throw new Error('Invalid locale display metadata: ' + id);
+        if (demoLanguage !== null && (typeof demoLanguage !== 'string' || !/^[a-z]{2,3}$/.test(demoLanguage)))
+            throw new Error('Invalid prototype language mapping: ' + id);
+        prefixes.add(prefix);
+    }
+    if (!ids.has(defaultLanguage) || !registry.find(locale => locale.id === defaultLanguage).demoLanguage)
+        throw new Error('The default locale must map to a prototype language');
+}

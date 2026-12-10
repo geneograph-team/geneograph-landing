@@ -2,7 +2,8 @@ const languageCopy = __GENEO_LANGUAGE_MESSAGES__;
 
 (function ()
 {
-    const supported = __GENEO_LANGUAGES__;
+    const directions = __GENEO_LANGUAGES__;
+    const supported = Object.keys(directions);
     const current = document.documentElement.lang;
     const storageKey = 'geneograph-landing-language';
     const dismissedKey = 'geneograph-landing-language-dismissed';
@@ -27,15 +28,22 @@ const languageCopy = __GENEO_LANGUAGE_MESSAGES__;
     const requested = navigator.languages?.length ? navigator.languages : [navigator.language];
     const preferred = requested.filter(value => typeof value === 'string').map(value =>
     {
-        const lower = value.toLowerCase();
-        return supported.find(id => id.toLowerCase() === lower) ||
-            supported.find(id => id.toLowerCase() === lower.split('-')[0]);
+        const subtags = value.trim().replaceAll('_', '-').toLowerCase().split('-');
+        while (subtags.length)
+        {
+            const match = supported.find(id => id.toLowerCase() === subtags.join('-'));
+            if (match) return match;
+            subtags.pop();
+            if (subtags.at(-1)?.length === 1) subtags.pop();
+        }
     }).find(Boolean);
     if (!preferred || preferred === current) return;
     const target = links.find(link => link.lang === preferred);
     if (!target) return;
     const notice = document.createElement('aside');
     notice.className = 'language-suggestion';
+    notice.lang = preferred;
+    notice.dir = directions[preferred];
     notice.setAttribute('aria-label', languageCopy[preferred].label);
     const label = document.createElement('span');
     label.textContent = languageCopy[preferred].suggestion;

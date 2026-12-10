@@ -341,8 +341,10 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
                 const header = html.match(/<header class="site-header editorial-header[^>]*>[\s\S]*?<\/header>/)?.[0];
                 const footer = html.match(/<footer class="editorial-footer"[^>]*>[\s\S]*?<\/footer>/)?.[0];
                 assert.ok(header && footer);
-                for (const id of ['top', 'workspace', 'build', 'organize', 'connect', 'geneograph', 'discover'])
+                for (const id of ['top', 'workspace', 'build', 'organize', 'connect', 'geneograph'])
                     assert.ok(header.includes('href="#' + id + '"'), 'Missing header fragment ' + id);
+                assert.match(header, /class="editorial-direct" href="#workspace"/);
+                assert.match(header, /class="editorial-direct" href="(?:ru\/)?getting-started\/index\.html"/);
                 for (const id of ['top', 'workspace', 'discover', 'research-group'])
                     assert.ok(footer.includes('href="#' + id + '"'), 'Missing footer fragment ' + id);
                 assert.doesNotMatch(header + footer, /href="[^"]+index\.html#(?:top|workspace|build|organize|connect|geneograph|discover|research-group)"/);

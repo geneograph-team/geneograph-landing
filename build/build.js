@@ -1,4 +1,4 @@
-import { languages, defaultLanguage } from './languages.js';
+import { languages, defaultLanguage, validateLanguages } from './languages.js';
 import Eleventy from '@11ty/eleventy';
 import { createTranslators } from './localization.js';
 import { selectEdition } from './site-edition.js';
@@ -25,6 +25,7 @@ try
 {
     await rm('bin', { recursive: true, force: true });
     if (process.argv.length > 4) throw new Error('Unexpected build arguments');
+    validateLanguages(languages);
     const siteEdition = selectEdition(mode, process.argv[3]);
     const allowed = JSON.parse(await readFile('build/assets-manifest.json', 'utf8'));
     if (JSON.stringify(await sourceFiles('src')) !== JSON.stringify(allowed))
@@ -74,7 +75,7 @@ try
     }
     const links = JSON.parse(await readFile('build/links.json', 'utf8'));
 
-    const locales = pseudo ? [...languages, { id: 'ar', name: 'Pseudo', prefix: 'qa/', sourcePrefix: '', dir: 'rtl' }] : languages;
+    const locales = pseudo ? [...languages, { id: 'ar', name: 'Pseudo', prefix: 'qa/', sourcePrefix: '', dir: 'rtl', demoLanguage: null }] : languages;
     const generator = new Eleventy('build/pages', 'bin', {
         quietMode: true,
         config(config)
@@ -91,7 +92,9 @@ try
                 const parts = key.split('.');
                 if (parts.length !== 3 || parts[0] !== 'links' || typeof links[parts[1]]?.[parts[2]] !== 'string')
                     throw new Error(`Missing link configuration: ${key}`);
-                return links[parts[1]][parts[2]].replaceAll('{locale}', encodeURIComponent(locale));
+                const target = locales.find(language => language.id === locale);
+                const demoLanguage = target?.demoLanguage ?? languages.find(language => language.id === defaultLanguage).demoLanguage;
+                return links[parts[1]][parts[2]].replaceAll('{locale}', encodeURIComponent(demoLanguage));
             });
             config.addFilter('tr', (key, locale) => {
                 if (!Object.hasOwn(translators, locale)) throw new Error('Unsupported locale');
@@ -167,7 +170,7 @@ try
     let languageScript = await readFile(languageFile, 'utf8');
     if (!languageScript.includes('__GENEO_LANGUAGE_MESSAGES__')) throw new Error('Language translation marker missing');
     languageScript = languageScript.replace('__GENEO_LANGUAGE_MESSAGES__', JSON.stringify(languageMessages));
-    languageScript = languageScript.replace('__GENEO_LANGUAGES__', JSON.stringify(locales.map(locale => locale.id)));
+    languageScript = languageScript.replace('__GENEO_LANGUAGES__', JSON.stringify(Object.fromEntries(locales.map(({ id, dir }) => [id, dir]))));
     await writeFile(languageFile, languageScript);
 
 

@@ -24,11 +24,24 @@
                     <div class="concept-capture">
                         <span class="capture-orbit" aria-hidden="true"></span>
                         <span class="capture-rule" aria-hidden="true"></span>
-                        <a class="capture-open" href="{{ item.main | link(locale.id) }}" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ item.mainAlt | tr(locale.id) }}">
-                            <img src="{{ item.main | link(locale.id) }}" width="{{ item.width }}" height="{{ item.height }}" alt="{{ item.mainAlt | tr(locale.id) }}" loading="lazy" decoding="async">
-                            <span class="capture-expand" aria-hidden="true">⤢</span>
+                        {% if item.key == 'build' %}<a class="capture-open build-capture--light" href="/redesign/build-tree-light.webp" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ 'exhibition.treeCaptureAlt' | design(locale.id) }}">
+                            <img src="/redesign/build-tree-light.webp" width="2559" height="1242" alt="{{ 'exhibition.treeCaptureAlt' | design(locale.id) }}" loading="lazy" decoding="async">
                         </a>
-                        <span class="capture-number" aria-hidden="true">{{ item.number }}</span>
+<a class="capture-open build-capture--dark" href="/redesign/build-tree-dark.webp" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ 'exhibition.treeCaptureAlt' | design(locale.id) }}">
+                            <img src="/redesign/build-tree-dark.webp" width="2559" height="1241" alt="{{ 'exhibition.treeCaptureAlt' | design(locale.id) }}" loading="lazy" decoding="async">
+                        </a>{% elif item.key == 'organize' %}<a class="capture-open build-capture--light" href="/redesign/organize-albums-light.webp" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ 'exhibition.albumsCaptureAlt' | design(locale.id) }}">
+                            <img src="/redesign/organize-albums-light.webp" width="2559" height="1239" alt="{{ 'exhibition.albumsCaptureAlt' | design(locale.id) }}" loading="lazy" decoding="async">
+                        </a>
+<a class="capture-open build-capture--dark" href="/redesign/organize-albums-dark.webp" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ 'exhibition.albumsCaptureAlt' | design(locale.id) }}">
+                            <img src="/redesign/organize-albums-dark.webp" width="2559" height="1239" alt="{{ 'exhibition.albumsCaptureAlt' | design(locale.id) }}" loading="lazy" decoding="async">
+                        </a>{% elif item.key == 'visualize' %}<a class="capture-open build-capture--light" href="/redesign/visualize-board-light.webp" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ 'exhibition.boardCaptureAlt' | design(locale.id) }}">
+                            <img src="/redesign/visualize-board-light.webp" width="1879" height="1168" alt="{{ 'exhibition.boardCaptureAlt' | design(locale.id) }}" loading="lazy" decoding="async">
+                        </a>
+<a class="capture-open build-capture--dark" href="/redesign/visualize-board-dark.webp" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ 'exhibition.boardCaptureAlt' | design(locale.id) }}">
+                            <img src="/redesign/visualize-board-dark.webp" width="1843" height="1162" alt="{{ 'exhibition.boardCaptureAlt' | design(locale.id) }}" loading="lazy" decoding="async">
+                        </a>{% else %}<a class="capture-open" href="{{ item.main | link(locale.id) }}" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ item.mainAlt | tr(locale.id) }}">
+                            <img src="{{ item.main | link(locale.id) }}" width="{{ item.width }}" height="{{ item.height }}" alt="{{ item.mainAlt | tr(locale.id) }}" loading="lazy" decoding="async">
+                        </a>{% endif %}
                     </div>
                     <figcaption class="spread-caption">{{ 'exhibition.sampleCaption' | design(locale.id) }}</figcaption>
                 </figure>
@@ -39,10 +52,30 @@
                         <p>{{ ('concept.' + item.key + 'Text') | design(locale.id) }}</p>
                     </div>
                     <figure class="story-detail">
-                        <a class="detail-open" href="{{ item.detail | link(locale.id) }}" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ item.detailAlt | tr(locale.id) }}">
-                            <img src="{{ item.detail | link(locale.id) }}" width="{{ item.detailWidth }}" height="{{ item.detailHeight }}" alt="{{ item.detailAlt | tr(locale.id) }}" loading="lazy" decoding="async">
+                        {% if item.key == 'build' %}<a class="detail-open build-capture--light" href="/redesign/build-profile-light.webp" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ 'exhibition.profileCaptureAlt' | design(locale.id) }}">
+                            <img src="/redesign/build-profile-light.webp" width="1630" height="832" alt="{{ 'exhibition.profileCaptureAlt' | design(locale.id) }}" loading="lazy" decoding="async">
                         </a>
-                        <figcaption>{{ ('exhibition.' + item.key + 'Detail') | design(locale.id) }}</figcaption>
+<a class="detail-open build-capture--dark" href="/redesign/build-profile-dark.webp" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ 'exhibition.profileCaptureAlt' | design(locale.id) }}">
+                            <img src="/redesign/build-profile-dark.webp" width="1633" height="836" alt="{{ 'exhibition.profileCaptureAlt' | design(locale.id) }}" loading="lazy" decoding="async">
+                        </a>{% elif item.key == 'organize' %}<a class="detail-open build-capture--light" href="/redesign/organize-archive-light.webp" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ 'exhibition.archiveCaptureAlt' | design(locale.id) }}">
+                            <img src="/redesign/organize-archive-light.webp" width="1632" height="1147" alt="{{ 'exhibition.archiveCaptureAlt' | design(locale.id) }}" loading="lazy" decoding="async">
+                        </a>
+<a class="detail-open build-capture--dark" href="/redesign/organize-archive-dark.webp" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ 'exhibition.archiveCaptureAlt' | design(locale.id) }}">
+                            <img src="/redesign/organize-archive-dark.webp" width="1634" height="1139" alt="{{ 'exhibition.archiveCaptureAlt' | design(locale.id) }}" loading="lazy" decoding="async">
+                        </a>{% elif item.key == 'connect' %}<a class="detail-open build-capture--light" href="/redesign/connect-places-light.webp" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ 'exhibition.placesCaptureAlt' | design(locale.id) }}">
+                            <img src="/redesign/connect-places-light.webp" width="2000" height="1177" alt="{{ 'exhibition.placesCaptureAlt' | design(locale.id) }}" loading="lazy" decoding="async">
+                        </a>
+<a class="detail-open build-capture--dark" href="/redesign/connect-places-dark.webp" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ 'exhibition.placesCaptureAlt' | design(locale.id) }}">
+                            <img src="/redesign/connect-places-dark.webp" width="2000" height="1173" alt="{{ 'exhibition.placesCaptureAlt' | design(locale.id) }}" loading="lazy" decoding="async">
+                        </a>{% elif item.key == 'visualize' %}<a class="detail-open build-capture--light" href="/redesign/visualize-silver-light.webp" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ 'exhibition.silverCaptureAlt' | design(locale.id) }}">
+                            <img src="/redesign/visualize-silver-light.webp" width="617" height="248" alt="{{ 'exhibition.silverCaptureAlt' | design(locale.id) }}" loading="lazy" decoding="async">
+                        </a>
+<a class="detail-open build-capture--dark" href="/redesign/visualize-silver-dark.webp" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ 'exhibition.silverCaptureAlt' | design(locale.id) }}">
+                            <img src="/redesign/visualize-silver-dark.webp" width="616" height="247" alt="{{ 'exhibition.silverCaptureAlt' | design(locale.id) }}" loading="lazy" decoding="async">
+                        </a>{% else %}<a class="detail-open" href="{{ item.detail | link(locale.id) }}" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ item.detailAlt | tr(locale.id) }}">
+                            <img src="{{ item.detail | link(locale.id) }}" width="{{ item.detailWidth }}" height="{{ item.detailHeight }}" alt="{{ item.detailAlt | tr(locale.id) }}" loading="lazy" decoding="async">
+                        </a>{% endif %}
+                        <figcaption>{{ ('exhibition.' + item.key + 'Detail') | design(locale.id) }}{% if item.key == 'connect' %}<br><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a>{% endif %}</figcaption>
                     </figure>
                     <div class="story-actions">
                         <a class="story-action" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ ('exhibition.' + item.key + 'Action') | design(locale.id) }} <span aria-hidden="true">↗</span></a>
@@ -53,15 +86,11 @@
             {% endfor %}
         </div>
     </div>
-    <dialog class="capture-dialog" data-capture-dialog aria-labelledby="capture-dialog-title">
-        <div class="capture-dialog__head">
-            <h3 id="capture-dialog-title">{{ 'exhibition.viewer' | design(locale.id) }}</h3>
-            <div class="capture-dialog__actions">
-                <button type="button" data-capture-zoom aria-pressed="false">{{ 'exhibition.actualSize' | design(locale.id) }}</button>
-                <button type="button" data-capture-close>{{ 'exhibition.close' | design(locale.id) }}</button>
-            </div>
-        </div>
-        <div class="capture-dialog__image" tabindex="0" role="group" aria-label="{{ 'exhibition.viewer' | design(locale.id) }}"><div data-capture-image></div></div>
+    <dialog class="capture-dialog" data-capture-dialog aria-label="{{ 'exhibition.viewer' | design(locale.id) }}">
+        <button class="capture-dialog__close" type="button" data-capture-close aria-label="{{ 'exhibition.close' | design(locale.id) }}">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <div class="capture-dialog__image" data-capture-image></div>
     </dialog>
 </section>
 <section class="concept-discover" id="discover" aria-labelledby="concept-discovery-title" tabindex="-1">

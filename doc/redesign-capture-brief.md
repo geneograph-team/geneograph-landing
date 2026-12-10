@@ -17,7 +17,7 @@ For a later coordinated capture:
 1. Use an identifiable prototype revision built in a disposable environment;
    record the revision, build identity and working-tree state.
 2. Open the fictional Whiskerfield sample. Capture actual application UI in
-   both Light and Dark with no private research data.
+   both Light and Dark with the prototype interface set to English and no private research data. Use the same image files on the English and Russian landing pages. Keep the surrounding captions and alternative text localized.
 3. For Build, compose the Family Tree across three generations with Silver
    selected and a useful profile/evidence detail. Capture complementary detail
    rather than duplicating the family cluster.
@@ -35,4 +35,4 @@ removed at the founder's request; the fictional sample caption remains. They
 are not current or theme-specific, and the supplemental views are examples,
 not verified crops of the main view. New paired captures remain mandatory
 before #16 acceptance and public relaunch. Replace the template's capture
-mapping with reviewed locale/theme-aware assets when available.
+mapping with reviewed theme-specific English assets when available.

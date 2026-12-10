@@ -368,7 +368,7 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
                 assert.match(html, /redesign\/cover-concept\.webp/);
                 for (const id of ['build', 'organize', 'connect', 'geneograph'])
                     assert.match(html, new RegExp('id="' + id + '" class="concept-exhibition__stage"'));
-                assert.equal((html.match(/data-view-capture/g) || []).length, 8);
+                assert.equal((html.match(/data-view-capture/g) || []).length, 15);
                 assert.equal((html.match(/class="spread-caption">[^<]+<\/figcaption>/g) || []).length, 4);
                 assert.doesNotMatch(html, /class="exhibition-note"/);
                 assert.match(html, /<dialog class="capture-dialog"/);

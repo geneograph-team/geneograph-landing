@@ -124,7 +124,6 @@
         {
             const imageContainer = dialog.querySelector('[data-capture-image]');
             const close = dialog.querySelector('[data-capture-close]');
-            const zoom = dialog.querySelector('[data-capture-zoom]');
             let opener = null;
             for (const link of exhibition.querySelectorAll('[data-view-capture]')) link.addEventListener('click', event =>
             {
@@ -138,17 +137,9 @@
                 image.width = thumbnail.width;
                 image.height = thumbnail.height;
                 imageContainer.replaceChildren(image);
-                dialog.dataset.zoom = 'false';
-                zoom.setAttribute('aria-pressed', 'false');
                 dialog.showModal();
                 document.body.classList.add('capture-viewer-open');
                 close.focus();
-            });
-            zoom.addEventListener('click', () =>
-            {
-                const active = dialog.dataset.zoom !== 'true';
-                dialog.dataset.zoom = String(active);
-                zoom.setAttribute('aria-pressed', String(active));
             });
             close.addEventListener('click', () => dialog.close());
             dialog.addEventListener('close', () =>

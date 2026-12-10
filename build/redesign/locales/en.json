@@ -181,6 +181,7 @@
     "exhibition": {
         "outcomes": "Research outcomes",
         "sampleCaption": "Fictional Whiskerfield sample",
+        "touchHint": "Tap to enlarge",
         "enlarge": "Enlarge prototype capture",
         "viewer": "Prototype screenshot",
         "close": "Close",

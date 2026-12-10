@@ -84,8 +84,9 @@ const imageContainer = { children: [], replaceChildren(...items) { this.children
 const dialog = { ...eventTarget(), dataset: {}, open: false, querySelector(s) { return s.includes('image') ? imageContainer : close; }, showModal() { this.open = true; }, close() { this.open = false; this.events.close(); } };
 const link = { ...eventTarget(), href: '/prototype-family-tree-hero.png', querySelector() { return { alt: 'Sample tree', width: 2098, height: 1102 }; }, focus() { this.focused = true; } };
 const bodyClasses = new Set();
-const gallery = { dataset: {}, querySelectorAll(s) { return s === '[data-view-capture]' ? [link] : []; } };
-const modalPage = { documentElement: { dataset: {} }, querySelector(s) { return s === '[data-exhibition]' ? gallery : s === '[data-capture-dialog]' ? dialog : null; }, createElement() { return {}; }, body: { classList: { add(v) { bodyClasses.add(v); }, remove(v) { bodyClasses.delete(v); } } } };
+const gallery = { dataset: {}, querySelectorAll() { return []; } };
+const evidence = { ...eventTarget(), href: '/redesign/marriage-record-1908.webp', dataset: { captureAlt: 'Marriage entry' }, querySelector() { return null; }, focus() { this.focused = true; } };
+const modalPage = { querySelectorAll(s) { return s === '[data-view-capture]' ? [link, evidence] : []; }, documentElement: { dataset: {} }, querySelector(s) { return s === '[data-exhibition]' ? gallery : s === '[data-capture-dialog]' ? dialog : null; }, createElement() { return {}; }, body: { classList: { add(v) { bodyClasses.add(v); }, remove(v) { bodyClasses.delete(v); } } } };
 vm.runInNewContext(source, { document: modalPage, window: { addEventListener() {} }, location: { hash: '' } });
 let intercepted = false;
 link.events.click({ preventDefault() { intercepted = true; } });
@@ -100,6 +101,12 @@ assert.equal(dialog.open, false);
 assert.equal(bodyClasses.has('capture-viewer-open'), false);
 assert.equal(link.focused, true);
 assert.equal(imageContainer.children.length, 0);
+evidence.events.click({ preventDefault() {} });
+assert.equal(dialog.open, true);
+assert.equal(imageContainer.children[0].src, evidence.href);
+assert.equal(imageContainer.children[0].alt, 'Marriage entry');
+close.events.click();
+assert.equal(evidence.focused, true);
 
 // Motion follows scroll and the live OS preference; no stored override is read.
 const media={matches:false,addEventListener(name,fn){this.change=fn;}};

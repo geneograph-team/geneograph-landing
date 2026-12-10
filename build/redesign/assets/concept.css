@@ -44,6 +44,7 @@ html[data-theme="light"] .concept-exhibition :is([data-exhibit], [data-exhibit-p
 .capture-open { border: 1px solid #85978A90; border-radius: 5px; background: var(--gg-panel); box-shadow: 0 10px 24px #071A144D; }
 .capture-open:focus-visible { outline-color: var(--editorial-ivory); }
 .capture-open img, .detail-open img { display: block; width: 100%; height: auto; }
+.capture-touch-hint { display: none; }
 .spread-caption { text-align: end; padding-top: 10px; color: var(--gg-text-secondary); font-size: 11px; line-height: 1.4; }
 .concept-exhibition__copy { display: flex; flex-direction: column; justify-content: center; gap: 20px; min-width: 0; padding: 4px 0 10px; }
 .concept-exhibition__copy h3 { color: var(--gg-text); font: 400 clamp(29px, 3vw, 44px)/1.04 Georgia, serif; letter-spacing: -.035em; margin: 0 0 12px; max-width: none; overflow-wrap: anywhere; }
@@ -83,7 +84,14 @@ body.capture-viewer-open { overflow: hidden; }
     .concept-exhibition__tabs a { padding: 12px 8px 11px 0; }
     .concept-exhibition__tabs strong { font-size: clamp(22px, 6vw, 27px); }
     .concept-exhibition__stage { grid-template-columns: 1fr; gap: 20px; }
-    .concept-capture { padding: 15px 16px 31px; }
+    .concept-capture { padding: 12px 12px 24px; }
+    .capture-rule { bottom: 12px; }
+    .capture-open img { aspect-ratio: 5 / 4; object-fit: cover; }
+    .detail-open img { aspect-ratio: 4 / 3; object-fit: cover; }
+    [data-exhibit-panel="visualize"] .detail-open img { object-position: right center; }
+    .capture-touch-hint { display: inline-block; font-weight: 650; }
+    .spread-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+    .story-detail .capture-touch-hint { display: block; margin-bottom: 4px; }
     .concept-exhibition__copy { padding: 0; gap: 16px; }
     .concept-exhibition__copy h3 { font-size: clamp(30px, 8vw, 37px); }
     .concept-exhibition__copy h3 em { display: inline; }
@@ -270,15 +278,20 @@ body.capture-viewer-open { overflow: hidden; }
             url('installation-base.webp') left top / cover no-repeat;
     }
     .concept-board[data-board-ready] .concept-board__instructions { display: none; }
+    .concept-board[data-board-ready] .concept-board__question { padding-block: 18px 10px; }
     .concept-board[data-board-ready] .concept-board__context {
-        order: 1; margin: 0 24px 8px; padding-top: 12px; overflow-anchor: none;
+        order: 1; margin: 0 24px; padding-top: 10px; overflow-anchor: none;
     }
-    .concept-board__full-image { display: block; margin-top: 8px; }
-    .concept-board__full-image summary {
-        cursor: pointer; min-height: 44px; line-height: 44px; text-decoration: underline;
-        color: #E8D0A8;
+    .concept-board[data-board-ready] .concept-board__context :is(small, .concept-board__links) { display: none; }
+    .concept-board__context h3 { margin: 0 0 5px; font-size: clamp(21px, 5vw, 26px); }
+    .concept-board__context p { line-height: 1.45; }
+    .concept-board__full-image {
+        display: inline-flex; align-items: center; min-height: 44px; font-size: 13px;
+        text-decoration: underline; color: #E8D0A8;
     }
-    .concept-board__full-image img { display: block; width: 100%; height: auto; }
+    .concept-board[data-board-ready] .concept-board__card--place {
+        grid-column: 1 / -1; width: calc((100% - 12px) / 2); justify-self: center;
+    }
     .concept-board__inspect img { aspect-ratio: 4 / 3; object-fit: cover; }
     .concept-board__card--record .concept-board__inspect img { object-position: center top; }
     .concept-board__foreground, .concept-board__connections { display: none; }

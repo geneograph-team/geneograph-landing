@@ -43,7 +43,7 @@
                             <img src="{{ item.main | link(locale.id) }}" width="{{ item.width }}" height="{{ item.height }}" alt="{{ item.mainAlt | tr(locale.id) }}" loading="lazy" decoding="async">
                         </a>{% endif %}
                     </div>
-                    <figcaption class="spread-caption">{{ 'exhibition.sampleCaption' | design(locale.id) }}</figcaption>
+                    <figcaption class="spread-caption"><span class="capture-touch-hint">{{ 'exhibition.touchHint' | design(locale.id) }}</span>{{ 'exhibition.sampleCaption' | design(locale.id) }}</figcaption>
                 </figure>
                 <div class="concept-exhibition__copy">
                     <div>
@@ -75,7 +75,7 @@
                         </a>{% else %}<a class="detail-open" href="{{ item.detail | link(locale.id) }}" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ item.detailAlt | tr(locale.id) }}">
                             <img src="{{ item.detail | link(locale.id) }}" width="{{ item.detailWidth }}" height="{{ item.detailHeight }}" alt="{{ item.detailAlt | tr(locale.id) }}" loading="lazy" decoding="async">
                         </a>{% endif %}
-                        <figcaption>{{ ('exhibition.' + item.key + 'Detail') | design(locale.id) }}{% if item.key == 'connect' %}<br><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a>{% endif %}</figcaption>
+                        <figcaption><span class="capture-touch-hint">{{ 'exhibition.touchHint' | design(locale.id) }}</span>{{ ('exhibition.' + item.key + 'Detail') | design(locale.id) }}{% if item.key == 'connect' %}<br><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a>{% endif %}</figcaption>
                     </figure>
                     <div class="story-actions">
                         <a class="story-action" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ ('exhibition.' + item.key + 'Action') | design(locale.id) }} <span aria-hidden="true">↗</span></a>
@@ -119,10 +119,7 @@
                     <p>{{ ('concept.' + key + 'Detail') | design(locale.id) }}</p>
                     <p class="concept-board__links">{{ ('concept.' + key + 'Links') | design(locale.id) }}</p>
                     {% if evidenceImages[key] %}
-                    <details class="concept-board__full-image">
-                        <summary>{{ 'concept.fullEvidenceImage' | design(locale.id) }}</summary>
-                        <img src="/redesign/{{ evidenceImages[key].file }}" width="{{ evidenceImages[key].width }}" height="{{ evidenceImages[key].height }}" alt="{{ ('concept.' + key) | design(locale.id) }}" loading="lazy" decoding="async">
-                    </details>
+                    <a class="concept-board__full-image" href="/redesign/{{ evidenceImages[key].file }}" data-view-capture data-capture-alt="{{ ('concept.' + key) | design(locale.id) }}">{{ 'concept.fullEvidenceImage' | design(locale.id) }}</a>
                     {% endif %}
                 </div>
                 {% endfor %}

@@ -265,7 +265,7 @@ html:lang(ru) .cover__art::after {
     .thread__footer { font-size: 11px; }
 }
 @media (max-width: 600px) {
-    .cover { justify-content: flex-start; }
+    .cover { min-height: 0; justify-content: flex-start; }
     .cover__inner { padding: 30px 22px 0; margin: 0 auto; }
     .cover__copy { width: 100%; }
     .cover__category { margin-bottom: 20px; font-size: 12px; }
@@ -276,7 +276,11 @@ html:lang(ru) .cover__art::after {
     .cover__primary { padding: 12px 15px; }
     .cover__secondary { font-size: 12px; }
     .cover__note { font-size: 11px; margin-top: 12px; }
-    .cover__art { position: relative; inset: auto; order: 2; min-height: 240px; width: 100%; flex: 1; margin-top: 6px; z-index: 0; }
+    .cover__art { position: relative; inset: auto; order: 2; height: clamp(180px, 49vw, 260px); width: 100%; flex: none; margin-top: 12px; z-index: 0; }
+    .cover__art img { width: max(100%, 300cqh); }
+    html[data-concept-ready] .cover__art img {
+        transform: translate(calc(-1 * var(--cover-art-anchor)), -50%); transition: none;
+    }
     .cover__art { --cover-art-anchor: 69%; }
     .cover__art::after { background: linear-gradient(180deg, #143B2E 0%, #143B2E00 30%, #143B2E00 77%, #143B2E 100%); }
     .cover__foot { position: relative; order: 3; gap: 8px; padding: 14px 22px; font-size: 10px; }

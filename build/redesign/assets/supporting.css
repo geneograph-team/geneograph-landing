@@ -33,6 +33,10 @@ body:has(.contact-main--editorial),
     padding: 0;
 }
 .contact-main--editorial .contact-form { margin-top: clamp(32px, 4vw, 52px); }
+@media (max-width: 600px) {
+    .contact-heading { padding-block-end: 14px; }
+    .contact-main--editorial .contact-form { margin-top: 12px; }
+}
 .contact-main--editorial .contact-field :is(input, textarea) {
     font-size: 16px;
     background: var(--editorial-cover);

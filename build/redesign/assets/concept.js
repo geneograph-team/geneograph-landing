@@ -125,7 +125,7 @@
             const imageContainer = dialog.querySelector('[data-capture-image]');
             const close = dialog.querySelector('[data-capture-close]');
             let opener = null;
-            for (const link of exhibition.querySelectorAll('[data-view-capture]')) link.addEventListener('click', event =>
+            for (const link of document.querySelectorAll('[data-view-capture]')) link.addEventListener('click', event =>
             {
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();
@@ -133,9 +133,12 @@
                 const image = document.createElement('img');
                 const thumbnail = link.querySelector('img');
                 image.src = link.href;
-                image.alt = thumbnail.alt;
-                image.width = thumbnail.width;
-                image.height = thumbnail.height;
+                image.alt = thumbnail?.alt ?? link.dataset.captureAlt;
+                if (thumbnail)
+                {
+                    image.width = thumbnail.width;
+                    image.height = thumbnail.height;
+                }
                 imageContainer.replaceChildren(image);
                 dialog.showModal();
                 document.body.classList.add('capture-viewer-open');

@@ -98,6 +98,12 @@
         <h2 id="concept-discovery-title">{{ 'concept.discoveryTitle' | design(locale.id) }}<em>{{ 'concept.discoveryEmphasis' | design(locale.id) }}</em></h2>
         <p>{{ 'concept.discoveryIntro' | design(locale.id) }}</p>
     </div>
+    {% set evidenceImages = {
+        anna: { file: 'anna-portrait-card.webp', width: 807, height: 1100 },
+        record: { file: 'marriage-record-1908.webp', width: 1100, height: 672 },
+        spouse: { file: 'emil-portrait-card.webp', width: 794, height: 1100 },
+        place: { file: 'riverside-town-photo.webp', width: 1100, height: 805 }
+    } %}
     <div class="concept-board" data-board>
         <div class="concept-board__margin">
             <div class="concept-board__question">
@@ -112,6 +118,12 @@
                     <h3>{{ ('concept.' + key + 'Title') | design(locale.id) }}</h3>
                     <p>{{ ('concept.' + key + 'Detail') | design(locale.id) }}</p>
                     <p class="concept-board__links">{{ ('concept.' + key + 'Links') | design(locale.id) }}</p>
+                    {% if evidenceImages[key] %}
+                    <details class="concept-board__full-image">
+                        <summary>{{ 'concept.fullEvidenceImage' | design(locale.id) }}</summary>
+                        <img src="/redesign/{{ evidenceImages[key].file }}" width="{{ evidenceImages[key].width }}" height="{{ evidenceImages[key].height }}" alt="{{ ('concept.' + key) | design(locale.id) }}" loading="lazy" decoding="async">
+                    </details>
+                    {% endif %}
                 </div>
                 {% endfor %}
             </div>
@@ -119,7 +131,7 @@
         <div class="concept-board__cards" role="group" aria-label="{{ 'concept.boardLabel' | design(locale.id) }}">
             <img class="concept-board__back" src="/redesign/installation-base.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" draggable="false">
             <svg class="concept-board__connections" data-board-connections aria-hidden="true" focusable="false"></svg>
-            {% for key in ['anna','record','spouse','note','place'] %}
+            {% for key in ['record','anna','spouse','note','place'] %}
             <div class="concept-board__card concept-board__card--{{ key }}">
                 <button class="concept-board__inspect" type="button" data-board-card="{{ key }}" aria-pressed="false" disabled>
                     {% if key == 'note' %}
@@ -129,10 +141,7 @@
                             <span class="concept-board__note-text">{{ 'concept.notePaper' | design(locale.id) }}</span>
                         </span>
                     {% else %}
-                        {% if key == 'anna' %}<img src="/redesign/anna-portrait-card.webp" width="807" height="1100" alt="" draggable="false" loading="lazy" decoding="async">
-                        {% elif key == 'record' %}<img src="/redesign/marriage-record-1908.webp" width="1100" height="672" alt="" draggable="false" loading="lazy" decoding="async">
-                        {% elif key == 'spouse' %}<img src="/redesign/emil-portrait-card.webp" width="794" height="1100" alt="" draggable="false" loading="lazy" decoding="async">
-                        {% elif key == 'place' %}<img src="/redesign/riverside-town-photo.webp" width="1100" height="805" alt="" draggable="false" loading="lazy" decoding="async">{% endif %}
+                        <img src="/redesign/{{ evidenceImages[key].file }}" width="{{ evidenceImages[key].width }}" height="{{ evidenceImages[key].height }}" alt="" draggable="false" loading="lazy" decoding="async">
                         <span class="concept-board__caption">
                             <strong>{{ ('concept.' + key) | design(locale.id) }}</strong>
                             <small>{{ ('concept.' + key + 'Type') | design(locale.id) }}</small>

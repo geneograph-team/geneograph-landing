@@ -146,6 +146,13 @@ body.capture-viewer-open { overflow: hidden; }
 .concept-board__back { z-index: -1; }
 .concept-board__foreground { z-index: 4; }
 @media (min-width: 1101px) {
+    /* Scale the whole composition on shorter screens to keep cards aligned with the artwork. */
+    .concept-board[data-board-ready] {
+        max-width: clamp(1100px, 155svh, 1600px);
+    }
+    .concept-board[data-board-ready] .concept-board__margin {
+        padding-block: clamp(24px, 4svh, 48px);
+    }
     .concept-board__cards::before {
         content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
         background:

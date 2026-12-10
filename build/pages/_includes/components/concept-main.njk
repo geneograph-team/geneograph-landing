@@ -67,11 +67,11 @@
                         </a>
 <a class="detail-open build-capture--dark" href="/redesign/connect-places-dark.webp" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ 'exhibition.placesCaptureAlt' | design(locale.id) }}">
                             <img src="/redesign/connect-places-dark.webp" width="2000" height="1173" alt="{{ 'exhibition.placesCaptureAlt' | design(locale.id) }}" loading="lazy" decoding="async">
-                        </a>{% elif item.key == 'visualize' %}<a class="detail-open build-capture--light" href="/redesign/visualize-silver-light.webp" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ 'exhibition.silverCaptureAlt' | design(locale.id) }}">
-                            <img src="/redesign/visualize-silver-light.webp" width="617" height="248" alt="{{ 'exhibition.silverCaptureAlt' | design(locale.id) }}" loading="lazy" decoding="async">
+                        </a>{% elif item.key == 'visualize' %}<a class="detail-open build-capture--light" href="/redesign/visualize-settings-light.webp" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ 'exhibition.settingsCaptureAlt' | design(locale.id) }}">
+                            <img src="/redesign/visualize-settings-light.webp" width="1347" height="1096" alt="{{ 'exhibition.settingsCaptureAlt' | design(locale.id) }}" loading="lazy" decoding="async">
                         </a>
-<a class="detail-open build-capture--dark" href="/redesign/visualize-silver-dark.webp" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ 'exhibition.silverCaptureAlt' | design(locale.id) }}">
-                            <img src="/redesign/visualize-silver-dark.webp" width="616" height="247" alt="{{ 'exhibition.silverCaptureAlt' | design(locale.id) }}" loading="lazy" decoding="async">
+<a class="detail-open build-capture--dark" href="/redesign/visualize-settings-dark.webp" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ 'exhibition.settingsCaptureAlt' | design(locale.id) }}">
+                            <img src="/redesign/visualize-settings-dark.webp" width="1348" height="1105" alt="{{ 'exhibition.settingsCaptureAlt' | design(locale.id) }}" loading="lazy" decoding="async">
                         </a>{% else %}<a class="detail-open" href="{{ item.detail | link(locale.id) }}" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ item.detailAlt | tr(locale.id) }}">
                             <img src="{{ item.detail | link(locale.id) }}" width="{{ item.detailWidth }}" height="{{ item.detailHeight }}" alt="{{ item.detailAlt | tr(locale.id) }}" loading="lazy" decoding="async">
                         </a>{% endif %}

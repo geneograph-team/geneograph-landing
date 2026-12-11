@@ -167,6 +167,7 @@ for (const mode of ['production', 'local-test'])
         assert.doesNotMatch(html, /{{|{%|node_modules\/|__GENEO_/);
         assert.doesNotMatch(html, /<style\b|\son[a-z]+\s*=|\sstyle\s*=/i);
         assert.doesNotMatch(html, /<script\b(?![^>]*\bsrc=)[^>]*>/i);
+        assert.doesNotMatch(html, /github\.com\/geneograph-team\/geneograph-landing/);
         assert.match(html, /<main\b/);
         if (homepages.has(file))
         {

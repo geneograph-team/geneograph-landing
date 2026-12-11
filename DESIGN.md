@@ -40,13 +40,26 @@ text. Editorial fields are not substitutes for UI status colors.
 
 ## Typography and components
 
-Use locally hosted EB Garamond variable roman and italic for editorial display;
-use Manrope for body, navigation, controls and product explanation. The EB
-Garamond files and OFL notice come from Google Fonts revision
-`f8c1d3d6cc75e30d77130bdcbfbff27e3b6233fe`, and the existing Manrope font
-and OFL notice remain in `src/fonts/`. Both typefaces were checked for the
-English and Russian alphabets. Display text uses Georgia and body copy uses
-system sans-serif as fallbacks.
+The site currently renders two type pairings:
+
+- **Concept typography — Georgia display with system-ui text.** Used by the
+  shared header (including the mobile menu and menu artwork captions), the
+  shared footer, every homepage chapter including the Research Group form,
+  and About. This matches the approved concept's actual rendering; Georgia
+  and system-ui are not shipped, so they render with the visitor's system
+  fonts.
+- **Editorial typography — EB Garamond headings with Manrope text.** Used by
+  the main content of Getting started, Help Center, Contact, Legal, 404 and
+  the local design-system showcase. `theme.css` sets EB Garamond on `h1`–`h3`
+  and Manrope on `body`; the concept components above override both. Georgia
+  and system sans-serif are the fallbacks.
+
+EB Garamond variable roman and italic and Manrope are hosted locally in
+`src/fonts/`. The EB Garamond files and OFL notice come from Google Fonts
+revision `f8c1d3d6cc75e30d77130bdcbfbff27e3b6233fe`. Both typefaces were
+checked for the English and Russian alphabets. Native form buttons do not
+inherit the page font, so the Contact submit button currently renders in the
+browser default sans-serif.
 
 The layout baseline is 1320px. Reusable design styles live in
 `src/assets/theme.css`; `.gg-button`, `.gg-control`, status
@@ -132,8 +145,8 @@ Use a 1320px border-box editorial header grid with 28px inline gutters and
 three independently balanced desktop zones (brand, centered navigation,
 utilities/demo). The wordmark is 21px with tight tracking; navigation
 is regular 14px. The header deliberately uses system-ui to match the actual
-standalone reference rendering (the concept declared Manrope without loading it);
-other landing components retain the approved Manrope/EB Garamond typography.
+standalone reference rendering (the concept declared Manrope without loading it),
+with Georgia for the mobile menu links and menu artwork captions.
 The 76px desktop bar transitions to a compact 64px mobile bar
 at 1120px to accommodate localized labels. The compact language and selected
 appearance-mode icons have accessible names; the existing appearance engine
@@ -180,9 +193,9 @@ and wrapping utilities, with 44px minimum navigation target height.
 ## Cover and Thread
 
 The cover and Thread follow the final concept's actual rendered typography:
-Georgia/serif display and system-ui body, limited to these two chapters. Like
-the header, this matches the standalone concept's font fallback; other
-sections retain the approved EB Garamond/Manrope defaults. Both chapters use
+Georgia/serif display and system-ui body. Like the header, this matches the
+standalone concept's font fallback, and the later homepage chapters and About
+use the same pairing. Both chapters use
 the header's 1320px border-box grid and matching gutters. The sticky header
 occupies normal flow, so cover height subtracts its measured height. Preserve
 the two-line editorial headline where space permits. Russian uses a wider

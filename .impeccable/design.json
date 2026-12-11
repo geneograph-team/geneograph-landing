@@ -49,11 +49,15 @@
     "typographyMeta": {
       "display": {
         "displayName": "EB Garamond",
-        "purpose": "Editorial display and italic."
+        "purpose": "Headings on Getting started, Help Center, Contact, Legal, 404 and the design-system showcase."
       },
       "body": {
         "displayName": "Manrope",
-        "purpose": "Body, navigation, controls and product explanations."
+        "purpose": "Body text on Getting started, Help Center, Contact, Legal, 404 and the design-system showcase."
+      },
+      "concept": {
+        "displayName": "Georgia and system-ui",
+        "purpose": "Display and text in the shared header and footer, every homepage chapter and About, matching the concept rendering; not shipped as web fonts."
       }
     },
     "paletteSource": {
@@ -96,7 +100,7 @@
     "northStar": "The Art of Discovery",
     "overview": "A contemporary editorial exhibition of a connected genealogy research workspace. Fixed artistic fields complement prototype-aligned, theme-aware interface roles.",
     "keyCharacteristics": [
-      "EB Garamond editorial display and Manrope interface text; header, cover and Thread use the approved concept's rendered fallback typography.",
+      "Two type pairings: Georgia display with system-ui text in the header, footer, homepage and About (the concept rendering); EB Garamond headings with Manrope text on the other pages.",
       "Rich fixed editorial colors with accessible semantic UI roles.",
       "Real prototype evidence is distinct from illustrative artwork."
     ],

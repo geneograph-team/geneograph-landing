@@ -138,6 +138,10 @@ at `./build/locales/{locale}.json`, with English as the base language and the
 same languages, in the same order, as `build/languages.js`; `npm test` fails if
 they drift. Keep catalogs Fink-compatible: nested keys, plain `{{name}}`
 placeholders without format options, no `$t()` nesting and no `_zero` plurals.
+Keep each sentence whole: links inside it are named markers such as
+`<privacy>privacy notice</privacy>`, rendered as escaped HTML by the `trLinks`
+filter with the hrefs given in the template, and every translation must use
+the same markers as English.
 Fink commits go to a non-default branch and reach `default` through a pull
 request; because the landing has no pull-request CI, run `npm test` on that
 branch before merging. There is no runtime Fink or inlang dependency. A new

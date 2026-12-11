@@ -1,6 +1,6 @@
 import { languages, defaultLanguage, validateLanguages } from './languages.js';
 import Eleventy from '@11ty/eleventy';
-import { createTranslators } from './localization.js';
+import { createTranslators, renderLinks } from './localization.js';
 import { navigation } from './navigation.js';
 import { cp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -70,6 +70,13 @@ try
             config.addFilter('tr', (key, locale) => {
                 if (!Object.hasOwn(translators, locale)) throw new Error('Unsupported locale');
                 try { return translators[locale](key); }
+                catch (error) { console.error(error.message); throw error; }
+            });
+            // Sentences with named link markers; the result is escaped HTML for `| safe`.
+            config.addFilter('trLinks', (key, locale, hrefs) =>
+            {
+                if (!Object.hasOwn(translators, locale)) throw new Error('Unsupported locale');
+                try { return renderLinks(translators[locale](key), hrefs, key); }
                 catch (error) { console.error(error.message); throw error; }
             });
         }

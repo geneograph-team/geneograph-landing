@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import nunjucks from 'nunjucks';
-import { createTranslators } from '../../build/localization.js';
+import { createTranslators, renderLinks } from '../../build/localization.js';
 
 const catalogs = Object.fromEntries(await Promise.all(['en','ru'].map(async locale =>
     [locale, JSON.parse(await readFile('build/locales/' + locale + '.json', 'utf8'))])));
@@ -14,6 +14,7 @@ function expand(value)
 const translators = await createTranslators({ ...catalogs, ar: expand(catalogs.en) });
 const environment = new nunjucks.Environment(new nunjucks.FileSystemLoader('build/pages/_includes'), { autoescape: true });
 environment.addFilter('tr', (key, locale) => translators[locale](key));
+environment.addFilter('trLinks', (key, locale, hrefs) => renderLinks(translators[locale](key), hrefs, key));
 environment.addFilter('link', () => 'index.html');
 assert.equal(environment.renderString('{{ value }}', { value: '<script>alert(1)</script>' }), '&lt;script&gt;alert(1)&lt;/script&gt;');
 const template = (await readFile('build/pages/contact.njk', 'utf8')).replace(/^---[\s\S]*?---\s*/, '');

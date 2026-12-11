@@ -15,6 +15,36 @@ function flatten(value, prefix = '', result = Object.create(null))
 }
 
 const pluralPattern = /_(zero|one|two|few|many|other)$/;
+const linkPattern = /<([a-z][a-zA-Z0-9]*)>([^<>]*)<\/\1>/g;
+function linkNames(text)
+{
+    return [...text.matchAll(linkPattern)].map((match) => match[1]).sort();
+}
+const escapeHtml = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+
+// Renders a translation whose links are named markers, such as
+// "Read our <privacy>privacy notice</privacy>.", so translators keep whole
+// sentences. Text is escaped; each marker needs exactly one href.
+export function renderLinks(text, hrefs, key)
+{
+    let html = '';
+    let last = 0;
+    const used = new Set();
+    for (const match of text.matchAll(linkPattern))
+    {
+        const href = hrefs?.[match[1]];
+        if (typeof href !== 'string') throw new Error(`Missing link "${match[1]}" for ${key}`);
+        if (used.has(match[1])) throw new Error(`Repeated link "${match[1]}" in ${key}`);
+        used.add(match[1]);
+        html += escapeHtml(text.slice(last, match.index)) + '<a href="' + escapeHtml(href) + '">' + escapeHtml(match[2]) + '</a>';
+        last = match.index + match[0].length;
+    }
+    const rest = text.slice(last);
+    if (/[<>]/.test(text.replace(linkPattern, ''))) throw new Error(`Malformed link markup in ${key}`);
+    for (const name of Object.keys(hrefs ?? {}))
+        if (!used.has(name)) throw new Error(`Unused link "${name}" for ${key}`);
+    return html + escapeHtml(rest);
+}
 function placeholders(text)
 {
     return [...new Set([...text.matchAll(/{{-?\s*([^},\s]+)[^}]*}}/g)].map((match) => match[1]))].sort();
@@ -51,6 +81,8 @@ export function validateCatalogs(catalogs)
             if (!Object.hasOwn(entries, key)) errors.push(`${language}: missing translation ${key}`);
             else if (JSON.stringify(placeholders(value)) !== JSON.stringify(placeholders(entries[key])))
                 errors.push(`${language}: interpolation mismatch ${key}`);
+            else if (JSON.stringify(linkNames(value)) !== JSON.stringify(linkNames(entries[key])))
+                errors.push(`${language}: link markup mismatch ${key}`);
         }
     }
     if (errors.length) throw new Error(errors.join('\n'));

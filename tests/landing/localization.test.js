@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { languages, defaultLanguage, validateLanguages } from '../../build/languages.js';
-import { createTranslators, validateCatalogs } from '../../build/localization.js';
+import { createTranslators, renderLinks, validateCatalogs } from '../../build/localization.js';
 
 validateLanguages(languages);
 assert.throws(() => validateLanguages([...languages, languages[0]]), /Duplicate locale ID/);
@@ -22,6 +22,13 @@ const plurals = {
     en: { item_one: '{{count}} item', item_other: '{{count}} items' },
     ru: { item_one: '{{count}} предмет', item_few: '{{count}} предмета', item_many: '{{count}} предметов', item_other: '{{count}} предмета' }
 };
+// Whole sentences carry named link markers; text is escaped and every marker needs one href.
+assert.equal(renderLinks('Read our <privacy>privacy & terms</privacy>.', { privacy: '/legal/?a=1&b=2' }, 'k'),
+    'Read our <a href="/legal/?a=1&amp;b=2">privacy &amp; terms</a>.');
+assert.throws(() => renderLinks('Stray <b>bold', {}, 'k'), /Malformed link markup/);
+assert.throws(() => renderLinks('See <docs>docs</docs>', {}, 'k'), /Missing link "docs"/);
+assert.throws(() => renderLinks('Plain text', { docs: '/' }, 'k'), /Unused link "docs"/);
+assert.throws(() => validateCatalogs({ en: { note: 'See <docs>docs</docs>.' }, ru: { note: 'См. документацию.' } }), /link markup mismatch/);
 const pluralTranslators = await createTranslators(plurals);
 assert.equal(pluralTranslators.ru('item', { count: 2 }), '2 предмета');
 assert.throws(() => validateCatalogs({ en: plurals.en, ru: { ...plurals.ru, item_few: '' } }), /empty translation/);
@@ -42,7 +49,7 @@ function checkSemanticKeys(value, prefix = '')
 for (const catalog of Object.values(landingCatalogs))
 {
     checkSemanticKeys(catalog);
-    assert.ok(catalog.legal.rights.accessAndCorrection);
+    assert.ok(catalog.legal.rights.description);
     assert.ok(catalog.contact.intro.title);
 }
 validateCatalogs(landingCatalogs);

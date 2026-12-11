@@ -44,7 +44,7 @@ the live form configuration. Deploy local-test output only to the stage preview 
 live in `build/pages/`; English and Russian messages are in one catalog per language in
 `build/locales/`, used through the `tr` filter; static assets are in `src/`. The authoritative language registry is
 `build/languages.js`; link and asset paths are in `build/links.json`.
-Use concise camelCase keys grouped by page and component (for example, `legal.rights.accessAndCorrection`); update both catalogs and make structural changes in shared
+Use concise camelCase keys grouped by page and component (for example, `legal.rights.description`). Keep each sentence in one string; mark its links by name, such as `Read our <privacy>privacy notice</privacy>.`, and render it with the `trLinks` filter. Update every catalog and make structural changes in shared
 templates. Generated interactive messages come from the same catalogs. Former
 `.html` URLs are not redirected.
 

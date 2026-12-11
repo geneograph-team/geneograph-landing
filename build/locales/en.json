@@ -11,13 +11,11 @@
             "form": {
                 "subject": "GeneoGraph Research Group signup",
                 "languageCode": "en",
-                "botcheckLabel": "Leave this field\n                                empty",
+                "botcheckLabel": "Leave this field empty",
                 "emailLabel": "Email address",
                 "submit": "Join the Research Group",
-                "consent": "By joining, you agree to receive Research Group updates and testing invitations by email.\n                            You can withdraw at any time. Read our ",
-                "privacyLink": "privacy notice",
-                "error": "We couldn’t send your email.\n                            Please try again or ",
-                "emailLink": "email us\n                                directly"
+                "consent": "By joining, you agree to receive Research Group updates and testing invitations by email. You can withdraw at any time. Read our <privacy>privacy notice</privacy>.",
+                "error": "We couldn’t send your email. Please try again or <email>email us directly</email>."
             }
         }
     },
@@ -28,17 +26,16 @@
         },
         "intro": {
             "title": "Contact GeneoGraph.",
-            "description": "Have a question about the project or the demo? Send us a message and we’ll reply by\n                    email."
+            "description": "Have a question about the project or the demo? Send us a message and we’ll reply by email."
         },
         "form": {
-            "botcheckLabel": "Leave this field\n                            empty",
+            "botcheckLabel": "Leave this field empty",
             "emailLabel": "Your email address",
             "subjectLabel": "Subject",
             "questionLabel": "Question",
             "submit": "Send question",
-            "privacyExplanation": "We’ll use your email and message to respond. Please do not include sensitive research or personal records.\n                        Read our ",
-            "privacyLink": "privacy notice",
-            "error": "Your message wasn’t sent. Please try\n                        again."
+            "privacyNote": "We’ll use your email and message to respond. Please do not include sensitive research or personal records. Read our <privacy>privacy notice</privacy>.",
+            "error": "Your message wasn’t sent. Please try again."
         }
     },
     "legal": {
@@ -54,79 +51,52 @@
         },
         "controller": {
             "title": "Who handles your information",
-            "description": "GeneoGraph is currently operated by a private individual who manages the website and its contact records. For privacy requests, contact\n                                "
+            "description": "GeneoGraph is currently operated by a private individual who manages the website and its contact records. For privacy requests, contact <email>geneograph@gmail.com</email>."
         },
         "researchGroup": {
             "title": "Research Group signup",
-            "description": "Joining is optional. By submitting your email, you consent to Research Group updates and invitations to testing\n                                (GDPR Article 6(1)(a)). Web3Forms forwards your signup to our inbox. We keep the contact address for this purpose\n                                until you withdraw consent or the group ends. You can withdraw by emailing us at any time; this does not affect\n                                processing before withdrawal. You can try the demo without joining."
+            "description": "Joining is optional. By submitting your email, you consent to Research Group updates and invitations to testing (GDPR Article 6(1)(a)). Web3Forms forwards your signup to our inbox. We keep the contact address for this purpose until you withdraw consent or the group ends. You can withdraw by emailing us at any time; this does not affect processing before withdrawal. You can try the demo without joining."
         },
         "contact": {
             "title": "Contact messages",
-            "description": "The contact form collects your email, subject and message. We use them to respond and follow up, based on our\n                                legitimate interest in handling inquiries (GDPR Article 6(1)(f)). We retain correspondence as needed for that\n                                purpose, subject to applicable legal obligations. Providing these fields is necessary to send the form, but you\n                                are not required to contact us. Do not send sensitive personal or family research records through this form."
+            "description": "The contact form collects your email, subject and message. We use them to respond and follow up, based on our legitimate interest in handling inquiries (GDPR Article 6(1)(f)). We retain correspondence as needed for that purpose, subject to applicable legal obligations. Providing these fields is necessary to send the form, but you are not required to contact us. Do not send sensitive personal or family research records through this form."
         },
         "hosting": {
             "title": "Hosting and form services",
-            "websiteProviderIntro": "The website is hosted by ",
-            "demoProviderIntro": ". The interactive demo is hosted by ",
-            "providerProcessing": ". These providers process IP addresses and technical request information to provide and protect their services. Our legal basis for using hosting services is our legitimate interest in keeping the website and demo available, reliable and secure (GDPR Article 6(1)(f)). Providers retain this information according to their privacy policies, service and security needs, and legal obligations.",
-            "trackingAndSecurityIntro": "We do not use advertising, visitor analytics or tracking cookies on the website. Cloudflare may use ",
-            "securityCookiesLink": "security-related cookies",
-            "securityAndLanguageStorage": " to protect the website. Your language choice or dismissal of the language suggestion is remembered in the current browser tab for the session, not for tracking.",
-            "web3FormsIntro": ", operated by Web3Creative, processes form submissions and technical request information to deliver messages to our inbox. Its ",
-            "dataProcessingAgreement": "data processing agreement",
-            "web3FormsProcessing": " describes its processing, infrastructure providers and spam prevention. It may share the sender’s IP address and email with spam-prevention providers. The submission retention period in Web3Forms is 30 days. Messages are delivered to our Gmail inbox (",
-            "googlePrivacyLink": "Google privacy policy",
-            "formRetention": "). Email correspondence, service logs and residual backups are subject to separate retention periods."
+            "providers": "The website is hosted by <cloudflare>Cloudflare</cloudflare>. The interactive demo is hosted by <github>GitHub Pages</github>. These providers process IP addresses and technical request information to provide and protect their services. Our legal basis for using hosting services is our legitimate interest in keeping the website and demo available, reliable and secure (GDPR Article 6(1)(f)). Providers retain this information according to their privacy policies, service and security needs, and legal obligations.",
+            "cookies": "We do not use advertising, visitor analytics or tracking cookies on the website. Cloudflare may use <cookies>security-related cookies</cookies> to protect the website. Your language choice or dismissal of the language suggestion is remembered in the current browser tab for the session, not for tracking.",
+            "web3Forms": "<web3forms>Web3Forms</web3forms>, operated by Web3Creative, processes form submissions and technical request information to deliver messages to our inbox. Its <agreement>data processing agreement</agreement> describes its processing, infrastructure providers and spam prevention. It may share the sender’s IP address and email with spam-prevention providers. The submission retention period in Web3Forms is 30 days. Messages are delivered to our Gmail inbox (<google>Google privacy policy</google>). Email correspondence, service logs and residual backups are subject to separate retention periods."
         },
         "internationalTransfers": {
             "title": "International processing",
-            "description": "Hosting, email, form and demo providers may process data outside the European Economic Area, including in the\n                                United States. Cloudflare's published ",
-            "dataProcessingAddendum": "data processing addendum",
-            "safeguards": "\n                                describes transfers under the EU–U.S. Data Privacy Framework where applicable and EU standard contractual\n                                clauses for restricted transfers. Web3Forms operates from India and its published data processing agreement\n                                includes EU standard contractual clauses for applicable international transfers. See these agreements and the\n                                provider notices for details; contact us for information about applicable safeguards or a copy of them."
+            "description": "Hosting, email, form and demo providers may process data outside the European Economic Area, including in the United States. Cloudflare's published <addendum>data processing addendum</addendum> describes transfers under the EU–U.S. Data Privacy Framework where applicable and EU standard contractual clauses for restricted transfers. Web3Forms operates from India and its published data processing agreement includes EU standard contractual clauses for applicable international transfers. See these agreements and the provider notices for details; contact us for information about applicable safeguards or a copy of them."
         },
         "demo": {
             "title": "Interactive demo",
-            "mapServicesIntro": "Map resources are provided by ",
-            "mapAndAutocompleteDetails": ". Requests for map tiles reflect the area you are viewing. External requests may reveal IP addresses and technical browser information. Place autocomplete sends the entered place name and interface language to ",
-            "fallbackProviderIntro": " and, when needed, ",
-            "manualEntryAndPhotos": ". You can enter places manually without autocomplete. At your request, the demo may retrieve photographs from external services using supported links in an imported GEDCOM file.",
-            "linkLabel": "The interactive demo",
-            "privacyDetails": " processes project records and imported files in your browser. GeneoGraph does not store your projects on a server. Research changes last only for the current session and are lost when you reload or close the demo; any files you download remain on your device. Your browser may remember language, appearance, last-project information, tree display settings and tour progress. You can clear these in your browser settings."
+            "mapServices": "Map resources are provided by <openfreemap>OpenFreeMap</openfreemap>. Requests for map tiles reflect the area you are viewing. External requests may reveal IP addresses and technical browser information. Place autocomplete sends the entered place name and interface language to <geoapify>Geoapify</geoapify> and, when needed, <locationiq>LocationIQ</locationiq>. You can enter places manually without autocomplete. At your request, the demo may retrieve photographs from external services using supported links in an imported GEDCOM file.",
+            "description": "<demo>The interactive demo</demo> processes project records and imported files in your browser. GeneoGraph does not store your projects on a server. Research changes last only for the current session and are lost when you reload or close the demo; any files you download remain on your device. Your browser may remember language, appearance, last-project information, tree display settings and tour progress. You can clear these in your browser settings."
         },
         "rights": {
             "title": "Your rights and choices",
-            "accessAndCorrection": "Where applicable, you may request access, correction, deletion, restriction, portability or object to processing,\n                                and withdraw consent. To exercise these rights, unsubscribe from Research Group messages or ask about our\n                                handling of data, email ",
-            "complaintIntro": ".\n                                You may also complain to your competent data protection authority, including the\n                                ",
-            "authority": "Polish Personal Data Protection Office (UODO)"
+            "description": "Where applicable, you may request access, correction, deletion, restriction, portability or object to processing, and withdraw consent. To exercise these rights, unsubscribe from Research Group messages or ask about our handling of data, email <email>geneograph@gmail.com</email>. You may also complain to your competent data protection authority, including the <authority>Polish Personal Data Protection Office (UODO)</authority>."
         },
         "softwareLicense": {
             "title": "Software license",
-            "description": "The GeneoGraph website and interactive demo software are distributed under the ",
-            "licenseLink": "GNU General Public License, version 3 (GPL-3.0)",
-            "rights": ".\n                                The license sets out your rights to use, modify and redistribute the software."
+            "description": "The GeneoGraph website and interactive demo software are distributed under the <license>GNU General Public License, version 3 (GPL-3.0)</license>. The license sets out your rights to use, modify and redistribute the software."
         },
         "libraries": {
             "title": "Third-party software",
-            "noticesIntro": "The interactive demo includes third-party software under its respective licenses. See the accompanying ",
-            "noticesLink": "third-party license and copyright notices"
+            "description": "The interactive demo includes third-party software under its respective licenses. See the accompanying <notices>third-party license and copyright notices</notices>."
         },
         "maps": {
             "title": "Maps and data",
-            "styleIntro": "Maps use the Liberty style from ",
-            "darkVariant": " including a modified dark variant. ",
-            "styleLicenses": "Map style licenses and credits",
-            "contributors": "OpenStreetMap contributors",
-            "placeSearchIntro": ".\n                                Place search is provided by ",
-            "providerSeparator": " and "
+            "style": "Maps use the Liberty style from <openfreemap>OpenFreeMap</openfreemap> including a modified dark variant. <licenses>Map style licenses and credits</licenses>.",
+            "attribution": "© <openmaptiles>OpenMapTiles</openmaptiles> · © <openstreetmap>OpenStreetMap contributors</openstreetmap>. Place search is provided by <geoapify>Geoapify</geoapify> and <locationiq>LocationIQ</locationiq>."
         },
         "thirdParty": {
             "title": "Third-party materials",
-            "iconsIntro": "This website includes icons from ",
-            "termsIntro": ", subject to their applicable\n                                ",
-            "termsLink": "license terms",
-            "description": ".\n                                Third-party materials remain subject to their respective licenses and copyright notices.",
-            "attributionQuestions": "For questions concerning attribution or the use of copyrighted materials, please ",
-            "contactLink": "contact us"
+            "icons": "This website includes icons from <svgrepo>SVG Repo</svgrepo>, subject to their applicable <terms>license terms</terms>. Third-party materials remain subject to their respective licenses and copyright notices.",
+            "attribution": "For questions concerning attribution or the use of copyrighted materials, please <contact>contact us</contact>."
         }
     },
     "language": {

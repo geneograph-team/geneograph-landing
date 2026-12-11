@@ -95,13 +95,12 @@ closeout.
 
 The localized header component owns the available Product destinations: Overview
 links to workspace and resets the exhibition to Build; Build, Organize,
-Connect and Visualize link to build, organize, connect and geneograph. Discover links to the fictional interactive example.
-About links to its localized routes. Resources
-remain unavailable until their localized routes are registered in
-`build/navigation.js`. Do not generate or link blank pages. Local-test
-output may preview the header composition with clearly identified,
-noninteractive planned resource entries. Production output omits them.
-The resource registry derives live entries from the planned list's availability flags.
+Connect and Visualize link to build, organize, connect and geneograph. The
+header row is Product, Discover, Getting started, About and Help: Discover
+links to the fictional interactive example (#discover), as in the footer, and
+the others to their localized routes. There is no Resources menu; pages are
+listed in the header only once their routes exist in `build/navigation.js`.
+Do not generate or link blank pages.
 Desktop and mobile use the same definition. Language links retain the current
 fragment when JavaScript is available and its target is still on screen; a
 fragment the visitor has scrolled away from is dropped. The demo retains its locale parameter.
@@ -149,13 +148,13 @@ selected option has the pale green fill and selection check. Keyboard focus
 retains a visible outline.
 The full-width ivory desktop menu has a shared inner grid, prominent
 overview, two-column outcome
-links and editorial artwork. Show both desktop menu images in their natural
+links and editorial artwork. Show the desktop menu image in their natural
 1672 × 941 proportions with the caption in a separate Cover Green band below;
 center the artwork card alongside the links. Preserve the full image in
 the mobile artwork strip too. The mobile overlay restores focus and background interaction on
 dismissal; no-JavaScript navigation remains visible. The mobile artwork strip
-reuses the Product menu artwork; the founder accepted this in place of the
-concept's separate mobile illustration.
+uses its own image (`nav-product.webp`); the Product menu shows
+`nav-resources.webp`, so the two never repeat.
 
 The shared header slides through its measured sticky top offset rather than
 transforming the sticky element. Scroll updates coalesce per animation frame;
@@ -392,13 +391,13 @@ roadmap, pricing promises or claims of released software.
 
 About is a real localized route. Canonical URLs, hreflang,
 sitemap and shared language/navigation derive from the existing registry.
-Unfinished Resources destinations remain unavailable.
+Unfinished destinations remain unlisted.
 
 ## Getting started (#32)
 
 The founder deferred scenario writing and walkthrough validation. Both build
 modes expose the bilingual `/getting-started/` and `/ru/getting-started/`
-routes in shared Resources navigation. No additional draft gate.
+routes in the shared header and footer navigation. No additional draft gate.
 
 Use a compact Forest introduction with an accurate session-only notice and
 matching fixed Forest header with Ivory controls. Keep the hero demo action

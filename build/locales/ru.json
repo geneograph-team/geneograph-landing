@@ -166,6 +166,7 @@
         "organize": "Упорядочивайте",
         "connect": "Связывайте",
         "visualize": "Визуализируйте",
+        "help": "Помощь",
         "menu": "Меню",
         "close": "Закрыть меню",
         "appearance": "Оформление",
@@ -222,9 +223,7 @@
         "helpDescription": "Ответы и документация",
         "gettingStartedDescription": "Первые шаги в GeneoGraph",
         "whatsNewDescription": "Новости разработки",
-        "productArtwork": "Другой подход к исследованию.",
-        "resourcesArtwork": "Каждое открытие с чего-то начинается.",
-        "previewOnly": "Скоро"
+        "productArtwork": "Каждое открытие с чего-то начинается."
     },
     "concept": {
         "complex": "Сложная история.",

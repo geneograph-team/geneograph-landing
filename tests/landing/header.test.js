@@ -74,7 +74,9 @@ document.events.click({ target: outside });
 assert.equal(detail.open, false);
 const css = await readFile('src/assets/header.css', 'utf8');
 const headerTemplate = await readFile('build/pages/_includes/components/header.njk', 'utf8');
-assert.equal((headerTemplate.match(/nav-(?:product|resources)\.webp" width="1672" height="941"/g) || []).length, 4);
+// The Product menu and the mobile strip each show their own artwork.
+assert.equal((headerTemplate.match(/nav-resources\.webp" width="1672" height="941"/g) || []).length, 1);
+assert.match(headerTemplate, /class="editorial-mobile-art" src="\/assets\/nav-product\.webp" width="1672" height="941"/);
 assert.match(css, /\.editorial-header\[data-hidden="true"\] \{[^}]*top: calc\(0px - var\(--header-height/);
 assert.doesNotMatch(css, /\.editorial-header\[data-hidden="true"\][^\n]*transform:/);
 assert.match(css, /@media \(max-width: 1120px\)/);

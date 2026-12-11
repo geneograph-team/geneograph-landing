@@ -13,27 +13,14 @@
                                 {% for item in navigation.product %}<a{% if item.key == 'overview' %} class="editorial-dropdown__overview"{% endif %} href="{% if headerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ item.anchor }}"><strong>{{ ('header.' + item.key) | tr(locale.id) }}</strong><small>{{ ('header.' + item.key + 'Description') | tr(locale.id) }}</small></a>{% endfor %}
                                 <a class="editorial-dropdown__demo" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'header.demoInvitation' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
                             </div>
-                            <a class="editorial-dropdown__art" href="{% if headerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#workspace"><img src="/assets/nav-product.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"><span>{{ 'navigation.productArtwork' | tr(locale.id) }} ↗</span></a>
+                            <a class="editorial-dropdown__art" href="{% if headerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#workspace"><img src="/assets/nav-resources.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"><span>{{ 'navigation.productArtwork' | tr(locale.id) }} ↗</span></a>
                         </div>
                     </div>
                 </details>
-                {% if navigation.discover %}<a class="editorial-direct" href="{% if headerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ navigation.product[0].anchor }}">{{ 'navigation.discover' | tr(locale.id) }}</a>{% endif %}
+                {% if navigation.discover %}<a class="editorial-direct" href="{% if headerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ navigation.discover }}">{{ 'navigation.discover' | tr(locale.id) }}</a>{% endif %}
                 {% if navigation.gettingStarted %}<a class="editorial-direct" href="/{{ locale.prefix }}{{ navigation.gettingStarted }}/index.html"{% if headerPage == navigation.gettingStarted %} aria-current="page"{% endif %}>{{ 'navigation.gettingStarted' | tr(locale.id) }}</a>{% endif %}
-                {% if navigation.resources.length or buildMode == 'local-test' %}<details class="editorial-disclosure editorial-disclosure--navigation">
-                    <summary>{{ 'navigation.resources' | tr(locale.id) }} <svg class="editorial-icon editorial-icon--chevron" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></summary>
-                    <div class="editorial-dropdown editorial-dropdown--menu">
-                        <div class="editorial-dropdown__inner">
-                            <div class="editorial-dropdown__links">
-                                {% for item in navigation.plannedResources %}
-                                    {% if item.available %}<a href="/{{ locale.prefix }}{{ item.route }}/index.html"><strong>{{ ('navigation.' + item.key) | tr(locale.id) }}</strong><small>{{ ('navigation.' + item.key + 'Description') | tr(locale.id) }}</small></a>
-                                    {% elif buildMode == 'local-test' %}<span class="editorial-preview-link" aria-disabled="true"><strong>{{ ('navigation.' + item.key) | tr(locale.id) }}</strong><small>{{ ('navigation.' + item.key + 'Description') | tr(locale.id) }} · {{ 'navigation.previewOnly' | tr(locale.id) }}</small></span>{% endif %}
-                                {% endfor %}
-                            </div>
-                            {% if navigation.gettingStarted %}<a class="editorial-dropdown__art" href="/{{ locale.prefix }}{{ navigation.gettingStarted }}/index.html"><img src="/assets/nav-resources.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"><span>{{ 'navigation.resourcesArtwork' | tr(locale.id) }} ↗</span></a>{% elif buildMode == 'local-test' %}<div class="editorial-dropdown__art" aria-disabled="true"><img src="/assets/nav-resources.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"><span>{{ 'navigation.resourcesArtwork' | tr(locale.id) }}</span></div>{% endif %}
-                        </div>
-                    </div>
-                </details>{% endif %}
-                {% if navigation.about %}<a class="editorial-direct" href="/{{ locale.prefix }}{{ navigation.about }}/index.html"{% if headerPage == navigation.about %} aria-current="page"{% endif %}>{{ 'navigation.about' | tr(locale.id) }}</a>{% elif buildMode == 'local-test' %}<span class="editorial-direct editorial-preview-link" aria-disabled="true" title="{{ 'navigation.previewOnly' | tr(locale.id) }}">{{ 'navigation.about' | tr(locale.id) }}</span>{% endif %}
+                {% if navigation.about %}<a class="editorial-direct" href="/{{ locale.prefix }}{{ navigation.about }}/index.html"{% if headerPage == navigation.about %} aria-current="page"{% endif %}>{{ 'navigation.about' | tr(locale.id) }}</a>{% endif %}
+                {% if navigation.help %}<a class="editorial-direct" href="/{{ locale.prefix }}{{ navigation.help }}/index.html"{% if headerPage == navigation.help %} aria-current="page"{% endif %}>{{ 'header.help' | tr(locale.id) }}</a>{% endif %}
             </nav>
             <div class="editorial-utilities">
                 <details class="editorial-disclosure editorial-disclosure--utility">

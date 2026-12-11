@@ -210,9 +210,7 @@ html:not([data-theme]) .editorial-appearance { display: none; }
     align-content: center;
     gap: 12px 36px;
 }
-.editorial-dropdown__links > :is(a, .editorial-preview-link) { display: block; padding: 10px 0; border-bottom: 1px solid #BDA88A77; overflow-wrap: anywhere; }
-.editorial-preview-link { cursor: default; }
-.editorial-navigation > .editorial-preview-link:hover { text-decoration: none; }
+.editorial-dropdown__links > a { display: block; padding: 10px 0; border-bottom: 1px solid #BDA88A77; overflow-wrap: anywhere; }
 .editorial-dropdown__links > :first-child { grid-column: 1 / -1; }
 .editorial-dropdown__overview, .editorial-dropdown__demo { grid-column: 1 / -1; }
 .editorial-dropdown__overview strong { font-size: inherit; }
@@ -293,7 +291,7 @@ body.header-menu-open { overflow: hidden; }
     }
     .editorial-navigation { display: grid; gap: 0; justify-content: stretch; }
     .editorial-navigation > * { border-bottom: 1px solid var(--editorial-sand); }
-    .editorial-navigation summary, .editorial-navigation > a, .editorial-navigation > .editorial-preview-link {
+    .editorial-navigation summary, .editorial-navigation > a {
         font: 32px/1.2 Georgia, serif;
         padding-block: 13px;
         white-space: normal;

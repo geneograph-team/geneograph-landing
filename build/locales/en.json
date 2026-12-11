@@ -166,6 +166,7 @@
         "organize": "Organize",
         "connect": "Connect",
         "visualize": "Visualize",
+        "help": "Help",
         "menu": "Menu",
         "close": "Close menu",
         "appearance": "Appearance",
@@ -222,9 +223,7 @@
         "helpDescription": "Find answers and documentation",
         "gettingStartedDescription": "Your first steps in GeneoGraph",
         "whatsNewDescription": "Follow product development",
-        "productArtwork": "A different way to research.",
-        "resourcesArtwork": "Every discovery begins somewhere.",
-        "previewOnly": "Coming soon"
+        "productArtwork": "Every discovery begins somewhere."
     },
     "concept": {
         "complex": "Complex histories.",

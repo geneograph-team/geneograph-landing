@@ -212,10 +212,9 @@ for (const mode of ['production', 'local-test'])
         assert.ok(preferences);
         assert.doesNotMatch(preferences, /<select/);
         assert.match(html, /class="editorial-direct" href="(?:[^"]*about\/)?index\.html"/);
-        if (mode === 'local-test')
-            assert.match(html, /class="editorial-preview-link" aria-disabled="true"/);
-        else
-            assert.doesNotMatch(html, /editorial-preview-link/);
+        assert.doesNotMatch(html, /editorial-preview-link|navigation\.resources/);
+        assert.match(html, /class="editorial-direct" href="[^"]*#discover"/);
+        assert.match(html, /class="editorial-direct" href="(?:[^"]*help\/)?index\.html"/);
         assert.doesNotMatch(html, /href="[^"]*\/whats-new\/index\.html"/);
         assert.match(html, /assets\/header\.js/);
         assert.match(html, /geneograph-prototype\/\?lang=/);
@@ -306,7 +305,7 @@ for (const mode of ['production', 'local-test'])
             assert.ok(header && footer);
             for (const id of ['top', 'workspace', 'build', 'organize', 'connect', 'geneograph'])
                 assert.ok(header.includes('href="#' + id + '"'), 'Missing header fragment ' + id);
-            assert.match(header, /class="editorial-direct" href="#workspace"/);
+            assert.match(header, /class="editorial-direct" href="#discover"/);
             assert.match(header, /class="editorial-direct" href="(?:ru\/)?getting-started\/index\.html"/);
             for (const id of ['top', 'workspace', 'discover', 'research-group'])
                 assert.ok(footer.includes('href="#' + id + '"'), 'Missing footer fragment ' + id);

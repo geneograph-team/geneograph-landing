@@ -59,9 +59,9 @@ EB Garamond variable roman and italic and Manrope are hosted locally in
 subsetting (see [COMPLIANCE.md](COMPLIANCE.md)). The EB Garamond files and OFL
 notice come from Google Fonts revision
 `f8c1d3d6cc75e30d77130bdcbfbff27e3b6233fe`. Both typefaces were
-checked for the English and Russian alphabets. Native form buttons do not
-inherit the page font, so the Contact submit button currently renders in the
-browser default sans-serif.
+checked for the English and Russian alphabets. Form controls inherit the
+surrounding font family through a base rule in `theme.css`, because browsers
+do not do so by default.
 
 The layout baseline is 1320px. Reusable design styles live in
 `src/assets/theme.css`; `.gg-button`, `.gg-control`, status

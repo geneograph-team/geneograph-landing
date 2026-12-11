@@ -78,4 +78,4 @@ applicable terms. The interactive demo is a separate project under GNU GPL 3.
 
 The deployed site lists licenses and credits on the generated
 `/legal/#licenses` page.
-See [compliance review and outstanding confirmations](COMPLIANCE.md).
+See the [licensing and privacy record](COMPLIANCE.md).

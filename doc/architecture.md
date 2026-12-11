@@ -229,7 +229,7 @@ Follow the prototype's single-authoritative-home principle.
 | This document | Approved architecture, durable toolchain and cross-repository conventions |
 | [PRODUCT.md](../PRODUCT.md) | Product positioning and capability boundaries |
 | [DESIGN.md](../DESIGN.md) and `.impeccable/design.json` | Design guidance and machine-readable tokens |
-| [COMPLIANCE.md](../COMPLIANCE.md) | License and compliance review |
+| [COMPLIANCE.md](../COMPLIANCE.md) | Licensing and privacy position and compliance rules |
 | [Deployment runbook](deployment-runbook.md) | Routine deployment, credentials, rollback and the stage preview |
 | [Cutover history](cloudflare-cutover-history.md) | Evidence from the December 2026 hosting migration (record only) |
 | [Git branching model](git-branching-model.md) and [commit style](git-commit-style.md) | Branch policy for local commits and cloud agent PRs, required repository settings, commit conventions (not agent Git permissions, owned by AGENTS.md) |

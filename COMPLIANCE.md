@@ -1,143 +1,88 @@
-# Landing compliance handoff — issue #2
+# Compliance
 
-This is a technical implementation record, not legal certification.
-The landing is proprietary (all rights reserved; see `LICENSE.txt`) and publishes no license text of its own; all contributors agreed to the change from GPL-3.0 on 11 December 2026; the interactive demo remains GPL-3.0. The landing now uses Cloudflare Workers Static Assets; the separate prototype remains on GitHub Pages. See [deployment and rollback runbook](doc/deployment-runbook.md). The hosting-specific transparency review is recorded below. This is not a certification of GDPR compliance; verify account-specific contractual arrangements and retention separately. Historical findings below describe the earlier GitHub Pages deployment.
-Ongoing requirements are tracked in [landing issue #4](https://github.com/geneograph-team/geneograph-landing/issues/4).
-Keep personal information, account-specific evidence, contracts, internal
-decisions and confidential legal assessments in restricted records.
+This file records the landing website's licensing and privacy position and
+the rules that keep it accurate. Agreements, account records and legal
+assessments are kept outside this repository.
 
-## Verified technical inventory
+The public statements live on the generated Legal page (`/legal/` and its
+localized routes, `#privacy` and `#licenses`). When the site's behavior
+changes, update the Legal page first, then this file.
 
-- No web fonts are distributed. Pages use the visitor's system fonts
-  (Georgia and system-ui), so no font files, font licenses or third-party
-  font requests are involved.
-- No bundled JS dependencies. ResearchGroup.js uses native browser form/fetch APIs
-  with Web3Forms. Existing form endpoint and access key unchanged.
-- The project logo is project-created. Icons are project-created or sourced
-  from [SVG Repo](https://www.svgrepo.com/); see its
-  [licensing page](https://www.svgrepo.com/page/licensing/).
-  Free availability does not establish permission or waive attribution.
-  Verify individual terms where applicable. The EN/RU Legal pages include
-  an attribution and rights reporting route; review reports and correct
-  credits, replace or remove affected material as appropriate.
-- Prototype screenshots (the homepage exhibition captures) and all
-  landing illustrations and artwork in `src/` were created by the founder. The
-  founder confirmed their rights on 11 December 2026; no further per-asset
-  verification is required. Screenshots show the fictional Whiskerfield
-  sample project described in PRODUCT.md.
+## Licensing
 
-## Shared website and demo notices
+| Item | Position |
+| --- | --- |
+| Landing source, content and design | Proprietary, all rights reserved ([LICENSE.txt](LICENSE.txt)). The site publishes no license text of its own. |
+| Interactive demo | A separate project under GPL-3.0. The Legal page links to the demo's own license text and to its build-generated third-party notices, which the prototype maintains. |
+| Screenshots, illustrations and artwork | Created by the founder. Screenshots show the fictional Whiskerfield sample project ([PRODUCT.md](PRODUCT.md)). |
+| Logo and icons | Project-created, or from [SVG Repo](https://www.svgrepo.com/) under its [licensing terms](https://www.svgrepo.com/page/licensing/); credited on the Legal page. |
+| Map style | The site publishes `third-party-licenses/map-styles-LICENSE.md` for the demo's map style and credits OpenMapTiles and OpenStreetMap contributors on the Legal page. |
+| Fonts | None distributed; pages use the visitor's Georgia and system-ui. |
+| JavaScript | No bundled browser libraries. Build tools are not distributed. |
 
-Founder decision, 4 December 2026 (#35): the prototype owns its runtime
-library license and copyright notices. Its Rollup build generates
-`bin/THIRD-PARTY-NOTICES.txt` from bundled dependencies and supplemental
-notices, and distributes required license files with the copied runtime
-assets. Source review at prototype
-[91da636](https://github.com/geneograph-team/geneograph-prototype/commit/91da636f60bfb9f15b8de8289b6aee166d442377)
-confirms the generation and dependency-presence checks. The website links
-to that artifact rather than keeping a manually maintained package index
-and duplicate library license texts. Preserve the link to the demo's GPL text,
-and map-style notice/attribution used by
-the landing. The prototype's existing source-distribution arrangements are
-unchanged; no new source-code announcement on Legal.
+## Data processing
 
-The public link to the generated notices and completeness of the exact
-deployed notices still require verification. A build check for dependency
-names is not a legal review of all applicable notice obligations.
+What the website and demo do, as disclosed on the Legal page:
 
-The public privacy notice is edited for clarity in both languages. Remove internal form-integration status, hosting product names,
-library-hosting mechanics and administrative wording; retain recipient,
-retention, storage, external request, international transfer, legal-basis
-and rights disclosures. No actual processing or service configuration is
-changed. This is not a legal clearance.
+| Activity | Data | Recipients | Legal basis | Retention |
+| --- | --- | --- | --- | --- |
+| Website hosting | IP address, request metadata | Cloudflare (Workers Static Assets) | Legitimate interest: availability and security | Provider policies and legal obligations |
+| Demo hosting | IP address, request metadata | GitHub Pages | Legitimate interest | Provider policies and legal obligations |
+| Contact form | Email, subject, message | Web3Forms, then the project's Gmail inbox | Legitimate interest: answering inquiries | As needed to respond; Web3Forms keeps submissions 30 days |
+| Research Group signup | Email, notice version, interface language | Web3Forms, then the project's Gmail inbox | Consent | Until consent is withdrawn or the group ends |
+| Demo maps and place search | Viewed map area, typed place names, IP address | OpenFreeMap; Geoapify, then LocationIQ if needed | — | Provider policies |
+| Demo photo import | Supported photo links from an imported GEDCOM file, at the user's request | The linked photo service | — | Provider policies |
+| Appearance choice | Light, Dark or System | Browser `localStorage` only | Interface preference, not tracking | Until the visitor changes it or clears site data |
+| Language choice or suggestion dismissal | Selected language | Browser `sessionStorage` only | Interface preference, not tracking | Current browser tab session |
 
-## Privacy and service evidence (reviewed 26 Nov 2026)
+- No analytics, advertising or tracking cookies or storage. Cloudflare may
+  set security cookies to protect the site.
+- Demo projects stay in the browser for the session; nothing is stored on a
+  server.
+- Transfers outside the EEA: Cloudflare's DPA relies on the EU–U.S. Data
+  Privacy Framework where applicable and standard contractual clauses;
+  Web3Forms operates from India under standard contractual clauses.
+- The Legal page also covers data subject rights, consent withdrawal and the
+  complaint route to a data protection authority.
 
-- [GDPR Articles 6, 13 and 15–22](https://eur-lex.europa.eu/eli/reg/2016/679/oj):
-  legal basis, retention, recipients/transfers, rights and complaint route
-  must be established for actual processing.
-- [Web3Forms terms](https://web3forms.com/terms), [privacy](https://web3forms.com/privacy)
-  and [DPA](https://web3forms.com/dpa) describe service processing, retention,
-  subprocessors and applicable international transfer terms. Verify the actual
-  processing arrangements and retain supporting account evidence privately.
-  Public privacy notices describe the service's role and current data flows.
-- [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
-  explains IP logging. [Hosting limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
-  restrict online-business/e-commerce/SaaS use. Review suitability before
-  commercial launch; no hosting migration in this issue.
-- Prototype data flows reviewed from pushed default
-  `db987a97e323a69043d2314a7314fe9272e4d998`: local in-memory research,
-  persisted preferences, Quill/jsDelivr, MapLibre/unpkg, OpenFreeMap map tiles,
-  Geoapify → LocationIQ place queries and user-triggered MyHeritage photo fetches
-  from supported GEDCOM links. See prototype #430 and PR #433.
-- [Geoapify privacy](https://www.geoapify.com/privacy-policy/),
-  [LocationIQ privacy](https://locationiq.com/privacy),
-  [OpenFreeMap privacy](https://openfreemap.org/privacy/) reviewed as public
-  provider references, not account-specific agreements.
-- Landing source contains no analytics or tracking cookie/storage code. Actual
-  browser and hosting behavior still needs verification. No cookie banner added
-  absent a demonstrated requirement.
+## Rules
 
-## Hosting transparency review (2 Dec 2026)
+- **Notice follows behavior.** Before releasing a new data flow, provider,
+  form field, cookie or browser storage, update the Legal page in every
+  published language and its "Updated" date, then this file.
+- **No tracking by default.** Do not add analytics, advertising, tracking or
+  other nonessential storage without first assessing consent requirements.
+  Keep Cloudflare Web Analytics, bot detection challenges and log export
+  turned off unless the notice is updated to match.
+- **No unsupported promises.** Do not claim EU-only processing, fixed provider
+  log retention or compliance that has not been verified.
+- **Forms.** Only production output contains the live Web3Forms
+  configuration; local-test and stage output never submit. When the Research
+  Group signup notice changes, update `research_notice_version` in the signup
+  form so each signup records the notice it was given.
+- **Credits.** Keep the icon, map and demo notices current. Answer attribution
+  or rights reports by correcting the credit, or replacing or removing the
+  material.
+- **Licenses.** Do not add code or assets whose license would require
+  releasing the landing's source. The prototype owns the demo's license and
+  third-party notices; the landing links to them.
+- **Public wording.** Legal page text is concise and user-facing. Internal
+  decisions, audit notes, issue references and account details stay out of it.
+- **Private tracking.** Open or pending compliance work is tracked privately,
+  never in this repository's files or public issues.
 
-- GDPR [Articles 6, 12, 13, 28 and 44–49](https://eur-lex.europa.eu/eli/reg/2016/679/oj) require a lawful basis, intelligible disclosure of recipients or sufficiently specific categories, retention criteria and applicable third-country transfer safeguards, and appropriate processor arrangements. Article 13 does not categorically require naming every recipient. Naming the two known hosting providers is a proportionate way to improve transparency following the migration.
-- Reviewed Cloudflare's [Privacy Policy](https://www.cloudflare.com/privacypolicy/), [customer DPA](https://www.cloudflare.com/cloudflare-customer-dpa/), [GDPR information](https://www.cloudflare.com/trust-hub/gdpr/) and [security cookie documentation](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/). These describe end-user request metadata, service/security purposes, retention criteria and international transfer mechanisms. The published DPA references the EU–U.S. Data Privacy Framework and standard contractual clauses. Do not promise EU-only processing or a fixed hosting-log retention period without verified evidence.
-- Account configuration checked via Cloudflare: no Web Analytics sites configured; Bot Fight Mode and JavaScript bot detection disabled; Worker Logpush disabled, no tail consumers, no runtime bindings. Managed firewall/DDoS rulesets are present. These settings do not exclude every possible security challenge or security cookie, nor establish the absence of all provider logs. No new analytics, cookies or security settings enabled by this change.
-- EN/RU notices identify Cloudflare Workers Static Assets for the website and GitHub Pages for the demo, state the website operator's legitimate interest in service delivery/security, explain technical metadata and retention criteria, distinguish optional tracking from potential security cookies, and describe published transfer safeguards. Form handling and all existing rights/consent notices are unchanged.
-- Verify the actual applicable Cloudflare contract/DPA and transfer arrangements in restricted account records and confirm observed live cookie/header/network behavior before asserting full legal compliance. No account-specific agreements, personal information or private legal assessment are published. Existing nonessential tracking remains prohibited; if new features use nonessential terminal storage, assess consent requirements before enabling them.
+## References
 
-## Language choice storage assessment
-
-The language selector and dismissal suppress the language suggestion for the
-current browser-tab session using sessionStorage. They do not direct users to
-a different language automatically or transmit this setting for analytics.
-The EN/RU privacy notices disclose this purpose, session duration and lack of
-tracking. Earlier persistent values are not read by the new code.
-
-The [EDPB guidance on the technical scope of ePrivacy Article 5(3)](https://www.edpb.europa.eu/documents/guideline/guidelines-22023-on-technical-scope-of-art-53-of-eprivacy-directive_en)
-covers storage and access technologies beyond cookies. The UK ICO describes
-a session-limited appearance exception for preferences in its
-[storage/access guidance](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-exceptions/).
-This implementation limits storage to the immediate interface preference;
-session duration alone does not establish an EU exemption. Confirm the
-applicable jurisdiction and exception with qualified counsel before treating
-the assessment as legal clearance. No analytics or tracking banner was added.
-
-## Appearance and typography
-
-The site uses system fonts only and distributes no font files or font
-licenses. Build-only tools are not distributed as browser libraries.
-
-Only an explicit appearance selection writes persistent browser
-localStorage; the privacy notices disclose this and the absence of
-tracking. The earlier language-suggestion setting remains session-only.
-Determine applicable consent requirements with qualified counsel for the
-intended jurisdictions before the public product launch; do not treat this technical
-record as legal certification.
-
-## Ongoing requirements
-
-Track the following in landing issue #4 and applicable prototype issues.
-
-- Verify lawful bases, rights and complaint mechanisms, recipients,
-  retention and transfer safeguards in both Legal page privacy sections.
-- Verify processor/service terms, security, retention/deletion and consent
-  and withdrawal processes for hosting, forms, email and optional demo
-  services. Retain private agreements and verification evidence separately.
-- Maintain required third-party credits (icons, map data) and
-  rights-report handling.
-  Resolve applicable licensing questions without publishing private evidence.
-- Keep the Legal page's software-license notice accurate: the website is
-  proprietary and the demo links to its own GPL-3.0 text. Obtain specific
-  approval for any required deployment-workflow change.
-- Reassess applicable privacy, distribution and hosting requirements when
-  services, product features or release scope change. Obtain appropriate legal
-  review where necessary.
-
-## QA pending
-
-Test all six primary pages in both languages and their current legal anchors
-in a real browser at mobile/desktop widths; check keyboard, network/storage,
-local license and credit links and form validation/success/error using controlled
-test data. Do not send unsolicited submissions. Verify exact deployed artifact
-and links after publication. Record results in the technical tracker.
+- [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj): Articles 6, 12–13,
+  15–22, 28 and 44–49.
+- [EDPB Guidelines 2/2023 on the technical scope of ePrivacy Article 5(3)](https://www.edpb.europa.eu/documents/guideline/guidelines-22023-on-technical-scope-of-art-53-of-eprivacy-directive_en).
+- Cloudflare: [privacy policy](https://www.cloudflare.com/privacypolicy/),
+  [customer DPA](https://www.cloudflare.com/cloudflare-customer-dpa/),
+  [GDPR](https://www.cloudflare.com/trust-hub/gdpr/) and
+  [cookies](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/).
+- Web3Forms: [terms](https://web3forms.com/terms),
+  [privacy](https://web3forms.com/privacy) and [DPA](https://web3forms.com/dpa).
+- [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
+- Demo services: [OpenFreeMap](https://openfreemap.org/privacy/),
+  [Geoapify](https://www.geoapify.com/privacy-policy/) and
+  [LocationIQ](https://locationiq.com/privacy).

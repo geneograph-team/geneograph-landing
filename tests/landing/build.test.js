@@ -4,6 +4,7 @@ import { readFile, readdir, rm, mkdir, mkdtemp, cp, writeFile, access } from 'no
 import path from 'node:path';
 import { languages } from '../../build/languages.js';
 import { createTranslators } from '../../build/localization.js';
+import { localTestOnly, publishedPath } from '../../build/assets.js';
 
 async function files(dir, prefix = '')
 {
@@ -40,18 +41,18 @@ finally
 const assetFixture = await mkdtemp(path.join(temporaryRoot, 'landing-assets-'));
 try
 {
-    for (const dir of ['build', 'src']) await cp(dir, path.join(assetFixture, dir), { recursive: true });
+    for (const dir of ['build', 'src', 'locales']) await cp(dir, path.join(assetFixture, dir), { recursive: true });
     await cp('package.json', path.join(assetFixture, 'package.json'));
-    const assetsDir = path.join(assetFixture, 'src/assets');
+    const assetsDir = path.join(assetFixture, 'src/shared');
     const manifestFile = path.join(assetFixture, 'build/assets-manifest.json');
     const manifest = JSON.parse(await readFile(manifestFile, 'utf8'));
     await writeFile(path.join(assetsDir, 'asset-fixture.txt'), 'listed asset');
-    await writeFile(manifestFile, JSON.stringify([...manifest, 'assets/asset-fixture.txt'].sort()));
+    await writeFile(manifestFile, JSON.stringify([...manifest, 'shared/asset-fixture.txt'].sort()));
     const run = (...args) => execFileSync(process.execPath, ['build/build.js', ...args], { cwd: assetFixture, stdio: 'pipe' });
     const artifact = path.join(assetFixture, 'bin');
     const contact = () => readFile(path.join(artifact, 'contact/index.html'), 'utf8');
     run('local-test');
-    assert.equal(await readFile(path.join(artifact, 'assets/asset-fixture.txt'), 'utf8'), 'listed asset');
+    assert.equal(await readFile(path.join(artifact, 'assets/shared/asset-fixture.txt'), 'utf8'), 'listed asset');
     assert.doesNotMatch(await contact(), /api\.web3forms\.com\/submit|name="access_key"/);
     run('production');
     assert.match(await contact(), /api\.web3forms\.com\/submit/);
@@ -74,7 +75,7 @@ const prefixes = languages.map(language => language.prefix);
 const routes = languages.flatMap(({ id, prefix }) => pages.map(page => [prefix + page + 'index.html', id, '/' + prefix + page]));
 const homepages = new Set(prefixes.map(prefix => prefix + 'index.html'));
 const translators = await createTranslators(Object.fromEntries(await Promise.all(languages.map(async ({ id }) =>
-    [id, JSON.parse(await readFile('build/locales/' + id + '.json', 'utf8'))]))));
+    [id, JSON.parse(await readFile('locales/' + id + '.json', 'utf8'))]))));
 const escapeHtml = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 const productionKeys = new Set();
 for (const mode of ['production', 'local-test'])
@@ -84,9 +85,10 @@ for (const mode of ['production', 'local-test'])
     const sitemap = await readFile('bin/sitemap.xml', 'utf8');
     for (const [, , route] of routes) assert.ok(sitemap.includes('<loc>https://geneograph.com' + route + '</loc>'), 'Sitemap lists ' + route);
     assert.ok(!output.some(name => /(?:^|\/)LICENSE\.txt$/.test(name)), 'The landing publishes no license text of its own');
-    const assets = JSON.parse(await readFile('build/assets-manifest.json', 'utf8'));
+    const assets = JSON.parse(await readFile('build/assets-manifest.json', 'utf8'))
+        .filter(source => mode === 'local-test' || !localTestOnly.includes(source)).map(publishedPath);
     const expected = [...assets, ...routes.map(route => route[0]), ...prefixes.map(prefix => prefix + '404.html'), 'sitemap.xml'];
-    if (mode === 'local-test') expected.push('_headers', ...prefixes.map(prefix => prefix + 'design-system/index.html'), 'assets/showcase.css');
+    if (mode === 'local-test') expected.push('_headers', ...prefixes.map(prefix => prefix + 'design-system/index.html'));
     assert.deepEqual(output, expected.sort());
     // Every stylesheet url() points at a published file.
     for (const sheet of output.filter(name => name.endsWith('.css')))
@@ -114,7 +116,7 @@ for (const mode of ['production', 'local-test'])
     else
     {
         assert.ok(!output.some(name => name.includes('design-system/')));
-        assert.ok(!output.includes('assets/showcase.css'));
+        assert.ok(!output.includes('assets/showcase/showcase.css'));
     }
     for (const { id: language, prefix: locale } of languages)
     {
@@ -133,7 +135,7 @@ for (const mode of ['production', 'local-test'])
         assert.equal((draft.match(/<p class="start-walkthrough">/g) || []).length, 4);
         assert.doesNotMatch(draft, /start-capture|<details class="start-walkthrough"/);
         for (const slug of ['explore-a-family', 'follow-the-evidence', 'see-things-differently', 'bring-your-own-history'])
-            assert.ok(draft.includes('assets/' + slug + '.webp'));
+            assert.ok(draft.includes('assets/images/getting-started/' + slug + '.webp'));
         assert.doesNotMatch(draft, /Lorem ipsum/i);
         assert.match(draft, /geneograph-prototype\/\?lang=/);
         assert.match(draft, /href="(?:\.\.\/)+.*getting-started\/index\.html"[^>]*lang=/);
@@ -150,7 +152,7 @@ for (const mode of ['production', 'local-test'])
     for (const [file, home] of prefixes.map(prefix => [prefix + '404.html', '/' + prefix]))
     {
         const errorPage = await readFile(path.join('bin', file), 'utf8');
-        assert.ok(errorPage.includes('href="/assets/theme.css"'));
+        assert.ok(errorPage.includes('href="/assets/core/base.css"'));
         assert.ok(errorPage.includes('href="' + home + '"'));
         assert.match(errorPage, /class="editorial-navigation"/);
         assert.doesNotMatch(errorPage, /href="[^"]*\/whats-new\/index\.html"/);
@@ -169,7 +171,7 @@ for (const mode of ['production', 'local-test'])
         assert.doesNotMatch(html, /<script\b(?![^>]*\bsrc=)[^>]*>/i);
         assert.doesNotMatch(html, /github\.com\/geneograph-team\/geneograph-landing/);
         assert.match(html, /<main\b/);
-        assert.equal(/assets\/(?:cover|concept)\.(?:css|js)/.test(html), homepages.has(file), file + ' loads homepage assets only on the homepage');
+        assert.equal(/assets\/home\/home\.(?:css|js)/.test(html), homepages.has(file), file + ' loads homepage assets only on the homepage');
         if (homepages.has(file))
         {
             const translate = translators[language];
@@ -188,8 +190,8 @@ for (const mode of ['production', 'local-test'])
             assert.ok(output.filter(name => name.startsWith('third-party-licenses/')).length === 1);
             assert.match(html, /geneograph-prototype\/THIRD-PARTY-NOTICES\.txt/);
         }
-        assert.match(html, /assets\/appearance\.js/);
-        assert.match(html, /assets\/palette\.css/);
+        assert.match(html, /assets\/core\/appearance\.js/);
+        assert.match(html, /assets\/core\/palette\.css/);
         assert.match(html, /data-appearance-control/);
         assert.doesNotMatch(html, /data-motion-control/);
         assert.match(html, /class="editorial-footer"/);
@@ -219,7 +221,7 @@ for (const mode of ['production', 'local-test'])
         assert.match(html, /class="editorial-direct" href="[^"]*#discover"/);
         assert.match(html, /class="editorial-direct" href="(?:[^"]*help\/)?index\.html"/);
         assert.doesNotMatch(html, /href="[^"]*\/whats-new\/index\.html"/);
-        assert.match(html, /assets\/header\.js/);
+        assert.match(html, /assets\/shared\/header\.js/);
         assert.match(html, /geneograph-prototype\/\?lang=/);
         for (const anchor of ['workspace', 'build', 'organize', 'connect', 'geneograph']) assert.ok(html.includes('#' + anchor));
         if (file.endsWith('help/index.html'))
@@ -253,12 +255,12 @@ for (const mode of ['production', 'local-test'])
             assert.match(html, /<\/div>\s*<div class="about-vision__actions">/);
             assert.match(html, /id="about-title"[^>]*>[^<]+<em>[^<]+<\/em>/);
             assert.equal((html.match(/data-shard="/g) || []).length, 19);
-            assert.match(html, /href="(?:\.\.\/)*assets\/about-research\.webp"/);
+            assert.match(html, /href="(?:\.\.\/)*assets\/images\/about\/about-research\.webp"/);
             assert.equal((html.match(/<use href="#about-master"/g) || []).length, 20);
             assert.match(html, /id="origins"/);
             assert.match(html, /id="philosophy"/);
             assert.match(html, /id="vision"/);
-            assert.match(html, /assets\/about\.js/);
+            assert.match(html, /assets\/about\/about\.js/);
             assert.match(html, /class="about-vision__primary" href="https:\/\/geneograph-team\.github\.io\/geneograph-prototype\/\?lang=/);
             assert.match(html, /class="about-vision__secondary" href="[^"]*index\.html#research-group"/);
             assert.match(html, /class="editorial-direct" href="index\.html" aria-current="page"/);
@@ -272,7 +274,7 @@ for (const mode of ['production', 'local-test'])
             assert.match(html, /editorial-header--contact/);
             assert.match(html, /class="contact-main contact-main--editorial"/);
             assert.match(html, /class="contact-heading"/);
-            assert.match(html, /assets\/contact\.css/);
+            assert.match(html, /assets\/contact\/contact\.css/);
             assert.equal((html.match(/<form\b/g) || []).length, 1);
             const contactForm = html.match(/<form\b[^>]*id="contact-form"[\s\S]*?<\/form>/)?.[0];
             assert.ok(contactForm);
@@ -290,7 +292,7 @@ for (const mode of ['production', 'local-test'])
             assert.match(html, /class="legal-layout"/);
             assert.match(html, /class="legal-nav"[^>]*>[\s\S]*?href="#privacy"[\s\S]*?href="#licenses"/);
             assert.match(html, /class="legal-content"/);
-            assert.match(html, /assets\/legal\.css/);
+            assert.match(html, /assets\/legal\/legal\.css/);
             assert.doesNotMatch(html, /\/fonts\//);
             const footer = html.match(/<footer class="editorial-footer"[^>]*>[\s\S]*?<\/footer>/)?.[0];
             assert.ok(footer);
@@ -326,13 +328,13 @@ for (const mode of ['production', 'local-test'])
             assert.equal((html.match(/data-thread-dot\b/g) || []).length, 1);
             assert.match(html, /data-thread-trace opacity="0"/);
             assert.doesNotMatch(html, /thread__line-edge/);
-            assert.ok(output.includes('assets/thread-concept.webp'));
+            assert.ok(output.includes('assets/images/home/thread-art.webp'));
             assert.match(html, /class="thread__footer-rule"/);
             assert.match(html, /class="thread__message">[^<]+<\/p>/);
             assert.equal((html.match(/class="thread__message"/g) || []).length, 1);
             assert.match(html, /class="thread__footer" aria-hidden="true">\s*<span class="thread__footer-rule"/);
-            assert.match(html, /assets\/cover\.css/);
-            assert.match(html, /assets\/cover-concept\.webp/);
+            assert.match(html, /assets\/home\/home\.css/);
+            assert.match(html, /assets\/images\/home\/cover-art\.webp/);
             for (const id of ['build', 'organize', 'connect', 'geneograph'])
                 assert.match(html, new RegExp('id="' + id + '" class="concept-exhibition__stage"'));
             assert.equal((html.match(/data-view-capture/g) || []).length, 20);
@@ -340,12 +342,12 @@ for (const mode of ['production', 'local-test'])
             assert.equal((html.match(/class="spread-caption"><span class="capture-touch-hint">[^<]+<\/span>[^<]+<\/figcaption>/g) || []).length, 4);
             assert.doesNotMatch(html, /class="exhibition-note"/);
             assert.match(html, /<dialog class="capture-dialog"/);
-            assert.match(html, /class="concept-board__back" src="(?:\.\.\/)*assets\/installation-base\.webp"/);
-            assert.match(html, /class="concept-board__foreground" src="(?:\.\.\/)*assets\/installation-foreground\.webp"/);
+            assert.match(html, /class="concept-board__back" src="(?:\.\.\/)*assets\/images\/discovery\/installation-base\.webp"/);
+            assert.match(html, /class="concept-board__foreground" src="(?:\.\.\/)*assets\/images\/discovery\/installation-foreground\.webp"/);
             assert.match(html, /data-board-connections/);
             assert.doesNotMatch(html, /data-board-thread|concept-board__anchor/);
             for (const name of ['installation-base.webp', 'installation-foreground.webp', 'anna-portrait-card.webp', 'marriage-record-1908.webp', 'emil-portrait-card.webp', 'riverside-town-photo.webp', 'research-note-card.webp'])
-                assert.ok(output.includes('assets/' + name));
+                assert.ok(output.includes('assets/images/discovery/' + name));
             assert.equal((html.match(/data-board-card="[^"]+" aria-pressed="false" disabled/g) || []).length, 5);
             assert.equal((html.match(/data-board-panel="/g) || []).length, 5);
             assert.match(html, /class="concept-board__note-content"/);
@@ -355,7 +357,7 @@ for (const mode of ['production', 'local-test'])
             assert.ok(practice);
             assert.match(practice, /id="practice"/);
             assert.match(practice, /class="concept-practice__figure"/);
-            assert.match(practice, /<img[^>]*src="(?:\.\.\/)*\/?assets\/geneograph-prism-of-history\.webp"[^>]*alt="[^"]+"/);
+            assert.match(practice, /<img[^>]*src="(?:\.\.\/)*\/?assets\/images\/home\/geneograph-prism-of-history\.webp"[^>]*alt="[^"]+"/);
             assert.match(practice, /id="concept-practice-title"[^>]*>[^<]+<em>[^<]+<\/em>/);
             assert.doesNotMatch(practice, /<figcaption|<a\b|<button\b/);
             const invitation = html.match(/<section class="concept-invitation"[^>]*>[\s\S]*?<\/section>/)?.[0];
@@ -417,7 +419,7 @@ for (const mode of ['production', 'local-test'])
             for (const key of productionKeys) assert.ok(!content.includes(key), 'Production form key found in local output');
         }
     }
-    const handler = await readFile('bin/forms.js', 'utf8');
+    const handler = await readFile('bin/assets/shared/forms.js', 'utf8');
     if (mode === 'local-test')
     {
         assert.doesNotMatch(handler, /fetch\s*\(/);

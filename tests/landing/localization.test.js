@@ -37,7 +37,7 @@ const incomplete = { ...plurals.ru };
 delete incomplete.item_many;
 assert.throws(() => validateCatalogs({ en: plurals.en, ru: incomplete }), /missing translation/);
 const landingCatalogs = Object.fromEntries(await Promise.all(languages.map(async ({ id: locale }) =>
-    [locale, JSON.parse(await readFile(`build/locales/${locale}.json`, 'utf8'))])));
+    [locale, JSON.parse(await readFile(`locales/${locale}.json`, 'utf8'))])));
 function checkSemanticKeys(value, prefix = '')
 {
     for (const [key, entry] of Object.entries(value))
@@ -60,7 +60,7 @@ validateCatalogs(landingCatalogs);
 const inlang = JSON.parse(await readFile('project.inlang/settings.json', 'utf8'));
 assert.equal(inlang.baseLocale, defaultLanguage, 'Fink baseLocale must be the default language');
 assert.deepEqual(inlang.locales, languages.map(language => language.id), 'Fink locales must list the registered languages in order');
-assert.equal(inlang['plugin.inlang.i18next']?.pathPattern, './build/locales/{locale}.json');
+assert.equal(inlang['plugin.inlang.i18next']?.pathPattern, './locales/{locale}.json');
 for (const [locale, catalog] of Object.entries(landingCatalogs))
 {
     (function checkFinkFormat(value, prefix)

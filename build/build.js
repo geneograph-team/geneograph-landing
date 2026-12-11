@@ -2,7 +2,8 @@ import { languages, defaultLanguage, validateLanguages } from './languages.js';
 import Eleventy from '@11ty/eleventy';
 import { createTranslators, renderLinks } from './localization.js';
 import { navigation } from './navigation.js';
-import { cp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { isTemplate, localTestOnly, publishedPath } from './assets.js';
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const mode = process.argv[2];
@@ -27,17 +28,22 @@ try
     if (process.argv.length > 3) throw new Error('Unexpected build arguments');
     validateLanguages(languages);
     const allowed = JSON.parse(await readFile('build/assets-manifest.json', 'utf8'));
-    if (JSON.stringify(await sourceFiles('src')) !== JSON.stringify(allowed))
+    const published = (await sourceFiles('src')).filter(source => !isTemplate(source));
+    if (JSON.stringify(published) !== JSON.stringify(allowed))
     {
         throw new Error('Source files differ from the build allowlist');
     }
-    await cp('src', 'bin', { recursive: true });
-    if (mode === 'local-test')
-        await cp('build/showcase.css', 'bin/assets/showcase.css');
+    for (const source of published)
+    {
+        if (mode !== 'local-test' && localTestOnly.includes(source)) continue;
+        const target = path.join('bin', publishedPath(source));
+        await mkdir(path.dirname(target), { recursive: true });
+        await cp(path.join('src', source), target);
+    }
 
     // Runtime form text is generated from the same locale catalogs as page content.
     const catalogs = Object.fromEntries(await Promise.all(languages.map(async ({ id: locale }) =>
-        [locale, JSON.parse(await readFile(`build/locales/${locale}.json`, 'utf8'))])));
+        [locale, JSON.parse(await readFile(`locales/${locale}.json`, 'utf8'))])));
     const pseudo = process.env.GENEOGRAPH_PSEUDO_LOCALE === '1';
     if (pseudo && (mode !== 'local-test' || !path.resolve(process.cwd()).includes(path.join('tests', 'temp') + path.sep)))
         throw new Error('Pseudo builds are restricted to disposable test fixtures');
@@ -49,11 +55,12 @@ try
     const links = JSON.parse(await readFile('build/links.json', 'utf8'));
 
     const locales = pseudo ? [...languages, { id: 'ar', name: 'Pseudo', prefix: 'qa/', sourcePrefix: '', dir: 'rtl', demoLanguage: null, longHeadlines: true }] : languages;
-    const generator = new Eleventy('build/pages', 'bin', {
+    const generator = new Eleventy('src/pages', 'bin', {
         quietMode: true,
         config(config)
         {
             config.setTemplateFormats(['njk']);
+            config.setIncludesDirectory('../templates');
             config.setNunjucksEnvironmentOptions({ autoescape: true });
             config.addGlobalData('locales', locales);
             config.addGlobalData('navigation', navigation);
@@ -134,7 +141,7 @@ try
     const fields = ['sending', 'researchPending', 'researchSuccess', 'contactPending', 'contactSuccess'];
     const messages = Object.fromEntries(Object.keys(translators).map((locale) =>
         [locale, Object.fromEntries(fields.map((field) => [field, translators[locale](`form.${field}`)]))]));
-    const handlerFile = 'bin/forms.js';
+    const handlerFile = 'bin/assets/shared/forms.js';
     let handler = await readFile(handlerFile, 'utf8');
     const marker = '__GENEO_FORM_MESSAGES__';
     if (!handler.includes(marker)) throw new Error('Form translation marker missing');
@@ -143,7 +150,7 @@ try
 
     const languageMessages = Object.fromEntries(Object.keys(translators).map((locale) =>
         [locale, Object.fromEntries(['label', 'suggestion', 'action', 'dismiss'].map((field) => [field, translators[locale](`language.${field}`)]))]));
-    const languageFile = 'bin/language.js';
+    const languageFile = 'bin/assets/core/language.js';
     let languageScript = await readFile(languageFile, 'utf8');
     if (!languageScript.includes('__GENEO_LANGUAGE_MESSAGES__')) throw new Error('Language translation marker missing');
     languageScript = languageScript.replace('__GENEO_LANGUAGE_MESSAGES__', JSON.stringify(languageMessages));
@@ -171,7 +178,7 @@ try
             await writeFile(filename, html);
         }
 
-        const filename = 'bin/forms.js';
+        const filename = 'bin/assets/shared/forms.js';
         let js = await readFile(filename, 'utf8');
         const start = js.indexOf('            const response = await fetch(form.action,');
         const end = js.indexOf('            if (!response.ok || result.success !== true)', start);

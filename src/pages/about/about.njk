@@ -15,12 +15,12 @@ permalink: "{{ locale.prefix }}about/index.html"
     <meta property="og:title" content="{{ 'about.seoTitle' | tr(locale.id) }}">
     <meta property="og:description" content="{{ 'about.seoDescription' | tr(locale.id) }}">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://geneograph.com/assets/cover-concept.webp">
+    <meta property="og:image" content="https://geneograph.com/assets/images/home/cover-art.webp">
     <title>{{ 'about.seoTitle' | tr(locale.id) }}</title>
     <link rel="icon" href="/logo.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/about.css">
-    <script src="/language.js" defer></script>
-    <script src="/assets/about.js" defer></script>
+    <link rel="stylesheet" href="/assets/about/about.css">
+    <script src="/assets/core/language.js" defer></script>
+    <script src="/assets/about/about.js" defer></script>
 {% endblock %}
 {% block body %}
     <a class="skip-link" href="#main">{{ 'shared.skipToContent' | tr(locale.id) }}</a>
@@ -31,7 +31,7 @@ permalink: "{{ locale.prefix }}about/index.html"
                 <figure class="about-hero__art">
                 <svg class="about-shards" viewBox="-240 -240 1480 960" width="1480" height="960" aria-hidden="true" focusable="false">
                     <defs>
-                        <image id="about-master" href="/assets/about-research.webp" width="1000" height="480" preserveAspectRatio="none"/>
+                        <image id="about-master" href="/assets/images/about/about-research.webp" width="1000" height="480" preserveAspectRatio="none"/>
                         <clipPath id="about-shard-1"><polygon points="739.35,0.00 437.56,0.00 505.62,228.71 662.95,192.52"/></clipPath>
                         <clipPath id="about-shard-2"><polygon points="270.63,293.53 347.21,286.32 478.88,138.86 454.84,58.06 160.68,175.73"/></clipPath>
                         <clipPath id="about-shard-3"><polygon points="147.00,0.00 0.00,0.00 0.00,240.00 222.93,150.83"/></clipPath>
@@ -144,7 +144,7 @@ permalink: "{{ locale.prefix }}about/index.html"
                 <p class="about-principles__lead">{{ 'about.principleIntro' | tr(locale.id) }}</p>
             </div>
             <div class="about-principles__spread">
-                <figure class="about-principles__art"><img src="/assets/concept-practice.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"></figure>
+                <figure class="about-principles__art"><img src="/assets/images/about/about-practice.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"></figure>
                 <div class="about-principles__items">
                     <div><h3>{{ 'about.perspectiveTitle' | tr(locale.id) }}</h3><p>{{ 'about.perspectiveText' | tr(locale.id) }}</p></div>
                     <div><h3>{{ 'about.freedomTitle' | tr(locale.id) }}</h3><p>{{ 'about.freedomText' | tr(locale.id) }}</p></div>

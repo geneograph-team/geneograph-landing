@@ -248,7 +248,7 @@
             if (target) navigateHome(target, location.hash, true);
             else { interruptNavigation(); clearAttention(); }
         });
-        // The exhibition selects the initial outcome in concept.js. Correct
+        // The exhibition selects the initial outcome in home.js. Correct
         // the browser's initial fragment placement after resources load.
         const initialHash = location.hash;
         if (homeDestination(initialHash))

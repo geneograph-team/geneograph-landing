@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 const source = 'build/palette-source/';
-const destination = 'src/assets/palette.css';
+const destination = 'src/core/palette.css';
 const revision = '9bfcb00e9f94423c618d385bfafd98a704375111';
 const palette = JSON.parse(await readFile(source + 'geneograph-v3.json', 'utf8'));
 const prototypeCss = await readFile(source + 'geneograph-v3.css', 'utf8');

@@ -14,7 +14,7 @@ assert.equal(digest(cssBytes), '9290955c81c932c6436a8f5e80037a3ea28bfa3fc8fb0e2d
 const palette = JSON.parse(jsonBytes);
 assert.equal(palette.metadata.version, '3.3.0');
 const prototypeCss = cssBytes.toString('utf8');
-const paletteCss = await readFile('src/assets/palette.css', 'utf8');
+const paletteCss = await readFile('src/core/palette.css', 'utf8');
 const kebab = name => name.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase());
 for (const theme of ['light', 'dark'])
 {
@@ -71,7 +71,7 @@ for (const theme of ['light', 'dark'])
 for (const [a,b] of [['#153D29','#F3E9D7'],['#143B2E','#F3E9D7'],['#B94D32','#FFFFFF'],['#703545','#F3E9D7'],['#334E76','#F3E9D7'],['#BDA88A','#153D29']])
     assert.ok(contrast(a,b) >= 4.5, 'Editorial contrast ' + a + '/' + b);
 
-const source=await readFile('src/assets/appearance.js','utf8');
+const source=await readFile('src/core/appearance.js','utf8');
 function scenario(initial={}, dark=false, reduced=false, unavailable=false)
 {
     const values=new Map(Object.entries(initial)), listeners={}, storage={getItem:k=>{if(unavailable)throw Error('blocked');return values.get(k)||null;},setItem:(k,v)=>{if(unavailable)throw Error('blocked');values.set(k,v);}};
@@ -112,10 +112,10 @@ const osMotion=scenario();osMotion.queries.motion.matches=true;osMotion.listener
 assert.equal(scenario({'geneograph-landing-appearance':'dark'},false).root.dataset.theme,'dark');
 assert.equal(scenario({},false,true).root.dataset.motion,'reduce');
 assert.equal(scenario({},true,false,true).root.dataset.theme,'dark');
-const styles=await readFile('src/assets/palette.css','utf8');
+const styles=await readFile('src/core/palette.css','utf8');
 assert.match(styles, /prefers-color-scheme: dark/);
 assert.match(styles, /:root:not\(\[data-theme\]\)/);
-const motionStyles=await readFile('src/assets/theme.css','utf8');
+const motionStyles=await readFile('src/core/base.css','utf8');
 assert.match(motionStyles, /prefers-reduced-motion: reduce/);
 assert.match(motionStyles, /html:not\(\[data-theme\]\) \.appearance-bar/);
 // Form controls keep their component selectors so they outrank generic control styles.
@@ -123,7 +123,7 @@ assert.match(motionStyles, /\.research-form-row input, \.contact-field input, \.
 assert.match(motionStyles, /\.research-status\s*\{\s*color:\s*var\(--gg-status-success-accent\)/);
 assert.match(motionStyles, /\[data-motion="reduce"\] \.button:hover\s*\{\s*transform:\s*none/);
 assert.match(motionStyles, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.button:hover\s*\{\s*transform:\s*none/);
-const showcaseStyles=await readFile('build/showcase.css','utf8');
+const showcaseStyles=await readFile('src/pages/showcase/showcase.css','utf8');
 assert.match(showcaseStyles, /\[data-motion="reduce"\] \.gg-motion-example:hover\s*\{\s*transform:\s*none/);
 assert.match(showcaseStyles, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.gg-motion-example:hover\s*\{\s*transform:\s*none/);
 console.log('Pinned palette, contrast and appearance preferences passed');

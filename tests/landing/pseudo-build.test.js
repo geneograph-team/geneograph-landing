@@ -8,7 +8,7 @@ await mkdir(root, { recursive: true });
 const fixture = await mkdtemp(path.join(root, 'pseudo-build-'));
 try
 {
-    for (const dir of ['build', 'src']) await cp(dir, path.join(fixture, dir), { recursive: true });
+    for (const dir of ['build', 'src', 'locales']) await cp(dir, path.join(fixture, dir), { recursive: true });
     await cp('package.json', path.join(fixture, 'package.json'));
     execFileSync(process.execPath, ['build/build.js', 'local-test'], {
         cwd: fixture, env: { ...process.env, GENEOGRAPH_PSEUDO_LOCALE: '1' }, stdio: 'pipe'
@@ -36,7 +36,7 @@ try
     const registry = path.join(fixture, 'build/languages.js');
     const registryText = await readFile(registry, 'utf8');
     await writeFile(registry, registryText.replace('\n];', `,\n    { id: 'fr', name: 'Français', prefix: 'fr/', dir: 'ltr', demoLanguage: null, sampleProjectBadge: true, longHeadlines: false }\n];`));
-    await cp(path.join(fixture, 'build/locales/en.json'), path.join(fixture, 'build/locales/fr.json'));
+    await cp(path.join(fixture, 'locales/en.json'), path.join(fixture, 'locales/fr.json'));
     execFileSync(process.execPath, ['build/build.js', 'local-test'], { cwd: fixture, stdio: 'pipe' });
     const third = await readFile(path.join(fixture, 'bin/fr/index.html'), 'utf8');
     assert.match(third, /lang="fr"/);
@@ -47,7 +47,7 @@ try
     assert.match(third, />Français<\/a>/);
     assert.match(await readFile(path.join(fixture, 'bin/fr/about/index.html'), 'utf8'), /hreflang="fr"/);
 
-    const template = path.join(fixture, 'build/pages/contact.njk');
+    const template = path.join(fixture, 'src/pages/contact/contact.njk');
     await writeFile(template, (await readFile(template, 'utf8')).replace('{% block body %}', "{% block body %}{{ 'absent.from.every.catalog' | tr(locale.id) }}"));
     assert.throws(() => execFileSync(process.execPath, ['build/build.js', 'local-test'], { cwd: fixture, stdio: 'pipe' }), error => /Missing translation en: absent.from.every.catalog/.test(String(error.stderr)));
     await assert.rejects(access(path.join(fixture, 'bin')));

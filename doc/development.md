@@ -34,18 +34,20 @@ design-system showcase at `/design-system/` and `/ru/design-system/`.
 ## Project layout
 
 ```text
+src/
+  core/             Palette, base styles, appearance and language scripts
+  shared/           Header, footer and form submission used on several pages
+  pages/<page>/     Each page's template with its own styles and scripts
+  templates/        Shared document layout and components
+  images/<group>/   Images grouped by where they appear
+locales/            One translation catalog per language (en.json, ru.json)
 build/
-  pages/            Nunjucks page templates, layout and shared components
-  locales/          One translation catalog per language (en.json, ru.json)
   languages.js      Language registry: IDs, names, route prefixes, direction
   navigation.js     Header and footer destinations
   links.json        Non-translated links and asset paths
   assets-manifest.json  Allowlist of every file published from src/
+  assets.js         Where each source file is published (mostly /assets/)
   build.js          Rendering, validation and output for both build modes
-src/
-  assets/           Page styles, scripts and images, published under /assets/
-  forms.js          Form submission script
-  language.js       Language links and suggestion
 scripts/            Build identity and palette sync tools
 tests/landing/      Regression checks run by npm test
 doc/                Architecture, deployment and Git conventions
@@ -72,7 +74,7 @@ the asset allowlist and other inconsistencies, and leaves no partial output.
 
 ## Translations
 
-Text lives in `build/locales/<language>.json` and is rendered with the `tr`
+Text lives in `locales/<language>.json` and is rendered with the `tr`
 filter. Sentences stay whole: links inside a sentence are named markers, for
 example `Read our <privacy>privacy notice</privacy>.`, rendered with the
 `trLinks` filter. Every catalog must be complete before its language is

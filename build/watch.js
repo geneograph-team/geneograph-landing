@@ -18,6 +18,6 @@ function build()
         if (queued) { queued = false; build(); }
     });
 }
-for (const directory of ['src', 'build'])
+for (const directory of ['src', 'build', 'locales'])
     watch(directory, { recursive: true }, () => { clearTimeout(timer); timer = setTimeout(build, 150); });
 build();

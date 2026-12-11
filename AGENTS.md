@@ -22,12 +22,12 @@ Retrieve targeted sections, not every document; expand as correctness requires. 
 
 ### Repository structure
 
-- `src/` — all published static assets, explicitly listed in `build/assets-manifest.json`: page styles, scripts and images in `src/assets/` (published under `/assets/`), plus `forms.js` and `language.js`, which contain build-time message placeholders.
-- `build/pages/` — shared Nunjucks page templates and document layout. English routes live at `/`; Russian routes use `/ru/`. Former `.html` URLs are not redirected.
+- `src/` — site source, grouped like the prototype: `core/` (palette, base styles, appearance and language scripts), `shared/` (header, footer and forms used on several pages), `pages/<page>/` (each page's template with its own styles and scripts), `templates/` (the shared layout and components) and `images/<group>/`. Every published file is listed in `build/assets-manifest.json`; `build/assets.js` maps it to its public path under `/assets/` (the logo and third-party notices keep root paths). `core/language.js` and `shared/forms.js` contain build-time message placeholders.
+- Page templates in `src/pages/` render English routes at `/` and Russian routes under `/ru/`. Former `.html` URLs are not redirected.
 - `build/languages.js` owns language IDs, native names, direction and route prefixes; `build/links.json` owns nontranslated links and asset paths; `build/navigation.js` owns header/footer destinations and their availability.
-- `build/locales/<language>.json` — landing translation catalogs (one per language, used through the `tr` filter), separate from the prototype and edited by translators in Fink through `project.inlang/settings.json`. Update every locale and preserve interpolation and plural contracts.
-- `build/build.js`, `build/localization.js` — Eleventy rendering, strict locale validation, asset allowlist and production/local-test artifact creation.
-- `build/palette-source/` — pinned prototype palette snapshots; `build/showcase.css` styles the local-only design-system showcase.
+- `locales/<language>.json` — landing translation catalogs (one per language, used through the `tr` filter), separate from the prototype and edited by translators in Fink through `project.inlang/settings.json`. Update every locale and preserve interpolation and plural contracts.
+- `build/build.js`, `build/assets.js`, `build/localization.js` — Eleventy rendering, asset publishing paths, strict locale validation, asset allowlist and production/local-test artifact creation.
+- `build/palette-source/` — pinned prototype palette snapshots; `src/pages/showcase/showcase.css` styles the local-only design-system showcase.
 - `scripts/` — pipeline-critical tools (build identity, palette sync).
 - `tests/landing/` — maintained regression checks run by `npm test`; `tests/temp/` is ignored and disposable.
 - `.github/workflows/validate-landing.yml` — validation, immutable artifact retention and automatic Cloudflare deployment from `default` through `cloudflare-production`, with a manual retry on `default`.
@@ -98,7 +98,7 @@ The project must stay a decomposed static site at all times — during refactors
 
 ### Coding conventions and file formats
 
-- JavaScript: Allman-style braces (opening brace on its own line), single quotes for strings, consistent semicolons (follow existing style in `forms.js`).
+- JavaScript: Allman-style braces (opening brace on its own line), single quotes for strings, consistent semicolons (follow existing style in `src/shared/forms.js`).
 - CSS: custom properties in `:root` for tokens (`--bg`, `--green`, `--max`, etc.); reuse tokens instead of hard-coded values.
 - HTML: semantic elements (`section`, `figure`, `article`, `nav`), explicit `width`/`height` on images, `loading="lazy"`/`decoding="async"` for non-hero images, `fetchpriority="high"` only for the hero image.
 - Encoding is UTF-8 for all text files; always end files with a final newline. Retain existing formatting conventions.

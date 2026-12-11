@@ -1,13 +1,13 @@
 {
     "index": {
         "logo_svg_0ac98c": "/logo.svg",
-        "forms_js": "/forms.js",
+        "forms_js": "/assets/shared/forms.js",
         "https_geneograph_team_github_io_geneograph_prototype_3d570e": "https://geneograph-team.github.io/geneograph-prototype/?lang={locale}",
         "https_geneograph_team_github_io_geneograph_prototype_d20b01": "https://geneograph-team.github.io/geneograph-prototype/?lang={locale}"
     },
     "contact": {
         "logo_svg_0ac98c": "/logo.svg",
-        "forms_js": "/forms.js"
+        "forms_js": "/assets/shared/forms.js"
     },
     "legal": {
         "logo_svg_0ac98c": "/logo.svg",

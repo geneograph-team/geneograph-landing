@@ -17,7 +17,7 @@ The site UI uses semantic roles from the prototype's GeneoGraph v3.3.0
 palette at commit `9bfcb00e9f94423c618d385bfafd98a704375111`.
 `build/palette-source/` stores the pinned JSON and CSS;
 `scripts/sync-palette.js --verify` compares both sources and the
-generated `src/assets/palette.css`. Use `--write` to regenerate
+generated `src/core/palette.css`. Use `--write` to regenerate
 after a separately reviewed source update. UI surfaces, foregrounds, borders,
 primary/on-primary, selections, controls, status and category accents use these
 roles. Heritage Green is #1C6B46 in light and #2FAE74 in dark. The proposed
@@ -43,23 +43,23 @@ text. Editorial fields are not substitutes for UI status colors.
 Every page uses one type pairing, taken from the approved concept: **Georgia
 display with system-ui text**. Headings and editorial moments use Georgia at
 regular weight (italic for emphasis); body text, navigation, labels and forms
-use system-ui. `theme.css` sets system-ui on `body` and Georgia on `h1`–`h3`;
+use system-ui. `core/base.css` sets system-ui on `body` and Georgia on `h1`–`h3`;
 components set their own sizes. Both are system fonts: the site ships no web
 fonts, so nothing is downloaded and no font license is distributed. Georgia
 and the common system sans-serif fonts cover the English and Russian
 alphabets. Form controls inherit the
-surrounding font family through a base rule in `theme.css`, because browsers
+surrounding font family through a base rule in `core/base.css`, because browsers
 do not do so by default.
 
 The layout baseline is 1320px. Reusable design styles live in
-`src/assets/theme.css`; `.gg-button`, `.gg-control`, status
+`src/core/base.css`; `.gg-button`, `.gg-control`, status
 messages, the editorial section, grid and surface roles are exercised in the
 local showcase. Keep native controls, meaningful labels, keyboard focus,
 readable contrast, no inline CSS/JS and complete static content when motion is
 reduced. Base resets, typography defaults, the shared wrap/section layout,
-skip link and form basics sit in `theme.css` and the shared footer in
-`footer.css`; the Contact and Legal pages have `contact.css` and `legal.css`,
-and the language suggestion bar lives in `header.css`. Homepage styles and
+skip link and form basics sit in `core/base.css` and the shared footer in
+`shared/footer.css`; each page keeps its own styles in `pages/<page>/`, and
+the language suggestion bar lives in `shared/header.css`. Homepage styles and
 scripts load only on the homepage.
 
 ## Appearance and motion
@@ -154,8 +154,8 @@ links and editorial artwork. Show the desktop menu image in their natural
 center the artwork card alongside the links. Preserve the full image in
 the mobile artwork strip too. The mobile overlay restores focus and background interaction on
 dismissal; no-JavaScript navigation remains visible. The mobile artwork strip
-uses its own image (`nav-product.webp`); the Product menu shows
-`nav-resources.webp`, so the two never repeat.
+uses its own image (`menu-mobile.webp`); the Product menu shows
+`menu-product.webp`, so the two never repeat.
 
 The shared header slides through its measured sticky top offset rather than
 transforming the sticky element. Scroll updates coalesce per animation frame;
@@ -225,7 +225,7 @@ trail always meets the dot. Reduced motion and no JS show the complete
 artwork without a moving trace. The cover artwork remains unchanged. The new artwork is
 illustrative, not a product screenshot or verified historical record.
 The approved Thread artwork is stored at
-`src/assets/thread-concept.webp`, resized to 1480 × 592 without other
+`src/images/home/thread-art.webp`, resized to 1480 × 592 without other
 changes.
 
 Decorative illustrations are stored at about twice their largest displayed
@@ -243,7 +243,7 @@ accent planes, large screenshot and adjacent story/detail/CTA column. It uses
 Georgia and system-ui to match the reference rendering. Each outcome shows
 founder-accepted paired Light/Dark captures of the prototype's Whiskerfield
 sample with the interface in English (`<outcome>-<view>-light.webp` and
-`-dark.webp` in `src/assets/`); the resolved appearance selects
+`-dark.webp` in `src/images/screenshots/`); the resolved appearance selects
 the pair. Both locales use the same images with localized captions and
 alternative text. Connect uses Relationships as its main view and Places as
 its detail. The main-image caption identifies the fictional sample
@@ -296,7 +296,7 @@ motion disables lifting, parallax and connection animation. Keep visible
 keyboard focus and explicit uncertainty language. No extra demo CTA or new
 dependencies. The new generated images are illustrative, not historical
 evidence. Seven optimized WebP binaries are included in
-`src/assets/` and named explicitly in the asset allowlist. Existing unrelated artwork and the hero and Thread remain intact.
+`src/images/discovery/` and named explicitly in the asset allowlist. Existing unrelated artwork and the hero and Thread remain intact.
 
 ## Freedom of perspective
 
@@ -305,7 +305,7 @@ spread, using the common 1320px grid, 1.22:.82 column ratio, artwork crop
 (1.55 aspect ratio and 49%/52% focal point), Georgia heading and system-ui
 body. At tablet widths the artwork crop becomes closer to square; at 700px
 and below the figure and copy stack. Use `geneograph-prism-of-history.webp`
-for the replacement artwork. Retain `concept-practice.webp` for the About
+for the replacement artwork. Retain `about-practice.webp` for the About
 principles spread. The homepage artwork has a localized
 accessible description, but no visible artwork caption, as requested by the
 founder. Keep the approved short bilingual message and italic second
@@ -331,7 +331,7 @@ until the mock script initializes and simulates success/error.
 A fine divider at the invitation/footer boundary uses the same content
 gutters. Retain the prototype's verified no-account sample exploration and
 temporary session expectations, advising against using private records.
-The Silver portrait (`concept-silver.webp`) is the founder-supplied
+The Silver portrait (`silver-portrait.webp`) is the founder-supplied
 replacement accepted under #19.
 
 ## About — fragmentation becoming clarity

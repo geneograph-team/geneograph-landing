@@ -1,0 +1,10 @@
+{# Keep output stable across LF/CRLF checkouts. -#}
+<!doctype html>{{ '\n' -}}
+<html lang="{{ locale.id }}" dir="{{ locale.dir }}"{% if locale.longHeadlines %} data-long-headlines{% endif %}>{{ '\n' -}}
+<head><script src="/assets/core/appearance.js"></script>{{ '\n' -}}
+{% block head %}{% endblock %}<link rel="stylesheet" href="/assets/core/palette.css"><link rel="stylesheet" href="/assets/core/base.css"><link rel="stylesheet" href="/assets/shared/footer.css"><link rel="stylesheet" href="/assets/shared/header.css">{% block assets %}{% endblock %}<script src="/assets/shared/header.js" defer></script>{{ '\n' -}}
+</head>{{ '\n' -}}
+<body>{% if page.fileSlug == "showcase" %}{% include "components/appearance.njk" %}{% endif %}{{ '\n' -}}
+{% block body %}{% endblock %}{{ '\n' -}}
+</body>{{ '\n' -}}
+</html>{{ '\n' -}}

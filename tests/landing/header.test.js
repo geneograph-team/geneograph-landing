@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 
 // Exercise the real header controller with a minimal event-capable DOM.
-const source = await readFile('src/assets/header.js', 'utf8');
+const source = await readFile('src/shared/header.js', 'utf8');
 const handlers = () => ({ events: {}, addEventListener(name, fn) { this.events[name] = fn; } });
 const classList = () => ({ values: new Set(), add(v) { this.values.add(v); }, remove(v) { this.values.delete(v); }, contains(v) { return this.values.has(v); }, toggle(v, on) { on ? this.add(v) : this.remove(v); } });
 const document = { ...handlers(), documentElement: { dataset: {}, style: { setProperty(k, v) { this[k] = v; } } }, activeElement: null };
@@ -72,11 +72,11 @@ assert.equal(document.activeElement, summary);
 detail.open = true;
 document.events.click({ target: outside });
 assert.equal(detail.open, false);
-const css = await readFile('src/assets/header.css', 'utf8');
-const headerTemplate = await readFile('build/pages/_includes/components/header.njk', 'utf8');
+const css = await readFile('src/shared/header.css', 'utf8');
+const headerTemplate = await readFile('src/templates/components/header.njk', 'utf8');
 // The Product menu and the mobile strip each show their own artwork.
-assert.equal((headerTemplate.match(/nav-resources\.webp" width="1672" height="941"/g) || []).length, 1);
-assert.match(headerTemplate, /class="editorial-mobile-art" src="\/assets\/nav-product\.webp" width="1672" height="941"/);
+assert.equal((headerTemplate.match(/menu-product\.webp" width="1672" height="941"/g) || []).length, 1);
+assert.match(headerTemplate, /class="editorial-mobile-art" src="\/assets\/images\/menu\/menu-mobile\.webp" width="1672" height="941"/);
 assert.match(css, /\.editorial-header\[data-hidden="true"\] \{[^}]*top: calc\(0px - var\(--header-height/);
 assert.doesNotMatch(css, /\.editorial-header\[data-hidden="true"\][^\n]*transform:/);
 assert.match(css, /@media \(max-width: 1120px\)/);
@@ -208,7 +208,7 @@ window.events.load();
 flushScroll();
 assert.equal(scrollCalls.at(-1).top, 1800);
 assert.equal(document.activeElement, focusedBeforeEntry);
-const conceptCss = await readFile('src/assets/concept.css', 'utf8');
+const conceptCss = await readFile('src/pages/home/home.css', 'utf8');
 assert.match(conceptCss, /:is\(\.concept-product, \.concept-discover, \.concept-invitation\):focus \{ outline: none; \}/);
 console.log('Homepage section navigation targets, repeated links, focus and reduced motion passed');
 

@@ -13,7 +13,7 @@
                                 {% for item in navigation.product %}<a{% if item.key == 'overview' %} class="editorial-dropdown__overview"{% endif %} href="{% if headerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ item.anchor }}"><strong>{{ ('header.' + item.key) | tr(locale.id) }}</strong><small>{{ ('header.' + item.key + 'Description') | tr(locale.id) }}</small></a>{% endfor %}
                                 <a class="editorial-dropdown__demo" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'header.demoInvitation' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
                             </div>
-                            <a class="editorial-dropdown__art" href="{% if headerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#workspace"><img src="/assets/nav-resources.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"><span>{{ 'navigation.productArtwork' | tr(locale.id) }} ↗</span></a>
+                            <a class="editorial-dropdown__art" href="{% if headerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#workspace"><img src="/assets/images/menu/menu-product.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"><span>{{ 'navigation.productArtwork' | tr(locale.id) }} ↗</span></a>
                         </div>
                     </div>
                 </details>
@@ -37,7 +37,7 @@
                 </details>
                 <a class="editorial-demo editorial-demo--desktop" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
             </div>
-            <img class="editorial-mobile-art" src="/assets/nav-product.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
+            <img class="editorial-mobile-art" src="/assets/images/menu/menu-mobile.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
         </div>
     </div>
     <span hidden data-open-label>{{ 'header.menu' | tr(locale.id) }}</span><span hidden data-close-label>{{ 'header.close' | tr(locale.id) }}</span>

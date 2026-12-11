@@ -36,12 +36,16 @@ npm package or monorepo merely to align conventions.
 The localized build uses these ownership boundaries:
 
 ```text
-src/                         Static assets, styles and first-party browser scripts
-build/pages/                 Nunjucks pages and shared document layout
-build/locales/               i18next JSON resources, one file per language
+src/core/                    Palette, base styles, appearance and language scripts
+src/shared/                  Header, footer and form code used on several pages
+src/pages/<page>/            Each page's Nunjucks template, styles and scripts
+src/templates/               Shared document layout and components
+src/images/<group>/          Published images, grouped by where they appear
+locales/                     i18next JSON resources, one file per language
 build/languages.js           Supported language registry
 build/links.json             Nontranslated links and asset paths
 build/localization.js        Strict catalog checks and locale-bound translators
+build/assets.js              Maps source files to their published paths
 build/build.js               Eleventy build, asset allowlist and artifact checks
 tests/landing/               Build, localization and interaction checks
 project.inlang/               Fink (inlang) project settings for translators
@@ -133,7 +137,7 @@ directly via file:// cannot resolve those root-relative links.
 
 Translators review and edit catalogs in [Fink](https://fink.inlang.com/), as in
 the prototype. `project.inlang/settings.json` points the inlang i18next plugin
-at `./build/locales/{locale}.json`, with English as the base language and the
+at `./locales/{locale}.json`, with English as the base language and the
 same languages, in the same order, as `build/languages.js`; `npm test` fails if
 they drift. Keep catalogs Fink-compatible: nested keys, plain `{{name}}`
 placeholders without format options, no `$t()` nesting and no `_zero` plurals.
@@ -155,7 +159,7 @@ To add a language:
    project badge shows, and `longHeadlines` (true when headline words run long,
    as in Russian, so the cover and About headlines use their compact sizing).
 2. Add the same ID, in the same order, to `project.inlang/settings.json`.
-3. Translate the full catalog `build/locales/<id>.json` in Fink on a branch.
+3. Translate the full catalog `locales/<id>.json` in Fink on a branch.
    Keep keys, placeholders and link markers aligned with English, and use the
    language's CLDR plural categories.
 4. Run `npm test`; routes, sitemap, hreflang, menus, 404 pages and the tests
@@ -191,7 +195,7 @@ in `build/palette-source/`; `node scripts/sync-palette.js
 change the pinned revision in the sync script, run `--write` and verify all
 roles and contrast. The unapproved #557 accent experiment remains excluded.
 
-All published assets live in `src/` and are listed in the single allowlist `build/assets-manifest.json`; page styles, scripts and images in `src/assets/` publish under `/assets/`. The site ships no web fonts; it uses Georgia and system-ui (see [design.md](design.md#typography-and-components)). The local-only EN/RU
+All published assets live in `src/` and are listed in the single allowlist `build/assets-manifest.json`; `build/assets.js` publishes page, core, shared and image files under `/assets/` (for example `src/pages/home/home.css` at `/assets/home/home.css`), and each page loads only its own styles and scripts. The site ships no web fonts; it uses Georgia and system-ui (see [design.md](design.md#typography-and-components)). The local-only EN/RU
 showcases use the same semantic roles and controls and are excluded from
 production output, public navigation and sitemap. No new
 hosting or analytics is involved.

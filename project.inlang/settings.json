@@ -6,6 +6,6 @@
         "https://cdn.jsdelivr.net/npm/@inlang/plugin-i18next@4/dist/index.js"
     ],
     "plugin.inlang.i18next": {
-        "pathPattern": "./build/locales/{locale}.json"
+        "pathPattern": "./locales/{locale}.json"
     }
 }

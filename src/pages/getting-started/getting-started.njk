@@ -13,8 +13,8 @@ permalink: "{{ locale.prefix }}getting-started/index.html"
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1112">
     <title>{{ 'gettingStarted.title' | tr(locale.id) }} — GeneoGraph</title>
     <link rel="icon" href="/logo.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/getting-started.css">
-    <script src="/language.js" defer></script>
+    <link rel="stylesheet" href="/assets/getting-started/getting-started.css">
+    <script src="/assets/core/language.js" defer></script>
 {% endblock %}
 {% block body %}
     <a class="skip-link" href="#main">{{ 'shared.skipToContent' | tr(locale.id) }}</a>
@@ -66,7 +66,7 @@ permalink: "{{ locale.prefix }}getting-started/index.html"
                 <article class="start-card start-card--{{ scenario.color }}" id="{{ scenario.slug }}" aria-labelledby="{{ scenario.slug }}-title">
                     <div class="start-card__lead">
                         <div class="start-card__art">
-                            <img src="/assets/{{ scenario.slug }}.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
+                            <img src="/assets/images/getting-started/{{ scenario.slug }}.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
                         </div>
                         <div class="start-card__copy">
                             <h3 id="{{ scenario.slug }}-title">{{ scenarioTitle }}</h3>

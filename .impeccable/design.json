@@ -81,7 +81,7 @@
       "refersTo": "gg-button",
       "description": "Semantic primary action with focus and disabled states.",
       "html": "<button class=\"gg-button\" type=\"button\">Try Demo</button>",
-      "css": ".gg-button uses --gg-primary and --gg-on-primary from theme.css."
+      "css": ".gg-button uses --gg-primary and --gg-on-primary from core/base.css."
     },
     {
       "name": "Input",

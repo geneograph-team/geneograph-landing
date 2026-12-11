@@ -1,6 +1,4 @@
-/* Shared editorial footer on every page. */
-/* The footer continues the future invitation's Cover Green field (#19). */
-/* Shared editorial footer, matching the final concept's rendered typography. */
+/* Shared editorial footer on every page, continuing the closing invitation's Cover Green field. */
 .editorial-footer {
     background: var(--editorial-cover);
     color: var(--editorial-ivory);

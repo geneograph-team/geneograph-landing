@@ -5,25 +5,14 @@ pagination:
     alias: locale
 permalink: "{{ locale.prefix }}about/index.html"
 ---
+{% set pageTitle = 'about.seoTitle' | tr(locale.id) %}
+{% set pageDescription = 'about.seoDescription' | tr(locale.id) %}
 {% extends "layouts/base.njk" %}
 {% block head %}
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F3F4">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1112">
-    <meta name="description" content="{{ 'about.seoDescription' | tr(locale.id) }}">
-    <meta property="og:title" content="{{ 'about.seoTitle' | tr(locale.id) }}">
-    <meta property="og:description" content="{{ 'about.seoDescription' | tr(locale.id) }}">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://geneograph.com/assets/images/home/cover-art.webp">
-    <title>{{ 'about.seoTitle' | tr(locale.id) }}</title>
-    <link rel="icon" href="/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/assets/about/about.css">
-    <script src="/assets/core/language.js" defer></script>
     <script src="/assets/about/about.js" defer></script>
 {% endblock %}
 {% block body %}
-    <a class="skip-link" href="#main">{{ 'shared.skipToContent' | tr(locale.id) }}</a>
     {% set headerPage = 'about' %}{% include 'components/header.njk' %}
     <main id="main" class="about-page">
         <section class="about-hero" data-about-hero aria-labelledby="about-title">
@@ -163,7 +152,7 @@ permalink: "{{ locale.prefix }}about/index.html"
                     <p>{{ 'about.visionInvite' | tr(locale.id) }}</p>
                 </div>
                 <div class="about-vision__actions">
-                    <a class="about-vision__primary" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'about.demo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
+                    <a class="about-vision__primary" href="{{ 'demo' | link(locale.id) }}">{{ 'about.demo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
                     <a class="about-vision__secondary" href="/{{ locale.prefix }}index.html#{{ navigation.researchGroup }}">{{ 'about.join' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
                 </div>
             </div>

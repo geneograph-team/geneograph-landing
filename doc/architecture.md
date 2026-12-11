@@ -43,7 +43,7 @@ src/templates/               Shared document layout and components
 src/images/<group>/          Published images, grouped by where they appear
 locales/                     i18next JSON resources, one file per language
 build/languages.js           Supported language registry
-build/links.json             Nontranslated links and asset paths
+build/links.json             External links: the demo and prototype licence pages
 build/localization.js        Strict catalog checks and locale-bound translators
 build/assets.js              Maps source files to their published paths
 build/build.js               Eleventy build, asset allowlist and artifact checks

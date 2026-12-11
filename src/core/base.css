@@ -77,9 +77,6 @@ input::placeholder, textarea::placeholder { color: var(--gg-text-secondary); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 
 html { scrollbar-color: var(--gg-scrollbar-thumb) var(--gg-background); }
-.image-scroll, .board-figure .image-scroll { background: var(--gg-raised); scrollbar-color: var(--gg-scrollbar-thumb) var(--gg-panel); }
-.person-context-icon { background: var(--gg-selected); color: var(--gg-on-selected); }
-.build-view--profile .build-crop { scrollbar-color: var(--gg-scrollbar-thumb) var(--gg-panel); }
 .gg-button:disabled { background: var(--gg-disabled-surface); border-color: var(--gg-disabled-surface); color: var(--gg-disabled-text); cursor: not-allowed; }
 
 html:not([data-theme]) .appearance-bar { display: none; }
@@ -87,8 +84,6 @@ html:not([data-theme]) .appearance-bar { display: none; }
 .gg-section h2 { margin-bottom: .75rem; }
 .gg-section > .gg-copy + .gg-grid, .gg-section > .gg-copy + .gg-controls { margin-top: 1.5rem; }
 .gg-section > .gg-controls + .gg-grid, .gg-section details, .gg-section .gg-status { margin-top: 1.5rem; }
-
-.language-nav summary { border-color: var(--gg-outline); }
 
 [data-motion="reduce"] .button:hover { transform: none; }
 @media (prefers-reduced-motion: reduce) { .button:hover { transform: none; } }

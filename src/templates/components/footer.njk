@@ -10,7 +10,7 @@
                     <h2>{{ 'footer.product' | tr(locale.id) }}</h2>
                     <a href="{% if footerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ navigation.product[0].anchor }}">{{ 'footer.workspace' | tr(locale.id) }}</a>
                     {% if navigation.discover %}<a href="{% if footerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ navigation.discover }}">{{ 'navigation.discover' | tr(locale.id) }}</a>{% endif %}
-                    <a href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
+                    <a href="{{ 'demo' | link(locale.id) }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
                 </div>
                 {% if navigation.resources.length or buildMode == 'local-test' %}
                 <div class="editorial-footer__column">

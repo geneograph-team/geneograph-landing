@@ -5,20 +5,13 @@ pagination:
     alias: locale
 permalink: "{{ locale.prefix }}legal/index.html"
 ---
+{% set pageTitle = 'legal.seo.title' | tr(locale.id) %}
+{% set pageDescription = 'legal.seo.description' | tr(locale.id) %}
 {% extends "layouts/base.njk" %}
 {% block head %}
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F3F4"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1112">
-        <meta name="description" content="{{ 'legal.seo.description' | tr(locale.id) }}">
-        <title>{{ 'legal.seo.title' | tr(locale.id) }}</title>
-        <link rel="icon" href="{{ 'links.legal.logo_svg_0ac98c' | link(locale.id) }}" type="image/svg+xml">
-        <link rel="stylesheet" href="/assets/legal/legal.css">
-
-    <script src="/assets/core/language.js" defer></script>
-    {% endblock %}
+    <link rel="stylesheet" href="/assets/legal/legal.css">
+{% endblock %}
 {% block body %}
-        <a class="skip-link" href="#main">{{ 'shared.skipToContent' | tr(locale.id) }}</a>
 
 {% set headerPage = 'legal' %}{% include 'components/header.njk' %}
 
@@ -60,7 +53,7 @@ permalink: "{{ locale.prefix }}legal/index.html"
                         </section>
                         <section>
                             <h3>{{ 'legal.demo.title' | tr(locale.id) }}</h3>
-                            <p>{{ 'legal.demo.description' | trLinks(locale.id, { demo: 'https://geneograph-team.github.io/geneograph-prototype/?lang=' ~ locale.id }) | safe }}</p>
+                            <p>{{ 'legal.demo.description' | trLinks(locale.id, { demo: 'demo' | link(locale.id) }) | safe }}</p>
                             <p>{{ 'legal.demo.mapServices' | trLinks(locale.id, { openfreemap: 'https://openfreemap.org/privacy/', geoapify: 'https://www.geoapify.com/privacy-policy/', locationiq: 'https://locationiq.com/privacy' }) | safe }}</p>
                         </section>
                         <section>
@@ -74,15 +67,15 @@ permalink: "{{ locale.prefix }}legal/index.html"
                     <div class="privacy-copy">
                         <section>
                             <h3>{{ 'legal.softwareLicense.title' | tr(locale.id) }}</h3>
-                            <p>{{ 'legal.softwareLicense.description' | trLinks(locale.id, { license: 'links.legal.prototypeLicense' | link(locale.id) }) | safe }}</p>
+                            <p>{{ 'legal.softwareLicense.description' | trLinks(locale.id, { license: 'prototypeLicense' | link(locale.id) }) | safe }}</p>
                         </section>
                         <section>
                             <h3>{{ 'legal.libraries.title' | tr(locale.id) }}</h3>
-                            <p>{{ 'legal.libraries.description' | trLinks(locale.id, { notices: 'links.legal.prototypeNotices' | link(locale.id) }) | safe }}</p>
+                            <p>{{ 'legal.libraries.description' | trLinks(locale.id, { notices: 'prototypeNotices' | link(locale.id) }) | safe }}</p>
                         </section>
                         <section>
                             <h3>{{ 'legal.maps.title' | tr(locale.id) }}</h3>
-                            <p>{{ 'legal.maps.style' | trLinks(locale.id, { openfreemap: 'https://openfreemap.org/', licenses: 'links.legal.third_party_licenses_map_styles_license_md_78d75d' | link(locale.id) }) | safe }}</p>
+                            <p>{{ 'legal.maps.style' | trLinks(locale.id, { openfreemap: 'https://openfreemap.org/', licenses: '/third-party-licenses/map-styles-LICENSE.md' }) | safe }}</p>
                             <p>{{ 'legal.maps.attribution' | trLinks(locale.id, { openmaptiles: 'https://openmaptiles.org/', openstreetmap: 'https://www.openstreetmap.org/copyright', geoapify: 'https://www.geoapify.com/', locationiq: 'https://locationiq.com/' }) | safe }}</p>
                         </section>
                         <section>

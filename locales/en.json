@@ -179,7 +179,6 @@
         "demoInvitation": "Explore the sample in the demo"
     },
     "footer": {
-        "tagline": "A new perspective on the past.",
         "product": "Product",
         "about": "About",
         "project": "Project",
@@ -202,7 +201,6 @@
         "primary": "Experience GeneoGraph",
         "secondary": "Take a closer look",
         "threadDescription": "One discovery leads to another.",
-        "artLabel": "Illustrative artwork",
         "artOfDiscovery": "The Art of Discovery",
         "seoDescription": "Discover your family history with GeneoGraph — an intuitive, creative workspace for exploring people, memories and connections.",
         "note": "Interactive prototype · No account required",
@@ -219,9 +217,6 @@
         "gettingStarted": "Getting started",
         "help": "Help Center",
         "whatsNew": "What’s new",
-        "helpDescription": "Find answers and documentation",
-        "gettingStartedDescription": "Your first steps in GeneoGraph",
-        "whatsNewDescription": "Follow product development",
         "productArtwork": "Every discovery begins somewhere."
     },
     "concept": {
@@ -368,6 +363,7 @@
     },
     "gettingStarted": {
         "title": "Getting started",
+        "seoDescription": "Start exploring GeneoGraph: take a guided tour of the workspace and learn how the interactive demo works.",
         "sessionTitle": "Before you begin",
         "sessionNotice": "The interactive preview is session-only. Imported projects and research edits are lost when you reload or close the preview. Keep your original files.",
         "deviceNotice": "For the best experience, use a desktop or laptop.",
@@ -402,6 +398,7 @@
     },
     "helpCenter": {
         "title": "Help Center",
+        "seoDescription": "Answers to common questions about GeneoGraph: what the demo can do today, how your data is handled and where the project is heading.",
         "intro": "Discover more about GeneoGraph, our vision for family history research and the possibilities of a connected workspace.",
         "categories": "Explore topics",
         "visionIntro": "The following describes the direction of GeneoGraph beyond the current interactive demo.",

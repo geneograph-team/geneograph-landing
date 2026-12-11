@@ -15,7 +15,6 @@ export const navigation = {
     ],
     discover: 'discover',
     researchGroup: 'research-group',
-    // #31–#34 enable the completed About and resource pages here.
     plannedResources: resources,
     resources: resources.filter(item => item.available),
     gettingStarted: resources.find(item => item.key === 'gettingStarted' && item.available)?.route ?? null,

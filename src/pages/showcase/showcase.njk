@@ -4,12 +4,10 @@ pagination:
     size: 1
     alias: locale
 ---
+{% set pageTitle = 'showcase.title' | tr(locale.id) %}
 {% extends "layouts/base.njk" %}
 {% block head %}{% if buildMode == "local-test" %}
-    <meta charset="utf-8"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F3F4"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1112">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-    <title>{{ 'showcase.title' | tr(locale.id) }}</title>
     <link rel="stylesheet" href="/assets/showcase/showcase.css">
 {% endif %}{% endblock %}
 {% block body %}{% if buildMode == "local-test" %}

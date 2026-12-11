@@ -5,20 +5,14 @@ pagination:
     alias: locale
 permalink: "{{ locale.prefix }}index.html"
 ---
+{% set pageTitle = 'GeneoGraph — ' ~ ('cover.artOfDiscovery' | tr(locale.id)) %}
+{% set pageDescription = 'cover.seoDescription' | tr(locale.id) %}
 {% extends "layouts/base.njk" %}
 {% block assets %}<link rel="stylesheet" href="/assets/home/home.css"><script src="/assets/home/home.js" defer></script>{% endblock %}
 {% block head %}
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F3F4"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1112">
-        <meta name="description" content="{{ 'cover.seoDescription' | tr(locale.id) }}">
-        <title>GeneoGraph — {{ 'cover.artOfDiscovery' | tr(locale.id) }}</title>
-        <link rel="icon" href="{{ 'links.index.logo_svg_0ac98c' | link(locale.id) }}" type="image/svg+xml">
-        <script src="{{ 'links.index.forms_js' | link(locale.id) }}" defer=""></script>
-    <script src="/assets/core/language.js" defer></script>
-    {% endblock %}
+    <script src="/assets/shared/forms.js" defer></script>
+{% endblock %}
 {% block body %}
-        <a class="skip-link" href="#main">{{ 'shared.skipToContent' | tr(locale.id) }}</a>
 
 {% set headerPage = 'index' %}{% include 'components/header.njk' %}
 

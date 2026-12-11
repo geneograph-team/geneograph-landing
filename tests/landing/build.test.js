@@ -171,6 +171,8 @@ for (const mode of ['production', 'local-test'])
         assert.doesNotMatch(html, /<script\b(?![^>]*\bsrc=)[^>]*>/i);
         assert.doesNotMatch(html, /github\.com\/geneograph-team\/geneograph-landing/);
         assert.match(html, /<main\b/);
+        assert.match(html, /<meta name="description" content="[^"]{40,}">/, file + ' has a meta description');
+        assert.match(html, /<meta property="og:title" content="[^"]+">/, file + ' has sharing tags');
         assert.equal(/assets\/home\/home\.(?:css|js)/.test(html), homepages.has(file), file + ' loads homepage assets only on the homepage');
         if (homepages.has(file))
         {

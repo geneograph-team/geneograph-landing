@@ -1,7 +1,7 @@
 <header class="site-header editorial-header{% if headerPage == 'index' %} editorial-header--cover{% elif headerPage == navigation.gettingStarted %} editorial-header--cover editorial-header--getting-started{% elif headerPage == navigation.help %} editorial-header--cover editorial-header--help{% elif headerPage == 'contact' %} editorial-header--cover editorial-header--contact{% elif headerPage == 'legal' %} editorial-header--legal{% elif headerPage == 'about' %} editorial-header--about{% endif %}" data-header>
     <div class="editorial-header__inner">
         <a class="editorial-brand" href="{% if headerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#top" aria-label="{{ 'shared.homeLinkLabel' | tr(locale.id) }}"><img src="/logo.svg" width="31" height="29" alt=""><span>GeneoGraph</span></a>
-        <a class="editorial-demo editorial-demo--mobile" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
+        <a class="editorial-demo editorial-demo--mobile" href="{{ 'demo' | link(locale.id) }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
         <button class="editorial-menu-toggle" type="button" aria-expanded="false" aria-controls="header-panel" data-menu-toggle><svg class="editorial-icon editorial-menu-open-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></svg><svg class="editorial-icon editorial-menu-close-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg><span class="editorial-visually-hidden" data-menu-label>{{ 'header.menu' | tr(locale.id) }}</span></button>
         <div class="editorial-panel" id="header-panel" data-header-panel>
             <nav class="editorial-navigation" aria-label="{{ 'header.navigation' | tr(locale.id) }}">
@@ -11,7 +11,7 @@
                         <div class="editorial-dropdown__inner">
                             <div class="editorial-dropdown__links">
                                 {% for item in navigation.product %}<a{% if item.key == 'overview' %} class="editorial-dropdown__overview"{% endif %} href="{% if headerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ item.anchor }}"><strong>{{ ('header.' + item.key) | tr(locale.id) }}</strong><small>{{ ('header.' + item.key + 'Description') | tr(locale.id) }}</small></a>{% endfor %}
-                                <a class="editorial-dropdown__demo" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'header.demoInvitation' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
+                                <a class="editorial-dropdown__demo" href="{{ 'demo' | link(locale.id) }}">{{ 'header.demoInvitation' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
                             </div>
                             <a class="editorial-dropdown__art" href="{% if headerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#workspace"><img src="/assets/images/menu/menu-product.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"><span>{{ 'navigation.productArtwork' | tr(locale.id) }} ↗</span></a>
                         </div>
@@ -35,7 +35,7 @@
                         <button type="button" data-appearance-option="dark" aria-pressed="false"><svg class="editorial-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg><span>{{ 'appearance.dark' | tr(locale.id) }}</span></button>
                     </div>
                 </details>
-                <a class="editorial-demo editorial-demo--desktop" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
+                <a class="editorial-demo editorial-demo--desktop" href="{{ 'demo' | link(locale.id) }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
             </div>
             <img class="editorial-mobile-art" src="/assets/images/menu/menu-mobile.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
         </div>

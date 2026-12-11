@@ -1,10 +1,12 @@
 {# Keep output stable across LF/CRLF checkouts. -#}
 <!doctype html>{{ '\n' -}}
 <html lang="{{ locale.id }}" dir="{{ locale.dir }}"{% if locale.longHeadlines %} data-long-headlines{% endif %}>{{ '\n' -}}
-<head><script src="/assets/core/appearance.js"></script>{{ '\n' -}}
-{% block head %}{% endblock %}<link rel="stylesheet" href="/assets/core/palette.css"><link rel="stylesheet" href="/assets/core/base.css"><link rel="stylesheet" href="/assets/shared/footer.css"><link rel="stylesheet" href="/assets/shared/header.css">{% block assets %}{% endblock %}<script src="/assets/shared/header.js" defer></script>{{ '\n' -}}
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F3F4"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1112">{{ '\n' -}}
+<script src="/assets/core/appearance.js"></script><title>{{ pageTitle }}</title><link rel="icon" href="/logo.svg" type="image/svg+xml">{{ '\n' -}}
+{% if pageDescription %}<meta name="description" content="{{ pageDescription }}"><meta property="og:type" content="website"><meta property="og:title" content="{{ pageTitle }}"><meta property="og:description" content="{{ pageDescription }}"><meta property="og:image" content="https://geneograph.com/assets/images/home/cover-art.webp">{{ '\n' -}}
+{% endif %}{% block head %}{% endblock %}{% if page.fileSlug != "showcase" %}<script src="/assets/core/language.js" defer></script>{% endif %}<link rel="stylesheet" href="/assets/core/palette.css"><link rel="stylesheet" href="/assets/core/base.css"><link rel="stylesheet" href="/assets/shared/footer.css"><link rel="stylesheet" href="/assets/shared/header.css">{% block assets %}{% endblock %}<script src="/assets/shared/header.js" defer></script>{{ '\n' -}}
 </head>{{ '\n' -}}
-<body>{% if page.fileSlug == "showcase" %}{% include "components/appearance.njk" %}{% endif %}{{ '\n' -}}
+<body>{% if page.fileSlug == "showcase" %}{% include "components/appearance.njk" %}{% else %}<a class="skip-link" href="#main">{{ 'shared.skipToContent' | tr(locale.id) }}</a>{% endif %}{{ '\n' -}}
 {% block body %}{% endblock %}{{ '\n' -}}
 </body>{{ '\n' -}}
 </html>{{ '\n' -}}

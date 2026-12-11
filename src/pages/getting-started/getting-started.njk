@@ -5,21 +5,15 @@ pagination:
     alias: locale
 permalink: "{{ locale.prefix }}getting-started/index.html"
 ---
+{% set pageTitle = 'gettingStarted.title' | tr(locale.id) ~ ' — GeneoGraph' %}
+{% set pageDescription = 'gettingStarted.seoDescription' | tr(locale.id) %}
 {% extends "layouts/base.njk" %}
 {% block head %}
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F3F4">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1112">
-    <title>{{ 'gettingStarted.title' | tr(locale.id) }} — GeneoGraph</title>
-    <link rel="icon" href="/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/assets/getting-started/getting-started.css">
-    <script src="/assets/core/language.js" defer></script>
 {% endblock %}
 {% block body %}
-    <a class="skip-link" href="#main">{{ 'shared.skipToContent' | tr(locale.id) }}</a>
     {% set headerPage = 'getting-started' %}{% include 'components/header.njk' %}
-    {% set demoUrl = 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) %}
+    {% set demoUrl = 'demo' | link(locale.id) %}
     <main id="main" class="getting-started">
         <section class="start-intro" aria-labelledby="start-title">
             <div class="start-wrap start-intro__grid">

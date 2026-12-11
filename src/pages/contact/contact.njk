@@ -5,20 +5,14 @@ pagination:
     alias: locale
 permalink: "{{ locale.prefix }}contact/index.html"
 ---
+{% set pageTitle = 'contact.seo.title' | tr(locale.id) %}
+{% set pageDescription = 'contact.seo.description' | tr(locale.id) %}
 {% extends "layouts/base.njk" %}
 {% block head %}
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F3F4"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1112">
-        <meta name="description" content="{{ 'contact.seo.description' | tr(locale.id) }}">
-        <title>{{ 'contact.seo.title' | tr(locale.id) }}</title>
-        <link rel="icon" href="{{ 'links.contact.logo_svg_0ac98c' | link(locale.id) }}" type="image/svg+xml">
-        <link rel="stylesheet" href="/assets/contact/contact.css">
-        <script src="{{ 'links.contact.forms_js' | link(locale.id) }}" defer=""></script>
-    <script src="/assets/core/language.js" defer></script>
-    {% endblock %}
+    <link rel="stylesheet" href="/assets/contact/contact.css">
+    <script src="/assets/shared/forms.js" defer></script>
+{% endblock %}
 {% block body %}
-        <a class="skip-link" href="#main">{{ 'shared.skipToContent' | tr(locale.id) }}</a>
 
 {% set headerPage = 'contact' %}{% include 'components/header.njk' %}
 

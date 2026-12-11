@@ -44,7 +44,7 @@ locales/            One translation catalog per language (en.json, ru.json)
 build/
   languages.js      Language registry: IDs, names, route prefixes, direction
   navigation.js     Header and footer destinations
-  links.json        Non-translated links and asset paths
+  links.json        External links: the demo and prototype licence pages
   assets-manifest.json  Allowlist of every file published from src/
   assets.js         Where each source file is published (mostly /assets/)
   build.js          Rendering, validation and output for both build modes

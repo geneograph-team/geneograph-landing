@@ -5,16 +5,13 @@ pagination:
     alias: locale
 permalink: "{{ locale.prefix }}404.html"
 ---
+{% set pageTitle = 'notFound.title' | tr(locale.id) %}
 {% extends "layouts/base.njk" %}
 {% block head %}
-    <meta charset="utf-8"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F3F4"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1112">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
-    <title>{{ 'notFound.title' | tr(locale.id) }}</title>
-    <script src="/assets/core/language.js" defer></script>
 {% endblock %}
 {% block body %}
-<a class="skip-link" href="#main">{{ 'shared.skipToContent' | tr(locale.id) }}</a>{% set headerPage = '404' %}{% include 'components/header.njk' %}    <main class="wrap section" id="main">
+{% set headerPage = '404' %}{% include 'components/header.njk' %}    <main class="wrap section" id="main">
         <h1>{{ 'notFound.title' | tr(locale.id) }}</h1>
         <p>{{ 'notFound.message' | tr(locale.id) }}</p>
         <a href="/{{ locale.prefix }}">{{ 'notFound.home' | tr(locale.id) }}</a>

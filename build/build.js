@@ -67,12 +67,11 @@ try
             config.addGlobalData('buildMode', mode);
             config.addFilter('link', (key, locale) =>
             {
-                const parts = key.split('.');
-                if (parts.length !== 3 || parts[0] !== 'links' || typeof links[parts[1]]?.[parts[2]] !== 'string')
+                if (!Object.hasOwn(links, key) || typeof links[key] !== 'string')
                     throw new Error(`Missing link configuration: ${key}`);
                 const target = locales.find(language => language.id === locale);
                 const demoLanguage = target?.demoLanguage ?? languages.find(language => language.id === defaultLanguage).demoLanguage;
-                return links[parts[1]][parts[2]].replaceAll('{locale}', encodeURIComponent(demoLanguage));
+                return links[key].replaceAll('{locale}', encodeURIComponent(demoLanguage));
             });
             config.addFilter('tr', (key, locale) => {
                 if (!Object.hasOwn(translators, locale)) throw new Error('Unsupported locale');

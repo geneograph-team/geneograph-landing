@@ -78,7 +78,6 @@
 }
 .editorial-icon { display: block; flex-shrink: 0; width: 19px; height: 19px; }
 .editorial-icon--chevron { width: 14px; height: 14px; }
-.editorial-icon--arrow { width: 13px; height: 13px; }
 .editorial-visually-hidden {
     position: absolute;
     width: 1px;

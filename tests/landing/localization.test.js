@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { languages, validateLanguages } from '../../build/languages.js';
+import { languages, defaultLanguage, validateLanguages } from '../../build/languages.js';
 import { createTranslators, validateCatalogs } from '../../build/localization.js';
 
 validateLanguages(languages);
@@ -46,4 +46,28 @@ for (const catalog of Object.values(landingCatalogs))
     assert.ok(catalog.contact.intro.title);
 }
 validateCatalogs(landingCatalogs);
+
+// Fink edits the catalogs through project.inlang; keep it aligned with the registry
+// and keep the catalogs within what the inlang i18next plugin can round-trip.
+const inlang = JSON.parse(await readFile('project.inlang/settings.json', 'utf8'));
+assert.equal(inlang.baseLocale, defaultLanguage, 'Fink baseLocale must be the default language');
+assert.deepEqual(inlang.locales, languages.map(language => language.id), 'Fink locales must list the registered languages in order');
+assert.equal(inlang['plugin.inlang.i18next']?.pathPattern, './build/locales/{locale}.json');
+for (const [locale, catalog] of Object.entries(landingCatalogs))
+{
+    (function checkFinkFormat(value, prefix)
+    {
+        for (const [key, entry] of Object.entries(value))
+        {
+            const name = prefix + key;
+            assert.doesNotMatch(key, /_zero$/, locale + ': Fink does not support _zero plurals: ' + name);
+            if (typeof entry !== 'string') checkFinkFormat(entry, name + '.');
+            else
+            {
+                assert.doesNotMatch(entry, /{{[^}]*,[^}]*}}/, locale + ': placeholder format options: ' + name);
+                assert.doesNotMatch(entry, /\$t\(/, locale + ': $t() nesting: ' + name);
+            }
+        }
+    })(catalog, '');
+}
 console.log('Translation isolation, plural rules and catalog validation passed');

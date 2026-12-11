@@ -25,7 +25,7 @@ Retrieve targeted sections, not every document; expand as correctness requires. 
 - `src/` — all published static assets, explicitly listed in `build/assets-manifest.json`: page styles, scripts and images in `src/assets/` (published under `/assets/`), plus `ResearchGroup.js` and `Language.js`, which contain build-time message placeholders.
 - `build/pages/` — shared Nunjucks page templates and document layout. English routes live at `/`; Russian routes use `/ru/`. Former `.html` URLs are not redirected.
 - `build/languages.js` owns language IDs, native names, direction and route prefixes; `build/links.json` owns nontranslated links and asset paths; `build/navigation.js` owns header/footer destinations and their availability.
-- `build/locales/{en,ru}.json` — landing translation catalogs (one per language, used through the `tr` filter), separate from the prototype. Update both locales and preserve interpolation and plural contracts.
+- `build/locales/<language>.json` — landing translation catalogs (one per language, used through the `tr` filter), separate from the prototype and edited by translators in Fink through `project.inlang/settings.json`. Update every locale and preserve interpolation and plural contracts.
 - `build/build.js`, `build/localization.js` — Eleventy rendering, strict locale validation, asset allowlist and production/local-test artifact creation.
 - `build/palette-source/` — pinned prototype palette snapshots; `build/showcase.css` styles the local-only design-system showcase.
 - `scripts/` — pipeline-critical tools (build identity, palette sync).

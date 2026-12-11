@@ -39,12 +39,13 @@ The localized build uses these ownership boundaries:
 ```text
 src/                         Static assets, styles and first-party browser scripts
 build/pages/                 Nunjucks pages and shared document layout
-build/locales/               EN/RU i18next JSON resources
+build/locales/               i18next JSON resources, one file per language
 build/languages.js           Supported language registry
 build/links.json             Nontranslated links and asset paths
 build/localization.js        Strict catalog checks and locale-bound translators
 build/build.js               Eleventy build, asset allowlist and artifact checks
 tests/landing/               Build, localization and interaction checks
+project.inlang/               Fink (inlang) project settings for translators
 bin/                         Generated, ignored deployment artifact
 ```
 
@@ -130,6 +131,18 @@ asset paths are separate from translated content. An isolated test exercises an
 RTL pseudo-locale through the entire build. The custom 404 pages use root-relative
 assets and home links so nested missing URLs work under HTTP; viewing 404 files
 directly via file:// cannot resolve those root-relative links.
+
+Translators review and edit catalogs in [Fink](https://fink.inlang.com/), as in
+the prototype. `project.inlang/settings.json` points the inlang i18next plugin
+at `./build/locales/{locale}.json`, with English as the base language and the
+same languages, in the same order, as `build/languages.js`; `npm test` fails if
+they drift. Keep catalogs Fink-compatible: nested keys, plain `{{name}}`
+placeholders without format options, no `$t()` nesting and no `_zero` plurals.
+Fink commits go to a non-default branch and reach `default` through a pull
+request; because the landing has no pull-request CI, run `npm test` on that
+branch before merging. There is no runtime Fink or inlang dependency. A new
+language is published only when its catalog is complete; until then it stays
+on its branch.
 
 The current prototype accepts `?lang=en` and `?lang=ru`; a supported explicit
 request takes priority and persists the selection before the parameter is

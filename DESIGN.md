@@ -87,7 +87,7 @@ placement belongs to #14 and product exhibition/screenshot selection to #16.
 
 Do not present illustrative artwork as real product UI or fictional records as
 historical evidence. The founder created all landing screenshots and
-illustrations; their rights are confirmed (see COMPLIANCE.md). Preserve license, privacy, source access and existing form
+illustrations; their rights are confirmed (see COMPLIANCE.md). Preserve license, privacy and existing form
 behavior. Founder browser review and acceptance remain required before #10
 closeout.
 
@@ -441,4 +441,4 @@ Sand dividers and underlined links; contents navigation stacks on small
 screens and is not sticky on short viewports. Retain the privacy and license anchors, localized notices,
 and form contracts. No artwork or runtime script.
 Concise legal text links to the prototype's build-generated notices. Keep
-local landing GPL, font and map credits. See COMPLIANCE.md.
+the software-license notice and map credits. See COMPLIANCE.md.

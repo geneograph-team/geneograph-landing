@@ -81,8 +81,8 @@ workflow is no longer part of the active deployment pipeline.
 - Clean the output on full builds and prune stale files on watch rebuilds.
   Verify the generated artifact: local links/assets, locale completeness,
   no `node_modules` references or draft/private files, and
-  no live form endpoint or key in local-test output. Preserve byte-identical
-  GPL text and applicable notices for distributed dependencies and assets.
+  no live form endpoint or key in local-test output. Preserve applicable
+  notices for distributed dependencies and assets.
   Build-time dependencies are not automatically distributed browser libraries.
 - Eleventy, i18next and Nunjucks are build-only (MIT, MIT and BSD-2-Clause,
   respectively). A pinned npm override supplies ws 8.23.1 to the local tooling

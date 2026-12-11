@@ -41,7 +41,7 @@ const assetFixture = await mkdtemp(path.join(temporaryRoot, 'landing-assets-'));
 try
 {
     for (const dir of ['build', 'src']) await cp(dir, path.join(assetFixture, dir), { recursive: true });
-    for (const file of ['package.json', 'LICENSE.txt']) await cp(file, path.join(assetFixture, file));
+    await cp('package.json', path.join(assetFixture, 'package.json'));
     const assetsDir = path.join(assetFixture, 'src/assets');
     const manifestFile = path.join(assetFixture, 'build/assets-manifest.json');
     const manifest = JSON.parse(await readFile(manifestFile, 'utf8'));
@@ -83,7 +83,7 @@ for (const mode of ['production', 'local-test'])
     const output = await files('bin');
     const sitemap = await readFile('bin/sitemap.xml', 'utf8');
     for (const [, , route] of routes) assert.ok(sitemap.includes('<loc>https://geneograph.com' + route + '</loc>'), 'Sitemap lists ' + route);
-    assert.deepEqual(await readFile('bin/LICENSE.txt'), await readFile('LICENSE.txt'));
+    assert.ok(!output.some(name => /(?:^|\/)LICENSE\.txt$/.test(name)), 'The landing publishes no license text of its own');
     const assets = JSON.parse(await readFile('build/assets-manifest.json', 'utf8'));
     const expected = [...assets, ...routes.map(route => route[0]), ...prefixes.map(prefix => prefix + '404.html'), 'sitemap.xml'];
     if (mode === 'local-test') expected.push('_headers', ...prefixes.map(prefix => prefix + 'design-system/index.html'), 'assets/showcase.css');
@@ -183,6 +183,7 @@ for (const mode of ['production', 'local-test'])
             assert.doesNotMatch(html, /No optional form integrations|Дополнительные интеграции форм не включены|Workers Static Assets|Quill and MapLibre|Quill и MapLibre/);
             assert.doesNotMatch(html, /The demo’s source code is available|Исходный код демоверсии доступен/);
             assert.match(html, /third-party-licenses\/map-styles-LICENSE\.md/);
+            assert.match(html, /href="https:\/\/geneograph-team\.github\.io\/geneograph-prototype\/LICENSE\.txt"/);
             assert.ok(output.filter(name => name.startsWith('third-party-licenses/')).length === 1);
             assert.match(html, /geneograph-prototype\/THIRD-PARTY-NOTICES\.txt/);
         }

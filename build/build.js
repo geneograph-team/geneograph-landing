@@ -190,12 +190,6 @@ try
         await writeFile('bin/_headers', '/*\n  X-Robots-Tag: noindex, nofollow\n');
     }
 
-    const license = await readFile('LICENSE.txt');
-    if (!license.equals(await readFile('bin/LICENSE.txt')))
-    {
-        throw new Error('Distributed license differs from the root license');
-    }
-
     async function validate(directory)
     {
         for (const entry of await readdir(directory, { withFileTypes: true }))

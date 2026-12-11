@@ -9,7 +9,7 @@ const fixture = await mkdtemp(path.join(root, 'pseudo-build-'));
 try
 {
     for (const dir of ['build', 'src']) await cp(dir, path.join(fixture, dir), { recursive: true });
-    for (const file of ['package.json', 'LICENSE.txt']) await cp(file, path.join(fixture, file));
+    await cp('package.json', path.join(fixture, 'package.json'));
     execFileSync(process.execPath, ['build/build.js', 'local-test'], {
         cwd: fixture, env: { ...process.env, GENEOGRAPH_PSEUDO_LOCALE: '1' }, stdio: 'pipe'
     });

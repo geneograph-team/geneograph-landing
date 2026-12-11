@@ -1,6 +1,7 @@
 {
     "name": "geneograph-landing",
     "private": true,
+    "license": "UNLICENSED",
     "type": "module",
     "scripts": {
         "build": "node build/build.js production",

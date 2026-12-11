@@ -1,7 +1,7 @@
 # Landing compliance handoff — issue #2
 
 This is a technical implementation record, not legal certification.
-The public repository retains GPL-3.0. The landing now uses Cloudflare Workers Static Assets; the separate prototype remains on GitHub Pages. See [deployment and rollback runbook](doc/deployment-runbook.md). The hosting-specific transparency review is recorded below. This is not a certification of GDPR compliance; verify account-specific contractual arrangements and retention separately. Historical findings below describe the earlier GitHub Pages deployment.
+The landing is proprietary (all rights reserved; see `LICENSE.txt`) and publishes no license text of its own; the interactive demo remains GPL-3.0. The landing now uses Cloudflare Workers Static Assets; the separate prototype remains on GitHub Pages. See [deployment and rollback runbook](doc/deployment-runbook.md). The hosting-specific transparency review is recorded below. This is not a certification of GDPR compliance; verify account-specific contractual arrangements and retention separately. Historical findings below describe the earlier GitHub Pages deployment.
 Ongoing requirements are tracked in [landing issue #4](https://github.com/geneograph-team/geneograph-landing/issues/4).
 Keep personal information, account-specific evidence, contracts, internal
 decisions and confidential legal assessments in restricted records.
@@ -36,7 +36,7 @@ assets. Source review at prototype
 [91da636](https://github.com/geneograph-team/geneograph-prototype/commit/91da636f60bfb9f15b8de8289b6aee166d442377)
 confirms the generation and dependency-presence checks. The website links
 to that artifact rather than keeping a manually maintained package index
-and duplicate library license texts. Preserve the landing's own GPL text,
+and duplicate library license texts. Preserve the link to the demo's GPL text,
 and map-style notice/attribution used by
 the landing. The prototype's existing source-distribution arrangements are
 unchanged; no new source-code announcement on Legal.
@@ -127,8 +127,8 @@ Track the following in landing issue #4 and applicable prototype issues.
 - Maintain required third-party credits (icons, map data) and
   rights-report handling.
   Resolve applicable licensing questions without publishing private evidence.
-- Keep the distributed GPL text byte-identical to the root license and verify
-  corresponding source access for each deployed revision. Obtain specific
+- Keep the Legal page's software-license notice accurate: the website is
+  proprietary and the demo links to its own GPL-3.0 text. Obtain specific
   approval for any required deployment-workflow change.
 - Reassess applicable privacy, distribution and hosting requirements when
   services, product features or release scope change. Obtain appropriate legal

@@ -157,9 +157,15 @@ To add a language:
    as in Russian, so the cover and About headlines use their compact sizing).
 2. Add the same ID, in the same order, to `project.inlang/settings.json`.
 3. Translate the full catalog `build/locales/<id>.json` in Fink on a branch.
+   Keep keys, placeholders and link markers aligned with English, and use the
+   language's CLDR plural categories.
 4. Run `npm test`; routes, sitemap, hreflang, menus, 404 pages and the tests
-   follow the registry. Then review the pages in the browser, especially the
-   cover and About headlines, at desktop and mobile widths.
+   follow the registry. Then review the pages in the browser at desktop and
+   mobile widths: glyph coverage, wrapping (especially the cover and About
+   headlines), text direction, navigation anchors, screenshot descriptions,
+   forms and nested 404 pages through `npm run serve:bin`.
+5. Check the Try Demo handoff, and update the prototype's website links
+   separately once the prototype supports the language.
 
 The current prototype accepts `?lang=en` and `?lang=ru`; a supported explicit
 request takes priority and persists the selection before the parameter is

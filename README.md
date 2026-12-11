@@ -1,81 +1,117 @@
-# GeneoGraph Landing
+# GeneoGraph website
 
-## Architecture
+Source for [geneograph.com](https://geneograph.com/), the website of
+GeneoGraph, a visual workspace for genealogy research. The site introduces the
+product in English and Russian and links to the
+[interactive demo](https://geneograph-team.github.io/geneograph-prototype/).
 
-The English/Russian landing is a plain static site hosted at
-[geneograph.com](https://geneograph.com/) on Cloudflare Workers Static Assets.
+It is a static multi-page site: Eleventy and Nunjucks templates with
+build-time i18next generate plain HTML, CSS and vanilla JavaScript, served by
+Cloudflare Workers Static Assets. There is no client-side framework or server
+runtime.
 
-[Approved architecture and migration plan](doc/architecture.md) describes the
-staged Cloudflare Workers, Eleventy and i18next foundation and conventions
-aligned with the prototype. The Cloudflare cutover is complete. Shared Nunjucks layouts and i18next catalogs generate the English and Russian pages with Eleventy in the Art of Discovery design. A stage preview at `preview.geneograph.com` is deployed from the `stage` branch.
-See [product positioning](PRODUCT.md), [design guidance](DESIGN.md) and
-[agent guidelines](AGENTS.md) for their respective responsibilities.
-Branch and commit conventions are in the [branching model](doc/git-branching-model.md)
-and [commit style](doc/git-commit-style.md).
+This repository is proprietary; see [License](#license).
 
-## Local build
+## Quick start
 
-Use Node 26.13 and run `npm ci`. Run `npm run build:local` and open
-`bin/index.html` for direct-file review; forms show mock results and never
-submit data. An email ending in `@example.invalid` exercises the mock error.
-Run `npm run serve:bin` after the local build to test clean routes at
-http://127.0.0.1:8787, or use `npm run build:watch` to rebuild local output
-on source changes. The watcher cleans the artifact on every rebuild.
+Requires Node 26.13 (see `.nvmrc`).
 
-The local build includes a non-submitting design-system showcase at
-`http://127.0.0.1:8787/design-system/` and
-`http://127.0.0.1:8787/ru/design-system/`. The showcase is excluded from all
-production artifacts. Review palette provenance, typography,
-appearance controls and product captures in [DESIGN.md](DESIGN.md).
+```sh
+npm ci                 # install the pinned build tools
+npm run build:local    # build the local-test site into bin/
+npm run serve:bin      # serve bin/ at http://127.0.0.1:8787/
+```
 
-Production and local-test builds render the same pages: Home, About, Getting
-started, Help, Contact and Legal in both languages. Production builds contain
-live form configuration and must not be published manually. Published assets
-live in `src/` and are listed in `build/assets-manifest.json`; page styles,
-scripts and images in `src/assets/` publish under `/assets/`.
+Local-test output never submits forms: they show simulated results, and an
+email ending in `@example.invalid` shows the error state. It also includes a
+design-system showcase at `/design-system/` and `/ru/design-system/`.
 
-`npm test` checks catalog completeness and plurals, generated pages,
-local links and stylesheet asset references, licensing, language preference,
-pseudo-locale expansion, form isolation, build identity, the palette, and the
-header, homepage and About interaction scripts. Tests guard
-behavior, accessibility and JS/CSS contracts rather than exact visual values,
-which are reviewed in the browser. `npm run build` generates production output with
-the live form configuration. Deploy local-test output only to the stage preview Worker, never to production. Templates
-live in `build/pages/`; English and Russian messages are in one catalog per language in
-`build/locales/`, used through the `tr` filter; static assets are in `src/`. The authoritative language registry is
-`build/languages.js`; link and asset paths are in `build/links.json`.
-Use concise camelCase keys grouped by page and component (for example, `legal.rights.description`). Keep each sentence in one string; mark its links by name, such as `Read our <privacy>privacy notice</privacy>.`, and render it with the `trLinks` filter. Update every catalog and make structural changes in shared
-templates. Generated interactive messages come from the same catalogs. Former
-`.html` URLs are not redirected.
+## Scripts
 
-Pushes to `default` validate and deploy the immutable production artifact through `cloudflare-production`; a manual dispatch from `default` retries deployment. Pushes to the `stage` branch build local-test output, retaining simulated forms and noindex headers, and deploy it to the stage preview through `cloudflare-preview`; use it to review changes before they reach `default`. Cloudflare is the sole routine landing deployment provider. The former GitHub Pages workflow has been removed; keep the version and archived artifact as the primary recovery path. See the [deployment and rollback runbook](doc/deployment-runbook.md) for operational instructions; the finished migration from GitHub Pages is recorded in the [cutover history](doc/cloudflare-cutover-history.md).
+| Command | Purpose |
+| --- | --- |
+| `npm run build:local` | Local-test build: simulated forms, `noindex` headers and the design-system showcase |
+| `npm run build:watch` | Rebuild the local-test site on source changes |
+| `npm run serve:bin` | Serve `bin/` locally with Wrangler, including clean routes and 404 pages |
+| `npm test` | Build both modes and run the regression checks in `tests/landing/` |
+| `npm run build` | Production build with the live form configuration. CI deploys it; never publish it manually |
 
-## Adding a language
+## Project layout
 
-1. Add the canonical locale ID, native name, route prefix and `ltr` or `rtl`
-   direction to `build/languages.js`. The English default uses the root;
-   other locales use their lowercased ID as the first URL segment.
-2. Add a complete catalog to `build/locales/<id>.json`. Keep semantic keys and interpolation
-   placeholders aligned. Use the locale's CLDR categories for plural keys.
-3. Set `demoLanguage` to a verified prototype language code, or `null` to use
-   the default prototype language. The prototype maintains its own language
-   settings and can use partial catalogs. The landing requires complete catalogs
-   for every published locale.
-4. Run `npm test` and `npm run build:local`. Review the generated locale in a
-   browser for glyph coverage, text wrapping and direction, navigation and
-   equivalent anchors, screenshot descriptions, forms, and nested 404s through
-   the local hosting configuration. Verify the demo handoff and coordinate the
-   prototype's website links separately when it supports the new language.
+```text
+build/
+  pages/            Nunjucks page templates, layout and shared components
+  locales/          One translation catalog per language (en.json, ru.json)
+  languages.js      Language registry: IDs, names, route prefixes, direction
+  navigation.js     Header and footer destinations
+  links.json        Non-translated links and asset paths
+  assets-manifest.json  Allowlist of every file published from src/
+  build.js          Rendering, validation and output for both build modes
+src/
+  assets/           Page styles, scripts and images, published under /assets/
+  ResearchGroup.js  Form submission script
+  Language.js       Language links and suggestion
+scripts/            Build identity and palette sync tools
+tests/landing/      Regression checks run by npm test
+doc/                Architecture, deployment and Git conventions
+project.inlang/     Fink translation project settings
+```
 
-The expanded RTL fixture and extra French build fixture test build integration.
-A new language still needs genuine reviewed translations and browser checks.
+`bin/` is generated output and is not committed.
+
+## Build modes
+
+Both modes render the same pages: Home, About, Getting started, Help, Contact,
+Legal and 404, in every published language. English lives at `/`, other
+languages under their prefix, such as `/ru/`.
+
+| | Production | Local-test |
+| --- | --- | --- |
+| Forms | Submit to the live form service | Simulated, never submit |
+| Search indexing | Allowed | Blocked with `noindex` headers |
+| Design-system showcase | Excluded | Included |
+| Deployed to | geneograph.com | The stage preview |
+
+The build fails on missing translations, mismatched link markers, files not in
+the asset allowlist and other inconsistencies, and leaves no partial output.
+
+## Translations
+
+Text lives in `build/locales/<language>.json` and is rendered with the `tr`
+filter. Sentences stay whole: links inside a sentence are named markers, for
+example `Read our <privacy>privacy notice</privacy>.`, rendered with the
+`trLinks` filter. Every catalog must be complete before its language is
+published.
+
+Translators edit the catalogs in [Fink](https://fink.inlang.com/) on a
+separate branch. To add a language, follow the checklist in
+[doc/architecture.md](doc/architecture.md#localization-and-routing).
+
+## Deployment
+
+- A push to `default` validates the site and deploys the production build to
+  geneograph.com.
+- A push to `stage` deploys the local-test build to the stage preview, for
+  reviewing changes before they reach `default`.
+
+Branching and commits follow the [branching model](doc/git-branching-model.md)
+and [commit style](doc/git-commit-style.md). Operations and rollback are in
+the [deployment runbook](doc/deployment-runbook.md).
+
+## Documentation
+
+| Document | Covers |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Working rules for contributors and AI agents |
+| [PRODUCT.md](PRODUCT.md) | Product positioning and content |
+| [DESIGN.md](DESIGN.md) | Design system, styling and accessibility |
+| [doc/architecture.md](doc/architecture.md) | Build, localization and hosting architecture |
+| [doc/deployment-runbook.md](doc/deployment-runbook.md) | Deployment, stage preview and rollback |
+| [COMPLIANCE.md](COMPLIANCE.md) | Licensing and privacy record |
 
 ## License
 
-The GeneoGraph landing is proprietary; all rights reserved. See
-[LICENSE.txt](LICENSE.txt). Third-party components and assets retain their
-applicable terms. The interactive demo is a separate project under GNU GPL 3.
-
-The deployed site lists licenses and credits on the generated
-`/legal/#licenses` page.
-See the [licensing and privacy record](COMPLIANCE.md).
+Copyright © 2026 The GeneoGraph authors. All rights reserved. This repository
+is not open source; see [LICENSE.txt](LICENSE.txt). Third-party material keeps
+its own terms, listed on the website's Legal page. The interactive demo is a
+separate project under GPL-3.0.

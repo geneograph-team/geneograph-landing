@@ -57,9 +57,10 @@ messages, the editorial section, grid and surface roles are exercised in the
 local showcase. Keep native controls, meaningful labels, keyboard focus,
 readable contrast, no inline CSS/JS and complete static content when motion is
 reduced. Base resets, typography defaults, the shared wrap/section layout,
-skip link and form basics sit at the top of `theme.css`; Contact and Legal
-layout lives in `supporting.css`, and the language suggestion bar in
-`header.css`.
+skip link and form basics sit in `theme.css` and the shared footer in
+`footer.css`; the Contact and Legal pages have `contact.css` and `legal.css`,
+and the language suggestion bar lives in `header.css`. Homepage styles and
+scripts load only on the homepage.
 
 ## Appearance and motion
 
@@ -174,7 +175,7 @@ contains Product, Resources, About and Project. Local-test shows planned
 destinations as noninteractive labeled entries; production exposes only
 completed destinations. Use the existing navigation registry and locale links:
 the enhanced footer language select activates the same links used by
-Language.js, preserving its preference and fragment behavior. Without JS,
+language.js, preserving its preference and fragment behavior. Without JS,
 language links remain visible and appearance follows System. Appearance uses
 the existing shared preference engine. Mobile keeps two visible columns
 and wrapping utilities, with 44px minimum navigation target height.

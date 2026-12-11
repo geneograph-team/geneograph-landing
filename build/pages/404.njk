@@ -11,7 +11,7 @@ permalink: "{{ locale.prefix }}404.html"
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <title>{{ 'notFound.title' | tr(locale.id) }}</title>
-    <script src="/Language.js" defer></script>
+    <script src="/language.js" defer></script>
 {% endblock %}
 {% block body %}
 <a class="skip-link" href="#main">{{ 'shared.skipToContent' | tr(locale.id) }}</a>{% set headerPage = '404' %}{% include 'components/header.njk' %}    <main class="wrap section" id="main">

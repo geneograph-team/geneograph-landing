@@ -169,6 +169,7 @@ for (const mode of ['production', 'local-test'])
         assert.doesNotMatch(html, /<script\b(?![^>]*\bsrc=)[^>]*>/i);
         assert.doesNotMatch(html, /github\.com\/geneograph-team\/geneograph-landing/);
         assert.match(html, /<main\b/);
+        assert.equal(/assets\/(?:cover|concept)\.(?:css|js)/.test(html), homepages.has(file), file + ' loads homepage assets only on the homepage');
         if (homepages.has(file))
         {
             const translate = translators[language];
@@ -271,7 +272,7 @@ for (const mode of ['production', 'local-test'])
             assert.match(html, /editorial-header--contact/);
             assert.match(html, /class="contact-main contact-main--editorial"/);
             assert.match(html, /class="contact-heading"/);
-            assert.match(html, /assets\/supporting\.css/);
+            assert.match(html, /assets\/contact\.css/);
             assert.equal((html.match(/<form\b/g) || []).length, 1);
             const contactForm = html.match(/<form\b[^>]*id="contact-form"[\s\S]*?<\/form>/)?.[0];
             assert.ok(contactForm);
@@ -289,7 +290,7 @@ for (const mode of ['production', 'local-test'])
             assert.match(html, /class="legal-layout"/);
             assert.match(html, /class="legal-nav"[^>]*>[\s\S]*?href="#privacy"[\s\S]*?href="#licenses"/);
             assert.match(html, /class="legal-content"/);
-            assert.match(html, /assets\/supporting\.css/);
+            assert.match(html, /assets\/legal\.css/);
             assert.doesNotMatch(html, /\/fonts\//);
             const footer = html.match(/<footer class="editorial-footer"[^>]*>[\s\S]*?<\/footer>/)?.[0];
             assert.ok(footer);
@@ -416,7 +417,7 @@ for (const mode of ['production', 'local-test'])
             for (const key of productionKeys) assert.ok(!content.includes(key), 'Production form key found in local output');
         }
     }
-    const handler = await readFile('bin/ResearchGroup.js', 'utf8');
+    const handler = await readFile('bin/forms.js', 'utf8');
     if (mode === 'local-test')
     {
         assert.doesNotMatch(handler, /fetch\s*\(/);

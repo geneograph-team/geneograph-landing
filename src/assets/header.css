@@ -239,7 +239,7 @@ html:not([data-theme]) .editorial-appearance { display: none; }
 html { scroll-padding-top: var(--header-height, 76px); }
 body.header-menu-open { overflow: hidden; }
 
-/* Session-only language suggestion inserted below the header by Language.js. */
+/* Session-only language suggestion inserted below the header by language.js. */
 .language-suggestion {
     display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 16px;
     padding: 10px max(20px, calc((100% - 1320px) / 2));

@@ -44,8 +44,8 @@ build/
   build.js          Rendering, validation and output for both build modes
 src/
   assets/           Page styles, scripts and images, published under /assets/
-  ResearchGroup.js  Form submission script
-  Language.js       Language links and suggestion
+  forms.js          Form submission script
+  language.js       Language links and suggestion
 scripts/            Build identity and palette sync tools
 tests/landing/      Regression checks run by npm test
 doc/                Architecture, deployment and Git conventions

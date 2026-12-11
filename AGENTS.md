@@ -22,7 +22,7 @@ Retrieve targeted sections, not every document; expand as correctness requires. 
 
 ### Repository structure
 
-- `src/` — all published static assets, explicitly listed in `build/assets-manifest.json`: page styles, scripts and images in `src/assets/` (published under `/assets/`), plus `ResearchGroup.js` and `Language.js`, which contain build-time message placeholders.
+- `src/` — all published static assets, explicitly listed in `build/assets-manifest.json`: page styles, scripts and images in `src/assets/` (published under `/assets/`), plus `forms.js` and `language.js`, which contain build-time message placeholders.
 - `build/pages/` — shared Nunjucks page templates and document layout. English routes live at `/`; Russian routes use `/ru/`. Former `.html` URLs are not redirected.
 - `build/languages.js` owns language IDs, native names, direction and route prefixes; `build/links.json` owns nontranslated links and asset paths; `build/navigation.js` owns header/footer destinations and their availability.
 - `build/locales/<language>.json` — landing translation catalogs (one per language, used through the `tr` filter), separate from the prototype and edited by translators in Fink through `project.inlang/settings.json`. Update every locale and preserve interpolation and plural contracts.
@@ -98,7 +98,7 @@ The project must stay a decomposed static site at all times — during refactors
 
 ### Coding conventions and file formats
 
-- JavaScript: Allman-style braces (opening brace on its own line), single quotes for strings, consistent semicolons (follow existing style in `ResearchGroup.js`).
+- JavaScript: Allman-style braces (opening brace on its own line), single quotes for strings, consistent semicolons (follow existing style in `forms.js`).
 - CSS: custom properties in `:root` for tokens (`--bg`, `--green`, `--max`, etc.); reuse tokens instead of hard-coded values.
 - HTML: semantic elements (`section`, `figure`, `article`, `nav`), explicit `width`/`height` on images, `loading="lazy"`/`decoding="async"` for non-hero images, `fetchpriority="high"` only for the hero image.
 - Encoding is UTF-8 for all text files; always end files with a final newline. Retain existing formatting conventions.

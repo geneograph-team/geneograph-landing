@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import { languages } from '../../build/languages.js';
 
-const source = await readFile('bin/ResearchGroup.js', 'utf8');
+const source = await readFile('bin/forms.js', 'utf8');
 for (const { id: language } of languages)
 for (const formKind of ['contact', 'research'])
 {

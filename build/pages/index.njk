@@ -6,6 +6,7 @@ pagination:
 permalink: "{{ locale.prefix }}index.html"
 ---
 {% extends "layouts/base.njk" %}
+{% block assets %}<link rel="stylesheet" href="/assets/cover.css"><link rel="stylesheet" href="/assets/concept.css"><script src="/assets/concept.js" defer></script>{% endblock %}
 {% block head %}
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,8 +14,8 @@ permalink: "{{ locale.prefix }}index.html"
         <meta name="description" content="{{ 'cover.seoDescription' | tr(locale.id) }}">
         <title>GeneoGraph — {{ 'cover.artOfDiscovery' | tr(locale.id) }}</title>
         <link rel="icon" href="{{ 'links.index.logo_svg_0ac98c' | link(locale.id) }}" type="image/svg+xml">
-        <script src="{{ 'links.index.researchgroup_js_1b1dbb' | link(locale.id) }}" defer=""></script>
-    <script src="/Language.js" defer></script>
+        <script src="{{ 'links.index.forms_js' | link(locale.id) }}" defer=""></script>
+    <script src="/language.js" defer></script>
     {% endblock %}
 {% block body %}
         <a class="skip-link" href="#main">{{ 'shared.skipToContent' | tr(locale.id) }}</a>

@@ -134,7 +134,7 @@ try
     const fields = ['sending', 'researchPending', 'researchSuccess', 'contactPending', 'contactSuccess'];
     const messages = Object.fromEntries(Object.keys(translators).map((locale) =>
         [locale, Object.fromEntries(fields.map((field) => [field, translators[locale](`form.${field}`)]))]));
-    const handlerFile = 'bin/ResearchGroup.js';
+    const handlerFile = 'bin/forms.js';
     let handler = await readFile(handlerFile, 'utf8');
     const marker = '__GENEO_FORM_MESSAGES__';
     if (!handler.includes(marker)) throw new Error('Form translation marker missing');
@@ -143,7 +143,7 @@ try
 
     const languageMessages = Object.fromEntries(Object.keys(translators).map((locale) =>
         [locale, Object.fromEntries(['label', 'suggestion', 'action', 'dismiss'].map((field) => [field, translators[locale](`language.${field}`)]))]));
-    const languageFile = 'bin/Language.js';
+    const languageFile = 'bin/language.js';
     let languageScript = await readFile(languageFile, 'utf8');
     if (!languageScript.includes('__GENEO_LANGUAGE_MESSAGES__')) throw new Error('Language translation marker missing');
     languageScript = languageScript.replace('__GENEO_LANGUAGE_MESSAGES__', JSON.stringify(languageMessages));
@@ -171,7 +171,7 @@ try
             await writeFile(filename, html);
         }
 
-        const filename = 'bin/ResearchGroup.js';
+        const filename = 'bin/forms.js';
         let js = await readFile(filename, 'utf8');
         const start = js.indexOf('            const response = await fetch(form.action,');
         const end = js.indexOf('            if (!response.ok || result.success !== true)', start);

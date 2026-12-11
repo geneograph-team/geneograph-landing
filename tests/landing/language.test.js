@@ -24,7 +24,7 @@ assert.match(pseudo, /\[expanded\]/);
 assert.match(pseudo, /<main\b/);
 assert.ok(!(await readFile('bin/sitemap.xml','utf8')).includes('/qa/'));
 
-const source = (await readFile('src/Language.js','utf8')).replace('__GENEO_LANGUAGES__', JSON.stringify({ en: 'ltr', ru: 'ltr', 'zh-Hant': 'ltr' })).replace('__GENEO_LANGUAGE_MESSAGES__', JSON.stringify({
+const source = (await readFile('src/language.js','utf8')).replace('__GENEO_LANGUAGES__', JSON.stringify({ en: 'ltr', ru: 'ltr', 'zh-Hant': 'ltr' })).replace('__GENEO_LANGUAGE_MESSAGES__', JSON.stringify({
     en: { label:'English', suggestion:'English?', action:'English', dismiss:'Close' },
     ru: { label:'Русский', suggestion:'Русский?', action:'Русский', dismiss:'Закрыть' },
     'zh-Hant': { label:'繁體中文', suggestion:'繁體中文？', action:'繁體中文', dismiss:'關閉' }

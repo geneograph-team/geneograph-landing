@@ -449,6 +449,6 @@ both appearances; a left-hand sticky contents navigation matching Help
 Center, with the two existing privacy/license anchors. Readable sections,
 Sand dividers and underlined links; contents navigation stacks on small
 screens and is not sticky on short viewports. Retain the privacy and license anchors, localized notices,
-form contracts, and compatibility redirects. No artwork or runtime script.
+and form contracts. No artwork or runtime script.
 Concise legal text links to the prototype's build-generated notices. Keep
 local landing GPL, font and map credits. See COMPLIANCE.md.

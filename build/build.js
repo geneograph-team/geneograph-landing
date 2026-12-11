@@ -121,7 +121,6 @@ try
         for (const name of ['contact.html', 'legal.html', 'privacy.html', 'licenses.html'])
             await rm(path.join('bin', locale.prefix, name), { force: true });
     }
-    await writeFile('bin/_redirects', '/legal.html /legal/ 301\n/ru/legal.html /ru/legal/ 301\n/contact.html /contact/ 301\n/ru/contact.html /ru/contact/ 301\n');
     const urls = locales.flatMap(locale => publicPages.map(page => publicOrigin + '/' + locale.prefix + (page === 'index' ? '' : page + '/')));
     await writeFile('bin/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map(url => '<url><loc>' + url + '</loc></url>').join('') + '</urlset>\n');
 

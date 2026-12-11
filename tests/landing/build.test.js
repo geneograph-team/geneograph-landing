@@ -84,7 +84,7 @@ for (const mode of ['production', 'local-test'])
     assert.ok(sitemap.includes('https://geneograph.com/ru/about/'));
     assert.deepEqual(await readFile('bin/LICENSE.txt'), await readFile('LICENSE.txt'));
     const assets = JSON.parse(await readFile('build/assets-manifest.json', 'utf8'));
-    const expected = [...assets, ...routes.map(route => route[0]), '404.html', 'ru/404.html', 'sitemap.xml', '_redirects'];
+    const expected = [...assets, ...routes.map(route => route[0]), '404.html', 'ru/404.html', 'sitemap.xml'];
     if (mode === 'local-test') expected.push('_headers', 'design-system/index.html', 'ru/design-system/index.html', 'assets/showcase.css');
     assert.deepEqual(output, expected.sort());
     // Every stylesheet url() points at a published file.
@@ -151,9 +151,6 @@ for (const mode of ['production', 'local-test'])
     }
 
     assert.ok(output.includes('404.html') && output.includes('ru/404.html'));
-    const redirects = await readFile('bin/_redirects', 'utf8');
-    assert.match(redirects, /^\/legal\.html \/legal\/ 301$/m);
-    assert.match(redirects, /^\/ru\/legal\.html \/ru\/legal\/ 301$/m);
     for (const [file, home] of [['404.html', '/'], ['ru/404.html', '/ru/']])
     {
         const errorPage = await readFile(path.join('bin', file), 'utf8');

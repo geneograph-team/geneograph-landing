@@ -113,16 +113,11 @@ routes. Keep website and prototype catalogs independent, sharing terminology,
 key/namespace, fallback, pluralization and placeholder validation conventions.
 
 English stays at `/`, Russian at `/ru/`. Use clean directory routes. The
-founder confirmed general legacy URL compatibility is not required. Four
-specific redirects retain the prototype's current EN/RU legal and Help contact
-links during rollout: `/legal.html` and `/ru/legal.html` lead to their
-respective Legal pages, and the equivalent contact paths lead to Contact.
-Fragments are retained by the browser. Coordinate a separate prototype change:
-update `src/core/app-shell.js` Settings → About and Help links to `legal/`
-and `contact/`, and update the prototype README's shared notice links.
-Remove the temporary redirects only after the updated prototype is deployed and
-all dependent links are verified. No prototype source is changed here. A
-browser-language suggestion may be offered, but never override an explicitly
+founder confirmed legacy URL compatibility is not required, and the site
+publishes no redirects. The prototype's Help and Settings → About links move
+to `contact/` and `legal/` in
+[prototype #765](https://github.com/geneograph-team/geneograph-prototype/issues/765).
+A browser-language suggestion may be offered, but never override an explicitly
 selected locale or localized URL. Generate canonical metadata, language
 alternates and sitemap from the production origin; local-test output is not
 published or indexed. Use generated locale-specific interactive

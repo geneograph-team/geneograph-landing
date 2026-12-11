@@ -99,7 +99,7 @@ the [deployment runbook](deployment-runbook.md).
 | --- | --- |
 | [AGENTS.md](../AGENTS.md) | Working rules for contributors and AI agents |
 | [PRODUCT.md](../PRODUCT.md) | Product positioning and content |
-| [DESIGN.md](../DESIGN.md) | Design system, styling and accessibility |
+| [design.md](design.md) | Design system, styling and accessibility |
 | [architecture.md](architecture.md) | Build, localization and hosting architecture |
 | [deployment-runbook.md](deployment-runbook.md) | Deployment, stage preview and rollback |
-| [COMPLIANCE.md](../COMPLIANCE.md) | Licensing and privacy record |
+| [compliance.md](compliance.md) | Licensing and privacy record |

@@ -41,7 +41,7 @@ The described commit message format is necessary for:
   rather than creating one commit per file.
 
 **Example:** A header navigation fix modifies a template, JavaScript, a regression test,
-both locale catalogs and DESIGN.md. Those files belong to **one fix
+both locale catalogs and doc/design.md. Those files belong to **one fix
 commit**, not five file-specific commits. An unrelated enhancement or a
 later independently reviewable correction may warrant a separate commit.
 

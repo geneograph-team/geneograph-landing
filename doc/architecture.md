@@ -6,8 +6,7 @@ Architecture and prototype-alignment decisions approved on 2 December 2026,
 as currently implemented: the landing is served from Cloudflare (see the
 [deployment runbook](deployment-runbook.md)), localized static generation is
 released, and the whole site uses the Art of Discovery design in a single
-build. The finished hosting migration is recorded in the
-[cutover history](cloudflare-cutover-history.md).
+build.
 
 The landing remains a static, framework-free, multi-page website for the
 GeneoGraph prototype. The interactive prototype remains a separate static
@@ -192,7 +191,7 @@ in `build/palette-source/`; `node scripts/sync-palette.js
 change the pinned revision in the sync script, run `--write` and verify all
 roles and contrast. The unapproved #557 accent experiment remains excluded.
 
-All published assets live in `src/` and are listed in the single allowlist `build/assets-manifest.json`; page styles, scripts and images in `src/assets/` publish under `/assets/`. The site ships no web fonts; it uses Georgia and system-ui (see [DESIGN.md](../DESIGN.md#typography-and-components)). The local-only EN/RU
+All published assets live in `src/` and are listed in the single allowlist `build/assets-manifest.json`; page styles, scripts and images in `src/assets/` publish under `/assets/`. The site ships no web fonts; it uses Georgia and system-ui (see [design.md](design.md#typography-and-components)). The local-only EN/RU
 showcases use the same semantic roles and controls and are excluded from
 production output, public navigation and sitemap. No new
 hosting or analytics is involved.
@@ -202,7 +201,7 @@ System/Light/Dark; motion follows the operating system without a stored manual
 preference. With no script or unavailable storage, System appearance applies. The prototype
 uses its own origin-local preference and has no supported theme URL handoff;
 locale handoff remains supported. Product capture conventions are in
-[DESIGN.md](../DESIGN.md#homepage-concept-implementation).
+[design.md](design.md#homepage-concept-implementation).
 
 ## Design synchronization
 
@@ -216,7 +215,7 @@ experimental accent proposal, not production palette approval.
 
 ## Deployment and rollout boundaries
 
-Use founder-led local review and short-lived branches. Local-test output must not submit forms or contain live endpoints or keys; use a local HTTP server or Wrangler dev for routing checks. The founder approved one public, non-indexed preview on 4 December 2026 and, on 11 December 2026, turned it into a stage preview deployed from the `stage` branch. It reuses the local-test build; simulated forms, no live submission endpoint or key, and the existing `X-Robots-Tag: noindex, nofollow` header remain intact. No additional build mode, per-branch previews or privileged PR deployments. Earlier feasibility evidence is in the [cutover history](cloudflare-cutover-history.md#superseded-hosted-preview-investigation).
+Use founder-led local review and short-lived branches. Local-test output must not submit forms or contain live endpoints or keys; use a local HTTP server or Wrangler dev for routing checks. The founder approved one public, non-indexed preview on 4 December 2026 and, on 11 December 2026, turned it into a stage preview deployed from the `stage` branch. It reuses the local-test build; simulated forms, no live submission endpoint or key, and the existing `X-Robots-Tag: noindex, nofollow` header remain intact. No additional build mode, per-branch previews or privileged PR deployments.
 
 Production deployment is a push to `default`, followed by GitHub Actions validation, an immutable artifact and Wrangler deployment through the `cloudflare-production` environment. A manual dispatch on `default` retries the same flow. Serialize workflow runs, reject stale revisions before upload and check again afterward. The deploy job consumes the build's immutable artifact by ID and checks digest and Git revision. `workers.dev` and version URLs stay disabled. The apex custom domain is managed in Cloudflare independently of the workflow; omit `route` and `routes` rather than manage the binding through Wrangler. The environment and API token must be restricted to the intended Worker and `default`; do not store credentials in source or logs. Recover using the retained known-good Worker version or verified release archive. The old landing Pages workflow can be restored from Git history only as an explicitly authorized disaster-recovery measure. See [the deployment runbook](deployment-runbook.md).
 
@@ -235,10 +234,9 @@ Follow the prototype's single-authoritative-home principle.
 | [AGENTS.md](../AGENTS.md) | Agent permissions, engineering and verification rules |
 | This document | Approved architecture, durable toolchain and cross-repository conventions |
 | [PRODUCT.md](../PRODUCT.md) | Product positioning and capability boundaries |
-| [DESIGN.md](../DESIGN.md) and `.impeccable/design.json` | Design guidance and machine-readable tokens |
-| [COMPLIANCE.md](../COMPLIANCE.md) | Licensing and privacy position and compliance rules |
+| [design.md](design.md) and `.impeccable/design.json` | Design guidance and machine-readable tokens |
+| [compliance.md](compliance.md) | Licensing and privacy position and compliance rules |
 | [Deployment runbook](deployment-runbook.md) | Routine deployment, credentials, rollback and the stage preview |
-| [Cutover history](cloudflare-cutover-history.md) | Evidence from the December 2026 hosting migration (record only) |
 | [Git branching model](git-branching-model.md) and [commit style](git-commit-style.md) | Branch policy for local commits and cloud agent PRs, required repository settings, commit conventions (not agent Git permissions, owned by AGENTS.md) |
 | `tests/README.md` (once introduced) | Test ownership and commands |
 | GitHub issues | Scoped implementation tasks, acceptance and progress |

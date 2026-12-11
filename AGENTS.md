@@ -11,10 +11,10 @@ Read this file first, then the related issue, PR and relevant sections below. Cu
 | Task | Additional reading |
 | --- | --- |
 | Product content and positioning | [PRODUCT.md](PRODUCT.md) |
-| Design, styling and accessibility | [DESIGN.md](DESIGN.md); `.impeccable/design.json` (machine-readable tokens) |
+| Design, styling and accessibility | [design.md](doc/design.md); `.impeccable/design.json` (machine-readable tokens) |
 | Build, localization, hosting and deployment | [Architecture](doc/architecture.md); [deployment runbook](doc/deployment-runbook.md) |
-| Prototype captures | [DESIGN.md](DESIGN.md#homepage-concept-implementation) |
-| Licensing, privacy and notices | [COMPLIANCE.md](COMPLIANCE.md) |
+| Prototype captures | [design.md](doc/design.md#homepage-concept-implementation) |
+| Licensing, privacy and notices | [compliance.md](doc/compliance.md) |
 | Documentation | [Documentation ownership](doc/architecture.md#documentation-ownership-and-verification) |
 | Connected GitHub PR | [Branching](doc/git-branching-model.md); [commit style](doc/git-commit-style.md) |
 
@@ -110,7 +110,7 @@ The project must stay a decomposed static site at all times — during refactors
 - **GeneoGraph** is the product; **Geneograph** the visual board/workspace. The interactive application is a prototype: never present planned or simulated capabilities as shipped; distinguish prototype behavior from product direction.
 - Use the fictional Whiskerfield sample project (Silver Whiskerfield, Luna Purrington, the Meowbridge marriage record) consistently. This is sample data, not historical records. Do not present illustrative artwork as real product UI.
 - Public privacy and license notices use concise, professional, user-facing language. Include applicable rights, legal terms, material data flows, required notices and attribution; keep audit records, issue/PR references, internal deliberations, account/billing details and provenance discussions outside the website. Do not make unsupported claims about permissions or compliance. Obtain approval before changing source-distribution or hosting arrangements.
-- The site uses the pinned prototype semantic palette, the approved editorial colors and the single Georgia/system-ui type pairing documented in DESIGN.md (no web fonts), following the Art of Discovery direction. Content width is capped at 1320px. No fake dashboards, glass/glow effects or generic startup motifs. Keep relationship and status semantics independent.
+- The site uses the pinned prototype semantic palette, the approved editorial colors and the single Georgia/system-ui type pairing documented in [design.md](doc/design.md) (no web fonts), following the Art of Discovery direction. Content width is capped at 1320px. No fake dashboards, glass/glow effects or generic startup motifs. Keep relationship and status semantics independent.
 - Prototype captures are static images identified as sample-project views; wrap wide ones in keyboard-focusable scroll regions (`.image-scroll` with `tabindex="0"`, `role="group"`, descriptive `aria-label`).
 - Maintain semantic heading hierarchy and skip link, native links and controls (`<a>`, `<button>`, `<details>`), `:focus-visible` outlines, focusable scroll regions, legible contrast (secondary text stays readable), reduced-motion support, non-color labels for uncertain relationship states and descriptive `alt` text (decorative images use `alt=""`).
 

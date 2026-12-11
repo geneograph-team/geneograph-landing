@@ -32,6 +32,8 @@ html[data-theme="light"] .concept-exhibition :is([data-exhibit], [data-exhibit-p
 .concept-exhibition__tabs a[aria-current="true"] { border-color: var(--ex-accent); box-shadow: none; }
 .concept-exhibition__tabs a[aria-current="true"] strong, .concept-exhibition__tabs a:hover strong { color: var(--ex-accent); }
 .concept-product :is(a, button, [tabindex]):focus-visible { outline: 3px solid var(--gg-primary); outline-offset: 3px; }
+/* Sections receive focus only as navigation targets; they are not controls. */
+:is(.concept-product, .concept-discover, .concept-invitation):focus { outline: none; }
 .concept-exhibition__stage { display: grid; grid-template-columns: minmax(0, 2.55fr) minmax(255px, 1fr); gap: clamp(25px, 3vw, 44px); align-items: stretch; min-width: 0; margin-bottom: 32px; }
 .concept-exhibition__stage[hidden] { display: none; }
 .spread-capture, .story-detail { margin: 0; min-width: 0; }

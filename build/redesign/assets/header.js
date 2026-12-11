@@ -151,12 +151,14 @@
         scrollAnchor = Math.max(0, window.scrollY);
         if (research) highlightResearchGroup();
     }
-    function navigateHome(target, hash, instant = false)
+    function navigateHome(target, hash, instant = false, moveFocus = true)
     {
         closeMenu(false);
         closeDetails();
         clearAttention();
-        target.focus({ preventScroll: true });
+        // Requested navigation moves the reading position to the section;
+        // the initial fragment correction only repositions the page.
+        if (moveFocus) target.focus({ preventScroll: true });
         const top = Math.max(0, Math.min(
             window.scrollY + target.getBoundingClientRect().top,
             root.scrollHeight - window.innerHeight
@@ -255,7 +257,7 @@
                 if (location.hash !== initialHash) return;
                 window.requestAnimationFrame(() =>
                 {
-                    if (location.hash === initialHash) navigateHome(homeDestination(initialHash), initialHash, true);
+                    if (location.hash === initialHash) navigateHome(homeDestination(initialHash), initialHash, true, false);
                 });
             }, { once: true });
     }

@@ -203,6 +203,19 @@ location.hash = '#organize';
 window.events.hashchange();
 assert.equal(scrollCalls.at(-1).top, 800);
 assert.equal(scrollCalls.at(-1).behavior, 'instant');
+// Reload or direct fragment entry corrects the position without focusing
+// the section container, so no section-wide focus ring appears.
+if (pendingFrame) flushScroll();
+const focusedBeforeEntry = { id: 'previous' };
+document.activeElement = focusedBeforeEntry;
+location.hash = '#discover';
+vm.runInNewContext(source, { document, window, matchMedia: s => s.includes('reduced-motion') ? reduced : mobile, location, history, URL });
+window.events.load();
+flushScroll();
+assert.equal(scrollCalls.at(-1).top, 1800);
+assert.equal(document.activeElement, focusedBeforeEntry);
+const conceptCss = await readFile('build/redesign/assets/concept.css', 'utf8');
+assert.match(conceptCss, /:is\(\.concept-product, \.concept-discover, \.concept-invitation\):focus \{ outline: none; \}/);
 console.log('Homepage section navigation targets, repeated links, focus and reduced motion passed');
 
 // Footer language select delegates to the existing localized links.

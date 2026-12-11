@@ -1,11 +1,12 @@
-<form class="research-form" id="research-form" action="https://api.web3forms.com/submit" method="POST">
-                        <input type="hidden" name="access_key" value="c429eef7-bed6-40d4-8b6d-f4e670dfe566">
+{# Only production builds carry the live form service and key; local-test builds render a simulated form. -#}
+<form class="research-form" id="research-form" {% if buildMode == "production" %}action="https://api.web3forms.com/submit" method="POST"{% else %}action="#" method="GET" data-simulated{% endif %}>{% if buildMode == "production" %}
+                        <input type="hidden" name="access_key" value="c429eef7-bed6-40d4-8b6d-f4e670dfe566">{% endif %}
                         <input type="hidden" name="subject" value="{{ 'home.researchGroup.form.subject' | tr(locale.id) }}">
                         <input type="hidden" name="research_notice_version" value="2026-11-26">
                         <input type="hidden" name="research_notice_language" value="{{ 'home.researchGroup.form.languageCode' | tr(locale.id) }}">
                         <div class="research-botcheck" aria-hidden="true"><label for="research-website">{{ 'home.researchGroup.form.botcheckLabel' | tr(locale.id) }}</label><input id="research-website" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
                         <label for="research-email">{{ 'home.researchGroup.form.emailLabel' | tr(locale.id) }}</label>
-                        <div class="research-form-row"><input id="research-email" name="email" type="email" aria-describedby="research-privacy" autocomplete="email" inputmode="email" placeholder="you@example.com" required=""><button class="research-submit" type="submit" aria-describedby="research-privacy">{{ 'home.researchGroup.form.submit' | tr(locale.id) }}</button></div>
+                        <div class="research-form-row"><input id="research-email" name="email" type="email" aria-describedby="research-privacy" autocomplete="email" inputmode="email" placeholder="you@example.com" required=""><button class="research-submit" type="submit"{% if buildMode != "production" %} disabled{% endif %} aria-describedby="research-privacy">{{ 'home.researchGroup.form.submit' | tr(locale.id) }}</button></div>
                         <p class="research-privacy" id="research-privacy">{{ 'home.researchGroup.form.consent' | trLinks(locale.id, { privacy: '/' ~ locale.prefix ~ 'legal/index.html#privacy' }) | safe }}</p>
                         <p class="research-status" id="research-status" role="status" aria-live="polite"></p>
                         <p class="research-error" id="research-error" role="alert" hidden="">{{ 'home.researchGroup.form.error' | trLinks(locale.id, { email: 'mailto:geneograph@gmail.com?subject=GeneoGraph%20Research%20Group' }) | safe }}</p>

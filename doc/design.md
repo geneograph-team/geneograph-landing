@@ -324,8 +324,8 @@ Preserve existing field names, notice version, consent, localized status/error
 and direct-contact fallback, no-JS production behavior, and non-submitting
 local-test simulation. Do not copy the concept's design-preview notice;
 the founder also removed the build-generated safety notice from the
-homepage. Local-test still strips live form configuration, disables submission
-until the mock script initializes and simulates success/error.
+homepage. Local-test builds render the forms without live configuration, keep submission
+disabled until the script initializes and simulate success/error.
 A fine divider at the invitation/footer boundary uses the same content
 gutters. Retain the prototype's verified no-account sample exploration and
 temporary session expectations, advising against using private records.

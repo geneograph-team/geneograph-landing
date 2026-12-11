@@ -283,7 +283,7 @@ for (const mode of ['production', 'local-test'])
             assert.doesNotMatch(contactForm, /<p role="status">/);
             if (mode === 'local-test')
             {
-                assert.match(contactForm, /action="#" method="GET"/);
+                assert.match(contactForm, /action="#" method="GET" data-simulated/);
                 assert.match(contactForm, /type="submit" disabled/);
             }
         }
@@ -380,7 +380,7 @@ for (const mode of ['production', 'local-test'])
             assert.doesNotMatch(invitation, /Design preview|closing-preview-note|invite-preview|<p role="status">/);
             if (mode === 'local-test')
             {
-                assert.match(invitation, /action="#" method="GET"/);
+                assert.match(invitation, /action="#" method="GET" data-simulated/);
                 assert.match(invitation, /type="submit" disabled/);
             }
             assert.match(html, /class="exhibit-number">01</);
@@ -424,7 +424,7 @@ for (const mode of ['production', 'local-test'])
     const handler = await readFile('bin/assets/shared/forms.js', 'utf8');
     if (mode === 'local-test')
     {
-        assert.doesNotMatch(handler, /fetch\s*\(/);
+        assert.match(handler, /data-simulated/);
         assert.match(handler, /@example\.invalid/);
         assert.match(await readFile('bin/_headers', 'utf8'), /noindex/);
     }
@@ -432,6 +432,8 @@ for (const mode of ['production', 'local-test'])
     {
         assert.match(handler, /fetch\s*\(/);
         assert.match(await readFile('bin/contact/index.html', 'utf8'), /api\.web3forms\.com\/submit/);
+        for (const name of output.filter(file => file.endsWith('.html')))
+            assert.doesNotMatch(await readFile(path.join('bin', name), 'utf8'), /data-simulated|type="submit" disabled/, name + ' has no simulated form');
         assert.ok(!output.includes('_headers'));
     }
 }

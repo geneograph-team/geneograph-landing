@@ -54,7 +54,10 @@ bin/                         Generated, ignored deployment artifact
 
 Eleventy renders shared Nunjucks templates using build-time i18next. The
 browser receives first-party JavaScript and generated messages, not i18next or
-a browser framework. Form configuration is stripped from local-test artifacts;
+a browser framework. Form templates render the live endpoint and keys only in
+production builds; local-test builds render simulated forms (`data-simulated`,
+no endpoint or key) that the same `forms.js` handles without sending, and the
+build fails if either mode's form pages differ from that;
 the production build retains the existing Web3Forms and consent behavior.
 Runtime message data is generated from the same catalogs. A language suggestion
 is optional and dismissible; explicit choice and dismissal are stored in the

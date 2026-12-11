@@ -1,3 +1,26 @@
+// Local-test builds render forms with data-simulated and no live endpoint or
+// key: they never send anything, and an address ending in @example.invalid
+// shows the error state. Their submit button stays disabled until this runs.
+async function submitForm(form)
+{
+    if (form.hasAttribute('data-simulated'))
+    {
+        return !form.elements.email.value.endsWith('@example.invalid');
+    }
+
+    const response = await fetch(form.action,
+    {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+        },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+    });
+    const result = await response.json();
+    return response.ok && result.success === true;
+}
+
 function attachWeb3Form(formId, statusId, errorId, pendingMessage, successMessage)
 {
     const form = document.getElementById(formId);
@@ -11,6 +34,11 @@ function attachWeb3Form(formId, statusId, errorId, pendingMessage, successMessag
     const error = document.getElementById(errorId);
     const buttonLabel = submitButton.textContent;
     const sendingLabel = formMessages.sending;
+
+    if (form.hasAttribute('data-simulated'))
+    {
+        submitButton.disabled = false;
+    }
 
     form.addEventListener('submit', async (event) =>
     {
@@ -28,17 +56,7 @@ function attachWeb3Form(formId, statusId, errorId, pendingMessage, successMessag
 
         try
         {
-            const response = await fetch(form.action,
-            {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    Accept: 'application/json'
-                },
-                body: JSON.stringify(Object.fromEntries(new FormData(form)))
-            });
-            const result = await response.json();
-            if (!response.ok || result.success !== true)
+            if (!await submitForm(form))
             {
                 throw new Error('Submission failed');
             }

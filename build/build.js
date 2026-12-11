@@ -149,43 +149,24 @@ try
 
 
 
-    if (mode === 'local-test')
+    // Templates render the live form service only in production. Fail closed if
+    // either mode's form pages come out differently.
+    const endpoint = 'action="https://api.web3forms.com/submit" method="POST"';
+    for (const locale of locales)
     {
-        const pages = locales.flatMap(locale => ['index.html', 'contact/index.html'].map(name => ({ locale, page: locale.prefix + name })));
-        for (const { locale, page } of pages)
+        for (const page of ['index.html', 'contact/index.html'])
         {
-            const filename = path.join('bin', page);
-            let html = await readFile(filename, 'utf8');
-            const endpoint = 'action="https://api.web3forms.com/submit" method="POST"';
-            const key = /\s*<input type="hidden" name="access_key" value="[^"]+">/;
-            if (!html.includes(endpoint) || !key.test(html))
-            {
-                throw new Error(`Unexpected form structure: ${page}`);
-            }
-            html = html.replace(endpoint, 'action="#" method="GET"');
-            html = html.replace(key, '');
-            html = html.replace('type="submit"', 'type="submit" disabled');
-            await writeFile(filename, html);
+            const html = await readFile(path.join('bin', locale.prefix, page), 'utf8');
+            const forms = html.match(/<form\b[^>]*>/g) || [];
+            const live = forms.length > 0 && forms.every(form => form.includes(endpoint)) && /name="access_key" value="[^"]+"/.test(html);
+            const simulated = forms.length > 0 && forms.every(form => /\saction="#" method="GET" data-simulated\b/.test(form))
+                && (html.match(/type="submit" disabled/g) || []).length === forms.length;
+            if (mode === 'production' ? !live || html.includes('data-simulated') : !simulated)
+                throw new Error(`Unexpected ${mode} form configuration: ${locale.prefix}${page}`);
         }
-
-        const filename = 'bin/assets/shared/forms.js';
-        let js = await readFile(filename, 'utf8');
-        const start = js.indexOf('            const response = await fetch(form.action,');
-        const end = js.indexOf('            if (!response.ok || result.success !== true)', start);
-        if (start < 0 || end < 0)
-        {
-            throw new Error('Unexpected form handler structure');
-        }
-        js = js.slice(0, start) + "            const response = { ok: !form.elements.email.value.endsWith('@example.invalid') };\n            const result = { success: response.ok };\n" + js.slice(end);
-        const anchor = "    form.addEventListener('submit', async (event) =>";
-        if (!js.includes(anchor))
-        {
-            throw new Error('Form initialization anchor missing');
-        }
-        js = js.replace(anchor, "    submitButton.disabled = false;\n\n" + anchor);
-        await writeFile(filename, js);
-        await writeFile('bin/_headers', '/*\n  X-Robots-Tag: noindex, nofollow\n');
     }
+    if (mode === 'local-test')
+        await writeFile('bin/_headers', '/*\n  X-Robots-Tag: noindex, nofollow\n');
 
     async function validate(directory)
     {

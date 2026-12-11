@@ -13,7 +13,7 @@ changes, update the Legal page first, then this file.
 | Item | Position |
 | --- | --- |
 | Landing source, content and design | Proprietary, all rights reserved ([LICENSE.txt](../LICENSE.txt)). The site publishes no license text of its own. |
-| Interactive demo | A separate project, proprietary and all rights reserved; its source is public so it can be read. Versions published before the switch remain under GPL-3.0. The Legal page links to the demo's own license text and to its build-generated third-party notices, which the prototype maintains. |
+| Interactive demo | A separate project, proprietary and all rights reserved; its source is public so it can be read. The Legal page links to the demo's own license text and to its build-generated third-party notices, which the prototype maintains. |
 | Screenshots, illustrations and artwork | Created by the founder. Screenshots show the fictional Whiskerfield sample project ([product.md](product.md)). |
 | Logo and icons | Project-created, or from [SVG Repo](https://www.svgrepo.com/) under its [licensing terms](https://www.svgrepo.com/page/licensing/); credited on the Legal page. |
 | Map style | The site publishes `third-party-licenses/map-styles-LICENSE.md` for the demo's map style and credits OpenMapTiles and OpenStreetMap contributors on the Legal page. |

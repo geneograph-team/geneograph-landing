@@ -334,10 +334,20 @@ html[data-theme="light"] .exhibition :is([data-exhibit], [data-exhibit-panel]) {
 .product :is(a, button, [tabindex]):focus-visible { outline: 3px solid var(--gg-primary); outline-offset: 3px; }
 /* Sections receive focus only as navigation targets; they are not controls. */
 :is(.product, .discover, .invitation):focus { outline: none; }
-.exhibition__stage { display: grid; grid-template-columns: minmax(0, 2.55fr) minmax(255px, 1fr); gap: clamp(25px, 3vw, 44px); align-items: stretch; min-width: 0; margin-bottom: 32px; }
+.exhibition__stage { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(300px, 1fr); gap: clamp(25px, 3vw, 44px); align-items: stretch; min-width: 0; margin-bottom: 32px; }
 .exhibition__stage[hidden] { display: none; }
+/* With the script running, all outcomes share one grid cell so the section
+   always takes the tallest outcome's height. Inactive outcomes stay laid out
+   but invisible, and their screenshots are not displayed, so they never load. */
+html[data-home-ready] .exhibition { display: grid; grid-template-columns: minmax(0, 1fr); }
+html[data-home-ready] .exhibition__stage { grid-area: 2 / 1; }
+html[data-home-ready] .exhibition__stage[hidden] { display: grid; visibility: hidden; }
+html[data-home-ready] .exhibition__stage[hidden] img { display: none; }
 .spread-capture, .story-detail { margin: 0; min-width: 0; }
-.capture-frame { position: relative; isolation: isolate; overflow: hidden; min-height: 320px; background: var(--ex-base); padding: clamp(17px, 2.2vw, 32px) clamp(20px, 3vw, 42px) clamp(30px, 3.8vw, 52px); display: flex; align-items: center; }
+/* Every outcome uses the same frame shape; its screenshot is centered whole
+   inside it, so switching outcomes never changes the section's height. */
+.spread-capture { container-type: inline-size; }
+.capture-frame { --frame-ratio: 1.75; --frame-top: clamp(17px, 2.2vw, 32px); --frame-x: clamp(20px, 3vw, 42px); --frame-bottom: clamp(30px, 3.8vw, 52px); position: relative; isolation: isolate; overflow: hidden; aspect-ratio: var(--frame-ratio); background: var(--ex-base); padding: var(--frame-top) var(--frame-x) var(--frame-bottom); display: flex; align-items: center; justify-content: center; }
 .capture-frame::before { content: ''; position: absolute; z-index: -1; inset: 0 auto 0 0; width: 31%; background: var(--editorial-sand); clip-path: polygon(0 0, 100% 0, 40% 100%, 0 100%); }
 .capture-frame::after { content: ''; position: absolute; z-index: -1; bottom: 0; left: 0; width: 32%; height: 28%; background: var(--editorial-terracotta); clip-path: polygon(0 0, 100% 100%, 0 100%); }
 .capture-orbit { position: absolute; right: -5%; top: -21%; width: 35%; aspect-ratio: 1; border: 1px solid #F3E9D780; border-radius: 50%; z-index: -1; }
@@ -345,15 +355,20 @@ html[data-theme="light"] .exhibition :is([data-exhibit], [data-exhibit-panel]) {
 .capture-open, .detail-open { position: relative; display: block; width: 100%; text-decoration: none; overflow: hidden; cursor: zoom-in; }
 .capture-open { border: 1px solid #85978A90; border-radius: 5px; background: var(--gg-panel); box-shadow: 0 10px 24px #071A144D; }
 .capture-open:focus-visible { outline-color: var(--editorial-ivory); }
-.capture-open img, .detail-open img { display: block; width: 100%; height: auto; }
+.capture-open { flex: none; width: auto; }
+.capture-open img { display: block; width: auto; height: auto; max-width: calc(100cqw - 2 * var(--frame-x)); max-height: calc(100cqw / var(--frame-ratio) - var(--frame-top) - var(--frame-bottom)); }
+/* The detail screenshot takes the room the text leaves, keeping the heading
+   at the top and the action at the bottom in every outcome and language. */
+.detail-open { flex: 1 1 0; min-height: 120px; }
+.detail-open img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 .capture-touch-hint { display: none; }
 .spread-caption { text-align: end; padding-top: 10px; color: var(--gg-text-secondary); font-size: 11px; line-height: 1.4; }
-.exhibition__copy { display: flex; flex-direction: column; justify-content: center; gap: 20px; min-width: 0; padding: 4px 0 10px; }
+.exhibition__copy { display: flex; flex-direction: column; gap: 20px; min-width: 0; padding: 4px 0 0; }
 .exhibition__copy h3 { color: var(--gg-text); font: 400 clamp(29px, 3vw, 44px)/1.04 Georgia, serif; letter-spacing: -.035em; margin: 0 0 12px; max-width: none; overflow-wrap: anywhere; }
 .exhibition__copy h3 em { display: block; color: var(--ex-accent); font-weight: 400; }
 .exhibition__copy p { font-size: 14px; line-height: 1.6; color: var(--gg-text-secondary); margin: 0; }
 .exhibition__copy .story-modules { font-size: 11px; font-weight: 650; letter-spacing: .045em; color: var(--ex-accent); margin-bottom: 11px; }
-.story-detail { border-top: 1px solid var(--gg-border); padding-top: 15px; }
+.story-detail { flex: 1 1 0; display: flex; flex-direction: column; border-top: 1px solid var(--gg-border); padding-top: 15px; }
 .detail-open { border: 1px solid var(--gg-border); border-radius: 4px; background: var(--gg-panel); }
 .story-detail figcaption { font-size: 12px; line-height: 1.5; color: var(--gg-text-secondary); margin-top: 8px; }
 .story-action { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; background: var(--ex-base); color: #FFFFFF; padding: 12px 14px; border-radius: 4px; font-weight: 650; font-size: 13px; text-decoration: none; }
@@ -379,8 +394,8 @@ html[data-theme="dark"] .product .story-action:hover { filter: brightness(1.08);
 .capture-dialog__image img { display: block; width: auto; height: auto; max-width: calc(min(92vw, 1600px) - 2px); max-height: calc(88dvh - 60px); object-fit: contain; }
 body.capture-viewer-open { overflow: hidden; }
 @media (max-width: 1050px) {
-    .exhibition__stage { grid-template-columns: minmax(0, 1.9fr) minmax(235px, 1fr); gap: 23px; }
-    .capture-frame { padding: 20px 20px 37px; min-height: 0; }
+    .exhibition__stage { grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); gap: 23px; }
+    .capture-frame { --frame-top: 20px; --frame-x: 20px; --frame-bottom: 37px; }
     .exhibition__copy { gap: 15px; }
     .exhibition__copy h3 { font-size: 32px; }
 }
@@ -393,10 +408,13 @@ body.capture-viewer-open { overflow: hidden; }
     .exhibition__tabs a { padding: 12px 8px 11px 0; }
     .exhibition__tabs strong { font-size: clamp(22px, 6vw, 27px); }
     .exhibition__stage { grid-template-columns: 1fr; gap: 20px; }
-    .capture-frame { padding: 12px 12px 24px; }
+    .capture-frame { --frame-top: 12px; --frame-x: 12px; --frame-bottom: 24px; --frame-ratio: 1.12; align-items: stretch; }
     .capture-rule { bottom: 12px; }
-    .capture-open img { aspect-ratio: 5 / 4; object-fit: cover; }
-    .detail-open img { aspect-ratio: 4 / 3; object-fit: cover; }
+    .capture-open { width: 100%; }
+    .capture-open img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
+    .story-detail { flex: none; min-height: 0; }
+    .detail-open { flex: none; min-height: 0; aspect-ratio: 4 / 3; }
+    .detail-open img { object-position: center; }
     [data-exhibit-panel="visualize"] .detail-open img { object-position: right center; }
     .capture-touch-hint { display: inline-block; font-weight: 650; }
     .spread-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }

@@ -258,7 +258,17 @@ sample with the interface in English (`<outcome>-<view>-light.webp` and
 the pair. Both locales use the same images with localized captions and
 alternative text. Connect uses Relationships as its main view and Places as
 its detail. The main-image caption identifies the fictional sample
-only; module names appear once in the story column. The outcome CTA uses the
+only; module names appear once in the story column.
+
+The section keeps one size whichever outcome is selected, in both
+languages. The accent frame has a fixed shape (1.75:1 on desktop, 1.12:1 on
+phones) and each main screenshot is centered whole inside it on desktop (a
+top-anchored crop on phones). In the story column the heading stays at the top
+and the CTA at the bottom, and the detail screenshot takes the remaining space
+(cropped from its top left; the viewer opens it whole). With the script
+running, all four outcomes share one grid cell, so the section always has the
+tallest outcome's height; inactive outcomes are invisible and their images are
+not displayed, so they are not downloaded until selected. The outcome CTA uses the
 base accent with white text in Light and the lighter accent with dark text in
 Dark, including the OS fallback without JavaScript. Outcome links keep stable fragments for
 direct entry and no-JS (which shows all four spreads), but selecting an

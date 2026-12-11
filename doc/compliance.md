@@ -38,8 +38,8 @@ What the website and demo do, as disclosed on the Legal page:
 - No advertising or tracking cookies. Cloudflare may set security cookies.
 - The optional analytics control stores a consent flag in session storage.
   With consent and a configured beacon, Cloudflare receives visit and
-  performance measurements on production landing pages and the demo entry
-  pages. The workspace, stage and local origins are excluded. The shared
+  performance measurements on production landing pages. The demo, stage
+  and local origins are excluded. The shared
   Legal page explains how to withdraw consent. Cloudflare says its edge
   discards the source IP after receiving the beacon request.
 - Demo projects stay in the browser for the session; nothing is stored on a

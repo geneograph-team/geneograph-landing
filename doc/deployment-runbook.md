@@ -14,22 +14,17 @@ The founder configured `cloudflare-production` and its secrets; the manual deplo
 
 ## Optional Web Analytics
 
-The shared production landing layout and the two public demo entry pages
-use separate, manually configured Cloudflare Web Analytics sites. The empty
-`data-analytics` values disable the loaders. The demo workspace shell
-does not reference the script. Release the demo entry pages before switching
-landing links to them.
+The production footer offers an opt-in control on the public landing host.
+An empty beacon identifier keeps the loader disabled. Visitors open the demo
+directly. The prototype does not load Cloudflare Web Analytics.
 
-For an authorized activation, verify the existing zone site, switch off
-automatic injection, register the DNS-only demo hostname as a manual site
-if absent, and enter the corresponding browser-published beacon identifier
-on each site. Do not use a Cloudflare API credential. Confirm each entry
-loads only one script after opt-in. Repeat network inspection with synthetic
-URLs and records, including visibility changes, opt-out and withdrawal.
-Check both reports, while verifying no beacon from the workspace, stage,
-local HTTP, local files, or test builds. If verification fails, disable both
-sites in Cloudflare and restore empty identifiers. Automatic injection
-should stay off during rollback.
+For a separately authorized activation, verify zone-wide automatic
+injection is off, confirm the landing site's manual configuration, and
+set the browser-published beacon identifier in the footer. Do not use a
+Cloudflare API credential. Verify collection after opt-in, withdrawal,
+reporting and absence of duplicate or excluded-environment requests. If
+verification fails, disable the manual site and restore the empty
+identifier. Keep automatic injection off during rollback.
 
 ## Preserve release artifacts
 

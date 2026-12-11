@@ -9,13 +9,6 @@
 <body>{% if page.fileSlug == "showcase" %}{% include "components/appearance.njk" %}{% else %}<a class="skip-link" href="#main">{{ 'shared.skipToContent' | tr(locale.id) }}</a>{% endif %}{{ '\n' -}}
 {% block body %}{% endblock %}
 {% if buildMode == 'production' and page.fileSlug != '404' %}
-<section class="wrap section" hidden data-analytics="" aria-labelledby="analytics-title">
-    <h2 id="analytics-title">{{ 'analytics.title' | tr(locale.id) }}</h2>
-    <p>{{ 'analytics.description' | tr(locale.id) }}</p>
-    <p><a href="/{{ locale.prefix }}legal/index.html#privacy">{{ 'shared.privacyPolicy' | tr(locale.id) }}</a></p>
-    <button type="button" data-analytics-allow>{{ 'analytics.allow' | tr(locale.id) }}</button>
-    <button type="button" data-analytics-withdraw hidden>{{ 'analytics.withdraw' | tr(locale.id) }}</button>
-</section>
 <script src="/assets/core/analytics.js" defer></script>
 {% endif %}{{ '\n' -}}
 </body>{{ '\n' -}}

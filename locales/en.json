@@ -225,11 +225,11 @@
         "home": "Return to the homepage"
     },
     "analytics": {
-        "title": "Help us measure site performance",
+        "title": "Analytics preferences",
         "description": "If you allow it, Cloudflare Web Analytics measures visits and page performance. Your choice applies to this tab session. You can turn it off here at any time.",
         "allow": "Allow analytics",
         "withdraw": "Turn off analytics",
-        "notice": "If you opt in, Cloudflare Web Analytics measures visits, referring sites, browsers, and page performance on the public landing website and the demo entry page. Cloudflare receives the request IP address and says it discards it at the nearest data center. Analytics is not installed in the research workspace. The choice is stored for the current tab session and can be withdrawn using the analytics control on the page."
+        "notice": "If you opt in, Cloudflare Web Analytics measures visits, referring sites, browsers, and page performance on the public landing website. Cloudflare receives the request IP address and says it discards it at the nearest data center. The interactive demo does not use this analytics service. The choice is stored for the current tab session and can be withdrawn under Analytics preferences in the footer."
     },
     "shared": {
         "skipToContent": "Skip to content",

@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
+import { brotliDecompressSync } from 'node:zlib';
 
 execFileSync(process.execPath, ['scripts/sync-palette.js', '--verify']);
 const snapshotDir = 'build/palette-source/';
@@ -71,16 +72,40 @@ for (const theme of ['light', 'dark'])
 for (const [a,b] of [['#153D29','#F3E9D7'],['#143B2E','#F3E9D7'],['#B94D32','#FFFFFF'],['#703545','#F3E9D7'],['#334E76','#F3E9D7'],['#BDA88A','#153D29']])
     assert.ok(contrast(a,b) >= 4.5, 'Editorial contrast ' + a + '/' + b);
 
-function hasGlyph(font, codepoint)
+// Reads the cmap table from a WOFF2 file: table directory, then one Brotli stream.
+function woff2Cmap(file)
 {
-    const tables = font.readUInt16BE(4);
-    let cmap = 0;
-    for (let i=0;i<tables;i++)
+    assert.equal(file.toString('ascii', 0, 4), 'wOF2', 'Not a WOFF2 font');
+    const tableCount = file.readUInt16BE(12), compressedSize = file.readUInt32BE(20);
+    let at = 48, offset = 0, cmap = null;
+    const base128 = () =>
     {
-        const offset=12+i*16;
-        if (font.toString('ascii',offset,offset+4)==='cmap') cmap=font.readUInt32BE(offset+8);
+        let value = 0;
+        for (let i = 0; i < 5; i++)
+        {
+            const byte = file[at++];
+            value = value * 128 + (byte & 0x7f);
+            if (!(byte & 0x80)) return value;
+        }
+        throw new Error('Invalid UIntBase128');
+    };
+    for (let i = 0; i < tableCount; i++)
+    {
+        const flags = file[at++], tag = flags & 0x3f, version = flags >> 6;
+        if (tag === 0x3f) at += 4;
+        const length = base128();
+        const transformed = tag === 10 || tag === 11 ? version !== 3 : version !== 0;
+        const stored = transformed ? base128() : length;
+        if (tag === 0) cmap = { offset, length };
+        offset += stored;
     }
     assert.ok(cmap, 'Missing cmap');
+    return brotliDecompressSync(file.subarray(at, at + compressedSize)).subarray(cmap.offset, cmap.offset + cmap.length);
+}
+
+function hasGlyph(font, codepoint)
+{
+    const cmap = 0;
     const count=font.readUInt16BE(cmap+2);
     for(let i=0;i<count;i++)
     {
@@ -111,9 +136,9 @@ function hasGlyph(font, codepoint)
     return false;
 }
 const characters='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя';
-for(const file of ['src/fonts/EBGaramond-Variable.ttf','src/fonts/EBGaramond-Italic-Variable.ttf','src/fonts/Manrope-Variable.ttf'])
+for(const file of ['src/fonts/EBGaramond-Variable.woff2','src/fonts/EBGaramond-Italic-Variable.woff2','src/fonts/Manrope-Variable.woff2'])
 {
-    const font=await readFile(file);
+    const font=woff2Cmap(await readFile(file));
     for(const character of characters) assert.ok(hasGlyph(font,character.codePointAt(0)), file+' missing '+character);
 }
 const source=await readFile('src/assets/appearance.js','utf8');

@@ -8,12 +8,16 @@ decisions and confidential legal assessments in restricted records.
 
 ## Verified technical inventory
 
-- Manrope variable TTF and OFL 1.1 are copied byte-identically from
+- Manrope variable font and OFL 1.1 come from
   [Google Fonts pinned revision](https://github.com/google/fonts/tree/b31870aff700ab7a1d74fa0c6887d95beb9e0037/ofl/manrope).
   Font blob: `75274da58537d6123b14f2cd0c355ad4681fc2b3`.
   License blob: `e271172a9ed0cddc895aabb6509f1c7d880b492d`.
   The upstream metadata declares weights 200–800, Latin, Latin Extended,
-  Cyrillic and Cyrillic Extended (also Greek and Vietnamese). No font modification.
+  Cyrillic and Cyrillic Extended (also Greek and Vietnamese). The license is
+  copied byte-identically. The upstream TTF (blob above) is served converted
+  to WOFF2 with fontTools, without subsetting or other changes; glyphs,
+  character map and weight axis match the source. EB Garamond is converted
+  the same way. The OFL notices name no Reserved Font Names.
   No Google Fonts stylesheet or preconnect is needed.
 - No bundled JS dependencies. ResearchGroup.js uses native browser form/fetch APIs
   with Web3Forms. Existing form endpoint and access key unchanged.

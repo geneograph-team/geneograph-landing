@@ -113,7 +113,7 @@ registry for supported locale IDs, native language labels, directions and
 routes. Keep website and prototype catalogs independent, sharing terminology,
 key/namespace, fallback, pluralization and placeholder validation conventions.
 
-English stays at `/`, Russian at `/ru/`. Use clean directory routes. The
+English stays at `/`; every other language uses its prefix, such as `/ru/`. Use clean directory routes. The
 founder confirmed legacy URL compatibility is not required, and the site
 publishes no redirects. The prototype's Help and Settings → About links move
 to `contact/` and `legal/` in
@@ -124,7 +124,7 @@ alternates and sitemap from the production origin; local-test output is not
 published or indexed. Use generated locale-specific interactive
 messages from the same catalogs rather than a second translation engine.
 Validate missing/empty keys, plural categories, interpolation placeholders,
-escaping and links without fallback masking missing EN/RU content. Each
+escaping and links without fallback masking missing content in any language. Each
 translation lookup must exist in the requested locale. Routes, selector labels,
 browser language support and SEO alternates derive from the registry; links and
 asset paths are separate from translated content. An isolated test exercises an
@@ -147,6 +147,19 @@ request; because the landing has no pull-request CI, run `npm test` on that
 branch before merging. There is no runtime Fink or inlang dependency. A new
 language is published only when its catalog is complete; until then it stays
 on its branch.
+
+To add a language:
+
+1. Add an entry to `build/languages.js`: locale ID, native name, route prefix
+   (`<id>/`), text direction, the prototype language for Try Demo links (`null`
+   falls back to English while the prototype lacks it), whether the sample
+   project badge shows, and `longHeadlines` (true when headline words run long,
+   as in Russian, so the cover and About headlines use their compact sizing).
+2. Add the same ID, in the same order, to `project.inlang/settings.json`.
+3. Translate the full catalog `build/locales/<id>.json` in Fink on a branch.
+4. Run `npm test`; routes, sitemap, hreflang, menus, 404 pages and the tests
+   follow the registry. Then review the pages in the browser, especially the
+   cover and About headlines, at desktop and mobile widths.
 
 The current prototype accepts `?lang=en` and `?lang=ru`; a supported explicit
 request takes priority and persists the selection before the parameter is

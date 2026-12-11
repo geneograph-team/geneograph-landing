@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
+import { languages } from '../../build/languages.js';
 
 const source = await readFile('bin/ResearchGroup.js', 'utf8');
-for (const language of ['en', 'ru'])
+for (const { id: language } of languages)
 for (const formKind of ['contact', 'research'])
 {
     const handlers = {};
@@ -34,4 +35,4 @@ for (const formKind of ['contact', 'research'])
     assert.equal(error.hidden, false);
     assert.equal(button.disabled, false);
 }
-console.log('Local form success and error behavior passed in EN and RU');
+console.log('Local form success and error behavior passed in every language');

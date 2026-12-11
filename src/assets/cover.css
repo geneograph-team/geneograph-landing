@@ -85,18 +85,19 @@
     font: italic 400 1em/.98 var(--cover-serif);
     letter-spacing: -.04em;
 }
-/* Cyrillic needs a wider title measure, not a wider body-text column.
+/* Languages with long headline words (longHeadlines in build/languages.js,
+   such as Russian) need a wider title measure, not a wider body-text column.
    Keep the approved two-part headline intact when the viewport permits. */
-html:lang(ru) .cover__copy {
+html[data-long-headlines] .cover__copy {
     width: 73%;
     max-width: 920px;
 }
-html:lang(ru) .cover h1 {
+html[data-long-headlines] .cover h1 {
     font-size: clamp(58px, 6.1vw, 111px);
     overflow-wrap: normal;
     word-break: normal;
 }
-html:lang(ru) .cover__art::after {
+html[data-long-headlines] .cover__art::after {
     background: linear-gradient(90deg, #143B2E 0%, #143B2Eed 13%, #143B2Ebb 29%, #143B2E65 49%, transparent 76%),
         linear-gradient(0deg, #143B2E 0%, #143B2E00 22%);
 }
@@ -255,8 +256,8 @@ html:lang(ru) .cover__art::after {
     }
 }
 @media (min-width: 601px) and (max-width: 1120px) {
-    html:lang(ru) .cover__copy { width: 80%; }
-    html:lang(ru) .cover h1 { font-size: clamp(38px, 6.4vw, 74px); }
+    html[data-long-headlines] .cover__copy { width: 80%; }
+    html[data-long-headlines] .cover h1 { font-size: clamp(38px, 6.4vw, 74px); }
 }
 @media (max-width: 800px) {
     .thread__grid { grid-template-columns: 1fr; min-height: 0; padding-block: 20px 36px; }
@@ -286,9 +287,9 @@ html:lang(ru) .cover__art::after {
     .cover__foot { position: relative; order: 3; gap: 8px; padding: 14px 22px; font-size: 10px; }
 }
 @media (max-width: 600px) {
-    html:lang(ru) .cover__copy { width: 100%; }
-    html:lang(ru) .cover h1 { font-size: clamp(29px, 8.8vw, 51px); }
-    html:lang(ru) .cover__art::after {
+    html[data-long-headlines] .cover__copy { width: 100%; }
+    html[data-long-headlines] .cover h1 { font-size: clamp(29px, 8.8vw, 51px); }
+    html[data-long-headlines] .cover__art::after {
         background: linear-gradient(180deg, #143B2E 0%, #143B2E00 30%, #143B2E00 77%, #143B2E 100%);
     }
 }

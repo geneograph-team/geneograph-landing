@@ -7,6 +7,7 @@ validateLanguages(languages);
 assert.throws(() => validateLanguages([...languages, languages[0]]), /Duplicate locale ID/);
 assert.throws(() => validateLanguages([languages[0], { ...languages[1], prefix: '../' }]), /Invalid or duplicate locale prefix/);
 assert.throws(() => validateLanguages([languages[0], { ...languages[1], dir: 'auto' }]), /Invalid locale display metadata/);
+assert.throws(() => validateLanguages([languages[0], { ...languages[1], longHeadlines: undefined }]), /Invalid locale display metadata/);
 
 const catalogs = { en: { greeting: 'Hello {{name}}' }, ru: { greeting: 'Привет, {{name}}' } };
 const translators = await createTranslators(catalogs);

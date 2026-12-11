@@ -48,7 +48,7 @@ try
     const translators = await createTranslators(catalogs);
     const links = JSON.parse(await readFile('build/links.json', 'utf8'));
 
-    const locales = pseudo ? [...languages, { id: 'ar', name: 'Pseudo', prefix: 'qa/', sourcePrefix: '', dir: 'rtl', demoLanguage: null }] : languages;
+    const locales = pseudo ? [...languages, { id: 'ar', name: 'Pseudo', prefix: 'qa/', sourcePrefix: '', dir: 'rtl', demoLanguage: null, longHeadlines: true }] : languages;
     const generator = new Eleventy('build/pages', 'bin', {
         quietMode: true,
         config(config)

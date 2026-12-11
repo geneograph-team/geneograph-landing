@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import nunjucks from 'nunjucks';
+import { languages } from '../../build/languages.js';
 import { createTranslators, renderLinks } from '../../build/localization.js';
 
-const catalogs = Object.fromEntries(await Promise.all(['en','ru'].map(async locale =>
+const catalogs = Object.fromEntries(await Promise.all(languages.map(async ({ id: locale }) =>
     [locale, JSON.parse(await readFile('build/locales/' + locale + '.json', 'utf8'))])));
 function expand(value)
 {

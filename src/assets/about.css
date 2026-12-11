@@ -69,7 +69,7 @@
     }
 }
 .about-page .about-hero__intro { margin-top: 24px; font-size: clamp(18px, 1.55vw, 22px); max-width: 35ch; line-height: 1.6; }
-html:lang(ru) .about-page h1 { font-size: clamp(40px, 4.4vw, 66px); }
+html[data-long-headlines] .about-page h1 { font-size: clamp(40px, 4.4vw, 66px); }
 @media (min-width: 900px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
     .about-hero[data-about-motion="true"]::after { content: ''; display: block; height: 600px; }
     .about-hero[data-about-motion="true"] .about-hero__inner { position: sticky; top: var(--header-height, 76px); }
@@ -176,7 +176,7 @@ html:lang(ru) .about-page h1 { font-size: clamp(40px, 4.4vw, 66px); }
     .about-vision__inner { grid-template-areas: "title" "copy" "actions"; grid-template-rows: auto; }
     .about-page .about-principles__lead { padding-top: 0; }
     .about-hero__copy { grid-row: 1; }
-    .about-page h1, html:lang(ru) .about-page h1 { font-size: clamp(39px, 8.5vw, 57px); }
+    .about-page h1, html[data-long-headlines] .about-page h1 { font-size: clamp(39px, 8.5vw, 57px); }
     .about-page h2 { font-size: clamp(37px, 8vw, 52px); }
     .about-page .about-hero__intro { margin-top: 18px; }
     .about-vision__actions a { width: 100%; }

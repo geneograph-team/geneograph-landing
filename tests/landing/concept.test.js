@@ -195,7 +195,7 @@ const coverStyles = await readFile('src/assets/cover.css', 'utf8');
 assert.match(coverStyles, /calc\(-50% \+ var\(--cover-scroll, 0px\)\)/);
 const coverTemplate = await readFile('build/pages/_includes/components/cover.njk', 'utf8');
 assert.match(coverTemplate, /cover-concept\.webp" width="2172" height="724"/);
-assert.match(coverStyles, /html:lang\(ru\) \.cover h1\s*\{[^}]*overflow-wrap: normal;[^}]*word-break: normal;/);
+assert.match(coverStyles, /html\[data-long-headlines\] \.cover h1\s*\{[^}]*overflow-wrap: normal;[^}]*word-break: normal;/);
 assert.match(coverStyles, /@media \(prefers-reduced-motion: reduce\) \{\s*\.thread__line \{ display: none; \}/);
 assert.match(coverStyles, /@media \(prefers-reduced-motion: no-preference\)/);
 

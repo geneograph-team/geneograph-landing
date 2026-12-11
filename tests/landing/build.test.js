@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFile, readdir, rm, mkdir, mkdtemp, cp, writeFile, access } from 'node:fs/promises';
 import path from 'node:path';
+import { languages } from '../../build/languages.js';
+import { createTranslators } from '../../build/localization.js';
 
 async function files(dir, prefix = '')
 {
@@ -66,26 +68,25 @@ finally
     await rm(assetFixture, { recursive: true, force: true });
 }
 
-const routes = [
-    ['index.html', 'en', '/'], ['contact/index.html', 'en', '/contact/'],
-    ['legal/index.html', 'en', '/legal/'], ['ru/index.html', 'ru', '/ru/'],
-    ['ru/contact/index.html', 'ru', '/ru/contact/'], ['ru/legal/index.html', 'ru', '/ru/legal/'],
-    ['about/index.html', 'en', '/about/'], ['ru/about/index.html', 'ru', '/ru/about/'],
-    ['getting-started/index.html', 'en', '/getting-started/'], ['ru/getting-started/index.html', 'ru', '/ru/getting-started/'],
-    ['help/index.html', 'en', '/help/'], ['ru/help/index.html', 'ru', '/ru/help/']
-];
+// Every registered language publishes the same pages under its prefix.
+const pages = ['', 'contact/', 'legal/', 'about/', 'getting-started/', 'help/'];
+const prefixes = languages.map(language => language.prefix);
+const routes = languages.flatMap(({ id, prefix }) => pages.map(page => [prefix + page + 'index.html', id, '/' + prefix + page]));
+const homepages = new Set(prefixes.map(prefix => prefix + 'index.html'));
+const translators = await createTranslators(Object.fromEntries(await Promise.all(languages.map(async ({ id }) =>
+    [id, JSON.parse(await readFile('build/locales/' + id + '.json', 'utf8'))]))));
+const escapeHtml = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 const productionKeys = new Set();
 for (const mode of ['production', 'local-test'])
 {
     execFileSync(process.execPath, ['build/build.js', mode]);
     const output = await files('bin');
     const sitemap = await readFile('bin/sitemap.xml', 'utf8');
-    assert.ok(sitemap.includes('https://geneograph.com/about/'));
-    assert.ok(sitemap.includes('https://geneograph.com/ru/about/'));
+    for (const [, , route] of routes) assert.ok(sitemap.includes('<loc>https://geneograph.com' + route + '</loc>'), 'Sitemap lists ' + route);
     assert.deepEqual(await readFile('bin/LICENSE.txt'), await readFile('LICENSE.txt'));
     const assets = JSON.parse(await readFile('build/assets-manifest.json', 'utf8'));
-    const expected = [...assets, ...routes.map(route => route[0]), '404.html', 'ru/404.html', 'sitemap.xml'];
-    if (mode === 'local-test') expected.push('_headers', 'design-system/index.html', 'ru/design-system/index.html', 'assets/showcase.css');
+    const expected = [...assets, ...routes.map(route => route[0]), ...prefixes.map(prefix => prefix + '404.html'), 'sitemap.xml'];
+    if (mode === 'local-test') expected.push('_headers', ...prefixes.map(prefix => prefix + 'design-system/index.html'), 'assets/showcase.css');
     assert.deepEqual(output, expected.sort());
     // Every stylesheet url() points at a published file.
     for (const sheet of output.filter(name => name.endsWith('.css')))
@@ -100,13 +101,9 @@ for (const mode of ['production', 'local-test'])
     }
     assert.ok(output.includes('sitemap.xml'));
     assert.doesNotMatch(await readFile('bin/sitemap.xml', 'utf8'), /design-system/);
-    assert.ok(sitemap.includes('https://geneograph.com/getting-started/'));
-    assert.ok(sitemap.includes('https://geneograph.com/ru/getting-started/'));
-    assert.ok(sitemap.includes('https://geneograph.com/help/'));
-    assert.ok(sitemap.includes('https://geneograph.com/ru/help/'));
     if (mode === 'local-test')
     {
-        for (const locale of ['', 'ru/'])
+        for (const locale of prefixes)
         {
             const showcase = await readFile('bin/' + locale + 'design-system/index.html', 'utf8');
             assert.match(showcase, /data-appearance-control/);
@@ -119,7 +116,7 @@ for (const mode of ['production', 'local-test'])
         assert.ok(!output.some(name => name.includes('design-system/')));
         assert.ok(!output.includes('assets/showcase.css'));
     }
-    for (const locale of ['', 'ru/'])
+    for (const { id: language, prefix: locale } of languages)
     {
         const draft = await readFile('bin/' + locale + 'getting-started/index.html', 'utf8');
         assert.match(draft, /class="getting-started"/);
@@ -140,7 +137,7 @@ for (const mode of ['production', 'local-test'])
         assert.doesNotMatch(draft, /Lorem ipsum/i);
         assert.match(draft, /geneograph-prototype\/\?lang=/);
         assert.match(draft, /href="(?:\.\.\/)+.*getting-started\/index\.html"[^>]*lang=/);
-        assert.ok(draft.includes('lang="' + (locale ? 'ru' : 'en') + '"'));
+        assert.ok(draft.includes('lang="' + language + '"'));
         for (const link of draft.matchAll(/\b(?:src|href)="([^"]+)"/g))
         {
             const value = link[1];
@@ -150,8 +147,7 @@ for (const mode of ['production', 'local-test'])
         }
     }
 
-    assert.ok(output.includes('404.html') && output.includes('ru/404.html'));
-    for (const [file, home] of [['404.html', '/'], ['ru/404.html', '/ru/']])
+    for (const [file, home] of prefixes.map(prefix => [prefix + '404.html', '/' + prefix]))
     {
         const errorPage = await readFile(path.join('bin', file), 'utf8');
         assert.ok(errorPage.includes('href="/assets/theme.css"'));
@@ -167,19 +163,18 @@ for (const mode of ['production', 'local-test'])
         const html = await readFile(path.join('bin', file), 'utf8');
         assert.match(html, new RegExp('<html[^>]+lang="' + language + '"'));
         assert.ok(html.includes('rel="canonical" href="https://geneograph.com' + route + '"'));
-        assert.ok(html.includes('hreflang="en"') && html.includes('hreflang="ru"'));
+        for (const { id } of languages) assert.ok(html.includes('hreflang="' + id + '"'), file + ' links ' + id);
         assert.doesNotMatch(html, /{{|{%|node_modules\/|__GENEO_/);
         assert.doesNotMatch(html, /<style\b|\son[a-z]+\s*=|\sstyle\s*=/i);
         assert.doesNotMatch(html, /<script\b(?![^>]*\bsrc=)[^>]*>/i);
         assert.match(html, /<main\b/);
-        if (file === 'index.html' || file === 'ru/index.html')
+        if (homepages.has(file))
         {
-            const title = (language === 'en' ? 'GeneoGraph — The Art of Discovery' : 'GeneoGraph — Искусство открывать');
-            assert.ok(html.includes('<title>' + title + '</title>'));
-            const description = language === 'en'
-                ? "Discover your family history with GeneoGraph — an intuitive, creative workspace for exploring people, memories and connections."
-                : "Откройте историю своей семьи с GeneoGraph — удобным пространством для творчества, изучения семейных связей и сохранения воспоминаний.";
-            assert.ok(html.includes('<meta name="description" content="' + description + '">'));
+            const translate = translators[language];
+            assert.ok(html.includes('<title>GeneoGraph — ' + escapeHtml(translate('cover.artOfDiscovery')) + '</title>'));
+            assert.ok(html.includes('<meta name="description" content="' + escapeHtml(translate('cover.seoDescription')) + '">'));
+            const longHeadlines = languages.find(item => item.id === language).longHeadlines;
+            assert.equal(/<html[^>]* data-long-headlines/.test(html), longHeadlines, file + ' long-headline setting');
         }
         if (file.endsWith('legal/index.html'))
         {
@@ -302,7 +297,7 @@ for (const mode of ['production', 'local-test'])
         }
         if (file.endsWith('legal/index.html') || file.endsWith('contact/index.html'))
             assert.match(html, /href="[^"]*index\.html#discover"/);
-        if (file === 'index.html' || file === 'ru/index.html')
+        if (homepages.has(file))
         {
             // The homepage must use fragment-only navigation: / and /ru/
             // must not reload via an index.html alias before scrolling.

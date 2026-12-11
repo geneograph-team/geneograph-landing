@@ -55,15 +55,13 @@ editions. Remove internal form-integration status, hosting product names,
 library-hosting mechanics and administrative wording; retain recipient,
 retention, storage, external request, international transfer, legal-basis
 and rights disclosures. No actual processing or service configuration is
-changed. The existing controller description still requires confirmation
-of the legally required identity and contact information before relaunch;
-do not infer personal identifying details. This is not a legal clearance.
+changed. This is not a legal clearance.
 
 ## Privacy and service evidence (reviewed 26 Nov 2026)
 
 - [GDPR Articles 6, 13 and 15–22](https://eur-lex.europa.eu/eli/reg/2016/679/oj):
-  controller identity, legal basis, retention, recipients/transfers, rights and
-  complaint route must be established for actual processing.
+  legal basis, retention, recipients/transfers, rights and complaint route
+  must be established for actual processing.
 - [Web3Forms terms](https://web3forms.com/terms), [privacy](https://web3forms.com/privacy)
   and [DPA](https://web3forms.com/dpa) describe service processing, retention,
   subprocessors and applicable international transfer terms. Verify the actual
@@ -92,7 +90,7 @@ do not infer personal identifying details. This is not a legal clearance.
 - Reviewed Cloudflare's [Privacy Policy](https://www.cloudflare.com/privacypolicy/), [customer DPA](https://www.cloudflare.com/cloudflare-customer-dpa/), [GDPR information](https://www.cloudflare.com/trust-hub/gdpr/) and [security cookie documentation](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/). These describe end-user request metadata, service/security purposes, retention criteria and international transfer mechanisms. The published DPA references the EU–U.S. Data Privacy Framework and standard contractual clauses. Do not promise EU-only processing or a fixed hosting-log retention period without verified evidence.
 - Account configuration checked via Cloudflare: no Web Analytics sites configured; Bot Fight Mode and JavaScript bot detection disabled; Worker Logpush disabled, no tail consumers, no runtime bindings. Managed firewall/DDoS rulesets are present. These settings do not exclude every possible security challenge or security cookie, nor establish the absence of all provider logs. No new analytics, cookies or security settings enabled by this change.
 - EN/RU notices identify Cloudflare Workers Static Assets for the website and GitHub Pages for the demo, state the website operator's legitimate interest in service delivery/security, explain technical metadata and retention criteria, distinguish optional tracking from potential security cookies, and describe published transfer safeguards. Form handling and all existing rights/consent notices are unchanged.
-- Verify the actual applicable Cloudflare contract/DPA and transfer arrangements in restricted account records, confirm controller identity disclosures, and confirm observed live cookie/header/network behavior before asserting full legal compliance. No account-specific agreements, personal information or private legal assessment are published. Existing nonessential tracking remains prohibited; if new features use nonessential terminal storage, assess consent requirements before enabling them.
+- Verify the actual applicable Cloudflare contract/DPA and transfer arrangements in restricted account records and confirm observed live cookie/header/network behavior before asserting full legal compliance. No account-specific agreements, personal information or private legal assessment are published. Existing nonessential tracking remains prohibited; if new features use nonessential terminal storage, assess consent requirements before enabling them.
 
 ## Language choice storage assessment
 
@@ -129,9 +127,8 @@ record as legal certification.
 
 Track the following in landing issue #4 and applicable prototype issues.
 
-- Verify legally required controller identity and contact disclosures, lawful
-  bases, rights and complaint mechanisms, recipients, retention and transfer
-  safeguards in both Legal page privacy sections.
+- Verify lawful bases, rights and complaint mechanisms, recipients,
+  retention and transfer safeguards in both Legal page privacy sections.
 - Verify processor/service terms, security, retention/deletion and consent
   and withdrawal processes for hosting, forms, email and optional demo
   services. Retain private agreements and verification evidence separately.

@@ -254,8 +254,8 @@ Escape and focus restoration. No mocked interface is presented as real software.
 
 ## The Anatomy of Discovery
 
-Keep the fixed Editorial Blue chapter, existing heading “A connection changes
-everything”, and fictional Anna Keller research question. The founder approved
+Keep the fixed Editorial Blue chapter, heading “One clue. *A new
+perspective.*” (replaced the earlier slogan under #82), and fictional Anna Keller research question. The founder approved
 a sculptural Art Deco installation on 4 December 2026: deep navy, directional
 sunlight, burgundy and terracotta curves, smooth glass, stone platforms and a
 bronze podium. Use the approved 1672 × 941 architectural base and a separately

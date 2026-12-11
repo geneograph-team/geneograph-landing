@@ -30,7 +30,7 @@ Retrieve targeted sections, not every document; expand as correctness requires. 
 - `build/palette-source/` — pinned prototype palette snapshots; `src/pages/showcase/showcase.css` styles the local-only design-system showcase.
 - `scripts/` — pipeline-critical tools (build identity, palette sync).
 - `tests/landing/` — maintained regression checks run by `npm test`; `tests/temp/` is ignored and disposable.
-- `.github/workflows/validate-landing.yml` — validation, immutable artifact retention and automatic Cloudflare deployment from `default` through `cloudflare-production`, with a manual retry on `default`.
+- `.github/workflows/validate-landing.yml` — validation, immutable artifact retention, automatic Cloudflare deployment from `default` through `cloudflare-production` with a manual retry on `default`, and a permanent GitHub Release of each deployed archive.
 - `.github/workflows/deploy-stage.yml` — stage preview: a push to the `stage` branch deploys local-test output to `geneograph-preview` through `cloudflare-preview`. Keep simulated forms and noindex headers; use `wrangler.preview.jsonc`. Never deploy the stage artifact to the production Worker.
 - Prototype screenshots and brand assets are binary source assets; do not edit them.
 

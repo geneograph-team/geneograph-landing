@@ -54,6 +54,9 @@ jobs:
         needs: build
         runs-on: ubuntu-24.04
         environment: cloudflare-production
+        # Write access only to publish the deployed archive as a release.
+        permissions:
+            contents: write
         steps:
             - name: Checkout the validated revision
               uses: actions/checkout@v7
@@ -124,6 +127,17 @@ jobs:
                       release/deployments.json
                   if-no-files-found: error
                   retention-days: 90
+            - name: Retain the deployed archive permanently
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  gh release create "deploy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+                      release/landing.tar release/landing.tar.sha256 release/build-info.json \
+                      --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+                      --title "Production deployment ${GITHUB_SHA::7} ($(date -u +%Y-%m-%d))" \
+                      --notes "Exact files deployed to production from ${GITHUB_SHA} by ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}. Check landing.tar against landing.tar.sha256 before use."
             - name: Detect default advancing during deployment
               if: ${{ always() }}
               env:

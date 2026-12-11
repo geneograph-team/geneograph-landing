@@ -14,31 +14,28 @@ The founder configured `cloudflare-production` and its secrets; the manual deplo
 
 ## Preserve release artifacts
 
-Download both ZIPs from the verified manual run and retain in protected long-term project storage outside the checkout:
+Every successful production deployment publishes a GitHub Release tagged `deploy-<run id>-<attempt>` (the **Retain the deployed archive permanently** step). It holds the exact `landing.tar` that was deployed, `landing.tar.sha256` and `build-info.json` with the source revision. Releases do not expire, so a rollback never depends on 90-day workflow artifacts or 30-day Worker versions. The deployment metadata (`deployments.json`) stays only in the 90-day workflow artifact, because it carries Cloudflare account details that a public release should not.
 
-| Artifact | ZIP SHA-256 |
-| --- | --- |
-| [Build 15640981895](https://github.com/geneograph-team/geneograph-landing/actions/runs/46945732898/artifacts/15640981895) | `4e3f73d8508ef479545ff1cae0a63afea64b7fa57c0878e3925f20d8fc896a79` |
-| [Deployment evidence 15641741493](https://github.com/geneograph-team/geneograph-landing/actions/runs/46945732898/artifacts/15641741493) | `2fbf1584641d47fae3511ebe2c433f4f3668d173adab9ba266af945d829f6201` |
+The newest release is the latest deployment, not automatically a known-good one. After each deployment's live checks:
 
-Both expire on 2 March 2027 at 18:57:54 UTC. Check each original ZIP's SHA-256, extract into a disposable local directory, verify the inner `landing.tar` against `landing.tar.sha256`, and match the build-info revision to the successful run. Retain the deployment metadata and original ZIPs alongside the original DNS export. Retain the first verified automatic run too:
+- **Passed:** leave the release as **Latest**; it is now the known-good rollback point.
+- **Regressed:** edit that release on GitHub, tick **Set as a pre-release** and say why in its notes, so **Latest** stays on the previous known-good release.
 
-| Artifact | ZIP SHA-256 |
-| --- | --- |
-| [Build 15640604602](https://github.com/geneograph-team/geneograph-landing/actions/runs/46949423544/artifacts/15640604602) | `1cb08812f19f0e49d3e437a250bbf145b4dce62c70011b95a0d7d5fadefc6805` |
-| [Deployment evidence 15642143378](https://github.com/geneograph-team/geneograph-landing/actions/runs/46949423544/artifacts/15642143378) | `4e81924e7463ff23433300a70ced3e6979d5f8ff19e8ea381bd421634dc0cb31` |
+To use an archive, download it from the release, check `landing.tar` against `landing.tar.sha256`, extract it into a disposable directory and match `build-info.json`'s revision to the release's commit.
 
-These expire on 2 March 2027 at 19:15:10 UTC. Long-term storage and independent archive extraction have not yet been confirmed.
+If the release step fails after a successful deployment, the site is already live: rerun the failed job, or create the release by hand from the run's `landing-build-…` artifact before it expires.
+
+The two cutover runs of 2 December 2026 predate this step; their workflow artifacts expire on 2 March 2027. They hold the pre-redesign site and are not needed for rolling back the current one.
 
 ## Rollback
 
-**Worker version:** If a later upload regresses the landing, inspect the active version in Cloudflare and the corresponding CI run. With founder approval, roll back to the verified known-good version through the dashboard or `npx wrangler rollback <version-id>` (confirm Worker and version). Verify the domain binding and live site, then revert the offending source change on default to avoid reintroducing it. If the known-good version expires, rebuild from the recorded revision or deploy the verified retained archive using its matching configuration. Do not roll back to retired previews or placeholder versions. Record the new deployment and active version.
+**Worker version:** If a later upload regresses the landing, inspect the active version in Cloudflare and the corresponding CI run. With founder approval, roll back to the verified known-good version through the dashboard or `npx wrangler rollback <version-id>` (confirm Worker and version). Verify the domain binding and live site, then revert the offending source change on default to avoid reintroducing it. If the known-good version expires, deploy the archive from the **Latest** release (see above) with the Wrangler configuration of its revision, or rebuild from that revision. Do not roll back to retired previews or placeholder versions. Record the new deployment and active version.
 
-**Hosting fallback:** Preserve the original zone export and GitHub Pages domain/TLS settings. If the Worker cannot be recovered, prepare a separately approved disaster-recovery PR restoring the archived Pages workflow from `484087556a1b4283dd897198d544e7888c23bebb` and the known-good landing content; confirm the hosting settings and validated artifact before running it. With founder approval, detach only the apex custom domain, verify its managed record is gone, and restore the former GitHub Pages apex records as DNS-only with TTL 900: A `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` and AAAA `2606:50c0:8000::153` through `2606:50c0:8003::153`. Do not change the demo CNAME, MX, TXT, nameservers or DNSSEC. Verify public DNS, HTTPS, EN/RU and legal routes, demo and mail; if Pages has been unpublished, restore its deployment and verified custom-domain binding first in a safe coordinated order. A Worker rollback cannot restore DNS or Pages settings. A Worker version switch was rehearsed on 2 December 2026; recovery timing and DNS fallback remain unrehearsed. Keep the stable Cloudflare version and archived artifact as the primary recovery path.
+**Hosting fallback:** Preserve the original zone export and GitHub Pages domain/TLS settings. If the Worker cannot be recovered, prepare a separately approved disaster-recovery PR restoring the archived Pages workflow from `484087556a1b4283dd897198d544e7888c23bebb` and the known-good landing content; confirm the hosting settings and validated artifact before running it. With founder approval, detach only the apex custom domain, verify its managed record is gone, and restore the former GitHub Pages apex records as DNS-only with TTL 900: A `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` and AAAA `2606:50c0:8000::153` through `2606:50c0:8003::153`. Do not change the demo CNAME, MX, TXT, nameservers or DNSSEC. Verify public DNS, HTTPS, EN/RU and legal routes, demo and mail; if Pages has been unpublished, restore its deployment and verified custom-domain binding first in a safe coordinated order. A Worker rollback cannot restore DNS or Pages settings. A Worker version switch was rehearsed on 2 December 2026; recovery timing and DNS fallback remain unrehearsed. Keep the stable Cloudflare version and the known-good release archive as the primary recovery path.
 
 ## Cloudflare limits and retention
 
-Cloudflare documentation reviewed 2 December 2026 states that requests served as static assets are free, while Worker-script invocations use Workers pricing. The Workers Free limit is 20,000 static files per version and 25 MiB per file; Worker versions are retained for 30 days. The local artifact contains far fewer files and its largest file is approximately 1.3 MiB. Verify the actual account plan and current limits when they matter. Retain a known-good artifact separately because neither Cloudflare version history nor the proposed 90-day GitHub Actions artifact is a permanent backup.
+Cloudflare documentation reviewed 2 December 2026 states that requests served as static assets are free, while Worker-script invocations use Workers pricing. The Workers Free limit is 20,000 static files per version and 25 MiB per file; Worker versions are retained for 30 days. The local artifact contains far fewer files and its largest file is approximately 1.3 MiB. Verify the actual account plan and current limits when they matter. Neither Cloudflare version history nor the 90-day workflow artifacts are permanent; the deployment releases are.
 
 Sources: https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/ ; https://developers.cloudflare.com/workers/platform/limits/ ; https://developers.cloudflare.com/workers/authorization/workers/
 

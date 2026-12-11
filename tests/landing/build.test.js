@@ -87,6 +87,17 @@ for (const mode of ['production', 'local-test'])
     const expected = [...assets, ...routes.map(route => route[0]), '404.html', 'ru/404.html', 'sitemap.xml', '_redirects'];
     if (mode === 'local-test') expected.push('_headers', 'design-system/index.html', 'ru/design-system/index.html', 'assets/showcase.css');
     assert.deepEqual(output, expected.sort());
+    // Every stylesheet url() points at a published file.
+    for (const sheet of output.filter(name => name.endsWith('.css')))
+    {
+        const css = await readFile(path.join('bin', sheet), 'utf8');
+        for (const [, url] of css.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g))
+        {
+            if (/^(?:data:|https?:|#)/.test(url)) continue;
+            const target = path.posix.normalize(url.startsWith('/') ? url.slice(1) : path.posix.join(path.posix.dirname(sheet), url));
+            assert.ok(output.includes(target), sheet + ' references missing ' + url);
+        }
+    }
     assert.ok(output.includes('sitemap.xml'));
     assert.doesNotMatch(await readFile('bin/sitemap.xml', 'utf8'), /design-system/);
     assert.ok(sitemap.includes('https://geneograph.com/getting-started/'));

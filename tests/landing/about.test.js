@@ -4,8 +4,6 @@ import vm from 'node:vm';
 
 const source = await readFile('src/assets/about.js', 'utf8');
 const css = await readFile('src/assets/about.css', 'utf8');
-assert.match(css, /\.about-principles__art \{[^}]*align-self: center;/);
-assert.match(css, /\.about-principles__art img \{ display: block; width: 100%; height: auto; \}/);
 assert.doesNotMatch(css, /\.about-principles__art img \{[^}]*aspect-ratio:/);
 const template = await readFile('build/pages/about.njk', 'utf8');
 assert.match(template, /concept-practice\.webp" width="1672" height="941"/);
@@ -97,17 +95,8 @@ spread.queries.reduce.matches = true;
 spread.queries.reduce.change();
 assert.ok(spread.nodes.every(node => !node.attrs.transform));
 assert.doesNotMatch(template, /<g data-shard="[^"]+"[^>]*transform=/);
-assert.match(css, /\.about-hero__art \{ width: 120%; margin-inline: -10%; \}/);
-assert.match(css, /\.about-hero__copy > :is\(h1, p\)::before\s*\{/);
-assert.match(css, /height: 600px/);
-assert.match(css, /grid-template-areas: "title essay" "question essay"/);
-assert.match(css, /grid-template-areas: "title copy" "actions copy"/);
-assert.match(css, /grid-template-areas: "title" "essay" "question"/);
-assert.match(css, /grid-template-areas: "title" "copy" "actions"/);
-assert.match(template, /class="about-principles__lead"/);
 assert.match(css, /overflow: clip;/);
 assert.match(css, /@media \(min-width: 900px\) and \(min-height: 700px\) and \(prefers-reduced-motion: no-preference\)/);
-assert.match(css, /@media \(max-width: 700px\)/);
 const polygons = [...template.matchAll(/<clipPath id="about-shard-\d+"><polygon points="([^"]+)"/g)]
     .map(match => match[1].split(' ').map(point => point.split(',').map(Number)));
 const area = points => Math.abs(points.reduce((sum, point, i) =>
@@ -122,5 +111,5 @@ assert.ok(Math.max(...areas) / Math.min(...areas) > 20);
 assert.equal((template.match(/<image\b/g) || []).length, 1);
 assert.equal((template.match(/<use href="#about-master"/g) || []).length, 20);
 assert.match(template, /href="\/assets\/about-research\.webp"/);
-assert.match(css, /\.about-shards__pieces \{ display: none; \}/);
+assert.match(css, /\.about-shards__pieces \{[^}]*display: none/);
 console.log('About master artwork, fracture coverage, scroll assembly and reduced motion passed');

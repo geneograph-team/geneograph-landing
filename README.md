@@ -35,8 +35,11 @@ live in `src/` and are listed in `build/assets-manifest.json`; page styles,
 scripts and images in `src/assets/` publish under `/assets/`.
 
 `npm test` checks catalog completeness and plurals, generated pages,
-local links, licensing, language preference, pseudo-locale expansion, form
-isolation and build identity. `npm run build` generates production output with
+local links and stylesheet asset references, licensing, language preference,
+pseudo-locale expansion, form isolation, build identity, the palette and font
+coverage, and the header, homepage and About interaction scripts. Tests guard
+behavior, accessibility and JS/CSS contracts rather than exact visual values,
+which are reviewed in the browser. `npm run build` generates production output with
 the live form configuration. Deploy local-test output only to the stage preview Worker, never to production. Templates
 live in `build/pages/`; English and Russian messages are in one catalog per language in
 `build/locales/`, used through the `tr` filter; static assets are in `src/`. The authoritative language registry is

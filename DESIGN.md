@@ -201,7 +201,7 @@ The localized cover links to the real demo and workspace; #16 owns the final
 exhibition destination. The founder approved the second generated Art Deco
 Thread artwork on 4 December 2026: document, portrait and riverside town,
 with translucent geometry and localized archival textures. Use the full
-1981×793 WebP as three precisely aligned diagonal masks of the full
+1981:793 artwork as three precisely aligned diagonal masks of the full
 artwork, preserving its aspect ratio and leaving the separate Discovery
 illustrations unchanged. Slightly desaturate and darken the artwork and
 use a soft Cover Green edge overlay below the trace, echoing the hero.
@@ -222,7 +222,14 @@ trail always meets the dot. Reduced motion and no JS show the complete
 artwork without a moving trace. The cover artwork remains unchanged. The new artwork is
 illustrative, not a product screenshot or verified historical record.
 The approved Thread artwork is stored at
-`src/assets/thread-concept.webp`; its binary is unchanged.
+`src/assets/thread-concept.webp`, resized to 1480 × 592 without other
+changes.
+
+Decorative illustrations are stored at about twice their largest displayed
+width (measured up to a 1920px viewport) and keep their design aspect ratio in
+`width`/`height` attributes and CSS. Prototype captures and the evidence items
+that open in the full-size viewer keep their original files; they are not
+resized or recompressed.
 
 ## Homepage concept implementation
 

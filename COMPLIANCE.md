@@ -24,25 +24,12 @@ decisions and confidential legal assessments in restricted records.
   Verify individual terms where applicable. The EN/RU Legal pages include
   an attribution and rights reporting route; review reports and correct
   credits, replace or remove affected material as appropriate.
-- PRODUCT.md identifies the Whiskerfield sample project as the screenshot
-  source. Captures and sample content are project-created; third-party
-  materials remain subject to applicable terms. Coordinate provenance and
-  permissions with [prototype #429](https://github.com/geneograph-team/geneograph-prototype/issues/429).
-  Files remain unchanged; unreferenced files are included by the current
-  copy-all deployment.
-
-- `src/prototype-albums-expanded.png` — referenced in HTML; project-created capture/content; verify applicable third-party rights.
-- `src/prototype-albums.webp` — not found in HTML src/srcset references; project-created capture/content; verify applicable third-party rights.
-- `src/prototype-archive-expanded.png` — referenced in HTML; project-created capture/content; verify applicable third-party rights.
-- `src/prototype-archive.webp` — not found in HTML src/srcset references; project-created capture/content; verify applicable third-party rights.
-- `src/prototype-family-tree-hero.png` — referenced in HTML; project-created capture/content; verify applicable third-party rights.
-- `src/prototype-family-tree.webp` — referenced in HTML; project-created capture/content; verify applicable third-party rights.
-- `src/prototype-geneograph-household.png` — referenced in HTML; project-created capture/content; verify applicable third-party rights.
-- `src/prototype-geneograph.webp` — not found in HTML src/srcset references; project-created capture/content; verify applicable third-party rights.
-- `src/prototype-notes-daisy.png` — referenced in HTML; project-created capture/content; verify applicable third-party rights.
-- `src/prototype-notes.webp` — not found in HTML src/srcset references; project-created capture/content; verify applicable third-party rights.
-- `src/prototype-people-profile-updated.png` — referenced in HTML; project-created capture/content; verify applicable third-party rights.
-- `src/prototype-people-profile.webp` — not found in HTML src/srcset references; project-created capture/content; verify applicable third-party rights.
+- Prototype screenshots (legacy `src/prototype-*` captures and redesign
+  exhibition captures) and all landing illustrations and artwork in
+  `src/` and `build/redesign/assets/` were created by the founder. The
+  founder confirmed their rights on 11 December 2026; no further per-asset
+  verification is required. Screenshots show the fictional Whiskerfield
+  sample project described in PRODUCT.md.
 
 ## Shared website and demo notices
 
@@ -148,7 +135,8 @@ Track the following in landing issue #4 and applicable prototype issues.
 - Verify processor/service terms, security, retention/deletion and consent
   and withdrawal processes for hosting, forms, email and optional demo
   services. Retain private agreements and verification evidence separately.
-- Maintain asset provenance, required credits and rights-report handling.
+- Maintain required third-party credits (fonts, icons, map data) and
+  rights-report handling.
   Resolve applicable licensing questions without publishing private evidence.
 - Keep the distributed GPL text byte-identical to the root license and verify
   corresponding source access for each deployed revision. Obtain specific

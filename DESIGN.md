@@ -83,7 +83,8 @@ placement belongs to #14 and product exhibition/screenshot selection to #16.
 
 Keep the public legacy edition unchanged until separately authorized relaunch.
 Do not present illustrative artwork as real product UI or fictional records as
-historical evidence. Preserve license, privacy, source access and existing form
+historical evidence. The founder created all landing screenshots and
+illustrations; their rights are confirmed (see COMPLIANCE.md). Preserve license, privacy, source access and existing form
 behavior. Founder browser review and acceptance remain required before #10
 closeout.
 
@@ -146,8 +147,7 @@ overview, two-column outcome
 links and editorial artwork. Show both desktop menu images in their natural
 1672 × 941 proportions with the caption in a separate Cover Green band below;
 center the artwork card alongside the links. Preserve the full image in
-the mobile artwork strip too. Artwork rights remain to be verified before
-release. The mobile overlay restores focus and background interaction on
+the mobile artwork strip too. The mobile overlay restores focus and background interaction on
 dismissal; no-JavaScript navigation remains visible. The mobile artwork strip
 currently reuses the already transferred Product menu artwork; the concept's
 separate mobile illustration is not yet a repository asset.
@@ -217,9 +217,7 @@ the viewport top. No sticky interval or extra scroll spacer: the green
 band ends immediately after its normal content padding. Derive the dot
 and all visible trail segments from the same SVG route geometry so the
 trail always meets the dot. Reduced motion and no JS show the complete
-artwork without a moving trace. The cover artwork remains unchanged. The original
-concept's embedded images lack independent provenance or licensing
-information; verify rights before public release. The new artwork is
+artwork without a moving trace. The cover artwork remains unchanged. The new artwork is
 illustrative, not a product screenshot or verified historical record.
 The approved Thread artwork is stored at
 `build/redesign/assets/thread-concept.webp`; its binary is unchanged.
@@ -336,7 +334,7 @@ fractured glass silhouette and small tips. The optimized local 1500 × 720
 WebP is `about-research.webp` (212,368 bytes; SHA-256
 `c97b39ccac1f1fe1c591d78c1147de3e5ca133963f6471417e415cab8eb74656`).
 It is generated illustrative material, not genuine historical records.
-Do not invent family connections. Provenance and rights remain #22.
+Do not invent family connections.
 
 Nineteen unequal oblique fracture regions sample the same image in one
 coordinate system. At rest the uncut master renders directly to prevent

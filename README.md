@@ -31,7 +31,9 @@ to review the existing website instead. `npm run build` selects the checked-in
 production edition in `build/site-edition.js` (legacy until #22 is approved).
 An explicit edition can be supplied for production-equivalent tests, but these
 builds contain live form configuration and must not be published manually.
-The two editions initially share the existing pages; no redesign is exposed yet.
+The redesign renders its own homepage, header, footer, Contact and Legal
+treatments from the shared templates and adds redesign-only About, Getting
+started and Help routes; legacy output and production remain unchanged.
 `siteEdition` gates Nunjucks redesign content, and redesign-only assets live in
 `build/redesign/assets/` with their own manifest and output namespace.
 

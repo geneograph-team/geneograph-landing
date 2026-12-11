@@ -1,7 +1,8 @@
 // Cloudflare Web Analytics: cookieless visit and performance counts on the
-// public landing host only. Nothing is stored in the browser. Pages with a
-// query string or fragment, and visits whose referrer carries one, are not
-// measured, so typed or shared parameters never reach the beacon.
+// public landing host only. Nothing is stored in the browser. Section links
+// (#build) are counted; pages with a query string or any other fragment, and
+// visits whose referrer carries a query string or fragment, are not, so typed
+// or shared parameters never reach the beacon.
 (function ()
 {
     const loader = document.querySelector('script[data-analytics]');
@@ -14,10 +15,10 @@
     try { referrer = document.referrer ? new URL(document.referrer) : null; } catch { return; }
     const safeReferrer = !referrer || (
         ['https:', 'http:'].includes(referrer.protocol) && !referrer.username && !referrer.password &&
-        !referrer.search && !referrer.hash && (referrer.pathname === '/' ||
-            referrer.origin === location.origin && publicPath.test(referrer.pathname))
+        !referrer.search && !referrer.hash
     );
-    if (!publicPath.test(location.pathname) || location.search || location.hash || !safeReferrer) return;
+    const sectionLink = !location.hash || /^#[a-z][a-z0-9-]{0,40}$/.test(location.hash);
+    if (!publicPath.test(location.pathname) || location.search || !sectionLink || !safeReferrer) return;
 
     const script = document.createElement('script');
     script.async = true;

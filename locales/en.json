@@ -225,7 +225,7 @@
         "home": "Return to the homepage"
     },
     "analytics": {
-        "notice": "The public website uses Cloudflare Web Analytics to count visits and measure page performance. It uses no cookies and stores nothing on your device, and Cloudflare says it does not fingerprint or track individual visitors. For each page view, Cloudflare receives the page address, the referring site, browser and device information, and loading times. Cloudflare receives the request IP address and says it discards it at the nearest data center. We only see aggregated statistics. Our legal basis is our legitimate interest in understanding how the website is used and keeping it fast and useful (GDPR Article 6(1)(f)). Pages opened with extra parameters in their address are not measured. The interactive demo does not use this analytics service."
+        "notice": "The public website uses Cloudflare Web Analytics to count visits and measure page performance. It uses no cookies and stores nothing on your device, and Cloudflare says it does not fingerprint or track individual visitors. For each page view, Cloudflare receives the page address, the referring site, browser and device information, and loading times. Cloudflare receives the request IP address and says it discards it at the nearest data center. We only see aggregated statistics. Our legal basis is our legitimate interest in understanding how the website is used and keeping it fast and useful (GDPR Article 6(1)(f)). Pages opened with extra parameters in their address are not measured. The interactive demo counts visits the same way, without cookies or browser storage. It does not measure what you do or enter in the workspace."
     },
     "shared": {
         "skipToContent": "Skip to content",

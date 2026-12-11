@@ -18,8 +18,11 @@ Production pages load Cloudflare Web Analytics through `core/analytics.js`,
 without cookies, browser storage or a consent step. The beacon identifier is
 the `data-analytics` attribute in the base layout; it is public by design. The
 loader runs only on `https://geneograph.com`, only on the public pages and
-only when neither the page nor its referrer carries a query string or
-fragment. Local-test, stage and the demo load nothing.
+only when the page has no query string, any fragment is a plain section link
+(`#build`), and the referrer has no query string or fragment. Local-test and
+stage load nothing. The demo loads its own snippet from the prototype
+repository, using the separate `demo.geneograph.com` Web Analytics site
+(beacon `541d195b6737412b938942ad6b8ab8ec`), also in manual snippet mode.
 
 In the Cloudflare dashboard the `geneograph.com` Web Analytics site stays in
 **Enable with JS Snippet installation** mode, so Cloudflare never injects the
@@ -27,7 +30,8 @@ snippet itself (that would also measure excluded pages and double-count).
 Do not use a Cloudflare API credential for it.
 
 After a deployment that changes analytics, check in a browser that a public
-page sends one beacon request, that a page with a query string sends none,
+page and a section link send one beacon request, that a page with a query
+string sends none,
 and that visits appear under Web Analytics within a few minutes. To switch it
 off, set the identifier to an empty string and deploy; to stop collection
 immediately, set the dashboard site to **Disable**.

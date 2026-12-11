@@ -32,14 +32,18 @@ What the website and demo do, as disclosed on the Legal page:
 | Research Group signup | Email, notice version, interface language | Web3Forms, then the project's Gmail inbox | Consent | Until consent is withdrawn or the group ends |
 | Demo maps and place search | Viewed map area, typed place names, IP address | OpenFreeMap; Geoapify, then LocationIQ if needed | — | Provider policies |
 | Demo photo import | Supported photo links from an imported GEDCOM file, at the user's request | The linked photo service | — | Provider policies |
-| Web Analytics | Page address, referring site, browser and device information, loading times; request IP address, which Cloudflare says it discards at the nearest data center | Cloudflare | Legitimate interest: understanding use and keeping the website fast | Aggregated statistics under Cloudflare's policies |
+| Web Analytics (website and demo visits) | Page address, referring site, browser and device information, loading times; request IP address, which Cloudflare says it discards at the nearest data center | Cloudflare | Legitimate interest: understanding use and keeping the website fast | Aggregated statistics under Cloudflare's policies |
 | Appearance choice | Light, Dark or System | Browser `localStorage` only | Interface preference, not tracking | Until the visitor changes it or clears site data |
 | Language choice or suggestion dismissal | Selected language | Browser `sessionStorage` only | Interface preference, not tracking | Current browser tab session |
 
 - No advertising or tracking cookies. Cloudflare may set security cookies.
 - Web Analytics is cookieless and stores nothing in the browser, so it runs
-  without a consent step. It measures only production landing pages without
-  a query string or fragment; the demo, stage and local origins are excluded.
+  without a consent step. On the website it measures production pages
+  without a query string; plain section links (`#build`) count, other
+  fragments and referrers with a query string or fragment do not. The demo
+  (`demo.geneograph.com`, its own Web Analytics site) counts page visits only,
+  never workspace actions or entered data. Stage and local origins are
+  excluded.
 - Demo projects stay in the browser for the session; nothing is stored on a
   server.
 - Transfers outside the EEA: Cloudflare's DPA relies on the EU–U.S. Data

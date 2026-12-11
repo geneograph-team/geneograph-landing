@@ -12,7 +12,7 @@ Primary early users are serious amateur genealogists and advanced hobbyists orga
 
 ## Product Purpose
 
-GeneoGraph is an early-stage genealogy research workspace. It brings a family tree, people profiles, photographs, files, sources, notes, places and visual research into one connected project. The landing page's primary conversion is an open of the interactive prototype.
+GeneoGraph is an early-stage genealogy research workspace. It brings a family tree, people profiles, photographs, files, sources, notes, places and visual research into one connected project. The website's primary conversion is opening the interactive demo; the secondary one is joining the Research Group for updates and testing invitations. The broader product direction is owned by the prototype's [product vision](https://github.com/geneograph-team/geneograph-prototype/blob/default/doc/product-vision.md).
 
 ## Positioning
 
@@ -26,7 +26,7 @@ Researchers often work across a family tree, scans, photographs, notes, spreadsh
 
 - Product/company capitalization: **GeneoGraph**. Board/workspace capitalization: **Geneograph**.
 - The interactive application is a prototype, not a finished production product. The landing should not present planned capabilities as shipped.
-- The landing is a static site hosted on Cloudflare Workers Static Assets. Its demo CTA points to `https://geneograph-team.github.io/geneograph-prototype/`. The [approved architecture](doc/architecture.md) keeps the prototype capabilities and hosting independent.
+- The website and the demo are separate projects. Every Try Demo link opens the demo in the visitor's language where the demo supports it.
 - Local-first desktop projects (Windows, macOS and Linux), offline/account-independent core functionality, portable data with import/export beyond GEDCOM, and optional online services are product direction, not a claim of completed functionality. Mobile support is a longer-term direction.
 - Optional future AI integrations should enable the user's chosen assistant to work with research under user-controlled access; GeneoGraph remains usable without AI. No specific integration, provider or delivery-date promise. Public FAQ excludes pricing, business model and open-source strategy.
 - Family Tree and People, Archive and Albums and Notes, connected records, and Geneograph are the four primary landing outcomes: Build, Organize, Connect, Visualize.
@@ -38,7 +38,7 @@ The site uses The Art of Discovery: expressive editorial typography and fixed mi
 
 ## Evidence on Hand
 
-The separate GeneoGraph prototype is available read-only at `E:\Geneograph\Concept\geneograph-prototype`. The landing uses optimized captures of the public prototype's Whiskerfield sample project. Silver Whiskerfield, Luna Purrington, their Meowbridge marriage record, photograph and note are recurring example records. These are prototype sample data, not historical records or customer work. The prior Bennett–Carter illustrative landing is retained in the non-deployed `design-backups/bennett-carter/` directory.
+The website shows screenshots of the demo's fictional Whiskerfield sample project. Silver Whiskerfield, Luna Purrington, their Meowbridge marriage record, photograph and note are recurring example records. They are sample data, not historical records or customer work. Illustrations are artwork, not product UI.
 
 ## Product Principles
 

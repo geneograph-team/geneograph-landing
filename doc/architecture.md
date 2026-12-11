@@ -233,7 +233,7 @@ Follow the prototype's single-authoritative-home principle.
 | [development.md](development.md) | Running, building, scripts, project layout and documentation index |
 | [AGENTS.md](../AGENTS.md) | Agent permissions, engineering and verification rules |
 | This document | Approved architecture, durable toolchain and cross-repository conventions |
-| [PRODUCT.md](../PRODUCT.md) | Product positioning and capability boundaries |
+| [product.md](product.md) | Product positioning and capability boundaries |
 | [design.md](design.md) and `.impeccable/design.json` | Design guidance and machine-readable tokens |
 | [compliance.md](compliance.md) | Licensing and privacy position and compliance rules |
 | [Deployment runbook](deployment-runbook.md) | Routine deployment, credentials, rollback and the stage preview |

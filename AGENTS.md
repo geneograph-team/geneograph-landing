@@ -10,7 +10,7 @@ Read this file first, then the related issue, PR and relevant sections below. Cu
 
 | Task | Additional reading |
 | --- | --- |
-| Product content and positioning | [PRODUCT.md](PRODUCT.md) |
+| Product content and positioning | [product.md](doc/product.md) |
 | Design, styling and accessibility | [design.md](doc/design.md); `.impeccable/design.json` (machine-readable tokens) |
 | Build, localization, hosting and deployment | [Architecture](doc/architecture.md); [deployment runbook](doc/deployment-runbook.md) |
 | Prototype captures | [design.md](doc/design.md#homepage-concept-implementation) |

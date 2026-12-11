@@ -98,7 +98,7 @@ the [deployment runbook](deployment-runbook.md).
 | Document | Covers |
 | --- | --- |
 | [AGENTS.md](../AGENTS.md) | Working rules for contributors and AI agents |
-| [PRODUCT.md](../PRODUCT.md) | Product positioning and content |
+| [product.md](product.md) | Product positioning and content |
 | [design.md](design.md) | Design system, styling and accessibility |
 | [architecture.md](architecture.md) | Build, localization and hosting architecture |
 | [deployment-runbook.md](deployment-runbook.md) | Deployment, stage preview and rollback |

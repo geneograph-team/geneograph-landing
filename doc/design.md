@@ -69,8 +69,9 @@ independently of language and shared across landing pages. System follows change
 to the operating-system preference. An early external script applies the
 preference; CSS media queries provide a System fallback without JavaScript.
 Unavailable browser storage falls back to System. Motion follows the operating
-system reduced-motion preference; no manual motion setting is stored. Controls use
-native labeled selects and the privacy notice discloses persistent appearance.
+system reduced-motion preference; no manual motion setting is stored. The
+appearance control lives only in the footer; the local design-system showcase
+keeps a native labeled select. The privacy notice discloses persistent appearance.
 
 Appearance preferences cannot be handed to the separately hosted prototype:
 the two origins do not share local storage and the prototype exposes no theme
@@ -137,13 +138,10 @@ utilities/demo). The wordmark is 21px with tight tracking; navigation
 is regular 14px in system-ui, with Georgia for the mobile menu links and menu
 artwork captions.
 The 76px desktop bar transitions to a compact 64px mobile bar
-at 1120px to accommodate localized labels. The compact language and selected
-appearance-mode icons have accessible names; the existing appearance engine
-exposes the selected mode separately from resolved theme. Its direct System,
-Light and Dark icon buttons share the same state and persistence as footer
-selects; the active row is highlighted and selection dismisses the disclosure.
-Ivory utility dropdowns use Forest text independently of the resolved
-appearance. Hover uses an underline without a background fill; only the
+at 1120px to accommodate localized labels. The header's only utility
+disclosure is the compact language menu, whose globe icon has an accessible
+name. Ivory utility dropdowns, in the header and the footer, use Forest text
+independently of the resolved appearance. Hover uses an underline without a background fill; only the
 selected option has the pale green fill and selection check. Keyboard focus
 retains a visible outline.
 The full-width ivory desktop menu has a shared inner grid, prominent
@@ -169,15 +167,21 @@ required in the browser.
 The shared footer continues the #19 invitation in Cover Green with an
 ivory mark and type. Match the reference's 1320px grid, 1:2.4 signature and
 directory split, 23px wordmark, 29px Georgia tagline, 14px system-ui directory
-and utility labels, fine rules and icon-led native selectors. The directory
+and utility labels and fine rules. The directory
 contains Product, Resources, About and Project. Local-test shows planned
 destinations as noninteractive labeled entries; production exposes only
-completed destinations. Use the existing navigation registry and locale links:
-the enhanced footer language select activates the same links used by
-language.js, preserving its preference and fragment behavior. Without JS,
-language links remain visible and appearance follows System. Appearance uses
-the existing shared preference engine. Mobile keeps two visible columns
-and wrapping utilities, with 44px minimum navigation target height.
+completed destinations. Use the existing navigation registry and locale links.
+The footer's language and appearance controls are the header's disclosures:
+icon, visible current value and chevron, opening an Ivory menu upward and
+aligned to the control's start edge so it stays on screen on phones. The
+language menu holds the same localized links language.js updates, so its
+preference and fragment behavior apply, and it works without JavaScript. The
+appearance summary shows the selected mode's icon (System, Light or Dark); its
+System, Light and Dark buttons use the shared preference engine, highlight and
+check the active row, and close the menu returning focus to it. Without
+JavaScript the appearance control is hidden and System applies. One footer
+menu is open at a time; an outside click or Escape closes it. Mobile keeps two
+visible columns and one row of utilities, with 44px minimum target height.
 
 ## Cover and Thread
 

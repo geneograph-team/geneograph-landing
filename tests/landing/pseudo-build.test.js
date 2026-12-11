@@ -44,7 +44,7 @@ try
     assert.match(third, /geneograph-prototype\/\?lang=en/);
     assert.doesNotMatch(third, /geneograph-prototype\/\?lang=fr/);
     assert.match(third, /hreflang="fr"/);
-    assert.match(third, />Français<\/a>/);
+    assert.match(third, />Français · FR[ <]/);
     assert.match(await readFile(path.join(fixture, 'bin/fr/about/index.html'), 'utf8'), /hreflang="fr"/);
 
     // Replacement sequences in translations must reach generated scripts literally.

@@ -194,14 +194,19 @@ for (const mode of ['production', 'local-test'])
         }
         assert.match(html, /assets\/core\/appearance\.js/);
         assert.match(html, /assets\/core\/palette\.css/);
-        assert.match(html, /data-appearance-control/);
         assert.doesNotMatch(html, /data-motion-control/);
         assert.match(html, /class="editorial-footer"/);
         assert.match(html, /class="editorial-footer__main"/);
-        assert.match(html, /data-footer-language-links/);
-        assert.match(html, /data-footer-language-control hidden/);
-        assert.match(html, /data-footer-language aria-label=/);
-        assert.match(html, /class="editorial-footer__appearance"|class="editorial-footer__select editorial-footer__appearance"/);
+        // Appearance lives only in the footer; both footer controls are disclosures like the header's.
+        const headerHtml = html.match(/<header[\s\S]*?<\/header>/)?.[0];
+        const footerHtml = html.match(/<footer[\s\S]*?<\/footer>/)?.[0];
+        assert.ok(headerHtml && footerHtml);
+        assert.doesNotMatch(headerHtml, /data-appearance-option|editorial-appearance/);
+        assert.match(footerHtml, /<details class="editorial-disclosure editorial-footer__control"><summary aria-label="[^"]+">[\s\S]*?<\/summary><div class="editorial-dropdown language-options">/);
+        assert.match(footerHtml, /<details class="editorial-disclosure editorial-footer__control editorial-appearance">/);
+        assert.doesNotMatch(footerHtml, /<select/);
+        for (const mode of ['system', 'light', 'dark'])
+            assert.match(footerHtml, new RegExp('data-mode="' + mode + '"><svg[^>]*>[\\s\\S]*?</svg><span>[^<]+</span></span>'));
         if (mode === 'local-test') assert.match(html, /class="editorial-footer__planned" aria-disabled="true"/);
         else assert.doesNotMatch(html, /class="editorial-footer__planned"/);
         assert.match(html, /data-header-panel/);
@@ -210,9 +215,6 @@ for (const mode of ['production', 'local-test'])
         assert.match(html, /class="editorial-navigation"/);
         assert.match(html, /class="editorial-mobile-art"/);
         assert.match(html, /class="editorial-dropdown__overview"/);
-        assert.match(html, /data-mode="system"/);
-        assert.match(html, /data-mode="light"/);
-        assert.match(html, /data-mode="dark"/);
         for (const preference of ['system', 'light', 'dark'])
             assert.ok(html.includes('data-appearance-option="' + preference + '"'));
         const preferences = html.match(/class="editorial-dropdown editorial-preferences">([\s\S]*?)<\/div>/)?.[1];

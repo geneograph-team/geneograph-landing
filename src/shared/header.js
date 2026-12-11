@@ -73,17 +73,6 @@
     document.addEventListener('focusin', event => { if (!header.contains(event.target)) closeDetails(); });
     header.addEventListener('click', event =>
     {
-        const option = event.target.closest('[data-appearance-option]');
-        if (option)
-        {
-            const disclosure = option.closest('details');
-            if (disclosure)
-            {
-                disclosure.open = false;
-                disclosure.querySelector('summary').focus();
-            }
-            return;
-        }
         if (event.target.closest('a')) { closeMenu(false); closeDetails(); }
     });
     document.addEventListener('keydown', event =>
@@ -298,20 +287,38 @@
     updateScroll();
 })();
 
+// Footer language and appearance menus close like the header's.
 (function ()
 {
-    const links = document.querySelector('[data-footer-language-links]');
-    const control = document.querySelector('[data-footer-language-control]');
-    const select = control?.querySelector('[data-footer-language]');
-    if (!links || !select) return;
-    const destinations = Array.from(links.querySelectorAll('a[lang]'));
-    if (!destinations.length) return;
-    select.addEventListener('change', () =>
+    const details = Array.from(document.querySelectorAll('.editorial-footer details'));
+    if (!details.length) return;
+    function close(item, restore)
     {
-        const target = destinations.find(link => link.lang === select.value);
-        if (target) target.click();
+        item.open = false;
+        if (restore) item.querySelector('summary').focus();
+    }
+    for (const item of details)
+    {
+        item.addEventListener('toggle', () =>
+        {
+            if (item.open) for (const other of details) if (other !== item) other.open = false;
+        });
+        item.addEventListener('click', event =>
+        {
+            if (event.target.closest('[data-appearance-option]')) close(item, true);
+        });
+    }
+    document.addEventListener('click', event =>
+    {
+        for (const item of details) if (item.open && !item.contains(event.target)) close(item, false);
     });
-    // Preserve the actual locale links as the no-JavaScript fallback.
-    links.hidden = true;
-    control.hidden = false;
+    document.addEventListener('focusin', event =>
+    {
+        for (const item of details) if (item.open && !item.contains(event.target)) close(item, false);
+    });
+    document.addEventListener('keydown', event =>
+    {
+        const open = details.find(item => item.open);
+        if (event.key === 'Escape' && open) close(open, true);
+    });
 })();

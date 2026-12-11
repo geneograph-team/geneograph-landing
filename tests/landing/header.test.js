@@ -15,7 +15,7 @@ const panel = { ...handlers(), querySelector() { return summary; }, querySelecto
 const outside = { inert: false, contains() { return false; } };
 const header = { ...handlers(), dataset: {}, classList: classList(), offsetHeight: 92, contains(el) { return el === toggle || el === summary; }, getBoundingClientRect() { return { height:92 }; }, querySelector(s) { return s.includes('menu-toggle') ? toggle : s.includes('header-panel') ? panel : { textContent:s.includes('close-label') ? 'Close' : 'Menu' }; }, querySelectorAll(s) { return s === 'details' ? [detail] : s === 'a[href], button, summary, select' ? [toggle, summary] : []; } };
 const body = { children:[header,outside], classList:classList() };
-document.body=body; document.querySelector=s => s === '[data-header]' ? header : null;
+document.body=body; document.querySelector=s => s === '[data-header]' ? header : null; document.querySelectorAll=() => [];
 let pendingFrame = null, frameId = 0;
 const window = { ...handlers(), scrollY:0, requestAnimationFrame(fn) { assert.equal(pendingFrame, null); pendingFrame = fn; return ++frameId; } };
 function flushScroll()
@@ -65,11 +65,6 @@ document.events.keydown({ key:'Escape' }); assert.equal(detail.open,false); asse
 document.events.keydown({ key:'Escape' }); assert.equal(header.dataset.open,'false'); assert.equal(document.activeElement,toggle);
 toggle.events.click(); detail.open=true; mobile.matches=false; mobile.events.change(); assert.equal(header.dataset.open,'false'); assert.equal(detail.open,false); assert.equal(outside.inert,false);
 detail.open = true;
-const option = { closest(s) { return s === 'details' ? detail : null; } };
-header.events.click({ target: { closest(s) { return s === '[data-appearance-option]' ? option : null; } } });
-assert.equal(detail.open, false);
-assert.equal(document.activeElement, summary);
-detail.open = true;
 document.events.click({ target: outside });
 assert.equal(detail.open, false);
 const css = await readFile('src/shared/header.css', 'utf8');
@@ -81,7 +76,7 @@ assert.match(css, /\.editorial-header\[data-hidden="true"\] \{[^}]*top: calc\(0p
 assert.doesNotMatch(css, /\.editorial-header\[data-hidden="true"\][^\n]*transform:/);
 assert.match(css, /@media \(max-width: 1120px\)/);
 assert.match(source, /matchMedia\('\(max-width: 1120px\)'\)/);
-assert.match(css, /\.editorial-header \.language-options a\[aria-current="page"\],[^{}]*\{[^}]*background:/);
+assert.match(css, /:is\(\.editorial-header, \.editorial-footer\) \.language-options a\[aria-current="page"\],[^{}]*\{[^}]*background:/);
 // About starts Ivory and follows its closing chapter through the footer.
 header.classList.add('editorial-header--about');
 let visionTop = 500;
@@ -212,13 +207,36 @@ const homeCss = await readFile('src/pages/home/home.css', 'utf8');
 assert.match(homeCss, /:is\(\.product, \.discover, \.invitation\):focus \{ outline: none; \}/);
 console.log('Homepage section navigation targets, repeated links, focus and reduced motion passed');
 
-// Footer language select delegates to the existing localized links.
-const footerLink = { lang: 'ru', clicked: false, click() { this.clicked = true; } };
-const footerLinks = { hidden: false, querySelectorAll() { return [footerLink]; } };
-const footerSelect = { ...handlers(), value: 'ru' };
-const footerControl = { hidden: true, querySelector() { return footerSelect; } };
-vm.runInNewContext(source, { document: { querySelector(s) { return s === '[data-footer-language-links]' ? footerLinks : s === '[data-footer-language-control]' ? footerControl : null; } } });
-assert.equal(footerLinks.hidden, true);
-assert.equal(footerControl.hidden, false);
-footerSelect.events.change();
-assert.equal(footerLink.clicked, true);
+// Footer language and appearance menus: one open at a time, closed by an
+// outside click, Escape or choosing an appearance, with focus returned.
+{
+    const footerHandlers = () => ({ events: {}, addEventListener(name, fn) { (this.events[name] ||= []).push(fn); } });
+    const fire = (target, name, event) => { for (const fn of target.events[name] || []) fn(event); };
+    const footerDocument = { ...footerHandlers(), activeElement: null };
+    const makeMenu = () =>
+    {
+        const menuSummary = { focus() { footerDocument.activeElement = this; } };
+        const item = { ...footerHandlers(), open: false, querySelector() { return menuSummary; }, contains(el) { return el === menuSummary || el === item.option; } };
+        item.summary = menuSummary;
+        item.option = { closest(s) { return s === '[data-appearance-option]' ? this : null; } };
+        return item;
+    };
+    const language = makeMenu(), appearance = makeMenu();
+    footerDocument.querySelector = () => null;
+    footerDocument.querySelectorAll = s => s === '.editorial-footer details' ? [language, appearance] : [];
+    vm.runInNewContext(source, { document: footerDocument });
+    language.open = true; fire(language, 'toggle');
+    appearance.open = true; fire(appearance, 'toggle');
+    assert.equal(language.open, false);
+    fire(appearance, 'click', { target: appearance.option });
+    assert.equal(appearance.open, false);
+    assert.equal(footerDocument.activeElement, appearance.summary);
+    language.open = true;
+    fire(footerDocument, 'click', { target: { } });
+    assert.equal(language.open, false);
+    language.open = true;
+    fire(footerDocument, 'keydown', { key: 'Escape' });
+    assert.equal(language.open, false);
+    assert.equal(footerDocument.activeElement, language.summary);
+}
+console.log('Footer language and appearance menus passed');

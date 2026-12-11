@@ -101,7 +101,7 @@
       "Real prototype evidence is distinct from illustrative artwork."
     ],
     "rules": [
-      "The shared header uses a 1320px border-box grid with 28px gutters, independently centered navigation, compact utilities with direct appearance choices and full-width ivory menus. Header typography matches the reference system-ui rendering. Only completed localized destinations are linked; local-test can preview noninteractive planned labels. Homepage header tones follow the chapter at the measured lower edge of the sticky bar: Cover Green, theme-aware neutral, Editorial Blue, Burgundy and Cover Green again."
+      "The shared header uses a 1320px border-box grid with 28px gutters, independently centered navigation, a compact language menu and full-width ivory menus; the appearance choices live in the footer beside the language menu. Header typography matches the reference system-ui rendering. Only completed localized destinations are linked; local-test can preview noninteractive planned labels. Homepage header tones follow the chapter at the measured lower edge of the sticky bar: Cover Green, theme-aware neutral, Editorial Blue, Burgundy and Cover Green again."
     ],
     "dos": [
       "Keep appearance preference independent of language.",

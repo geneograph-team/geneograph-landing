@@ -283,7 +283,6 @@
         "help": "Помощь",
         "menu": "Меню",
         "close": "Закрыть меню",
-        "appearance": "Оформление",
         "navigation": "Навигация",
         "overviewDescription": "Единая среда для исследования",
         "buildDescription": "Семейное древо и люди",
@@ -302,7 +301,6 @@
         "privacy": "Конфиденциальность",
         "licenses": "Лицензии",
         "top": "Наверх",
-        "language": "Язык",
         "taglineStart": "Новый взгляд",
         "taglineEnd": "на прошлое.",
         "planned": "Скоро"

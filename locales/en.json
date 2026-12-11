@@ -283,7 +283,6 @@
         "help": "Help",
         "menu": "Menu",
         "close": "Close menu",
-        "appearance": "Appearance",
         "navigation": "Navigation",
         "overviewDescription": "One connected research environment",
         "buildDescription": "Family Tree and People",
@@ -302,7 +301,6 @@
         "privacy": "Privacy",
         "licenses": "Licenses",
         "top": "Back to top",
-        "language": "Language",
         "taglineStart": "A new perspective",
         "taglineEnd": "on the past.",
         "planned": "Coming soon"

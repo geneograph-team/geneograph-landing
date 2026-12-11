@@ -35,8 +35,13 @@ What the website and demo do, as disclosed on the Legal page:
 | Appearance choice | Light, Dark or System | Browser `localStorage` only | Interface preference, not tracking | Until the visitor changes it or clears site data |
 | Language choice or suggestion dismissal | Selected language | Browser `sessionStorage` only | Interface preference, not tracking | Current browser tab session |
 
-- No analytics, advertising or tracking cookies or storage. Cloudflare may
-  set security cookies to protect the site.
+- No advertising or tracking cookies. Cloudflare may set security cookies.
+- The optional analytics control stores a consent flag in session storage.
+  With consent and a configured beacon, Cloudflare receives visit and
+  performance measurements on production landing pages and the demo entry
+  pages. The workspace, stage and local origins are excluded. The shared
+  Legal page explains how to withdraw consent. Cloudflare says its edge
+  discards the source IP after receiving the beacon request.
 - Demo projects stay in the browser for the session; nothing is stored on a
   server.
 - Transfers outside the EEA: Cloudflare's DPA relies on the EU–U.S. Data
@@ -52,8 +57,8 @@ What the website and demo do, as disclosed on the Legal page:
   published language and its "Updated" date, then this file.
 - **No tracking by default.** Do not add analytics, advertising, tracking or
   other nonessential storage without first assessing consent requirements.
-  Keep Cloudflare Web Analytics, bot detection challenges and log export
-  turned off unless the notice is updated to match.
+  Leave Web Analytics disabled unless the opt-in controls and matching
+  notices are in place. Assess bot detection challenges and log export separately.
 - **No unsupported promises.** Do not claim EU-only processing, fixed provider
   log retention or compliance that has not been verified.
 - **Forms.** Only production output contains the live Web3Forms

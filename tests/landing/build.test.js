@@ -129,7 +129,7 @@ for (const mode of ['production', 'local-test'])
         assert.equal((startMain.match(/class="start-intro__copy"/g) || []).length, 2);
         assert.match(startMain, /class="start-intro__aside">\s*<section class="start-tour"[\s\S]*?<aside class="start-notice"/);
         assert.equal((startMain.match(/class="start-tour__item"/g) || []).length, 2);
-        assert.equal((startMain.match(/geneograph-prototype\/\?lang=/g) || []).length, 1);
+        assert.equal((startMain.match(/demo\.geneograph\.com\/welcome\//g) || []).length, 1);
         assert.doesNotMatch(draft, /<style\b|\son[a-z]+\s*=|\sstyle\s*=/i);
         assert.equal((draft.match(/class="start-card start-card--/g) || []).length, 4);
         assert.equal((draft.match(/<p class="start-walkthrough">/g) || []).length, 4);
@@ -137,7 +137,7 @@ for (const mode of ['production', 'local-test'])
         for (const slug of ['explore-a-family', 'follow-the-evidence', 'see-things-differently', 'bring-your-own-history'])
             assert.ok(draft.includes('assets/images/getting-started/' + slug + '.webp'));
         assert.doesNotMatch(draft, /Lorem ipsum/i);
-        assert.match(draft, /geneograph-prototype\/\?lang=/);
+        assert.match(draft, /demo\.geneograph\.com\/welcome\//);
         assert.match(draft, /href="(?:\.\.\/)+.*getting-started\/index\.html"[^>]*lang=/);
         assert.ok(draft.includes('lang="' + language + '"'));
         for (const link of draft.matchAll(/\b(?:src|href)="([^"]+)"/g))
@@ -226,7 +226,16 @@ for (const mode of ['production', 'local-test'])
         assert.match(html, /class="editorial-direct" href="(?:[^"]*help\/)?index\.html"/);
         assert.doesNotMatch(html, /href="[^"]*\/whats-new\/index\.html"/);
         assert.match(html, /assets\/shared\/header\.js/);
-        assert.match(html, /geneograph-prototype\/\?lang=/);
+        assert.match(html, /demo\.geneograph\.com\/welcome\//);
+        if (mode === 'production')
+        {
+            assert.match(html, /data-analytics=""/);
+            assert.match(html, /core\/analytics\.js/);
+        }
+        else
+        {
+            assert.doesNotMatch(html, /data-analytics=|core\/analytics\.js/);
+        }
         for (const anchor of ['workspace', 'build', 'organize', 'connect', 'geneograph']) assert.ok(html.includes('#' + anchor));
         if (file.endsWith('help/index.html'))
         {
@@ -265,7 +274,7 @@ for (const mode of ['production', 'local-test'])
             assert.match(html, /id="philosophy"/);
             assert.match(html, /id="vision"/);
             assert.match(html, /assets\/about\/about\.js/);
-            assert.match(html, /class="about-vision__primary" href="https:\/\/geneograph-team\.github\.io\/geneograph-prototype\/\?lang=/);
+            assert.match(html, /class="about-vision__primary" href="https:\/\/demo\.geneograph\.com\/welcome\//);
             assert.match(html, /class="about-vision__secondary" href="[^"]*index\.html#research-group"/);
             assert.match(html, /class="editorial-direct" href="index\.html" aria-current="page"/);
             assert.doesNotMatch(html, /<form\b/);
@@ -377,7 +386,7 @@ for (const mode of ['production', 'local-test'])
             assert.match(invitation, /class="invitation__heading"/);
             assert.match(invitation, /class="invitation__paths"/);
             assert.match(invitation, /class="invitation__expectations"/);
-            assert.match(invitation, /class="invite-primary" href="https:\/\/geneograph-team\.github\.io\/geneograph-prototype\/\?lang=/);
+            assert.match(invitation, /class="invite-primary" href="https:\/\/demo\.geneograph\.com\/welcome\//);
             assert.match(invitation, /<section class="invitation" id="research-group"[^>]*tabindex="-1"/);
             assert.match(invitation, /class="invitation__inner" id="demo"/);
             assert.match(invitation, /class="invitation__group"/);

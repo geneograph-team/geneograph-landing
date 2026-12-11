@@ -12,6 +12,25 @@ Check each production run after merge, including build, artifact verification, d
 
 The founder configured `cloudflare-production` and its secrets; the manual deployment succeeded. Independently verifying GitHub environment settings and secret names is still blocked by connector access. Restrict to `default`, keep administrator bypass disabled, and remove required reviewers when routine automatic deployment is approved. Verify token scope and expiration; rotate before expiry without printing or sharing values. Keep Cloudflare infrastructure-administration credentials separate from CI. No DNS Write or Workers Routes Write is needed by routine CI. Shared Zero Trust settings remain unchanged.
 
+## Optional Web Analytics
+
+The shared production landing layout and the two public demo entry pages
+use separate, manually configured Cloudflare Web Analytics sites. The empty
+`data-analytics` values disable the loaders. The demo workspace shell
+does not reference the script. Release the demo entry pages before switching
+landing links to them.
+
+For an authorized activation, verify the existing zone site, switch off
+automatic injection, register the DNS-only demo hostname as a manual site
+if absent, and enter the corresponding browser-published beacon identifier
+on each site. Do not use a Cloudflare API credential. Confirm each entry
+loads only one script after opt-in. Repeat network inspection with synthetic
+URLs and records, including visibility changes, opt-out and withdrawal.
+Check both reports, while verifying no beacon from the workspace, stage,
+local HTTP, local files, or test builds. If verification fails, disable both
+sites in Cloudflare and restore empty identifiers. Automatic injection
+should stay off during rollback.
+
 ## Preserve release artifacts
 
 Every successful production deployment publishes a GitHub Release tagged `deploy-<run id>-<attempt>` (the **Retain the deployed archive permanently** step). It holds the exact `landing.tar` that was deployed, `landing.tar.sha256` and `build-info.json` with the source revision. Releases do not expire, so a rollback never depends on 90-day workflow artifacts or 30-day Worker versions. The deployment metadata (`deployments.json`) stays only in the 90-day workflow artifact, because it carries Cloudflare account details that a public release should not.

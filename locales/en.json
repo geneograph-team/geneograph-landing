@@ -178,7 +178,7 @@
         "hosting": {
             "title": "Hosting and form services",
             "providers": "The website is hosted by <cloudflare>Cloudflare</cloudflare>. The interactive demo is hosted by <github>GitHub Pages</github>. These providers process IP addresses and technical request information to provide and protect their services. Our legal basis for using hosting services is our legitimate interest in keeping the website and demo available, reliable and secure (GDPR Article 6(1)(f)). Providers retain this information according to their privacy policies, service and security needs, and legal obligations.",
-            "cookies": "We do not use advertising, visitor analytics or tracking cookies on the website. Cloudflare may use <cookies>security-related cookies</cookies> to protect the website. Your language choice or dismissal of the language suggestion is remembered in the current browser tab for the session, not for tracking.",
+            "cookies": "We do not use advertising or tracking cookies on the website. Cloudflare may use <cookies>security-related cookies</cookies> to protect the website. Your language choice or dismissal of the language suggestion is remembered in the current browser tab for the session, not for tracking.",
             "web3Forms": "<web3forms>Web3Forms</web3forms>, operated by Web3Creative, processes form submissions and technical request information to deliver messages to our inbox. Its <agreement>data processing agreement</agreement> describes its processing, infrastructure providers and spam prevention. It may share the sender’s IP address and email with spam-prevention providers. The submission retention period in Web3Forms is 30 days. Messages are delivered to our Gmail inbox (<google>Google privacy policy</google>). Email correspondence, service logs and residual backups are subject to separate retention periods."
         },
         "internationalTransfers": {
@@ -223,6 +223,13 @@
         "title": "Page not found",
         "message": "We could not find this page.",
         "home": "Return to the homepage"
+    },
+    "analytics": {
+        "title": "Help us measure site performance",
+        "description": "If you allow it, Cloudflare Web Analytics measures visits and page performance. Your choice applies to this tab session. You can turn it off here at any time.",
+        "allow": "Allow analytics",
+        "withdraw": "Turn off analytics",
+        "notice": "If you opt in, Cloudflare Web Analytics measures visits, referring sites, browsers, and page performance on the public landing website and the demo entry page. Cloudflare receives the request IP address and says it discards it at the nearest data center. Analytics is not installed in the research workspace. The choice is stored for the current tab session and can be withdrawn using the analytics control on the page."
     },
     "shared": {
         "skipToContent": "Skip to content",

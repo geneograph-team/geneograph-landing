@@ -41,8 +41,8 @@ try
     const third = await readFile(path.join(fixture, 'bin/fr/index.html'), 'utf8');
     assert.match(third, /lang="fr"/);
     assert.doesNotMatch(third, /data-long-headlines/);
-    assert.match(third, /geneograph-prototype\/\?lang=en/);
-    assert.doesNotMatch(third, /geneograph-prototype\/\?lang=fr/);
+    assert.match(third, /demo\.geneograph\.com\/welcome\/en/);
+    assert.doesNotMatch(third, /demo\.geneograph\.com\/welcome\/fr/);
     assert.match(third, /hreflang="fr"/);
     assert.match(third, />Français · FR[ <]/);
     assert.match(await readFile(path.join(fixture, 'bin/fr/about/index.html'), 'utf8'), /hreflang="fr"/);

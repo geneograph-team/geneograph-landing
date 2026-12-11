@@ -1,4 +1,5 @@
 [
+    "core/analytics.js",
     "core/appearance.js",
     "core/base.css",
     "core/language.js",

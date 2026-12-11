@@ -10,8 +10,8 @@ permalink: "{{ locale.prefix }}index.html"
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F3F4"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1112">
-        <meta name="description" content="{{ 'cover.seoDescription' | design(locale.id) }}">
-        <title>GeneoGraph — {{ 'cover.artOfDiscovery' | design(locale.id) }}</title>
+        <meta name="description" content="{{ 'cover.seoDescription' | tr(locale.id) }}">
+        <title>GeneoGraph — {{ 'cover.artOfDiscovery' | tr(locale.id) }}</title>
         <link rel="icon" href="{{ 'links.index.logo_svg_0ac98c' | link(locale.id) }}" type="image/svg+xml">
         <script src="{{ 'links.index.researchgroup_js_1b1dbb' | link(locale.id) }}" defer=""></script>
     <script src="/Language.js" defer></script>

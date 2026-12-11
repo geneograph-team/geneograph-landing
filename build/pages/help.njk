@@ -11,9 +11,9 @@ permalink: "{{ locale.prefix }}help/index.html"
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F3F4">
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1112">
-    <title>{{ 'helpCenter.title' | design(locale.id) }} — GeneoGraph</title>
+    <title>{{ 'helpCenter.title' | tr(locale.id) }} — GeneoGraph</title>
     <link rel="icon" href="/logo.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/redesign/help.css">
+    <link rel="stylesheet" href="/assets/help.css">
     <script src="/Language.js" defer></script>
 {% endblock %}
 {% block body %}
@@ -22,161 +22,161 @@ permalink: "{{ locale.prefix }}help/index.html"
     <main id="main" class="help-page">
         <section class="help-intro" aria-labelledby="help-title">
             <div class="help-wrap">
-                <h1 id="help-title">{{ 'helpCenter.title' | design(locale.id) }}</h1>
-                <p>{{ 'helpCenter.intro' | design(locale.id) }}</p>
+                <h1 id="help-title">{{ 'helpCenter.title' | tr(locale.id) }}</h1>
+                <p>{{ 'helpCenter.intro' | tr(locale.id) }}</p>
             </div>
         </section>
         <div class="help-wrap help-layout">
-            <nav class="help-topics" aria-label="{{ 'helpCenter.categories' | design(locale.id) }}">
-                <h2>{{ 'helpCenter.categories' | design(locale.id) }}</h2>
-                <a href="#about-geneograph">{{ 'helpCenter.about.title' | design(locale.id) }}</a>
-                <a href="#availability">{{ 'helpCenter.availability.title' | design(locale.id) }}</a>
-                <a href="#product-vision">{{ 'helpCenter.vision.title' | design(locale.id) }}</a>
-                <a href="#your-data">{{ 'helpCenter.data.title' | design(locale.id) }}</a>
-                <a href="#community">{{ 'helpCenter.community.title' | design(locale.id) }}</a>
+            <nav class="help-topics" aria-label="{{ 'helpCenter.categories' | tr(locale.id) }}">
+                <h2>{{ 'helpCenter.categories' | tr(locale.id) }}</h2>
+                <a href="#about-geneograph">{{ 'helpCenter.about.title' | tr(locale.id) }}</a>
+                <a href="#availability">{{ 'helpCenter.availability.title' | tr(locale.id) }}</a>
+                <a href="#product-vision">{{ 'helpCenter.vision.title' | tr(locale.id) }}</a>
+                <a href="#your-data">{{ 'helpCenter.data.title' | tr(locale.id) }}</a>
+                <a href="#community">{{ 'helpCenter.community.title' | tr(locale.id) }}</a>
             </nav>
             <div class="help-faq">
                 <section class="help-category" id="about-geneograph" aria-labelledby="about-geneograph-title">
-                    <h2 id="about-geneograph-title">{{ 'helpCenter.about.title' | design(locale.id) }}</h2>
+                    <h2 id="about-geneograph-title">{{ 'helpCenter.about.title' | tr(locale.id) }}</h2>
                     <details class="help-question">
-                        <summary><span>{{ 'helpCenter.about.purpose.question' | design(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
+                        <summary><span>{{ 'helpCenter.about.purpose.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
-                            <p>{{ 'helpCenter.about.purpose.answer' | design(locale.id) }}</p>
+                            <p>{{ 'helpCenter.about.purpose.answer' | tr(locale.id) }}</p>
                         </div>
                     </details>
                     <details class="help-question">
-                        <summary><span>{{ 'helpCenter.about.audience.question' | design(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
+                        <summary><span>{{ 'helpCenter.about.audience.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
-                            <p>{{ 'helpCenter.about.audience.answer' | design(locale.id) }}</p>
+                            <p>{{ 'helpCenter.about.audience.answer' | tr(locale.id) }}</p>
                         </div>
                     </details>
                     <details class="help-question">
-                        <summary><span>{{ 'helpCenter.about.difference.question' | design(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
+                        <summary><span>{{ 'helpCenter.about.difference.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
-                            <p>{{ 'helpCenter.about.difference.answer' | design(locale.id) }}</p>
+                            <p>{{ 'helpCenter.about.difference.answer' | tr(locale.id) }}</p>
                         </div>
                     </details>
                     <details class="help-question">
-                        <summary><span>{{ 'helpCenter.about.records.question' | design(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
+                        <summary><span>{{ 'helpCenter.about.records.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
-                            <p>{{ 'helpCenter.about.records.answer' | design(locale.id) }}</p>
+                            <p>{{ 'helpCenter.about.records.answer' | tr(locale.id) }}</p>
                         </div>
                     </details>
                 </section>
                 <section class="help-category" id="availability" aria-labelledby="availability-title">
-                    <h2 id="availability-title">{{ 'helpCenter.availability.title' | design(locale.id) }}</h2>
+                    <h2 id="availability-title">{{ 'helpCenter.availability.title' | tr(locale.id) }}</h2>
                     <details class="help-question">
-                        <summary><span>{{ 'helpCenter.availability.demo.question' | design(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
+                        <summary><span>{{ 'helpCenter.availability.demo.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
-                            <p>{{ 'helpCenter.availability.demo.answer' | design(locale.id) }}</p>
+                            <p>{{ 'helpCenter.availability.demo.answer' | tr(locale.id) }}</p>
                             <p><a href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a></p>
                         </div>
                     </details>
                     <details class="help-question">
-                        <summary><span>{{ 'helpCenter.availability.sample.question' | design(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
+                        <summary><span>{{ 'helpCenter.availability.sample.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
-                            <p>{{ 'helpCenter.availability.sample.answer' | design(locale.id) }}</p>
+                            <p>{{ 'helpCenter.availability.sample.answer' | tr(locale.id) }}</p>
                         </div>
                     </details>
                     <details class="help-question">
-                        <summary><span>{{ 'helpCenter.availability.start.question' | design(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
+                        <summary><span>{{ 'helpCenter.availability.start.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
-                            <p>{{ 'helpCenter.availability.start.answer' | design(locale.id) }}</p>
-                            <p><a href="/{{ locale.prefix }}getting-started/index.html">{{ 'navigation.gettingStarted' | design(locale.id) }} <span aria-hidden="true">→</span></a></p>
+                            <p>{{ 'helpCenter.availability.start.answer' | tr(locale.id) }}</p>
+                            <p><a href="/{{ locale.prefix }}getting-started/index.html">{{ 'navigation.gettingStarted' | tr(locale.id) }} <span aria-hidden="true">→</span></a></p>
                         </div>
                     </details>
                 </section>
                 <section class="help-category" id="product-vision" aria-labelledby="product-vision-title">
-                    <h2 id="product-vision-title">{{ 'helpCenter.vision.title' | design(locale.id) }}</h2>
-                    <p class="help-category__intro">{{ 'helpCenter.visionIntro' | design(locale.id) }}</p>
+                    <h2 id="product-vision-title">{{ 'helpCenter.vision.title' | tr(locale.id) }}</h2>
+                    <p class="help-category__intro">{{ 'helpCenter.visionIntro' | tr(locale.id) }}</p>
                     <details class="help-question">
-                        <summary><span>{{ 'helpCenter.vision.desktop.question' | design(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
+                        <summary><span>{{ 'helpCenter.vision.desktop.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
-                            <p>{{ 'helpCenter.vision.desktop.answer' | design(locale.id) }}</p>
+                            <p>{{ 'helpCenter.vision.desktop.answer' | tr(locale.id) }}</p>
                         </div>
                     </details>
                     <details class="help-question">
-                        <summary><span>{{ 'helpCenter.vision.mobile.question' | design(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
+                        <summary><span>{{ 'helpCenter.vision.mobile.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
-                            <p>{{ 'helpCenter.vision.mobile.answer' | design(locale.id) }}</p>
+                            <p>{{ 'helpCenter.vision.mobile.answer' | tr(locale.id) }}</p>
                         </div>
                     </details>
                     <details class="help-question">
-                        <summary><span>{{ 'helpCenter.vision.offline.question' | design(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
+                        <summary><span>{{ 'helpCenter.vision.offline.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
-                            <p>{{ 'helpCenter.vision.offline.answer' | design(locale.id) }}</p>
+                            <p>{{ 'helpCenter.vision.offline.answer' | tr(locale.id) }}</p>
                         </div>
                     </details>
                     <details class="help-question">
-                        <summary><span>{{ 'helpCenter.vision.collaboration.question' | design(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
+                        <summary><span>{{ 'helpCenter.vision.collaboration.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
-                            <p>{{ 'helpCenter.vision.collaboration.answer' | design(locale.id) }}</p>
+                            <p>{{ 'helpCenter.vision.collaboration.answer' | tr(locale.id) }}</p>
                         </div>
                     </details>
                     <details class="help-question">
-                        <summary><span>{{ 'helpCenter.vision.ai.question' | design(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
+                        <summary><span>{{ 'helpCenter.vision.ai.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
-                            <p>{{ 'helpCenter.vision.ai.answer' | design(locale.id) }}</p>
-                            <p>{{ 'helpCenter.vision.ai.examples' | design(locale.id) }}</p>
-                            <p>{{ 'helpCenter.vision.ai.choice' | design(locale.id) }}</p>
+                            <p>{{ 'helpCenter.vision.ai.answer' | tr(locale.id) }}</p>
+                            <p>{{ 'helpCenter.vision.ai.examples' | tr(locale.id) }}</p>
+                            <p>{{ 'helpCenter.vision.ai.choice' | tr(locale.id) }}</p>
                         </div>
                     </details>
                 </section>
                 <section class="help-category" id="your-data" aria-labelledby="your-data-title">
-                    <h2 id="your-data-title">{{ 'helpCenter.data.title' | design(locale.id) }}</h2>
+                    <h2 id="your-data-title">{{ 'helpCenter.data.title' | tr(locale.id) }}</h2>
                     <details class="help-question">
-                        <summary><span>{{ 'helpCenter.data.create.question' | design(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
+                        <summary><span>{{ 'helpCenter.data.create.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
-                            <p>{{ 'helpCenter.data.create.answer' | design(locale.id) }}</p>
+                            <p>{{ 'helpCenter.data.create.answer' | tr(locale.id) }}</p>
                         </div>
                     </details>
                     <details class="help-question">
-                        <summary><span>{{ 'helpCenter.data.import.question' | design(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
+                        <summary><span>{{ 'helpCenter.data.import.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
-                            <p>{{ 'helpCenter.data.import.answer' | design(locale.id) }}</p>
+                            <p>{{ 'helpCenter.data.import.answer' | tr(locale.id) }}</p>
                         </div>
                     </details>
                     <details class="help-question">
-                        <summary><span>{{ 'helpCenter.data.save.question' | design(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
+                        <summary><span>{{ 'helpCenter.data.save.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
-                            <p>{{ 'helpCenter.data.save.answer' | design(locale.id) }}</p>
-                            <p>{{ 'helpCenter.data.save.future' | design(locale.id) }}</p>
+                            <p>{{ 'helpCenter.data.save.answer' | tr(locale.id) }}</p>
+                            <p>{{ 'helpCenter.data.save.future' | tr(locale.id) }}</p>
                         </div>
                     </details>
                     <details class="help-question">
-                        <summary><span>{{ 'helpCenter.data.privacy.question' | design(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
+                        <summary><span>{{ 'helpCenter.data.privacy.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
-                            <p>{{ 'helpCenter.data.privacy.answer' | design(locale.id) }}</p>
-                            <p>{{ 'helpCenter.data.privacy.sample' | design(locale.id) }}</p>
+                            <p>{{ 'helpCenter.data.privacy.answer' | tr(locale.id) }}</p>
+                            <p>{{ 'helpCenter.data.privacy.sample' | tr(locale.id) }}</p>
                         </div>
                     </details>
                 </section>
                 <section class="help-category" id="community" aria-labelledby="community-title">
-                    <h2 id="community-title">{{ 'helpCenter.community.title' | design(locale.id) }}</h2>
+                    <h2 id="community-title">{{ 'helpCenter.community.title' | tr(locale.id) }}</h2>
                     <details class="help-question">
-                        <summary><span>{{ 'helpCenter.community.group.question' | design(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
+                        <summary><span>{{ 'helpCenter.community.group.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
-                            <p>{{ 'helpCenter.community.group.answer' | design(locale.id) }}</p>
-                            <p><a href="/{{ locale.prefix }}index.html#{{ navigation.researchGroup }}">{{ 'footer.researchGroup' | design(locale.id) }} <span aria-hidden="true">→</span></a></p>
+                            <p>{{ 'helpCenter.community.group.answer' | tr(locale.id) }}</p>
+                            <p><a href="/{{ locale.prefix }}index.html#{{ navigation.researchGroup }}">{{ 'footer.researchGroup' | tr(locale.id) }} <span aria-hidden="true">→</span></a></p>
                         </div>
                     </details>
                     <details class="help-question">
-                        <summary><span>{{ 'helpCenter.community.participate.question' | design(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
+                        <summary><span>{{ 'helpCenter.community.participate.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
-                            <p>{{ 'helpCenter.community.participate.answer' | design(locale.id) }}</p>
+                            <p>{{ 'helpCenter.community.participate.answer' | tr(locale.id) }}</p>
                         </div>
                     </details>
                     <details class="help-question">
-                        <summary><span>{{ 'helpCenter.community.feedback.question' | design(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
+                        <summary><span>{{ 'helpCenter.community.feedback.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
-                            <p>{{ 'helpCenter.community.feedback.answer' | design(locale.id) }}</p>
-                            <p><a href="/{{ locale.prefix }}contact/index.html">{{ 'footer.contact' | design(locale.id) }} <span aria-hidden="true">→</span></a></p>
+                            <p>{{ 'helpCenter.community.feedback.answer' | tr(locale.id) }}</p>
+                            <p><a href="/{{ locale.prefix }}contact/index.html">{{ 'footer.contact' | tr(locale.id) }} <span aria-hidden="true">→</span></a></p>
                         </div>
                     </details>
                     <details class="help-question">
-                        <summary><span>{{ 'helpCenter.community.updates.question' | design(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
+                        <summary><span>{{ 'helpCenter.community.updates.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
-                            {% for resource in navigation.plannedResources %}{% if resource.key == 'whatsNew' %}{% if resource.available %}<p>{{ 'helpCenter.community.updates.answer' | design(locale.id) }}</p><p><a href="/{{ locale.prefix }}{{ resource.route }}/index.html">{{ 'navigation.whatsNew' | design(locale.id) }} <span aria-hidden="true">→</span></a></p>{% else %}<p>{{ 'helpCenter.community.updates.planned' | design(locale.id) }}</p>{% endif %}{% endif %}{% endfor %}
+                            {% for resource in navigation.plannedResources %}{% if resource.key == 'whatsNew' %}{% if resource.available %}<p>{{ 'helpCenter.community.updates.answer' | tr(locale.id) }}</p><p><a href="/{{ locale.prefix }}{{ resource.route }}/index.html">{{ 'navigation.whatsNew' | tr(locale.id) }} <span aria-hidden="true">→</span></a></p>{% else %}<p>{{ 'helpCenter.community.updates.planned' | tr(locale.id) }}</p>{% endif %}{% endif %}{% endfor %}
                         </div>
                     </details>
                 </section>
@@ -185,10 +185,10 @@ permalink: "{{ locale.prefix }}help/index.html"
         <section class="help-closing" aria-labelledby="help-closing-title">
             <div class="help-wrap help-closing__inner">
                 <div>
-                    <h2 id="help-closing-title">{{ 'helpCenter.closingTitle' | design(locale.id) }}</h2>
-                    <p>{{ 'helpCenter.closingCopy' | design(locale.id) }}</p>
+                    <h2 id="help-closing-title">{{ 'helpCenter.closingTitle' | tr(locale.id) }}</h2>
+                    <p>{{ 'helpCenter.closingCopy' | tr(locale.id) }}</p>
                 </div>
-                <a class="help-contact" href="/{{ locale.prefix }}contact/index.html">{{ 'helpCenter.contact' | design(locale.id) }} <span aria-hidden="true">→</span></a>
+                <a class="help-contact" href="/{{ locale.prefix }}contact/index.html">{{ 'helpCenter.contact' | tr(locale.id) }} <span aria-hidden="true">→</span></a>
             </div>
         </section>
     </main>

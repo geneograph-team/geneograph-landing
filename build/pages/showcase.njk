@@ -9,52 +9,52 @@ pagination:
     <meta charset="utf-8"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F3F4"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1112">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-    <title>{{ 'showcase.title' | design(locale.id) }}</title>
-    <link rel="stylesheet" href="/redesign/showcase.css">
+    <title>{{ 'showcase.title' | tr(locale.id) }}</title>
+    <link rel="stylesheet" href="/assets/showcase.css">
 {% endif %}{% endblock %}
 {% block body %}{% if buildMode == "local-test" %}
 <main id="main">
     <section class="gg-editorial gg-section">
         <div class="gg-wrap">
-            <h1 class="gg-display">{{ 'showcase.heading' | design(locale.id) }} <em>{{ 'showcase.headingEmphasis' | design(locale.id) }}</em></h1>
-            <p class="gg-copy">{{ 'showcase.intro' | design(locale.id) }}</p>
+            <h1 class="gg-display">{{ 'showcase.heading' | tr(locale.id) }} <em>{{ 'showcase.headingEmphasis' | tr(locale.id) }}</em></h1>
+            <p class="gg-copy">{{ 'showcase.intro' | tr(locale.id) }}</p>
         </div>
     </section>
     <section class="gg-section gg-wrap">
-        <h2>{{ 'showcase.editorial' | design(locale.id) }}</h2>
-        <p class="gg-copy">{{ 'showcase.editorialDescription' | design(locale.id) }}</p>
+        <h2>{{ 'showcase.editorial' | tr(locale.id) }}</h2>
+        <p class="gg-copy">{{ 'showcase.editorialDescription' | tr(locale.id) }}</p>
         <div class="gg-grid">
-            <div class="gg-swatch gg-swatch--forest">{{ 'showcase.swatchForest' | design(locale.id) }} · #153D29</div>
-            <div class="gg-swatch gg-swatch--cover">{{ 'showcase.swatchCoverGreen' | design(locale.id) }} · #143B2E</div>
-            <div class="gg-swatch gg-swatch--ivory">{{ 'showcase.swatchIvory' | design(locale.id) }} · #F3E9D7</div>
-            <div class="gg-swatch gg-swatch--terracotta">{{ 'showcase.swatchTerracotta' | design(locale.id) }} · #B94D32</div>
-            <div class="gg-swatch gg-swatch--burgundy">{{ 'showcase.swatchBurgundy' | design(locale.id) }} · #703545</div>
-            <div class="gg-swatch gg-swatch--blue">{{ 'showcase.swatchBlue' | design(locale.id) }} · #334E76</div>
-            <div class="gg-swatch gg-swatch--sand">{{ 'showcase.swatchSand' | design(locale.id) }} · #BDA88A</div>
+            <div class="gg-swatch gg-swatch--forest">{{ 'showcase.swatchForest' | tr(locale.id) }} · #153D29</div>
+            <div class="gg-swatch gg-swatch--cover">{{ 'showcase.swatchCoverGreen' | tr(locale.id) }} · #143B2E</div>
+            <div class="gg-swatch gg-swatch--ivory">{{ 'showcase.swatchIvory' | tr(locale.id) }} · #F3E9D7</div>
+            <div class="gg-swatch gg-swatch--terracotta">{{ 'showcase.swatchTerracotta' | tr(locale.id) }} · #B94D32</div>
+            <div class="gg-swatch gg-swatch--burgundy">{{ 'showcase.swatchBurgundy' | tr(locale.id) }} · #703545</div>
+            <div class="gg-swatch gg-swatch--blue">{{ 'showcase.swatchBlue' | tr(locale.id) }} · #334E76</div>
+            <div class="gg-swatch gg-swatch--sand">{{ 'showcase.swatchSand' | tr(locale.id) }} · #BDA88A</div>
         </div>
     </section>
     <section class="gg-section gg-wrap">
-        <h2>{{ 'showcase.type' | design(locale.id) }}</h2>
-        <p class="gg-display">{{ 'showcase.typeSample' | design(locale.id) }} <em>{{ 'showcase.typeItalic' | design(locale.id) }}</em></p>
-        <p class="gg-copy">{{ 'showcase.bodySample' | design(locale.id) }}</p>
+        <h2>{{ 'showcase.type' | tr(locale.id) }}</h2>
+        <p class="gg-display">{{ 'showcase.typeSample' | tr(locale.id) }} <em>{{ 'showcase.typeItalic' | tr(locale.id) }}</em></p>
+        <p class="gg-copy">{{ 'showcase.bodySample' | tr(locale.id) }}</p>
     </section>
     <section class="gg-section gg-wrap">
-        <h2>{{ 'showcase.components' | design(locale.id) }}</h2>
-        <p class="gg-copy">{{ 'showcase.componentDescription' | design(locale.id) }}</p>
+        <h2>{{ 'showcase.components' | tr(locale.id) }}</h2>
+        <p class="gg-copy">{{ 'showcase.componentDescription' | tr(locale.id) }}</p>
         <div class="gg-controls">
-            <button type="button" class="gg-button gg-motion-example">{{ 'showcase.primary' | design(locale.id) }}</button>
-            <button type="button" class="gg-button gg-button--secondary">{{ 'showcase.secondary' | design(locale.id) }}</button>
-            <a href="#controls">{{ 'showcase.link' | design(locale.id) }}</a>
-            <button type="button" class="gg-button" disabled>{{ 'showcase.disabled' | design(locale.id) }}</button>
+            <button type="button" class="gg-button gg-motion-example">{{ 'showcase.primary' | tr(locale.id) }}</button>
+            <button type="button" class="gg-button gg-button--secondary">{{ 'showcase.secondary' | tr(locale.id) }}</button>
+            <a href="#controls">{{ 'showcase.link' | tr(locale.id) }}</a>
+            <button type="button" class="gg-button" disabled>{{ 'showcase.disabled' | tr(locale.id) }}</button>
         </div>
         <div id="controls" class="gg-grid">
-            <label class="gg-control">{{ 'showcase.input' | design(locale.id) }}<input type="text" placeholder="{{ 'showcase.inputPlaceholder' | design(locale.id) }}"></label>
-            <label class="gg-control">{{ 'showcase.textarea' | design(locale.id) }}<textarea rows="3"></textarea></label>
+            <label class="gg-control">{{ 'showcase.input' | tr(locale.id) }}<input type="text" placeholder="{{ 'showcase.inputPlaceholder' | tr(locale.id) }}"></label>
+            <label class="gg-control">{{ 'showcase.textarea' | tr(locale.id) }}<textarea rows="3"></textarea></label>
         </div>
-        <details><summary>{{ 'showcase.disclosure' | design(locale.id) }}</summary><p>{{ 'showcase.disclosureBody' | design(locale.id) }}</p></details>
-        <p class="gg-status" role="status">{{ 'showcase.success' | design(locale.id) }}</p>
-        <p class="gg-status gg-status--error">{{ 'showcase.error' | design(locale.id) }}</p>
+        <details><summary>{{ 'showcase.disclosure' | tr(locale.id) }}</summary><p>{{ 'showcase.disclosureBody' | tr(locale.id) }}</p></details>
+        <p class="gg-status" role="status">{{ 'showcase.success' | tr(locale.id) }}</p>
+        <p class="gg-status gg-status--error">{{ 'showcase.error' | tr(locale.id) }}</p>
     </section>
-    <footer class="gg-section gg-wrap"><a href="../index.html">{{ 'showcase.home' | design(locale.id) }}</a> · {% for target in locales %}<a href="/{{ target.prefix }}design-system/" lang="{{ target.id }}">{{ target.name }}</a> {% endfor %}</footer>
+    <footer class="gg-section gg-wrap"><a href="../index.html">{{ 'showcase.home' | tr(locale.id) }}</a> · {% for target in locales %}<a href="/{{ target.prefix }}design-system/" lang="{{ target.id }}">{{ target.name }}</a> {% endfor %}</footer>
 </main>
 {% endif %}{% endblock %}

@@ -33,28 +33,28 @@ finally
     await rm(fixture, { recursive: true, force: true });
 }
 
-// A disposable fixture proves that redesign assets follow the build allowlist,
+// A disposable fixture proves that published assets follow the build allowlist,
 // that local-test output strips the live form, and that bad arguments fail closed.
 const assetFixture = await mkdtemp(path.join(temporaryRoot, 'landing-assets-'));
 try
 {
     for (const dir of ['build', 'src']) await cp(dir, path.join(assetFixture, dir), { recursive: true });
     for (const file of ['package.json', 'LICENSE.txt']) await cp(file, path.join(assetFixture, file));
-    const assetsDir = path.join(assetFixture, 'build/redesign/assets');
-    const manifestFile = path.join(assetFixture, 'build/redesign/assets-manifest.json');
+    const assetsDir = path.join(assetFixture, 'src/assets');
+    const manifestFile = path.join(assetFixture, 'build/assets-manifest.json');
     const manifest = JSON.parse(await readFile(manifestFile, 'utf8'));
     await writeFile(path.join(assetsDir, 'asset-fixture.txt'), 'listed asset');
-    await writeFile(manifestFile, JSON.stringify([...manifest, 'asset-fixture.txt'].sort()));
+    await writeFile(manifestFile, JSON.stringify([...manifest, 'assets/asset-fixture.txt'].sort()));
     const run = (...args) => execFileSync(process.execPath, ['build/build.js', ...args], { cwd: assetFixture, stdio: 'pipe' });
     const artifact = path.join(assetFixture, 'bin');
     const contact = () => readFile(path.join(artifact, 'contact/index.html'), 'utf8');
     run('local-test');
-    assert.equal(await readFile(path.join(artifact, 'redesign/asset-fixture.txt'), 'utf8'), 'listed asset');
+    assert.equal(await readFile(path.join(artifact, 'assets/asset-fixture.txt'), 'utf8'), 'listed asset');
     assert.doesNotMatch(await contact(), /api\.web3forms\.com\/submit|name="access_key"/);
     run('production');
     assert.match(await contact(), /api\.web3forms\.com\/submit/);
     await writeFile(path.join(assetsDir, 'unlisted.txt'), 'not allowlisted');
-    assert.throws(() => run('local-test'), /Redesign assets differ from the build allowlist/);
+    assert.throws(() => run('local-test'), /Source files differ from the build allowlist/);
     await assert.rejects(access(artifact));
     await rm(path.join(assetsDir, 'unlisted.txt'));
     assert.throws(() => run('unknown'), /Choose production or local-test/);
@@ -85,9 +85,7 @@ for (const mode of ['production', 'local-test'])
     assert.deepEqual(await readFile('bin/LICENSE.txt'), await readFile('LICENSE.txt'));
     const assets = JSON.parse(await readFile('build/assets-manifest.json', 'utf8'));
     const expected = [...assets, ...routes.map(route => route[0]), '404.html', 'ru/404.html', 'sitemap.xml', '_redirects'];
-    const redesign = JSON.parse(await readFile('build/redesign/assets-manifest.json', 'utf8'));
-    expected.push(...redesign.map(name => 'redesign/' + name));
-    if (mode === 'local-test') expected.push('_headers', 'design-system/index.html', 'ru/design-system/index.html', 'redesign/showcase.css');
+    if (mode === 'local-test') expected.push('_headers', 'design-system/index.html', 'ru/design-system/index.html', 'assets/showcase.css');
     assert.deepEqual(output, expected.sort());
     assert.ok(output.includes('sitemap.xml'));
     assert.doesNotMatch(await readFile('bin/sitemap.xml', 'utf8'), /design-system/);
@@ -108,7 +106,7 @@ for (const mode of ['production', 'local-test'])
     else
     {
         assert.ok(!output.some(name => name.includes('design-system/')));
-        assert.ok(!output.includes('redesign/showcase.css'));
+        assert.ok(!output.includes('assets/showcase.css'));
     }
     for (const locale of ['', 'ru/'])
     {
@@ -127,7 +125,7 @@ for (const mode of ['production', 'local-test'])
         assert.equal((draft.match(/<p class="start-walkthrough">/g) || []).length, 4);
         assert.doesNotMatch(draft, /start-capture|<details class="start-walkthrough"/);
         for (const slug of ['explore-a-family', 'follow-the-evidence', 'see-things-differently', 'bring-your-own-history'])
-            assert.ok(draft.includes('redesign/' + slug + '.webp'));
+            assert.ok(draft.includes('assets/' + slug + '.webp'));
         assert.doesNotMatch(draft, /Lorem ipsum/i);
         assert.match(draft, /geneograph-prototype\/\?lang=/);
         assert.match(draft, /href="(?:\.\.\/)+.*getting-started\/index\.html"[^>]*lang=/);
@@ -148,7 +146,7 @@ for (const mode of ['production', 'local-test'])
     for (const [file, home] of [['404.html', '/'], ['ru/404.html', '/ru/']])
     {
         const errorPage = await readFile(path.join('bin', file), 'utf8');
-        assert.ok(errorPage.includes('href="/redesign/theme.css"'));
+        assert.ok(errorPage.includes('href="/assets/theme.css"'));
         assert.ok(errorPage.includes('href="' + home + '"'));
         assert.match(errorPage, /class="editorial-navigation"/);
         assert.doesNotMatch(errorPage, /href="[^"]*\/whats-new\/index\.html"/);
@@ -184,8 +182,8 @@ for (const mode of ['production', 'local-test'])
             assert.ok(output.filter(name => name.startsWith('third-party-licenses/')).length === 1);
             assert.match(html, /geneograph-prototype\/THIRD-PARTY-NOTICES\.txt/);
         }
-        assert.match(html, /redesign\/appearance\.js/);
-        assert.match(html, /redesign\/palette\.css/);
+        assert.match(html, /assets\/appearance\.js/);
+        assert.match(html, /assets\/palette\.css/);
         assert.match(html, /data-appearance-control/);
         assert.doesNotMatch(html, /data-motion-control/);
         assert.match(html, /class="editorial-footer"/);
@@ -216,7 +214,7 @@ for (const mode of ['production', 'local-test'])
         else
             assert.doesNotMatch(html, /editorial-preview-link/);
         assert.doesNotMatch(html, /href="[^"]*\/whats-new\/index\.html"/);
-        assert.match(html, /redesign\/header\.js/);
+        assert.match(html, /assets\/header\.js/);
         assert.match(html, /geneograph-prototype\/\?lang=/);
         for (const anchor of ['workspace', 'build', 'organize', 'connect', 'geneograph']) assert.ok(html.includes('#' + anchor));
         if (file.endsWith('help/index.html'))
@@ -250,12 +248,12 @@ for (const mode of ['production', 'local-test'])
             assert.match(html, /<\/div>\s*<div class="about-vision__actions">/);
             assert.match(html, /id="about-title"[^>]*>[^<]+<em>[^<]+<\/em>/);
             assert.equal((html.match(/data-shard="/g) || []).length, 19);
-            assert.match(html, /href="(?:\.\.\/)*redesign\/about-research\.webp"/);
+            assert.match(html, /href="(?:\.\.\/)*assets\/about-research\.webp"/);
             assert.equal((html.match(/<use href="#about-master"/g) || []).length, 20);
             assert.match(html, /id="origins"/);
             assert.match(html, /id="philosophy"/);
             assert.match(html, /id="vision"/);
-            assert.match(html, /redesign\/about\.js/);
+            assert.match(html, /assets\/about\.js/);
             assert.match(html, /class="about-vision__primary" href="https:\/\/geneograph-team\.github\.io\/geneograph-prototype\/\?lang=/);
             assert.match(html, /class="about-vision__secondary" href="[^"]*index\.html#research-group"/);
             assert.match(html, /class="editorial-direct" href="index\.html" aria-current="page"/);
@@ -269,7 +267,7 @@ for (const mode of ['production', 'local-test'])
             assert.match(html, /editorial-header--contact/);
             assert.match(html, /class="contact-main contact-main--editorial"/);
             assert.match(html, /class="contact-heading"/);
-            assert.match(html, /redesign\/supporting\.css/);
+            assert.match(html, /assets\/supporting\.css/);
             assert.equal((html.match(/<form\b/g) || []).length, 1);
             const contactForm = html.match(/<form\b[^>]*id="contact-form"[\s\S]*?<\/form>/)?.[0];
             assert.ok(contactForm);
@@ -287,7 +285,7 @@ for (const mode of ['production', 'local-test'])
             assert.match(html, /class="legal-layout"/);
             assert.match(html, /class="legal-nav"[^>]*>[\s\S]*?href="#privacy"[\s\S]*?href="#licenses"/);
             assert.match(html, /class="legal-content"/);
-            assert.match(html, /redesign\/supporting\.css/);
+            assert.match(html, /assets\/supporting\.css/);
             assert.match(html, /OFL-EBGaramond\.txt/);
             const footer = html.match(/<footer class="editorial-footer"[^>]*>[\s\S]*?<\/footer>/)?.[0];
             assert.ok(footer);
@@ -323,13 +321,13 @@ for (const mode of ['production', 'local-test'])
             assert.equal((html.match(/data-thread-dot\b/g) || []).length, 1);
             assert.match(html, /data-thread-trace opacity="0"/);
             assert.doesNotMatch(html, /thread__line-edge/);
-            assert.ok(output.includes('redesign/thread-concept.webp'));
+            assert.ok(output.includes('assets/thread-concept.webp'));
             assert.match(html, /class="thread__footer-rule"/);
             assert.match(html, /class="thread__message">[^<]+<\/p>/);
             assert.equal((html.match(/class="thread__message"/g) || []).length, 1);
             assert.match(html, /class="thread__footer" aria-hidden="true">\s*<span class="thread__footer-rule"/);
-            assert.match(html, /redesign\/cover\.css/);
-            assert.match(html, /redesign\/cover-concept\.webp/);
+            assert.match(html, /assets\/cover\.css/);
+            assert.match(html, /assets\/cover-concept\.webp/);
             for (const id of ['build', 'organize', 'connect', 'geneograph'])
                 assert.match(html, new RegExp('id="' + id + '" class="concept-exhibition__stage"'));
             assert.equal((html.match(/data-view-capture/g) || []).length, 20);
@@ -337,12 +335,12 @@ for (const mode of ['production', 'local-test'])
             assert.equal((html.match(/class="spread-caption"><span class="capture-touch-hint">[^<]+<\/span>[^<]+<\/figcaption>/g) || []).length, 4);
             assert.doesNotMatch(html, /class="exhibition-note"/);
             assert.match(html, /<dialog class="capture-dialog"/);
-            assert.match(html, /class="concept-board__back" src="(?:\.\.\/)*redesign\/installation-base\.webp"/);
-            assert.match(html, /class="concept-board__foreground" src="(?:\.\.\/)*redesign\/installation-foreground\.webp"/);
+            assert.match(html, /class="concept-board__back" src="(?:\.\.\/)*assets\/installation-base\.webp"/);
+            assert.match(html, /class="concept-board__foreground" src="(?:\.\.\/)*assets\/installation-foreground\.webp"/);
             assert.match(html, /data-board-connections/);
             assert.doesNotMatch(html, /data-board-thread|concept-board__anchor/);
             for (const name of ['installation-base.webp', 'installation-foreground.webp', 'anna-portrait-card.webp', 'marriage-record-1908.webp', 'emil-portrait-card.webp', 'riverside-town-photo.webp', 'research-note-card.webp'])
-                assert.ok(output.includes('redesign/' + name));
+                assert.ok(output.includes('assets/' + name));
             assert.equal((html.match(/data-board-card="[^"]+" aria-pressed="false" disabled/g) || []).length, 5);
             assert.equal((html.match(/data-board-panel="/g) || []).length, 5);
             assert.match(html, /class="concept-board__note-content"/);
@@ -352,7 +350,7 @@ for (const mode of ['production', 'local-test'])
             assert.ok(practice);
             assert.match(practice, /id="practice"/);
             assert.match(practice, /class="concept-practice__figure"/);
-            assert.match(practice, /<img[^>]*src="(?:\.\.\/)*\/?redesign\/geneograph-prism-of-history\.webp"[^>]*alt="[^"]+"/);
+            assert.match(practice, /<img[^>]*src="(?:\.\.\/)*\/?assets\/geneograph-prism-of-history\.webp"[^>]*alt="[^"]+"/);
             assert.match(practice, /id="concept-practice-title"[^>]*>[^<]+<em>[^<]+<\/em>/);
             assert.doesNotMatch(practice, /<figcaption|<a\b|<button\b/);
             const invitation = html.match(/<section class="concept-invitation"[^>]*>[\s\S]*?<\/section>/)?.[0];

@@ -152,5 +152,399 @@
         "footerNavigation": "Footer navigation",
         "privacyPolicy": "Privacy policy",
         "licensesAndCredits": "Licenses and credits"
+    },
+    "appearance": {
+        "appearance": "Appearance",
+        "system": "System",
+        "light": "Light",
+        "dark": "Dark",
+        "privacyNotice": "If you choose an appearance setting, this browser saves that choice until you clear its site data. This setting is not used for tracking.",
+        "fontCredit": "EB Garamond — copyright © 2017 The EB Garamond Project Authors. Licensed under the",
+        "fontLicense": "SIL Open Font License 1.1"
+    },
+    "showcase": {
+        "title": "GeneoGraph design system",
+        "heading": "A new perspective",
+        "headingEmphasis": "on the past.",
+        "intro": "A local-only foundation for the art of discovery.",
+        "editorial": "Editorial palette",
+        "editorialDescription": "Fixed color fields keep the artistic identity consistent across appearance settings.",
+        "type": "Typography",
+        "typeSample": "Stories are connected.",
+        "typeItalic": "Discover how.",
+        "bodySample": "Manrope supports clear, accessible explanations. EB Garamond gives editorial moments their own voice. Genealogy connects people, places and evidence.",
+        "components": "Controls and feedback",
+        "componentDescription": "These examples use the same semantic controls as the live pages. Nothing on this page is submitted.",
+        "primary": "Primary action",
+        "secondary": "Secondary action",
+        "link": "Explore the controls",
+        "disabled": "Unavailable",
+        "input": "Email address",
+        "inputPlaceholder": "you@example.com",
+        "textarea": "Your note",
+        "disclosure": "More information",
+        "disclosureBody": "Use native controls and clear focus to keep the interface accessible.",
+        "success": "Your change is ready.",
+        "error": "The change could not be saved. Try again.",
+        "home": "Back to the site",
+        "swatchForest": "Forest",
+        "swatchCoverGreen": "Cover Green",
+        "swatchIvory": "Ivory",
+        "swatchTerracotta": "Terracotta",
+        "swatchBurgundy": "Burgundy",
+        "swatchBlue": "Editorial Blue",
+        "swatchSand": "Warm Sand"
+    },
+    "header": {
+        "product": "Product",
+        "overview": "Overview",
+        "build": "Build",
+        "organize": "Organize",
+        "connect": "Connect",
+        "visualize": "Visualize",
+        "menu": "Menu",
+        "close": "Close menu",
+        "appearance": "Appearance",
+        "navigation": "Navigation",
+        "overviewDescription": "One connected research environment",
+        "buildDescription": "Family Tree and People",
+        "organizeDescription": "Archive, Albums and Notes",
+        "connectDescription": "People, evidence and places",
+        "visualizeDescription": "The Geneograph board",
+        "demoInvitation": "Explore the sample in the demo"
+    },
+    "footer": {
+        "tagline": "A new perspective on the past.",
+        "product": "Product",
+        "about": "About",
+        "project": "Project",
+        "workspace": "Workspace",
+        "researchGroup": "Research Group",
+        "contact": "Contact",
+        "source": "Source code",
+        "privacy": "Privacy",
+        "licenses": "Licenses",
+        "top": "Back to top",
+        "language": "Language",
+        "taglineStart": "A new perspective",
+        "taglineEnd": "on the past.",
+        "planned": "Coming soon"
+    },
+    "cover": {
+        "category": "The genealogy research workspace",
+        "headline": "The past is full",
+        "emphasis": "of possibilities.",
+        "description": "Every life leaves a story. Every discovery opens a new perspective. Experience a more intuitive, creative way to explore your family history.",
+        "primary": "Experience GeneoGraph",
+        "secondary": "Take a closer look",
+        "threadDescription": "One discovery leads to another.",
+        "artLabel": "Illustrative artwork",
+        "artOfDiscovery": "The Art of Discovery",
+        "seoDescription": "Discover your family history with GeneoGraph — an intuitive, creative workspace for exploring people, memories and connections.",
+        "note": "Interactive prototype · No account required",
+        "explore": "Explore the workspace",
+        "footer": "People, evidence and ideas — together.",
+        "threadStart": "Follow",
+        "threadEnd": "the thread."
+    },
+    "navigation": {
+        "discover": "Discover",
+        "resources": "Resources",
+        "about": "About",
+        "vision": "Our vision",
+        "gettingStarted": "Getting started",
+        "help": "Help Center",
+        "whatsNew": "What’s new",
+        "helpDescription": "Find answers and documentation",
+        "gettingStartedDescription": "Your first steps in GeneoGraph",
+        "whatsNewDescription": "Follow product development",
+        "productArtwork": "A different way to research.",
+        "resourcesArtwork": "Every discovery begins somewhere.",
+        "previewOnly": "Coming soon"
+    },
+    "concept": {
+        "complex": "Complex histories.",
+        "simple": "Beautifully simple tools.",
+        "intro": "One connected workspace. Different ways to explore, understand and visualize your research.",
+        "build": "Explore generations",
+        "organize": "Gather evidence",
+        "connect": "Discover relationships",
+        "visualize": "See the bigger picture",
+        "discoveryTitle": "A connection changes",
+        "discoveryEmphasis": "everything.",
+        "discoveryIntro": "A name in a record. A face in a photograph. A place on a map. Follow the evidence and see how a new perspective begins to emerge.",
+        "question": "Where did Anna marry?",
+        "fullEvidenceImage": "View full image",
+        "instructions": "Select any piece of evidence in this fictional research example.",
+        "anna": "Anna Keller",
+        "annaDetail": "Anna is the subject of our research. Her marriage entry provides a name, a year and a place to investigate.",
+        "record": "Marriage entry · 1908",
+        "recordDetail": "The marriage entry names Emil Weber and identifies a riverside town. Does the photograph show the same Emil?",
+        "spouse": "Emil Weber?",
+        "spouseDetail": "The photograph may show the Emil named in Anna’s marriage entry. A matching name is a clue, not proof of identity.",
+        "place": "The riverside town",
+        "placeDetail": "The marriage entry identifies the riverside town. It gives the researcher a starting point for finding more records.",
+        "note": "Could this be the missing link?",
+        "noteDetail": "Compare the portrait inscription with the marriage entry, then look for corroborating records in the town.",
+        "practice": "One history.",
+        "practiceEmphasis": "Many perspectives.",
+        "practiceText": "A person in your family tree. A name in a document. A face in a photograph. Explore the same research from different perspectives, without losing the connections you’ve already made.",
+        "invite": "Your next discovery",
+        "inviteEmphasis": "starts here.",
+        "inviteText": "Discover what a more connected way of researching can mean for you.",
+        "sample": "Meet the Whiskerfields.",
+        "sampleText": "Step into a fictional family’s research project. Browse generations, explore documents and photos, or follow your own ideas on the Geneograph board.",
+        "groupTitle": "Help shape",
+        "groupText": "GeneoGraph grew from real family-history research. Join our Research Group to follow development, test new features when available and share what matters in your own research.",
+        "buildText": "See generations in context, then explore the individual and the evidence behind each name.",
+        "organizeText": "Give records, photographs and research notes a connected home.",
+        "connectText": "Explore people, places and historical evidence together.",
+        "visualizeText": "Bring different research materials and ideas together on the Geneograph board.",
+        "sampleAlt": "Silver Whiskerfield, a ginger cat from the fictional sample family",
+        "researchLabel": "Research question",
+        "annaKind": "Person · Anna Keller",
+        "annaTitle": "The person behind the record.",
+        "annaLinks": "Next clue: the marriage entry.",
+        "annaType": "Person",
+        "recordKind": "Record · 1908",
+        "recordTitle": "A name, a date, a place.",
+        "recordLinks": "Recorded evidence: Anna, Emil and the town.",
+        "recordType": "Record",
+        "spouseKind": "Photograph · possible match",
+        "spouseTitle": "A face to investigate.",
+        "spouseLinks": "Unverified identification: compare the inscription.",
+        "spouseType": "Photograph · possible match",
+        "noteKind": "Research note · open question",
+        "noteTitle": "One discovery leads to another.",
+        "noteLinks": "Next step: investigate the location.",
+        "noteType": "Research note",
+        "placeKind": "Place · geographic context",
+        "placeTitle": "A place to look further.",
+        "placeLinks": "The recorded location is known; the portrait remains unverified.",
+        "placeType": "Place",
+        "boardLabel": "Fictional research installation with five clues",
+        "notePaper": "Compare the portrait inscription with the marriage entry.",
+        "practiceAlt": "Sculptural installation of archival portraits, letters and maps in layered burgundy, ivory and blue forms.",
+        "silverName": "Silver",
+        "groupEmphasis": "what comes next.",
+        "prototypeStart": "Interactive prototype.",
+        "prototypeText": "No account required. A desktop or laptop is recommended.",
+        "exploreStart": "Make yourself at home.",
+        "exploreText": "Open the sample project and choose any view to explore. Changes are temporary and reset when you reload. Use sample data rather than private family records."
+    },
+    "exhibition": {
+        "outcomes": "Research outcomes",
+        "sampleCaption": "Fictional Whiskerfield sample",
+        "touchHint": "Tap to enlarge",
+        "enlarge": "Enlarge prototype capture",
+        "viewer": "Prototype screenshot",
+        "close": "Close",
+        "buildModules": "Family Tree · People",
+        "buildStart": "Every person.",
+        "buildEnd": "Every generation.",
+        "buildDetail": "Explore the person behind the tree in the profile.",
+        "buildAction": "Explore family relationships",
+        "buildNote": "Open the sample workspace and choose Family Tree.",
+        "organizeModules": "Archive · Albums · Notes",
+        "organizeStart": "Everything",
+        "organizeEnd": "in its place.",
+        "organizeDetail": "Organize family records in folders and preview documents in Archive.",
+        "organizeAction": "Explore the research archive",
+        "organizeNote": "Open the sample workspace and choose Archive.",
+        "connectModules": "Relationships · Sources · Places",
+        "connectStart": "Discover",
+        "connectEnd": "the relationships.",
+        "connectDetail": "Map the places connected to your family history.",
+        "connectAction": "Explore people and evidence",
+        "connectNote": "Open the sample workspace and choose People.",
+        "visualizeModules": "Geneograph board",
+        "visualizeStart": "See beyond",
+        "visualizeEnd": "the tree.",
+        "visualizeDetail": "Choose a card layout, then customize photo size and placement, text alignment, name and date formats, visible details, and typography.",
+        "visualizeAction": "Explore the Geneograph board",
+        "visualizeNote": "Open the sample workspace and choose Geneograph.",
+        "treeCaptureAlt": "English Family Tree showing Silver Whiskerfield selected across four generations, with his details on the right.",
+        "profileCaptureAlt": "English crop of Silver Whiskerfield’s profile showing his portrait, birth details and main information.",
+        "albumsCaptureAlt": "English Albums view with the Whiskerfield photo collection and Silver’s portrait selected.",
+        "archiveCaptureAlt": "English Archive viewer showing Silver Whiskerfield’s fictional birth announcement.",
+        "boardCaptureAlt": "English Geneograph board showing the Whiskerfield family and Fiona’s branch, with a photograph and research note.",
+        "relationshipsCaptureAlt": "English Relationships view tracing the connection from Silver Whiskerfield to his great-grandmother-in-law, Opal Velvetpaw.",
+        "placesCaptureAlt": "English Places view showing Whiskerfield locations on a map around York, with Pawford selected.",
+        "settingsCaptureAlt": "Geneograph card preview beside settings for layout, formatting, displayed information, and typography."
+    },
+    "about": {
+        "seoTitle": "About GeneoGraph — Make research an art again",
+        "seoDescription": "Why GeneoGraph began, what we believe about family-history research, and our vision for simpler, more creative research tools.",
+        "label": "Our vision",
+        "heading": "Your tools shouldn’t feel",
+        "headingEmphasis": "older than your records.",
+        "intro": "The past is full of possibilities. Your research tools should open them up, not get in the way.",
+        "originLabel": "01 / How it began",
+        "originTitle": "Too many tools.",
+        "originEmphasis": "Not enough discovery.",
+        "originLead": "GeneoGraph began with a familiar problem in our own family-history research: the work was fascinating, but the way we had to manage it was not.",
+        "originOne": "One question can mean switching between ten different tools. A person in a family tree, a detail in a spreadsheet, a certificate in a folder, a photograph in another application and a thought in a note. The further the research goes, the more time goes into remembering where everything is — and how it relates.",
+        "originTwo": "For all the possibilities of modern technology, meaningful innovation in genealogy software has often felt painfully slow. An expensive subscription is not innovation. Neither is another table, another isolated feature or another tool that leaves you to assemble the bigger picture yourself.",
+        "originThree": "We kept asking a simple question: why should the tools make research more complicated than it already is?",
+        "principleLabel": "02 / The art of research",
+        "principleTitle": "Complex histories.",
+        "principleEmphasis": "Simple tools.",
+        "principleIntro": "Research is an art: the freedom to follow unexpected clues, question assumptions, make connections and see familiar stories in a new light.",
+        "perspectiveTitle": "One record. Many perspectives.",
+        "perspectiveText": "A person can belong in a family tree, a photograph, a document and a visual investigation. Why should each perspective require a separate copy or a separate workflow? We believe the same research should remain connected as you look at it in different ways.",
+        "freedomTitle": "Room for curiosity.",
+        "freedomText": "Structure should support exploration, not prescribe it. Sometimes the answer is in a table; sometimes it is in a photograph, a map or an arrangement of ideas. The tool should adapt to your thinking, not the other way around.",
+        "simplicityTitle": "Clarity, not compromise.",
+        "simplicityText": "Simple does not mean less capable. It means making complex research easier to understand, leaving evidence and uncertainty visible, and making room for the creative part of the work.",
+        "visionLabel": "03 / Looking ahead",
+        "visionTitle": "Make research",
+        "visionEmphasis": "an art again.",
+        "visionText": "Our vision is a connected, intuitive workspace where organizing research and exploring it are part of the same experience. We want the tools to feel so natural that the question becomes: why did we ever work any other way?",
+        "visionInvite": "GeneoGraph is still taking shape. Explore the interactive prototype or join our Research Group and help us understand what a better research experience should be.",
+        "demo": "Experience GeneoGraph",
+        "join": "Join the Research Group"
+    },
+    "gettingStarted": {
+        "title": "Getting started",
+        "sessionTitle": "Before you begin",
+        "sessionNotice": "The interactive preview is session-only. Imported projects and research edits are lost when you reload or close the preview. Keep your original files.",
+        "deviceNotice": "For the best experience, use a desktop or laptop.",
+        "tourTitle": "Take a guided tour",
+        "journeysTitle": "Four ways to explore",
+        "walkthroughSoon": "Walkthrough coming soon",
+        "intro": "Every discovery begins somewhere. Follow the threads of a family story, uncover connections between people and memories, and find new ways to explore the past.",
+        "tourCopy": "Explore the workspace at your own pace with the optional in-app product tour.",
+        "journeysCopy": "From familiar faces to forgotten stories, each journey opens a different window into the past. Choose the one that inspires you.",
+        "scenarios": {
+            "explore": {
+                "title": "Explore a family",
+                "summary": "A family tree is only the beginning. Explore the lives behind its branches, discover their relationships and see how individual stories become part of a greater whole."
+            },
+            "evidence": {
+                "title": "Follow the evidence",
+                "summary": "Discover the stories hidden within family archives. Bring photographs, historical records and research notes together to build a deeper understanding of the past."
+            },
+            "perspective": {
+                "title": "See things differently",
+                "summary": "Step beyond the family tree and explore history from a different perspective. Arrange the fragments of the past into a visual landscape that reflects your own understanding."
+            },
+            "personal": {
+                "title": "Bring your own history",
+                "summary": "Every family has a story worth exploring. Bring your existing research into GeneoGraph and discover your own history from a fresh perspective."
+            }
+        },
+        "introContinuation": "Discover how GeneoGraph brings these fragments together, and follow your curiosity through a series of practical explorations.",
+        "tourPrefix": "In the demo:",
+        "tourHelp": "Help",
+        "tourAction": "Take the tour"
+    },
+    "helpCenter": {
+        "title": "Help Center",
+        "intro": "Discover more about GeneoGraph, our vision for family history research and the possibilities of a connected workspace.",
+        "categories": "Explore topics",
+        "visionIntro": "The following describes the direction of GeneoGraph beyond the current interactive demo.",
+        "closingTitle": "Still have questions?",
+        "closingCopy": "We would love to hear from you, whether you have a question about GeneoGraph, an idea to share or a story about your own research.",
+        "contact": "Contact us",
+        "about": {
+            "title": "About GeneoGraph",
+            "purpose": {
+                "question": "What is GeneoGraph?",
+                "answer": "GeneoGraph is a connected workspace for exploring, organizing, visualizing and preserving family history. It brings family trees, photographs, documents, personal memories, places and research together in one project."
+            },
+            "audience": {
+                "question": "Who is GeneoGraph designed for?",
+                "answer": "Anyone interested in preserving and exploring their family history — from people organizing inherited photographs and memories to experienced genealogists conducting extensive research."
+            },
+            "difference": {
+                "question": "How is GeneoGraph different from traditional genealogy software?",
+                "answer": "Rather than treating the family tree as the center of everything, GeneoGraph makes it one of several perspectives on your family history. Each type of research material has its own dedicated space while remaining connected to the rest of your project."
+            },
+            "records": {
+                "question": "Is GeneoGraph a historical records database?",
+                "answer": "No. GeneoGraph is a workspace for your own research, rather than a provider of historical records. It is designed to help you organize and explore information gathered from different sources."
+            }
+        },
+        "availability": {
+            "title": "Availability and getting started",
+            "demo": {
+                "question": "Can I try GeneoGraph today?",
+                "answer": "GeneoGraph is still in development. You can explore its interactive demo today to discover the workspace and experiment with its features. The demo does not save your projects or changes between sessions."
+            },
+            "sample": {
+                "question": "Do I need my own family tree to get started?",
+                "answer": "No. The demo includes the fictional Whiskerfield family project, complete with family relationships, photographs, documents and other research materials."
+            },
+            "start": {
+                "question": "How can I familiarize myself with GeneoGraph?",
+                "answer": "Explore our Getting started page or follow the guided tour within the demo. For the best experience, we recommend using a desktop or laptop."
+            }
+        },
+        "vision": {
+            "title": "Product vision",
+            "desktop": {
+                "question": "Will GeneoGraph be a desktop application?",
+                "answer": "GeneoGraph is being developed with a desktop-first approach, targeting Windows, macOS and Linux."
+            },
+            "mobile": {
+                "question": "Will GeneoGraph be available on mobile devices?",
+                "answer": "Our initial focus is on the desktop experience. Mobile support is part of our long-term direction, allowing you to explore your family history, access your research and capture new memories wherever you are."
+            },
+            "offline": {
+                "question": "Will GeneoGraph work offline?",
+                "answer": "Local-first functionality is a fundamental product principle. You should be able to organize, edit, explore and visualize your family history without depending on an internet connection or an online account."
+            },
+            "collaboration": {
+                "question": "Will GeneoGraph support online collaboration?",
+                "answer": "Optional online services are part of our long-term plans, including collaboration, sharing, synchronization and backup. Working locally will remain an equally valid choice."
+            },
+            "ai": {
+                "question": "Will GeneoGraph work with AI assistants?",
+                "answer": "GeneoGraph aims to become a workspace that your chosen AI assistant can use to work with your family history.",
+                "examples": "An assistant could help transcribe historical documents, translate records, interpret photographs, organize research materials or explore connections within your project.",
+                "choice": "These integrations will be entirely optional, with you deciding whether to use AI, which assistant to use and what information it can access."
+            }
+        },
+        "data": {
+            "title": "Working with your data",
+            "create": {
+                "question": "Can I create my own family project in the demo?",
+                "answer": "Yes. You can create a project from scratch, add people, establish family relationships and experiment with organizing your research materials. However, the demo is intended for exploration, not permanent record keeping."
+            },
+            "import": {
+                "question": "Can I import an existing family tree?",
+                "answer": "Yes. The demo supports GEDCOM 5.5.1 import, allowing you to explore your existing family tree within GeneoGraph. Your original GEDCOM file remains unchanged."
+            },
+            "save": {
+                "question": "Can I save or export my research?",
+                "answer": "The current demo does not support saving or exporting a complete family project. All projects and changes are temporary and will be lost when you reload or close the demo.",
+                "future": "The final product will offer a broader range of import, export and backup options extending beyond traditional genealogy formats."
+            },
+            "privacy": {
+                "question": "Is my family history uploaded to a server?",
+                "answer": "The interactive demo processes your imported family tree directly in your browser and does not store your project on GeneoGraph servers.",
+                "sample": "For exploring the workspace, you can also use the fictional Whiskerfield family project."
+            }
+        },
+        "community": {
+            "title": "Community and participation",
+            "group": {
+                "question": "What is the Research Group?",
+                "answer": "The Research Group brings together people interested in shaping the future of GeneoGraph through their experience, ideas and practical family history research."
+            },
+            "participate": {
+                "question": "How can I influence the development of GeneoGraph?",
+                "answer": "By sharing your research workflows, challenges and expectations, you can help us understand what matters to genealogists and family historians. Research Group participants may also be invited to explore and test new features."
+            },
+            "feedback": {
+                "question": "How can I share feedback or report an issue?",
+                "answer": "We welcome observations, suggestions and feedback about your experience with GeneoGraph. You can reach us through the Contact page."
+            },
+            "updates": {
+                "question": "Where can I follow the project's progress?",
+                "answer": "Visit our What's new page for updates on development, new capabilities and the evolving vision behind GeneoGraph.",
+                "planned": "Our upcoming What's new page will bring together updates on development, new capabilities and the evolving vision behind GeneoGraph."
+            }
+        }
     }
 }

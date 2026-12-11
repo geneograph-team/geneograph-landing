@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
-const source = await readFile('build/redesign/assets/concept.js', 'utf8');
+const source = await readFile('src/assets/concept.js', 'utf8');
 function button(name, field) { return { dataset:{ [field]:name }, attrs:{}, addEventListener(event, fn) { this.click=fn; }, setAttribute(key, value) { this.attrs[key]=value; }, removeAttribute(key) { delete this.attrs[key]; } }; }
 const tabs=['build','organize'].map(name=>button(name,'exhibit'));
 const exhibits=['build','organize'].map(name=>({id:name,dataset:{exhibitPanel:name},hidden:false,scrolls:[],scrollIntoView(options) { this.scrolls.push(options); }}));
@@ -82,10 +82,10 @@ const eventTarget = () => ({ events: {}, addEventListener(name, fn) { this.event
 const close = { ...eventTarget(), focused: false, focus() { this.focused = true; } };
 const imageContainer = { children: [], replaceChildren(...items) { this.children = items; } };
 const dialog = { ...eventTarget(), dataset: {}, open: false, querySelector(s) { return s.includes('image') ? imageContainer : close; }, showModal() { this.open = true; }, close() { this.open = false; this.events.close(); } };
-const link = { ...eventTarget(), href: '/redesign/build-tree-light.webp', querySelector() { return { alt: 'Sample tree', width: 2098, height: 1102 }; }, focus() { this.focused = true; } };
+const link = { ...eventTarget(), href: '/assets/build-tree-light.webp', querySelector() { return { alt: 'Sample tree', width: 2098, height: 1102 }; }, focus() { this.focused = true; } };
 const bodyClasses = new Set();
 const gallery = { dataset: {}, querySelectorAll() { return []; } };
-const evidence = { ...eventTarget(), href: '/redesign/marriage-record-1908.webp', dataset: { captureAlt: 'Marriage entry' }, querySelector() { return null; }, focus() { this.focused = true; } };
+const evidence = { ...eventTarget(), href: '/assets/marriage-record-1908.webp', dataset: { captureAlt: 'Marriage entry' }, querySelector() { return null; }, focus() { this.focused = true; } };
 const modalPage = { querySelectorAll(s) { return s === '[data-view-capture]' ? [link, evidence] : []; }, documentElement: { dataset: {} }, querySelector(s) { return s === '[data-exhibition]' ? gallery : s === '[data-capture-dialog]' ? dialog : null; }, createElement() { return {}; }, body: { classList: { add(v) { bodyClasses.add(v); }, remove(v) { bodyClasses.delete(v); } } } };
 vm.runInNewContext(source, { document: modalPage, window: { addEventListener() {} }, location: { hash: '' } });
 let intercepted = false;
@@ -183,7 +183,7 @@ bandTop=-150; listeners.scroll(); assert.ok(Math.abs(progress()-.5)<.000001);
 assertConnected();
 bandTop=-300; listeners.scroll(); assert.equal(progress(),1);
 assert.ok(sceneMotion.getBoundingClientRect().top>=0);
-const coverStyles = await readFile('build/redesign/assets/cover.css', 'utf8');
+const coverStyles = await readFile('src/assets/cover.css', 'utf8');
 assert.match(coverStyles, /\.cover__art \{[^}]*container-type: size;[^}]*--cover-art-anchor: 72%;/);
 assert.match(coverStyles, /\.cover__art img \{[^}]*width: max\(94%, 282cqh\);[^}]*max-width: none;[^}]*height: auto;[^}]*mask-composite: intersect;/);
 assert.doesNotMatch(coverStyles, /\.cover__art img \{[^}]*object-fit: cover|\.cover__art img \{[^}]*scale\(1\.055\)/);
@@ -214,7 +214,7 @@ assert.doesNotMatch(coverStyles, /thread__line-edge|stroke-dashoffset: calc/);
 assert.match(coverStyles, /@media \(prefers-reduced-motion: reduce\) \{\s*\.thread__line \{ display: none; \}/);
 assert.match(coverStyles, /@media \(prefers-reduced-motion: no-preference\)/);
 
-const exhibitionStyles = await readFile('build/redesign/assets/concept.css', 'utf8');
+const exhibitionStyles = await readFile('src/assets/concept.css', 'utf8');
 assert.match(exhibitionStyles, /\.concept-board__cards\s*\{[^}]*aspect-ratio: 1672 \/ 941/);
 assert.match(exhibitionStyles, /\.concept-board__foreground \{ z-index: 4; \}/);
 assert.match(exhibitionStyles, /\.concept-board\s*\{[^}]*background: var\(--editorial-blue\);/);

@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 
-const source = await readFile('build/redesign/assets/about.js', 'utf8');
-const css = await readFile('build/redesign/assets/about.css', 'utf8');
+const source = await readFile('src/assets/about.js', 'utf8');
+const css = await readFile('src/assets/about.css', 'utf8');
 assert.match(css, /\.about-principles__art \{[^}]*align-self: center;/);
 assert.match(css, /\.about-principles__art img \{ display: block; width: 100%; height: auto; \}/);
 assert.doesNotMatch(css, /\.about-principles__art img \{[^}]*aspect-ratio:/);
@@ -121,6 +121,6 @@ assert.ok(Math.abs(areas.reduce((sum, value) => sum + value, 0) - 480000) < 10);
 assert.ok(Math.max(...areas) / Math.min(...areas) > 20);
 assert.equal((template.match(/<image\b/g) || []).length, 1);
 assert.equal((template.match(/<use href="#about-master"/g) || []).length, 20);
-assert.match(template, /href="\/redesign\/about-research\.webp"/);
+assert.match(template, /href="\/assets\/about-research\.webp"/);
 assert.match(css, /\.about-shards__pieces \{ display: none; \}/);
 console.log('About master artwork, fracture coverage, scroll assembly and reduced motion passed');

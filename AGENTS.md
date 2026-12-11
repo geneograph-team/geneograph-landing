@@ -22,13 +22,13 @@ Retrieve targeted sections, not every document; expand as correctness requires. 
 
 ### Repository structure
 
-- `src/` — explicitly allowlisted static assets, `ResearchGroup.js` and `Language.js`. The latter two contain build-time message placeholders.
+- `src/` — all published static assets, explicitly listed in `build/assets-manifest.json`: page styles, scripts and images in `src/assets/` (published under `/assets/`), fonts in `src/fonts/`, plus `ResearchGroup.js` and `Language.js`, which contain build-time message placeholders.
 - `build/pages/` — shared Nunjucks page templates and document layout. English routes live at `/`; Russian routes use `/ru/`. Only the documented prototype legal and Help link redirects are retained.
 - `build/languages.js` owns language IDs, native names, direction and route prefixes; `build/links.json` owns nontranslated links and asset paths; `build/navigation.js` owns header/footer destinations and their availability.
-- `build/locales/{en,ru}.json` and `build/redesign/locales/{en,ru}.json` — landing translation catalogs, separate from the prototype. Update both locales and preserve interpolation and plural contracts.
+- `build/locales/{en,ru}.json` — landing translation catalogs (one per language, used through the `tr` filter), separate from the prototype. Update both locales and preserve interpolation and plural contracts.
 - `build/build.js`, `build/localization.js` — Eleventy rendering, strict locale validation, asset allowlist and production/local-test artifact creation.
-- `build/redesign/` — design-system catalogs, palette source and page assets. Keep assets in `build/redesign/assets/`, explicitly listed in `build/redesign/assets-manifest.json`; they publish under `/redesign/`.
-- `scripts/` — pipeline-critical tools (build identity, redesign palette sync).
+- `build/palette-source/` — pinned prototype palette snapshots; `build/showcase.css` styles the local-only design-system showcase.
+- `scripts/` — pipeline-critical tools (build identity, palette sync).
 - `tests/landing/` — maintained regression checks run by `npm test`; `tests/temp/` is ignored and disposable.
 - `.github/workflows/validate-landing.yml` — validation, immutable artifact retention and automatic Cloudflare deployment from `default` through `cloudflare-production`, with a manual retry on `default`.
 - `.github/workflows/deploy-stage.yml` — stage preview: a push to the `stage` branch deploys local-test output to `geneograph-preview` through `cloudflare-preview`. Keep simulated forms and noindex headers; use `wrangler.preview.jsonc`. Never deploy the stage artifact to the production Worker.

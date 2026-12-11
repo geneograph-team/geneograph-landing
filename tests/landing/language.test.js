@@ -12,11 +12,8 @@ function expand(value)
     return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, expand(item)]));
 }
 const translators = await createTranslators({ ...catalogs, ar: expand(catalogs.en) });
-const designCatalog = JSON.parse(await readFile('build/redesign/locales/en.json', 'utf8'));
-const designTranslators = await createTranslators({ en: designCatalog, ar: expand(designCatalog) });
 const environment = new nunjucks.Environment(new nunjucks.FileSystemLoader('build/pages/_includes'), { autoescape: true });
 environment.addFilter('tr', (key, locale) => translators[locale](key));
-environment.addFilter('design', (key, locale) => designTranslators[locale](key));
 environment.addFilter('link', () => 'index.html');
 assert.equal(environment.renderString('{{ value }}', { value: '<script>alert(1)</script>' }), '&lt;script&gt;alert(1)&lt;/script&gt;');
 const template = (await readFile('build/pages/contact.njk', 'utf8')).replace(/^---[\s\S]*?---\s*/, '');

@@ -15,9 +15,9 @@ pages without changing prototype behavior.
 
 The site UI uses semantic roles from the prototype's GeneoGraph v3.3.0
 palette at commit `9bfcb00e9f94423c618d385bfafd98a704375111`.
-`build/redesign/palette-source/` stores the pinned JSON and CSS;
-`scripts/sync-redesign-palette.js --verify` compares both sources and the
-generated `build/redesign/assets/palette.css`. Use `--write` to regenerate
+`build/palette-source/` stores the pinned JSON and CSS;
+`scripts/sync-palette.js --verify` compares both sources and the
+generated `src/assets/palette.css`. Use `--write` to regenerate
 after a separately reviewed source update. UI surfaces, foregrounds, borders,
 primary/on-primary, selections, controls, status and category accents use these
 roles. Heritage Green is #1C6B46 in light and #2FAE74 in dark. The proposed
@@ -49,7 +49,7 @@ English and Russian alphabets. Display text uses Georgia and body copy uses
 system sans-serif as fallbacks.
 
 The layout baseline is 1320px. Reusable design styles live in
-`build/redesign/assets/theme.css`; `.gg-button`, `.gg-control`, status
+`src/assets/theme.css`; `.gg-button`, `.gg-control`, status
 messages, the editorial section, grid and surface roles are exercised in the
 local showcase. Keep native controls, meaningful labels, keyboard focus,
 readable contrast, no inline CSS/JS and complete static content when motion is
@@ -222,7 +222,7 @@ trail always meets the dot. Reduced motion and no JS show the complete
 artwork without a moving trace. The cover artwork remains unchanged. The new artwork is
 illustrative, not a product screenshot or verified historical record.
 The approved Thread artwork is stored at
-`build/redesign/assets/thread-concept.webp`; its binary is unchanged.
+`src/assets/thread-concept.webp`; its binary is unchanged.
 
 ## Homepage concept implementation
 
@@ -233,7 +233,7 @@ accent planes, large screenshot and adjacent story/detail/CTA column. It uses
 Georgia and system-ui to match the reference rendering. Each outcome shows
 founder-accepted paired Light/Dark captures of the prototype's Whiskerfield
 sample with the interface in English (`<outcome>-<view>-light.webp` and
-`-dark.webp` in `build/redesign/assets/`); the resolved appearance selects
+`-dark.webp` in `src/assets/`); the resolved appearance selects
 the pair. Both locales use the same images with localized captions and
 alternative text. Connect uses Relationships as its main view and Places as
 its detail. The main-image caption identifies the fictional sample
@@ -283,7 +283,7 @@ motion disables lifting, parallax and connection animation. Keep visible
 keyboard focus and explicit uncertainty language. No extra demo CTA or new
 dependencies. The new generated images are illustrative, not historical
 evidence. Seven optimized WebP binaries are included in
-`build/redesign/assets/` and named explicitly in the asset allowlist. Existing unrelated artwork and the hero and Thread remain intact.
+`src/assets/` and named explicitly in the asset allowlist. Existing unrelated artwork and the hero and Thread remain intact.
 
 ## Freedom of perspective
 

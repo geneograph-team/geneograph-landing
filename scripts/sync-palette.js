@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
-const source = 'build/redesign/palette-source/';
-const destination = 'build/redesign/assets/palette.css';
+const source = 'build/palette-source/';
+const destination = 'src/assets/palette.css';
 const revision = '9bfcb00e9f94423c618d385bfafd98a704375111';
 const palette = JSON.parse(await readFile(source + 'geneograph-v3.json', 'utf8'));
 const prototypeCss = await readFile(source + 'geneograph-v3.css', 'utf8');
@@ -35,7 +35,7 @@ const output = '/* Prototype GeneoGraph palette v3.3.0; revision ' + revision + 
 if (process.argv[2] === '--write') await writeFile(destination, output);
 else if (process.argv.length === 2 || process.argv[2] === '--verify')
 {
-    if (await readFile(destination, 'utf8') !== output) throw new Error('Generated palette differs; run node scripts/sync-redesign-palette.js --write');
+    if (await readFile(destination, 'utf8') !== output) throw new Error('Generated palette differs; run node scripts/sync-palette.js --write');
 }
 else throw new Error('Use --verify or --write');
-console.log('Prototype palette snapshot and redesign mapping match.');
+console.log('Prototype palette snapshot and landing mapping match.');

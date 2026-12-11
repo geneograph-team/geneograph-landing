@@ -31,16 +31,9 @@ try
     {
         throw new Error('Source files differ from the build allowlist');
     }
-    if (allowed.some(name => name === 'redesign' || name.startsWith('redesign/')))
-        throw new Error('The redesign output namespace is reserved');
     await cp('src', 'bin', { recursive: true });
-
-    const redesignAssets = JSON.parse(await readFile('build/redesign/assets-manifest.json', 'utf8'));
-    if (JSON.stringify(await sourceFiles('build/redesign/assets')) !== JSON.stringify(redesignAssets))
-        throw new Error('Redesign assets differ from the build allowlist');
-    await cp('build/redesign/assets', 'bin/redesign', { recursive: true });
     if (mode === 'local-test')
-        await cp('build/redesign/showcase.css', 'bin/redesign/showcase.css');
+        await cp('build/showcase.css', 'bin/assets/showcase.css');
 
     // Runtime form text is generated from the same locale catalogs as page content.
     const catalogs = Object.fromEntries(await Promise.all(languages.map(async ({ id: locale }) =>
@@ -53,10 +46,6 @@ try
         : Object.fromEntries(Object.entries(value).map(([key, item]) => [key, expand(item)]));
     if (pseudo) catalogs.ar = expand(catalogs.en);
     const translators = await createTranslators(catalogs);
-    const designCatalogs = Object.fromEntries(await Promise.all(languages.map(async ({ id }) =>
-        [id, JSON.parse(await readFile(`build/redesign/locales/${id}.json`, 'utf8'))])));
-    if (pseudo) designCatalogs.ar = expand(designCatalogs.en);
-    const designTranslators = await createTranslators(designCatalogs);
     const links = JSON.parse(await readFile('build/links.json', 'utf8'));
 
     const locales = pseudo ? [...languages, { id: 'ar', name: 'Pseudo', prefix: 'qa/', sourcePrefix: '', dir: 'rtl', demoLanguage: null }] : languages;
@@ -69,7 +58,6 @@ try
             config.addGlobalData('locales', locales);
             config.addGlobalData('navigation', navigation);
             config.addGlobalData('buildMode', mode);
-            config.addFilter('design', (key, locale) => { if (!designTranslators[locale]) throw new Error('Unsupported design locale'); return designTranslators[locale](key); });
             config.addFilter('link', (key, locale) =>
             {
                 const parts = key.split('.');

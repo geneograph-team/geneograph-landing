@@ -157,7 +157,7 @@ page scope is owned by landing issue #12.
 
 The design foundation pins prototype palette v3.3.0 at commit
 `9bfcb00e9f94423c618d385bfafd98a704375111`. Its JSON and CSS snapshots live
-in `build/redesign/palette-source/`; `node scripts/sync-redesign-palette.js
+in `build/palette-source/`; `node scripts/sync-palette.js
 --verify` checks source parity and generated CSS. The pinned source hashes are
 `248f86c455d68d9c03423891c1e81e2d74002652135ee5857798a733c27adede`
 (JSON) and `9290955c81c932c6436a8f5e80037a3ea28bfa3fc8fb0e2d5a1f66c704651fde`
@@ -165,7 +165,7 @@ in `build/redesign/palette-source/`; `node scripts/sync-redesign-palette.js
 change the pinned revision in the sync script, run `--write` and verify all
 roles and contrast. The unapproved #557 accent experiment remains excluded.
 
-Design assets use their own explicit allowlist, `build/redesign/assets-manifest.json`, and publish under `bin/redesign/`. EB Garamond variable
+All published assets live in `src/` and are listed in the single allowlist `build/assets-manifest.json`; page styles, scripts and images in `src/assets/` publish under `/assets/`, and fonts under `/fonts/`. EB Garamond variable
 roman and italic are locally hosted from Google Fonts revision
 `f8c1d3d6cc75e30d77130bdcbfbff27e3b6233fe`, with SIL OFL 1.1 notice.
 Manrope and its existing OFL notice remain unchanged. The local-only EN/RU

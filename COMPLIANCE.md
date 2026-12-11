@@ -25,7 +25,7 @@ decisions and confidential legal assessments in restricted records.
   an attribution and rights reporting route; review reports and correct
   credits, replace or remove affected material as appropriate.
 - Prototype screenshots (the homepage exhibition captures) and all
-  landing illustrations and artwork in `src/` and `build/redesign/assets/` were created by the founder. The
+  landing illustrations and artwork in `src/` were created by the founder. The
   founder confirmed their rights on 11 December 2026; no further per-asset
   verification is required. Screenshots show the fictional Whiskerfield
   sample project described in PRODUCT.md.

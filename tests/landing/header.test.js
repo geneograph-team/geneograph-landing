@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 
 // Exercise the real header controller with a minimal event-capable DOM.
-const source = await readFile('build/redesign/assets/header.js', 'utf8');
+const source = await readFile('src/assets/header.js', 'utf8');
 const handlers = () => ({ events: {}, addEventListener(name, fn) { this.events[name] = fn; } });
 const classList = () => ({ values: new Set(), add(v) { this.values.add(v); }, remove(v) { this.values.delete(v); }, contains(v) { return this.values.has(v); }, toggle(v, on) { on ? this.add(v) : this.remove(v); } });
 const document = { ...handlers(), documentElement: { dataset: {}, style: { setProperty(k, v) { this[k] = v; } } }, activeElement: null };
@@ -72,7 +72,7 @@ assert.equal(document.activeElement, summary);
 detail.open = true;
 document.events.click({ target: outside });
 assert.equal(detail.open, false);
-const css = await readFile('build/redesign/assets/header.css', 'utf8');
+const css = await readFile('src/assets/header.css', 'utf8');
 assert.match(css, /\.editorial-dropdown \.editorial-dropdown__art \{[^}]*align-self: center;[^}]*flex-direction: column;/);
 assert.match(css, /\.editorial-dropdown__art img \{ display: block; width: 100%; height: auto; \}/);
 assert.match(css, /\.editorial-dropdown__art span \{ width: 100%; background: var\(--editorial-cover\);/);
@@ -214,7 +214,7 @@ window.events.load();
 flushScroll();
 assert.equal(scrollCalls.at(-1).top, 1800);
 assert.equal(document.activeElement, focusedBeforeEntry);
-const conceptCss = await readFile('build/redesign/assets/concept.css', 'utf8');
+const conceptCss = await readFile('src/assets/concept.css', 'utf8');
 assert.match(conceptCss, /:is\(\.concept-product, \.concept-discover, \.concept-invitation\):focus \{ outline: none; \}/);
 console.log('Homepage section navigation targets, repeated links, focus and reduced motion passed');
 

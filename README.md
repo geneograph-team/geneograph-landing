@@ -30,17 +30,16 @@ appearance controls and product captures in [DESIGN.md](DESIGN.md).
 
 Production and local-test builds render the same pages: Home, About, Getting
 started, Help, Contact and Legal in both languages. Production builds contain
-live form configuration and must not be published manually. Design assets live
-in `build/redesign/assets/` with their own manifest and publish under
-`/redesign/`.
+live form configuration and must not be published manually. Published assets
+live in `src/` and are listed in `build/assets-manifest.json`; page styles,
+scripts and images in `src/assets/` publish under `/assets/`.
 
 `npm test` checks catalog completeness and plurals, generated pages,
 local links, licensing, language preference, pseudo-locale expansion, form
 isolation and build identity. `npm run build` generates production output with
 the live form configuration. Deploy local-test output only to the stage preview Worker, never to production. Templates
-live in `build/pages/`; English and Russian messages are in `build/locales/`
-(Legal, Contact, 404, forms and shared strings) and `build/redesign/locales/`
-(homepage, header, footer and the other pages); base static assets are in `src/`. The authoritative language registry is
+live in `build/pages/`; English and Russian messages are in one catalog per language in
+`build/locales/`, used through the `tr` filter; static assets are in `src/`. The authoritative language registry is
 `build/languages.js`; link and asset paths are in `build/links.json`.
 Use concise camelCase keys grouped by page and component (for example, `legal.rights.accessAndCorrection`); update both catalogs and make structural changes in shared
 templates. Generated interactive messages come from the same catalogs. Narrow
@@ -54,8 +53,7 @@ Pushes to `default` validate and deploy the immutable production artifact throug
 1. Add the canonical locale ID, native name, route prefix and `ltr` or `rtl`
    direction to `build/languages.js`. The English default uses the root;
    other locales use their lowercased ID as the first URL segment.
-2. Add complete catalogs to `build/locales/<id>.json` and
-   `build/redesign/locales/<id>.json`. Keep semantic keys and interpolation
+2. Add a complete catalog to `build/locales/<id>.json`. Keep semantic keys and interpolation
    placeholders aligned. Use the locale's CLDR categories for plural keys.
 3. Set `demoLanguage` to a verified prototype language code, or `null` to use
    the default prototype language. The prototype maintains its own language

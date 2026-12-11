@@ -11,16 +11,16 @@ permalink: "{{ locale.prefix }}about/index.html"
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F3F4">
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1112">
-    <meta name="description" content="{{ 'about.seoDescription' | design(locale.id) }}">
-    <meta property="og:title" content="{{ 'about.seoTitle' | design(locale.id) }}">
-    <meta property="og:description" content="{{ 'about.seoDescription' | design(locale.id) }}">
+    <meta name="description" content="{{ 'about.seoDescription' | tr(locale.id) }}">
+    <meta property="og:title" content="{{ 'about.seoTitle' | tr(locale.id) }}">
+    <meta property="og:description" content="{{ 'about.seoDescription' | tr(locale.id) }}">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://geneograph.com/redesign/cover-concept.webp">
-    <title>{{ 'about.seoTitle' | design(locale.id) }}</title>
+    <meta property="og:image" content="https://geneograph.com/assets/cover-concept.webp">
+    <title>{{ 'about.seoTitle' | tr(locale.id) }}</title>
     <link rel="icon" href="/logo.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/redesign/about.css">
+    <link rel="stylesheet" href="/assets/about.css">
     <script src="/Language.js" defer></script>
-    <script src="/redesign/about.js" defer></script>
+    <script src="/assets/about.js" defer></script>
 {% endblock %}
 {% block body %}
     <a class="skip-link" href="#main">{{ 'shared.skipToContent' | tr(locale.id) }}</a>
@@ -31,7 +31,7 @@ permalink: "{{ locale.prefix }}about/index.html"
                 <figure class="about-hero__art">
                 <svg class="about-shards" viewBox="-240 -240 1480 960" width="1480" height="960" aria-hidden="true" focusable="false">
                     <defs>
-                        <image id="about-master" href="/redesign/about-research.webp" width="1000" height="480" preserveAspectRatio="none"/>
+                        <image id="about-master" href="/assets/about-research.webp" width="1000" height="480" preserveAspectRatio="none"/>
                         <clipPath id="about-shard-1"><polygon points="739.35,0.00 437.56,0.00 505.62,228.71 662.95,192.52"/></clipPath>
                         <clipPath id="about-shard-2"><polygon points="270.63,293.53 347.21,286.32 478.88,138.86 454.84,58.06 160.68,175.73"/></clipPath>
                         <clipPath id="about-shard-3"><polygon points="147.00,0.00 0.00,0.00 0.00,240.00 222.93,150.83"/></clipPath>
@@ -117,54 +117,54 @@ permalink: "{{ locale.prefix }}about/index.html"
                 </svg>
                 </figure>
                 <div class="about-hero__copy">
-                    <p class="about-kicker">{{ 'about.label' | design(locale.id) }}</p>
-                    <h1 id="about-title">{{ 'about.heading' | design(locale.id) }}<em>{{ 'about.headingEmphasis' | design(locale.id) }}</em></h1>
-                    <p class="about-hero__intro">{{ 'about.intro' | design(locale.id) }}</p>
+                    <p class="about-kicker">{{ 'about.label' | tr(locale.id) }}</p>
+                    <h1 id="about-title">{{ 'about.heading' | tr(locale.id) }}<em>{{ 'about.headingEmphasis' | tr(locale.id) }}</em></h1>
+                    <p class="about-hero__intro">{{ 'about.intro' | tr(locale.id) }}</p>
                 </div>
             </div>
         </section>
         <section class="about-origin about-wrap" id="origins" aria-labelledby="about-origin-title">
             <div class="about-origin__title">
-                <p class="about-kicker">{{ 'about.originLabel' | design(locale.id) }}</p>
-                <h2 id="about-origin-title">{{ 'about.originTitle' | design(locale.id) }}<em>{{ 'about.originEmphasis' | design(locale.id) }}</em></h2>
+                <p class="about-kicker">{{ 'about.originLabel' | tr(locale.id) }}</p>
+                <h2 id="about-origin-title">{{ 'about.originTitle' | tr(locale.id) }}<em>{{ 'about.originEmphasis' | tr(locale.id) }}</em></h2>
             </div>
             <div class="about-essay">
-                <p class="about-lead">{{ 'about.originLead' | design(locale.id) }}</p>
-                <p>{{ 'about.originOne' | design(locale.id) }}</p>
-                <p>{{ 'about.originTwo' | design(locale.id) }}</p>
+                <p class="about-lead">{{ 'about.originLead' | tr(locale.id) }}</p>
+                <p>{{ 'about.originOne' | tr(locale.id) }}</p>
+                <p>{{ 'about.originTwo' | tr(locale.id) }}</p>
             </div>
-            <p class="about-pullquote">{{ 'about.originThree' | design(locale.id) }}</p>
+            <p class="about-pullquote">{{ 'about.originThree' | tr(locale.id) }}</p>
         </section>
         <section class="about-principles about-wrap" id="philosophy" aria-labelledby="about-principle-title">
             <div class="about-principles__intro">
                 <div>
-                    <p class="about-kicker">{{ 'about.principleLabel' | design(locale.id) }}</p>
-                    <h2 id="about-principle-title">{{ 'about.principleTitle' | design(locale.id) }}<em>{{ 'about.principleEmphasis' | design(locale.id) }}</em></h2>
+                    <p class="about-kicker">{{ 'about.principleLabel' | tr(locale.id) }}</p>
+                    <h2 id="about-principle-title">{{ 'about.principleTitle' | tr(locale.id) }}<em>{{ 'about.principleEmphasis' | tr(locale.id) }}</em></h2>
                 </div>
-                <p class="about-principles__lead">{{ 'about.principleIntro' | design(locale.id) }}</p>
+                <p class="about-principles__lead">{{ 'about.principleIntro' | tr(locale.id) }}</p>
             </div>
             <div class="about-principles__spread">
-                <figure class="about-principles__art"><img src="/redesign/concept-practice.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"></figure>
+                <figure class="about-principles__art"><img src="/assets/concept-practice.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"></figure>
                 <div class="about-principles__items">
-                    <div><h3>{{ 'about.perspectiveTitle' | design(locale.id) }}</h3><p>{{ 'about.perspectiveText' | design(locale.id) }}</p></div>
-                    <div><h3>{{ 'about.freedomTitle' | design(locale.id) }}</h3><p>{{ 'about.freedomText' | design(locale.id) }}</p></div>
-                    <div><h3>{{ 'about.simplicityTitle' | design(locale.id) }}</h3><p>{{ 'about.simplicityText' | design(locale.id) }}</p></div>
+                    <div><h3>{{ 'about.perspectiveTitle' | tr(locale.id) }}</h3><p>{{ 'about.perspectiveText' | tr(locale.id) }}</p></div>
+                    <div><h3>{{ 'about.freedomTitle' | tr(locale.id) }}</h3><p>{{ 'about.freedomText' | tr(locale.id) }}</p></div>
+                    <div><h3>{{ 'about.simplicityTitle' | tr(locale.id) }}</h3><p>{{ 'about.simplicityText' | tr(locale.id) }}</p></div>
                 </div>
             </div>
         </section>
         <section class="about-vision" id="vision" aria-labelledby="about-vision-title">
             <div class="about-wrap about-vision__inner">
                 <div class="about-vision__title">
-                    <p class="about-kicker">{{ 'about.visionLabel' | design(locale.id) }}</p>
-                    <h2 id="about-vision-title">{{ 'about.visionTitle' | design(locale.id) }}<em>{{ 'about.visionEmphasis' | design(locale.id) }}</em></h2>
+                    <p class="about-kicker">{{ 'about.visionLabel' | tr(locale.id) }}</p>
+                    <h2 id="about-vision-title">{{ 'about.visionTitle' | tr(locale.id) }}<em>{{ 'about.visionEmphasis' | tr(locale.id) }}</em></h2>
                 </div>
                 <div class="about-vision__copy">
-                    <p class="about-lead">{{ 'about.visionText' | design(locale.id) }}</p>
-                    <p>{{ 'about.visionInvite' | design(locale.id) }}</p>
+                    <p class="about-lead">{{ 'about.visionText' | tr(locale.id) }}</p>
+                    <p>{{ 'about.visionInvite' | tr(locale.id) }}</p>
                 </div>
                 <div class="about-vision__actions">
-                    <a class="about-vision__primary" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'about.demo' | design(locale.id) }} <span aria-hidden="true">↗</span></a>
-                    <a class="about-vision__secondary" href="/{{ locale.prefix }}index.html#{{ navigation.researchGroup }}">{{ 'about.join' | design(locale.id) }} <span aria-hidden="true">↗</span></a>
+                    <a class="about-vision__primary" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'about.demo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
+                    <a class="about-vision__secondary" href="/{{ locale.prefix }}index.html#{{ navigation.researchGroup }}">{{ 'about.join' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
         </section>

@@ -1,31 +1,31 @@
 <section class="hero cover" id="top" aria-labelledby="cover-title">
     <div class="cover__art" aria-hidden="true">
-        <img src="/redesign/cover-concept.webp" width="2172" height="724" alt="" fetchpriority="high" decoding="async">
+        <img src="/assets/cover-concept.webp" width="2172" height="724" alt="" fetchpriority="high" decoding="async">
         <div class="cover__glass"></div>
     </div>
     <div class="cover__inner">
         <div class="cover__copy">
-            <p class="cover__category">{{ 'cover.category' | design(locale.id) }}</p>
-            <h1 id="cover-title">{{ 'cover.headline' | design(locale.id) }}<em>{{ 'cover.emphasis' | design(locale.id) }}</em></h1>
-            <p class="cover__description">{{ 'cover.description' | design(locale.id) }}</p>
+            <p class="cover__category">{{ 'cover.category' | tr(locale.id) }}</p>
+            <h1 id="cover-title">{{ 'cover.headline' | tr(locale.id) }}<em>{{ 'cover.emphasis' | tr(locale.id) }}</em></h1>
+            <p class="cover__description">{{ 'cover.description' | tr(locale.id) }}</p>
             <div class="cover__actions">
-                <a class="cover__primary" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_d20b01' | link(locale.id) }}">{{ 'cover.primary' | design(locale.id) }} <span aria-hidden="true">↗</span></a>
-                <a class="cover__secondary" href="#workspace">{{ 'cover.secondary' | design(locale.id) }} <span aria-hidden="true">↓</span></a>
+                <a class="cover__primary" href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_d20b01' | link(locale.id) }}">{{ 'cover.primary' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
+                <a class="cover__secondary" href="#workspace">{{ 'cover.secondary' | tr(locale.id) }} <span aria-hidden="true">↓</span></a>
             </div>
-            <p class="cover__note">{{ 'cover.note' | design(locale.id) }}</p>
+            <p class="cover__note">{{ 'cover.note' | tr(locale.id) }}</p>
         </div>
     </div>
     <div class="cover__foot">
-        <a href="#workspace">{{ 'cover.explore' | design(locale.id) }} <span aria-hidden="true">↓</span></a>
+        <a href="#workspace">{{ 'cover.explore' | tr(locale.id) }} <span aria-hidden="true">↓</span></a>
     </div>
 </section>
 <section class="thread" id="transition-study" aria-labelledby="thread-title">
     <div class="thread__band">
         <div class="thread__grid">
             <div class="thread__copy">
-                <p class="thread__label">{{ 'cover.artOfDiscovery' | design(locale.id) }}</p>
-                <h2 id="thread-title">{{ 'cover.threadStart' | design(locale.id) }} <em>{{ 'cover.threadEnd' | design(locale.id) }}</em></h2>
-                <p class="thread__message">{{ 'cover.footer' | design(locale.id) }} {{ 'cover.threadDescription' | design(locale.id) }}</p>
+                <p class="thread__label">{{ 'cover.artOfDiscovery' | tr(locale.id) }}</p>
+                <h2 id="thread-title">{{ 'cover.threadStart' | tr(locale.id) }} <em>{{ 'cover.threadEnd' | tr(locale.id) }}</em></h2>
+                <p class="thread__message">{{ 'cover.footer' | tr(locale.id) }} {{ 'cover.threadDescription' | tr(locale.id) }}</p>
             </div>
             <div class="thread__scene" aria-hidden="true">
                 <div class="thread__fragment thread__fragment--document"></div>

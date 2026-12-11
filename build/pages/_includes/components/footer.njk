@@ -3,46 +3,46 @@
         <div class="editorial-footer__main">
             <div class="editorial-footer__brand">
                 <a class="editorial-footer__logo" href="{% if footerPage == 'index' %}#top{% else %}/{{ locale.prefix }}index.html{% endif %}"><img src="/logo.svg" width="31" height="29" alt=""><span>GeneoGraph</span></a>
-                <p>{{ 'footer.taglineStart' | design(locale.id) }}<em>{{ 'footer.taglineEnd' | design(locale.id) }}</em></p>
+                <p>{{ 'footer.taglineStart' | tr(locale.id) }}<em>{{ 'footer.taglineEnd' | tr(locale.id) }}</em></p>
             </div>
             <nav class="editorial-footer__directory" aria-label="{{ 'shared.footerNavigation' | tr(locale.id) }}">
                 <div class="editorial-footer__column">
-                    <h2>{{ 'footer.product' | design(locale.id) }}</h2>
-                    <a href="{% if footerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ navigation.product[0].anchor }}">{{ 'footer.workspace' | design(locale.id) }}</a>
-                    {% if navigation.discover %}<a href="{% if footerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ navigation.discover }}">{{ 'navigation.discover' | design(locale.id) }}</a>{% endif %}
+                    <h2>{{ 'footer.product' | tr(locale.id) }}</h2>
+                    <a href="{% if footerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ navigation.product[0].anchor }}">{{ 'footer.workspace' | tr(locale.id) }}</a>
+                    {% if navigation.discover %}<a href="{% if footerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ navigation.discover }}">{{ 'navigation.discover' | tr(locale.id) }}</a>{% endif %}
                     <a href="{{ 'links.index.https_geneograph_team_github_io_geneograph_prototype_3d570e' | link(locale.id) }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
                 </div>
                 {% if navigation.resources.length or buildMode == 'local-test' %}
                 <div class="editorial-footer__column">
-                    <h2>{{ 'navigation.resources' | design(locale.id) }}</h2>
+                    <h2>{{ 'navigation.resources' | tr(locale.id) }}</h2>
                     {% for key in ['gettingStarted','help','whatsNew'] %}{% for item in navigation.plannedResources %}{% if item.key == key %}
-                    {% if item.available %}<a href="/{{ locale.prefix }}{{ item.route }}/index.html">{{ ('navigation.' + item.key) | design(locale.id) }}</a>
-                    {% elif buildMode == 'local-test' %}<span class="editorial-footer__planned" aria-disabled="true">{{ ('navigation.' + item.key) | design(locale.id) }} <small>{{ 'footer.planned' | design(locale.id) }}</small></span>{% endif %}
+                    {% if item.available %}<a href="/{{ locale.prefix }}{{ item.route }}/index.html">{{ ('navigation.' + item.key) | tr(locale.id) }}</a>
+                    {% elif buildMode == 'local-test' %}<span class="editorial-footer__planned" aria-disabled="true">{{ ('navigation.' + item.key) | tr(locale.id) }} <small>{{ 'footer.planned' | tr(locale.id) }}</small></span>{% endif %}
                     {% endif %}{% endfor %}{% endfor %}
                 </div>
                 {% endif %}
                 <div class="editorial-footer__column">
-                    <h2>{{ 'footer.about' | design(locale.id) }}</h2>
-                    {% if navigation.about %}<a href="/{{ locale.prefix }}{{ navigation.about }}/index.html"{% if footerPage == navigation.about %} aria-current="page"{% endif %}>{{ 'navigation.vision' | design(locale.id) }}</a>
-                    {% elif buildMode == 'local-test' %}<span class="editorial-footer__planned" aria-disabled="true">{{ 'navigation.vision' | design(locale.id) }} <small>{{ 'footer.planned' | design(locale.id) }}</small></span>{% endif %}
-                    <a href="{% if footerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ navigation.researchGroup }}">{{ 'footer.researchGroup' | design(locale.id) }}</a>
-                    <a href="/{{ locale.prefix }}contact/index.html">{{ 'footer.contact' | design(locale.id) }}</a>
+                    <h2>{{ 'footer.about' | tr(locale.id) }}</h2>
+                    {% if navigation.about %}<a href="/{{ locale.prefix }}{{ navigation.about }}/index.html"{% if footerPage == navigation.about %} aria-current="page"{% endif %}>{{ 'navigation.vision' | tr(locale.id) }}</a>
+                    {% elif buildMode == 'local-test' %}<span class="editorial-footer__planned" aria-disabled="true">{{ 'navigation.vision' | tr(locale.id) }} <small>{{ 'footer.planned' | tr(locale.id) }}</small></span>{% endif %}
+                    <a href="{% if footerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ navigation.researchGroup }}">{{ 'footer.researchGroup' | tr(locale.id) }}</a>
+                    <a href="/{{ locale.prefix }}contact/index.html">{{ 'footer.contact' | tr(locale.id) }}</a>
                 </div>
                 <div class="editorial-footer__column">
-                    <h2>{{ 'footer.project' | design(locale.id) }}</h2>
+                    <h2>{{ 'footer.project' | tr(locale.id) }}</h2>
                     <a href="https://github.com/geneograph-team/geneograph-landing">GitHub <span aria-hidden="true">↗</span></a>
-                    <a href="{% if footerPage != 'legal' %}/{{ locale.prefix }}legal/index.html{% endif %}#licenses">{{ 'footer.licenses' | design(locale.id) }}</a>
-                    <a href="{% if footerPage != 'legal' %}/{{ locale.prefix }}legal/index.html{% endif %}#privacy">{{ 'footer.privacy' | design(locale.id) }}</a>
+                    <a href="{% if footerPage != 'legal' %}/{{ locale.prefix }}legal/index.html{% endif %}#licenses">{{ 'footer.licenses' | tr(locale.id) }}</a>
+                    <a href="{% if footerPage != 'legal' %}/{{ locale.prefix }}legal/index.html{% endif %}#privacy">{{ 'footer.privacy' | tr(locale.id) }}</a>
                 </div>
             </nav>
         </div>
         <div class="editorial-footer__bottom">
             <span class="editorial-footer__copyright">© GeneoGraph</span>
             <div class="editorial-footer__utilities">
-                <div class="editorial-footer__languages language-options" data-footer-language-links aria-label="{{ 'footer.language' | design(locale.id) }}">{% for target in locales %}<a href="/{{ target.prefix }}{% if footerPage == 'contact' or footerPage == 'legal' or footerPage == navigation.about or footerPage == navigation.gettingStarted or footerPage == navigation.help %}{{ footerPage }}/index.html{% elif footerPage == '404' %}404.html{% else %}index.html{% endif %}" lang="{{ target.id }}"{% if target.id == locale.id %} aria-current="page"{% endif %}>{{ target.name }}</a>{% endfor %}</div>
-                <label class="editorial-footer__select" data-footer-language-control hidden><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select data-footer-language aria-label="{{ 'footer.language' | design(locale.id) }}">{% for target in locales %}<option value="{{ target.id }}"{% if target.id == locale.id %} selected{% endif %}>{{ target.name }}</option>{% endfor %}</select></label>
-                <label class="editorial-footer__select editorial-footer__appearance"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><select data-appearance-control aria-label="{{ 'appearance.appearance' | design(locale.id) }}"><option value="system">{{ 'appearance.system' | design(locale.id) }}</option><option value="light">{{ 'appearance.light' | design(locale.id) }}</option><option value="dark">{{ 'appearance.dark' | design(locale.id) }}</option></select></label>
-                <a class="editorial-footer__top" href="{% if footerPage == 'index' %}#top{% else %}#{% endif %}"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>{{ 'footer.top' | design(locale.id) }}</a>
+                <div class="editorial-footer__languages language-options" data-footer-language-links aria-label="{{ 'footer.language' | tr(locale.id) }}">{% for target in locales %}<a href="/{{ target.prefix }}{% if footerPage == 'contact' or footerPage == 'legal' or footerPage == navigation.about or footerPage == navigation.gettingStarted or footerPage == navigation.help %}{{ footerPage }}/index.html{% elif footerPage == '404' %}404.html{% else %}index.html{% endif %}" lang="{{ target.id }}"{% if target.id == locale.id %} aria-current="page"{% endif %}>{{ target.name }}</a>{% endfor %}</div>
+                <label class="editorial-footer__select" data-footer-language-control hidden><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select data-footer-language aria-label="{{ 'footer.language' | tr(locale.id) }}">{% for target in locales %}<option value="{{ target.id }}"{% if target.id == locale.id %} selected{% endif %}>{{ target.name }}</option>{% endfor %}</select></label>
+                <label class="editorial-footer__select editorial-footer__appearance"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><select data-appearance-control aria-label="{{ 'appearance.appearance' | tr(locale.id) }}"><option value="system">{{ 'appearance.system' | tr(locale.id) }}</option><option value="light">{{ 'appearance.light' | tr(locale.id) }}</option><option value="dark">{{ 'appearance.dark' | tr(locale.id) }}</option></select></label>
+                <a class="editorial-footer__top" href="{% if footerPage == 'index' %}#top{% else %}#{% endif %}"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>{{ 'footer.top' | tr(locale.id) }}</a>
             </div>
         </div>
     </div>

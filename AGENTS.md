@@ -27,11 +27,11 @@ Retrieve targeted sections, not every document; expand as correctness requires. 
 - `build/languages.js` owns language IDs, native names, direction and route prefixes; `build/links.json` owns nontranslated links and asset paths; `build/navigation.js` owns header/footer destinations and their availability.
 - `build/locales/{en,ru}.json` and `build/redesign/locales/{en,ru}.json` — landing translation catalogs, separate from the prototype. Update both locales and preserve interpolation and plural contracts.
 - `build/build.js`, `build/localization.js` — Eleventy rendering, strict locale validation, asset allowlist and production/local-test artifact creation.
-- `build/site-edition.js` — checked-in production edition and independent legacy/redesign selector. Keep redesign-only templates gated by `siteEdition` and assets in `build/redesign/assets/`, explicitly listed in `build/redesign/assets-manifest.json`.
+- `build/redesign/` — design-system catalogs, palette source and page assets. Keep assets in `build/redesign/assets/`, explicitly listed in `build/redesign/assets-manifest.json`; they publish under `/redesign/`.
 - `scripts/` — pipeline-critical tools (build identity, redesign palette sync).
 - `tests/landing/` — maintained regression checks run by `npm test`; `tests/temp/` is ignored and disposable.
 - `.github/workflows/validate-landing.yml` — validation, immutable artifact retention and automatic Cloudflare deployment from `default` through `cloudflare-production`, with a manual retry on `default`.
-- `.github/workflows/deploy-preview.yml` — independent redesign local-test deployment to `geneograph-preview` through `cloudflare-preview`, from `default` only. Keep simulated forms and noindex headers; use `wrangler.preview.jsonc`. Never deploy the preview artifact to the production Worker.
+- `.github/workflows/deploy-stage.yml` — stage preview: a push to the `stage` branch deploys local-test output to `geneograph-preview` through `cloudflare-preview`. Keep simulated forms and noindex headers; use `wrangler.preview.jsonc`. Never deploy the stage artifact to the production Worker.
 - Prototype screenshots and brand assets are binary source assets; do not edit them.
 
 ## 2. Agent workflows and permissions
@@ -49,7 +49,7 @@ Finish when authorized work is complete or no further safe progress is possible.
 - Work only in `E:\Geneograph\Concept\geneograph-landing`; confirm the directory first. The prototype at `E:\Geneograph\Concept\geneograph-prototype` is a separate workspace and is read-only from landing work. Preserve all pre-existing files, staged and unstaged edits.
 - **Local commits only, on `default`.** Commit authorized work on `default` unless the founder explicitly names another branch; if the checkout is on a different branch, report it instead of switching. Make **one commit per logical change** (code, tests, localization and docs together), following [commit style](doc/git-commit-style.md). Stage only that change's files; never include unrelated or pre-existing edits. Keep all work on that one branch. Read-only Git inspection is allowed: `git --no-optional-locks status`, `git diff` (including staged), `git log`, `git show`, `git branch --list`, `git rev-parse`. Avoid optional index writes/external diff helpers. Inspect before editing.
 - Fetch from an existing configured remote only when its fetch refspec is limited to remote-tracking refs: `git fetch --no-prune --no-tags --no-recurse-submodules --no-auto-maintenance <remote>`. Fetch may update remote-tracking refs and FETCH_HEAD, not local branches, tags, index or working tree. Never add/reconfigure remotes, prune or fetch into local branches. If unsafe/unavailable, inspect existing history and report the limit.
-- **No other Git mutations:** amends, branch/tag creation/deletion, checkout/switch, reset/restore, stash, clean, cherry-pick, merge, rebase, pull, push, worktree/configuration changes or PRs. Never push: a push to `default` deploys the production landing and the redesign preview. Do not bypass via APIs, scripts or connected tools. Staging for the logical commit and fetch are the only exceptions; obey narrower assignment restrictions.
+- **No other Git mutations:** amends, branch/tag creation/deletion, checkout/switch, reset/restore, stash, clean, cherry-pick, merge, rebase, pull, push, worktree/configuration changes or PRs. Never push: a push to `default` deploys the production landing, and a push to `stage` deploys the stage preview. Do not bypass via APIs, scripts or connected tools. Staging for the logical commit and fetch are the only exceptions; obey narrower assignment restrictions.
 - For explicitly assigned issues, connected Issues tools may update the issue description, checklist or progress only. Read it first, preserve scope/decisions, mark only checked or explicitly accepted tasks complete; pending checks stay pending. Update at meaningful status change or handoff. No closing/reopening, label/assignee/milestone changes, new issues or unrelated edits without specific authorization. If access fails, provide an issue-ready summary.
 
 ### Connected GitHub PR agents
@@ -69,11 +69,11 @@ Keep umbrellas shorter than child tasks. Preserve approved requirements regardle
 
 ## 3. Investigate before implementing
 
-**Investigate comprehensively; implement proportionately.** Assess risk by affected behavior, editions and published content, not patch size.
+**Investigate comprehensively; implement proportionately.** Assess risk by affected behavior and published content, not patch size.
 
 1. Establish intended end-to-end outcome, actual behavior and root cause. Screenshots/reports are evidence, not exhaustive acceptance criteria.
 2. Trace templates, includes, catalogs, navigation registry, CSS, scripts, asset allowlists and build checks that produce or consume the affected output.
-3. Check adjacent paths and both locales, both editions (legacy/redesign), both build modes (production/local-test), Light/Dark/System appearance, desktop/mobile layouts, no-JS and reduced-motion states as applicable.
+3. Check adjacent paths and both locales, both build modes (production/local-test), Light/Dark/System appearance, desktop/mobile layouts, no-JS and reduced-motion states as applicable.
 4. Identify approved acceptance criteria, dependent pages and proportionate checks before editing. Explain significant trade-offs; seek direction only for material undecided choices or explicit gates.
 5. Fix the owner, not symptoms. Reuse shared components, templates and tokens; reconcile superseded logic and selectors; avoid duplicate rules, unnecessary guards, `!important` and override layers. Explain compatibility exceptions.
 
@@ -81,11 +81,11 @@ Search targeted symbols and bounded ranges first, expanding for dependencies and
 
 ## 4. Architecture and coding constraints
 
-- **Simplicity first (KISS, YAGNI, pragmatic reuse).** Keep solutions proportionate to the current project and actual users. Do not invent speculative safeguards, extra build modes, feature gates, layers or abstractions for hypothetical risks. The existing legacy/redesign edition boundary and explicitly approved relaunch are sufficient for unfinished redesign work; make implemented redesign pages directly accessible in its navigation. Ask before adding restrictions or infrastructure beyond the agreed scope. Preserve established protections for real data, forms and deployment.
+- **Simplicity first (KISS, YAGNI, pragmatic reuse).** Keep solutions proportionate to the current project and actual users. Do not invent speculative safeguards, extra build modes, feature gates, layers or abstractions for hypothetical risks. Use the `stage` branch preview to review unfinished work before it reaches `default`; make implemented pages directly accessible in the site navigation. Ask before adding restrictions or infrastructure beyond the agreed scope. Preserve established protections for real data, forms and deployment.
 - Follow [doc/architecture.md](doc/architecture.md) for prototype-aligned build conventions and documentation ownership. Build-time dependencies and source restructuring are allowed only within approved, separately assigned stages documented there. Wrangler is a pinned build and deployment dependency.
 - Use pinned npm dependencies. Avoid new dependencies, permanent tooling, test frameworks or fixtures without demonstrated need and founder authorization; use Node built-ins. Keep disposable work in ignored `tests/temp/`. Never commit credentials or private genealogy material.
 - Language switching navigates to equivalent localized pages. Build-time i18next generates text and interactive messages from the EN/RU catalogs. Preserve explicit language preference and never automatically redirect.
-- Local builds and watch default to redesign; append `-- legacy` to review the old edition. Production deploys only the checked-in edition. Do not change the production edition without explicit #22 relaunch authorization. New redesign-only routes, content and runtime messages must be gated at build time; never expose drafts in legacy output.
+- Production and local-test builds render the same pages; they differ only in live form configuration, `noindex` headers and local-only design-system showcases. Never publish drafts, placeholders or local-only pages in production output.
 
 ### Mandatory decomposition rule
 
@@ -110,7 +110,7 @@ The project must stay a decomposed static site at all times — during refactors
 - **GeneoGraph** is the product; **Geneograph** the visual board/workspace. The interactive application is a prototype: never present planned or simulated capabilities as shipped; distinguish prototype behavior from product direction.
 - Use the fictional Whiskerfield sample project (Silver Whiskerfield, Luna Purrington, the Meowbridge marriage record) consistently. This is sample data, not historical records. Do not present illustrative artwork as real product UI.
 - Public privacy and license notices use concise, professional, user-facing language. Include applicable rights, legal terms, material data flows, required notices and attribution; keep audit records, issue/PR references, internal deliberations, account/billing details and provenance discussions outside the website. Do not make unsupported claims about permissions or compliance. Obtain approval before changing source-distribution or hosting arrangements.
-- Preserve the charcoal/green palette and Manrope typography in the public legacy edition. The redesign uses the pinned prototype semantic palette, the approved editorial colors, EB Garamond display and Manrope body text documented in DESIGN.md, following the Art of Discovery direction. Content width is capped at 1320px. No fake dashboards, glass/glow effects or generic startup motifs. Keep relationship and status semantics independent.
+- The site uses the pinned prototype semantic palette, the approved editorial colors, EB Garamond display and Manrope body text documented in DESIGN.md, following the Art of Discovery direction. Content width is capped at 1320px. No fake dashboards, glass/glow effects or generic startup motifs. Keep relationship and status semantics independent.
 - Prototype captures are static images identified as sample-project views; wrap wide ones in keyboard-focusable scroll regions (`.image-scroll` with `tabindex="0"`, `role="group"`, descriptive `aria-label`).
 - Maintain semantic heading hierarchy and skip link, native links and controls (`<a>`, `<button>`, `<details>`), `:focus-visible` outlines, focusable scroll regions, legible contrast (secondary text stays readable), reduced-motion support, non-color labels for uncertain relationship states and descriptive `alt` text (decorative images use `alt=""`).
 
@@ -119,8 +119,8 @@ The project must stay a decomposed static site at all times — during refactors
 Verification follows regression impact, **not lines changed**.
 
 - **Low:** isolated docs/copy/noninteractive style: exact edits, formatting and applicable static checks.
-- **Medium:** interactions, navigation, shared components/styles, localization structure: `npm test`, affected locales/editions/states; founder-led visual/interactive QA.
-- **High:** forms and submission, legal/privacy notices, build/allowlist, routing/redirects, edition gating or deployment output: verify invariants in both build modes and editions, inspect the generated `bin/` artifact and require browser evidence even for a small patch.
+- **Medium:** interactions, navigation, shared components/styles, localization structure: `npm test`, affected locales and states; founder-led visual/interactive QA.
+- **High:** forms and submission, legal/privacy notices, build/allowlist, routing/redirects or deployment output: verify invariants in both build modes, inspect the generated `bin/` artifact and require browser evidence even for a small patch.
 
 Investigate, implement the authorized scope, then batch relevant checks; run intermediate checks when necessary for baseline, reproduction, prerequisites, safety or explicit requirements. Validate the generated `bin/` artifact; use `npm test` for broad changes and integrated closeout and targeted `tests/landing/` checks for narrow ones. Fix relevant failures and rerun affected checks. Tests protect stable behavior, not incidental implementation; no permanent test per issue, coverage quota or new framework. Founder approval is required to remove unique material coverage.
 
@@ -131,7 +131,7 @@ Never skip material correctness, security, accessibility, licensing or deploymen
 ## 7. Protected operations
 
 - **Every CI or deployment change requires separate, specific founder approval**, even with implementation authorization. This includes GitHub Actions workflows, Wrangler configuration, build/publish scripts, triggers, test jobs, environments, secrets and CI settings. Ask before modifying them; never alter CI just to run tests.
-- Pushes to `default` trigger validation and deployment of both the production landing (checked-in edition, live forms) and the redesign preview (local-test output, simulated forms, noindex). Keep `default` release-ready. Cloudflare is the only landing deployment provider; the prototype's GitHub Pages deployment is independent. Keep `route` and `routes` absent from Wrangler configuration; routine CI must not edit DNS or routes. Never deploy local-test output to the production Worker or production output to the preview Worker. Cutover and rollback requirements are in [doc/architecture.md](doc/architecture.md) and the [deployment runbook](doc/cloudflare-cutover-draft.md).
+- Pushes to `default` trigger validation and deployment of the production landing (live forms). Pushes to `stage` deploy the stage preview (local-test output, simulated forms, noindex). Keep `default` release-ready. Cloudflare is the only landing deployment provider; the prototype's GitHub Pages deployment is independent. Keep `route` and `routes` absent from Wrangler configuration; routine CI must not edit DNS or routes. Never deploy local-test output to the production Worker or production output to the preview Worker. Cutover and rollback requirements are in [doc/architecture.md](doc/architecture.md) and the [deployment runbook](doc/cloudflare-cutover-draft.md).
 - The production build contains the live form configuration; never publish it manually. Local-test output must not submit forms or contain live endpoints or keys.
 - The non-deployed `design-backups/` directory (if present) holds prior illustrative designs; do not link it into the live site.
 - Protect all user work and unrelated repository files. Never change agreed product scope or merge without authorization.

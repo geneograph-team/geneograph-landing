@@ -82,7 +82,7 @@ const eventTarget = () => ({ events: {}, addEventListener(name, fn) { this.event
 const close = { ...eventTarget(), focused: false, focus() { this.focused = true; } };
 const imageContainer = { children: [], replaceChildren(...items) { this.children = items; } };
 const dialog = { ...eventTarget(), dataset: {}, open: false, querySelector(s) { return s.includes('image') ? imageContainer : close; }, showModal() { this.open = true; }, close() { this.open = false; this.events.close(); } };
-const link = { ...eventTarget(), href: '/prototype-family-tree-hero.png', querySelector() { return { alt: 'Sample tree', width: 2098, height: 1102 }; }, focus() { this.focused = true; } };
+const link = { ...eventTarget(), href: '/redesign/build-tree-light.webp', querySelector() { return { alt: 'Sample tree', width: 2098, height: 1102 }; }, focus() { this.focused = true; } };
 const bodyClasses = new Set();
 const gallery = { dataset: {}, querySelectorAll() { return []; } };
 const evidence = { ...eventTarget(), href: '/redesign/marriage-record-1908.webp', dataset: { captureAlt: 'Marriage entry' }, querySelector() { return null; }, focus() { this.focused = true; } };

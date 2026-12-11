@@ -7,7 +7,7 @@ The English/Russian landing is a plain static site hosted at
 
 [Approved architecture and migration plan](doc/architecture.md) describes the
 staged Cloudflare Workers, Eleventy and i18next foundation and conventions
-aligned with the prototype. The Cloudflare cutover is complete. Shared Nunjucks layouts and i18next catalogs now generate the existing English and Russian pages with Eleventy. A separate hosted redesign preview is configured for `preview.geneograph.com`; activation requires its own Worker deployment and custom domain.
+aligned with the prototype. The Cloudflare cutover is complete. Shared Nunjucks layouts and i18next catalogs generate the English and Russian pages with Eleventy in the Art of Discovery design. A stage preview at `preview.geneograph.com` is deployed from the `stage` branch.
 See [product positioning](PRODUCT.md), [design guidance](DESIGN.md) and
 [agent guidelines](AGENTS.md) for their respective responsibilities.
 Branch and commit conventions are in the [branching model](doc/git-branching-model.md)
@@ -22,36 +22,32 @@ Run `npm run serve:bin` after the local build to test clean routes at
 http://127.0.0.1:8787, or use `npm run build:watch` to rebuild local output
 on source changes. The watcher cleans the artifact on every rebuild.
 
-The local redesign build includes a non-submitting design-system showcase at
+The local build includes a non-submitting design-system showcase at
 `http://127.0.0.1:8787/design-system/` and
 `http://127.0.0.1:8787/ru/design-system/`. The showcase is excluded from all
-production artifacts and legacy output. Review palette provenance, typography,
+production artifacts. Review palette provenance, typography,
 appearance controls and product captures in [DESIGN.md](DESIGN.md).
 
-The local build and watcher default to the redesign edition; append `-- legacy`
-to review the existing website instead. `npm run build` selects the checked-in
-production edition in `build/site-edition.js` (legacy until #22 is approved).
-An explicit edition can be supplied for production-equivalent tests, but these
-builds contain live form configuration and must not be published manually.
-The redesign renders its own homepage, header, footer, Contact and Legal
-treatments from the shared templates and adds redesign-only About, Getting
-started and Help routes; legacy output and production remain unchanged.
-`siteEdition` gates Nunjucks redesign content, and redesign-only assets live in
-`build/redesign/assets/` with their own manifest and output namespace.
+Production and local-test builds render the same pages: Home, About, Getting
+started, Help, Contact and Legal in both languages. Production builds contain
+live form configuration and must not be published manually. Design assets live
+in `build/redesign/assets/` with their own manifest and publish under
+`/redesign/`.
 
 `npm test` checks catalog completeness and plurals, generated pages,
 local links, licensing, language preference, pseudo-locale expansion, form
 isolation and build identity. `npm run build` generates production output with
-the live form configuration. Deploy local-test output only to the dedicated preview Worker, never to production. Templates
-live in `build/pages/`, English and Russian messages in `build/locales/`,
-and static assets in `src/`. The authoritative language registry is
+the live form configuration. Deploy local-test output only to the stage preview Worker, never to production. Templates
+live in `build/pages/`; English and Russian messages are in `build/locales/`
+(Legal, Contact, 404, forms and shared strings) and `build/redesign/locales/`
+(homepage, header, footer and the other pages); base static assets are in `src/`. The authoritative language registry is
 `build/languages.js`; link and asset paths are in `build/links.json`.
 Use concise camelCase keys grouped by page and component (for example, `legal.rights.accessAndCorrection`); update both catalogs and make structural changes in shared
 templates. Generated interactive messages come from the same catalogs. Narrow
 redirects preserve the prototype's current legal and Help links until its
-separately coordinated update. Other legacy URLs are not supported.
+separately coordinated update. Other former URLs are not supported.
 
-Pushes to `default` validate and deploy the immutable production artifact through `cloudflare-production`; a manual dispatch from `default` retries deployment. The separate preview workflow builds the redesign in local-test mode, retaining simulated forms and noindex headers. It deploys through `cloudflare-preview` once that environment is configured. Cloudflare is the sole routine landing deployment provider. The former GitHub Pages workflow has been removed; keep the version and archived artifact as the primary recovery path. See the [deployment and rollback runbook](doc/cloudflare-cutover-draft.md) for operational instructions, evidence and remaining migration checks.
+Pushes to `default` validate and deploy the immutable production artifact through `cloudflare-production`; a manual dispatch from `default` retries deployment. Pushes to the `stage` branch build local-test output, retaining simulated forms and noindex headers, and deploy it to the stage preview through `cloudflare-preview`; use it to review changes before they reach `default`. Cloudflare is the sole routine landing deployment provider. The former GitHub Pages workflow has been removed; keep the version and archived artifact as the primary recovery path. See the [deployment and rollback runbook](doc/cloudflare-cutover-draft.md) for operational instructions, evidence and remaining migration checks.
 
 ## Adding a language
 

@@ -3,9 +3,10 @@ pagination:
     data: locales
     size: 1
     alias: locale
+permalink: "{{ locale.prefix }}about/index.html"
 ---
 {% extends "layouts/base.njk" %}
-{% block head %}{% if siteEdition == "redesign" %}
+{% block head %}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F3F4">
@@ -21,8 +22,8 @@ pagination:
     <link rel="stylesheet" href="/redesign/about.css">
     <script src="/Language.js" defer></script>
     <script src="/redesign/about.js" defer></script>
-{% endif %}{% endblock %}
-{% block body %}{% if siteEdition == "redesign" %}
+{% endblock %}
+{% block body %}
     <a class="skip-link" href="#main">{{ 'shared.skipToContent' | tr(locale.id) }}</a>
     {% set headerPage = 'about' %}{% include 'components/header.njk' %}
     <main id="main" class="about-page">
@@ -170,4 +171,4 @@ pagination:
         </section>
     </main>
     {% set footerPage = 'about' %}{% include 'components/footer.njk' %}
-{% endif %}{% endblock %}
+{% endblock %}

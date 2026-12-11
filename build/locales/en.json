@@ -4,162 +4,10 @@
         "researchPending": "Sending your interest…",
         "researchSuccess": "Thanks — we’ll be in touch about the Research Group.",
         "contactPending": "Sending your question…",
-        "contactSuccess": "Thanks — your question has been sent.",
-        "localTestNotice": "Local test only: this form does not send data."
+        "contactSuccess": "Thanks — your question has been sent."
     },
     "home": {
-        "seo": {
-            "description": "GeneoGraph brings your family tree, people, photographs, documents, notes, places and visual research into one connected genealogy workspace.",
-            "title": "GeneoGraph - One connected genealogy research workspace"
-        },
-        "overview": {
-            "mainNavigation": "Main navigation",
-            "researchGroup": "Research\n                        Group"
-        },
-        "hero": {
-            "heading": "Research gets complicated.",
-            "subheading": "Your tools shouldn’t.",
-            "description": "GeneoGraph brings your family tree, people, photos, documents, notes, places and visual research\n                            into one connected workspace—so you spend less time managing separate tools and more time\n                            understanding your family history.",
-            "exploreLink": "Explore the workspace",
-            "prototypeLabel": "Interactive prototype ",
-            "noAccountLabel": " No account needed ",
-            "desktopLabel": " Desktop\n                            recommended",
-            "imageScrollLabel": "Family Tree view; scroll horizontally to inspect on a narrow screen",
-            "imageAlt": "GeneoGraph Family Tree showing Silver Whiskerfield selected among his parents, partner and children, with connected photos, a file and notes in the person panel."
-        },
-        "workspace": {
-            "title": "See the family structure. Open the person behind it.",
-            "description": "Silver appears in the tree with his parents, Luna and their children. Open his Profile to see the\n                            details, relatives and linked photos, files and notes. The tree stays clear, while the research\n                            details are easy to access.",
-            "familyTree": {
-                "label": "Silver Whiskerfield in Family Tree and People",
-                "caption": "Silver in the tree",
-                "imageAlt": "Silver Whiskerfield selected below his parents Barnaby and Daisy and beside his partner Luna, with their children in the generation below."
-            },
-            "profile": {
-                "category": "People",
-                "title": "Silver’s profile",
-                "scrollLabel": "Silver’s People profile; scroll horizontally to inspect on a narrow screen",
-                "imageAlt": "Silver’s People profile showing his birth and family details, photos, an Archive file, and a family panel listing his parents, partner and child."
-            }
-        },
-        "organize": {
-            "title": "Give every part of your research a proper home.",
-            "description": "Scans in a folder, family photographs elsewhere, research questions in scattered notes — it’s\n                            easy to lose track of what you already found. GeneoGraph gives each kind of material its own\n                            place: files and sources in Archive, photos in Albums and working thoughts in Notes, all within\n                            the same project.",
-            "archive": {
-                "label": "01 / Archive",
-                "title": "The record has a place.",
-                "description": "The Meowbridge marriage certificate lives with the project’s family documents, where it\n                                    can be found again alongside its linked people and research.",
-                "scrollLabel": "Archive view; scroll horizontally to inspect on a narrow screen",
-                "imageAlt": "GeneoGraph Archive showing the Certificates folder under Family documents and the meowbridge_marriage_record.pdf file listed inside it.",
-                "caption": "Archive · "
-            },
-            "albums": {
-                "label": "02 / Albums",
-                "title": "The photograph keeps its context.",
-                "description": "The Silver and Luna photograph sits in Albums with its date, Meowbridge location and\n                                    connections to the people in it.",
-                "scrollLabel": "Albums view; scroll horizontally to inspect on a narrow screen",
-                "imageAlt": "GeneoGraph Albums view with a photo collection on the left and the selected Silver and Luna photograph on the right, showing its date, Meowbridge location and both people tagged.",
-                "caption": "Albums · Silver and Luna"
-            },
-            "notes": {
-                "label": "03 / Notes",
-                "title": "The question stays with the evidence.",
-                "description": "Daisy’s note asks who her father was, records Barnaby Whiskerfield as a possible lead\n                                    rather than a conclusion, and keeps observations, linked material and next steps\n                                    together.",
-                "scrollLabel": "Notes view; scroll horizontally to inspect on a narrow screen",
-                "imageAlt": "GeneoGraph Notes view showing ‘Who was Daisy Milkpaw’s father?’ with observations about Barnaby Whiskerfield as a possible lead, next research steps and linked-record counts.",
-                "caption": "Notes · Who was Daisy Milkpaw’s father?"
-            }
-        },
-        "connect": {
-            "label": "Connect",
-            "title": "The research stays with the person.",
-            "description": "Archive, Albums and Notes give different materials their own homes. Link them to the person, and\n                            you can find the family photograph and working notes directly from the family tree record while\n                            each item remains in its proper place.",
-            "bidirectionalDescription": "Connections work both ways: a file can also identify the people or events it relates to, so\n                            evidence does not lose its family context.",
-            "illustrationLabel": "Silver Whiskerfield and research linked to his person record",
-            "person": {
-                "category": "Family tree record",
-                "name": "Silver Whiskerfield",
-                "birth": "Born 3 Mar 1998 in Pawford",
-                "familyTitle": "His family",
-                "familyDescription": "Barnaby and Daisy are his parents. Luna is his partner."
-            },
-            "research": {
-                "title": "Research connected to Silver",
-                "albumsLabel": "Albums",
-                "photograph": "Silver and Luna\n                                            photograph",
-                "notesLabel": "Notes",
-                "marriageNotes": "Silver and Luna marriage record\n                                            notes",
-                "archiveLabel": "Archive",
-                "certificate": "Meowbridge marriage\n                                            certificate"
-            },
-            "closing": "Start with the person or the material — the link keeps their context\n                            together."
-        },
-        "geneograph": {
-            "title": "When a fixed tree isn’t enough, arrange the family your way.",
-            "description": "Start with people already in your project, then arrange them freely with photographs, places and\n                            research notes. Shape a board that explains a complicated branch, adds context to a family\n                            story, or presents the family in a way a standard tree cannot.",
-            "scrollLabel": "Geneograph family board; scroll horizontally to inspect the composition on a narrow screen",
-            "imageAlt": "Geneograph board showing the Whiskerfield household: Barnaby and Daisy connected to their children Silver and Iris, with portraits and dates inside one grouped family composition.",
-            "caption": "Whiskerfield household arranged on a Geneograph board.",
-            "scrollHint": "\n                                Scroll sideways to explore the composition.",
-            "composition": {
-                "title": "Create a visual that fits the story.",
-                "description": "Move and group people from your project, then place photographs, text and research context\n                                where they help explain the family. The board gives you room to compose a view that a fixed\n                                tree layout cannot."
-            },
-            "hypotheses": {
-                "title": "Keep open questions visible.",
-                "description": "Add a possible person or relationship with its supporting note on the board, without treating\n                                it as a settled Family Tree conclusion."
-            }
-        },
-        "summary": {
-            "title": "One workspace for the whole research process.",
-            "familyTreeDescription": "See the relationships, then open each person’s details.",
-            "organize": {
-                "title": "Archive, Albums and Notes",
-                "description": "Keep records, photos and working thoughts in their proper places."
-            },
-            "connect": {
-                "label": "Connect",
-                "title": "People, places and evidence",
-                "description": "Follow related research across the same project."
-            },
-            "boards": {
-                "title": "Geneograph boards",
-                "description": "Arrange a family visual or investigate a possible branch."
-            }
-        },
-        "ownership": {
-            "title": "Your family history should remain yours.",
-            "description": "GeneoGraph’s direction is local projects and portable data, with optional online services later — not\n                        a requirement to hand over your research data."
-        },
-        "demo": {
-            "title": "Follow a family through GeneoGraph.",
-            "description": "Open the Whiskerfield sample project and try the research flow yourself. Find Silver in the\n                            Family Tree, explore the material around his family, then open Geneograph to arrange a different\n                            view. See how the parts of the project work together.",
-            "exploreLink": "Explore the sample project",
-            "steps": {
-                "title": "What to try in the demo",
-                "findSilver": {
-                    "title": "Find Silver",
-                    "description": "Move from his Family Tree card to his full Profile."
-                },
-                "followResearch": {
-                    "title": "Follow the research",
-                    "description": "Visit the family photograph in Albums, the marriage record in Archive, and the\n                                        working note in Notes."
-                },
-                "arrangeView": {
-                    "title": "Arrange a new view",
-                    "description": "Open the Whiskerfield Geneograph board and explore a possible branch."
-                },
-                "makeBoard": {
-                    "title": "Make a board of your own",
-                    "description": "Create a Geneograph board, arrange people from the project and add your personal\n                                        context."
-                }
-            },
-            "resetNotice": "Your demo changes reset when you reload the page, no data is stored."
-        },
         "researchGroup": {
-            "title": "Help shape GeneoGraph.",
-            "subtitle": "Built from real genealogy research.",
-            "description": "GeneoGraph grew from hands-on family-history work and the challenge of keeping people, records,\n                            notes and unresolved questions connected. Join the Research Group for development updates,\n                            opportunities to test new features, and a way to share feedback as the workspace takes shape.\n                        ",
             "form": {
                 "subject": "GeneoGraph Research Group signup",
                 "languageCode": "en",
@@ -170,12 +18,6 @@
                 "privacyLink": "privacy notice",
                 "error": "We couldn’t send your email.\n                            Please try again or ",
                 "emailLink": "email us\n                                directly"
-            },
-            "meta": {
-                "prototype": "Interactive prototype",
-                "sample": "Sample project included",
-                "account": "No account needed",
-                "desktop": "Desktop recommended"
             }
         }
     },
@@ -305,24 +147,9 @@
     "shared": {
         "skipToContent": "Skip to content",
         "homeLinkLabel": "GeneoGraph home",
-        "workspaceNavigation": "Workspace",
-        "geneograph": "Geneograph",
         "tryDemo": "Try Demo",
-        "language": "Language",
         "currentLanguageLabel": "Language: English",
-        "currentLanguageCode": "EN",
-        "build": "Build",
-        "familyTree": "Family Tree",
-        "organize": "Organize",
-        "visualize": "Visualize",
         "footerNavigation": "Footer navigation",
-        "demo": "Demo",
-        "contact": "Contact",
-        "privacy": "Privacy",
-        "licenses": "Licenses",
-        "backToSite": "Back to the site",
-        "workspaceFooter": "Workspace",
-        "researchGroup": "Research Group",
         "privacyPolicy": "Privacy policy",
         "licensesAndCredits": "Licenses and credits"
     }

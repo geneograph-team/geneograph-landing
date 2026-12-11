@@ -5,15 +5,15 @@ pagination:
     alias: locale
 ---
 {% extends "layouts/base.njk" %}
-{% block head %}{% if siteEdition == "redesign" and buildMode == "local-test" %}
-    <meta charset="utf-8">{% if siteEdition == "redesign" %}<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F3F4"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1112">{% endif %}
+{% block head %}{% if buildMode == "local-test" %}
+    <meta charset="utf-8"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F3F4"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1112">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>{{ 'showcase.title' | design(locale.id) }}</title>
     <link rel="stylesheet" href="/Main.css">
     <link rel="stylesheet" href="/redesign/showcase.css">
 {% endif %}{% endblock %}
-{% block body %}{% if siteEdition == "redesign" and buildMode == "local-test" %}
+{% block body %}{% if buildMode == "local-test" %}
 <main id="main">
     <section class="gg-editorial gg-section">
         <div class="gg-wrap">

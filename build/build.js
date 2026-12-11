@@ -1,7 +1,6 @@
 import { languages, defaultLanguage, validateLanguages } from './languages.js';
 import Eleventy from '@11ty/eleventy';
 import { createTranslators } from './localization.js';
-import { selectEdition } from './site-edition.js';
 import { navigation } from './navigation.js';
 import { cp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -24,9 +23,9 @@ async function sourceFiles(directory, prefix = '')
 try
 {
     await rm('bin', { recursive: true, force: true });
-    if (process.argv.length > 4) throw new Error('Unexpected build arguments');
+    if (!['production', 'local-test'].includes(mode)) throw new Error('Choose production or local-test');
+    if (process.argv.length > 3) throw new Error('Unexpected build arguments');
     validateLanguages(languages);
-    const siteEdition = selectEdition(mode, process.argv[3]);
     const allowed = JSON.parse(await readFile('build/assets-manifest.json', 'utf8'));
     if (JSON.stringify(await sourceFiles('src')) !== JSON.stringify(allowed))
     {
@@ -36,23 +35,12 @@ try
         throw new Error('The redesign output namespace is reserved');
     await cp('src', 'bin', { recursive: true });
 
-    if (siteEdition === 'redesign')
-    {
-        const redesignAssets = JSON.parse(await readFile('build/redesign/assets-manifest.json', 'utf8'));
-        let actual;
-        try { actual = await sourceFiles('build/redesign/assets'); }
-        catch (error)
-        {
-            if (error.code !== 'ENOENT') throw error;
-            actual = [];
-        }
-        if (JSON.stringify(actual) !== JSON.stringify(redesignAssets))
-            throw new Error('Redesign assets differ from the build allowlist');
-        if (actual.length)
-            await cp('build/redesign/assets', 'bin/redesign', { recursive: true });
-        if (mode === 'local-test')
-            await cp('build/redesign/showcase.css', 'bin/redesign/showcase.css');
-    }
+    const redesignAssets = JSON.parse(await readFile('build/redesign/assets-manifest.json', 'utf8'));
+    if (JSON.stringify(await sourceFiles('build/redesign/assets')) !== JSON.stringify(redesignAssets))
+        throw new Error('Redesign assets differ from the build allowlist');
+    await cp('build/redesign/assets', 'bin/redesign', { recursive: true });
+    if (mode === 'local-test')
+        await cp('build/redesign/showcase.css', 'bin/redesign/showcase.css');
 
     // Runtime form text is generated from the same locale catalogs as page content.
     const catalogs = Object.fromEntries(await Promise.all(languages.map(async ({ id: locale }) =>
@@ -65,14 +53,10 @@ try
         : Object.fromEntries(Object.entries(value).map(([key, item]) => [key, expand(item)]));
     if (pseudo) catalogs.ar = expand(catalogs.en);
     const translators = await createTranslators(catalogs);
-    let designTranslators = {};
-    if (siteEdition === 'redesign')
-    {
-        const designCatalogs = Object.fromEntries(await Promise.all(languages.map(async ({ id }) =>
-            [id, JSON.parse(await readFile(`build/redesign/locales/${id}.json`, 'utf8'))])));
-        if (pseudo) designCatalogs.ar = expand(designCatalogs.en);
-        designTranslators = await createTranslators(designCatalogs);
-    }
+    const designCatalogs = Object.fromEntries(await Promise.all(languages.map(async ({ id }) =>
+        [id, JSON.parse(await readFile(`build/redesign/locales/${id}.json`, 'utf8'))])));
+    if (pseudo) designCatalogs.ar = expand(designCatalogs.en);
+    const designTranslators = await createTranslators(designCatalogs);
     const links = JSON.parse(await readFile('build/links.json', 'utf8'));
 
     const locales = pseudo ? [...languages, { id: 'ar', name: 'Pseudo', prefix: 'qa/', sourcePrefix: '', dir: 'rtl', demoLanguage: null }] : languages;
@@ -84,7 +68,6 @@ try
             config.setNunjucksEnvironmentOptions({ autoescape: true });
             config.addGlobalData('locales', locales);
             config.addGlobalData('navigation', navigation);
-            config.addGlobalData('siteEdition', siteEdition);
             config.addGlobalData('buildMode', mode);
             config.addFilter('design', (key, locale) => { if (!designTranslators[locale]) throw new Error('Unsupported design locale'); return designTranslators[locale](key); });
             config.addFilter('link', (key, locale) =>
@@ -106,7 +89,7 @@ try
     await generator.write();
 
     const publicOrigin = 'https://geneograph.com';
-    const publicPages = ['index', 'contact', 'legal', ...(siteEdition === 'redesign' ? [navigation.about, ...navigation.resources.map(item => item.route)].filter(Boolean) : [])];
+    const publicPages = ['index', 'contact', 'legal', ...[navigation.about, ...navigation.resources.map(item => item.route)].filter(Boolean)];
     for (const locale of locales)
     {
         for (const page of publicPages)
@@ -190,12 +173,7 @@ try
             }
             html = html.replace(endpoint, 'action="#" method="GET"');
             html = html.replace(key, '');
-            const notice = translators[locale.id]('form.localTestNotice')
-                .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
             html = html.replace('type="submit"', 'type="submit" disabled');
-            // The redesign omits visual testing notices; mock submission behavior is unchanged.
-            if (siteEdition !== 'redesign')
-                html = html.replace('</form>', `<p role="status">${notice}</p></form>`);
             await writeFile(filename, html);
         }
 
@@ -256,7 +234,7 @@ try
         }
     }
     await validate('bin');
-    console.log(`Built ${mode} / ${siteEdition} artifact`);
+    console.log(`Built ${mode} artifact`);
 
 }
 catch (error)

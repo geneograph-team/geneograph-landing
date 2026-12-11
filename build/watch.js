@@ -1,10 +1,7 @@
 import { watch } from 'node:fs';
 import { spawn } from 'node:child_process';
 
-import { selectEdition } from './site-edition.js';
-
-if (process.argv.length > 3) throw new Error('Unexpected watch arguments');
-const edition = selectEdition('local-test', process.argv[2]);
+if (process.argv.length > 2) throw new Error('Unexpected watch arguments');
 
 let building = false;
 let queued = false;
@@ -13,7 +10,7 @@ function build()
 {
     if (building) { queued = true; return; }
     building = true;
-    const child = spawn(process.execPath, ['build/build.js', 'local-test', edition], { stdio: 'inherit' });
+    const child = spawn(process.execPath, ['build/build.js', 'local-test'], { stdio: 'inherit' });
     child.on('error', (error) => { console.error(error.message); building = false; });
     child.on('exit', (code) => {
         if (code) console.error('Local build failed:', code);

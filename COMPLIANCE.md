@@ -24,9 +24,8 @@ decisions and confidential legal assessments in restricted records.
   Verify individual terms where applicable. The EN/RU Legal pages include
   an attribution and rights reporting route; review reports and correct
   credits, replace or remove affected material as appropriate.
-- Prototype screenshots (legacy `src/prototype-*` captures and redesign
-  exhibition captures) and all landing illustrations and artwork in
-  `src/` and `build/redesign/assets/` were created by the founder. The
+- Prototype screenshots (the homepage exhibition captures) and all
+  landing illustrations and artwork in `src/` and `build/redesign/assets/` were created by the founder. The
   founder confirmed their rights on 11 December 2026; no further per-asset
   verification is required. Screenshots show the fictional Whiskerfield
   sample project described in PRODUCT.md.
@@ -50,8 +49,7 @@ The public link to the generated notices and completeness of the exact
 deployed notices still require verification. A build check for dependency
 names is not a legal review of all applicable notice obligations.
 
-The public privacy notice is edited for clarity in both languages and both
-editions. Remove internal form-integration status, hosting product names,
+The public privacy notice is edited for clarity in both languages. Remove internal form-integration status, hosting product names,
 library-hosting mechanics and administrative wording; retain recipient,
 retention, storage, external request, international transfer, legal-basis
 and rights disclosures. No actual processing or service configuration is
@@ -109,18 +107,18 @@ session duration alone does not establish an EU exemption. Confirm the
 applicable jurisdiction and exception with qualified counsel before treating
 the assessment as legal clearance. No analytics or tracking banner was added.
 
-## Redesign appearance and typography
+## Appearance and typography
 
-The redesign loads EB Garamond locally from the pinned Google Fonts source and
+The site loads EB Garamond locally from the pinned Google Fonts source and
 distributes its SIL OFL 1.1 notice alongside the existing Manrope notice.
-The redesign Legal pages provide the font credit and license link. Build-only
+The Legal pages provide the font credit and license link. Build-only
 tools are not distributed as browser libraries.
 
 Only an explicit appearance selection writes persistent browser
-localStorage; the redesign privacy notices disclose this and the absence of
+localStorage; the privacy notices disclose this and the absence of
 tracking. The earlier language-suggestion setting remains session-only.
 Determine applicable consent requirements with qualified counsel for the
-intended jurisdictions before public relaunch; do not treat this technical
+intended jurisdictions before the public product launch; do not treat this technical
 record as legal certification.
 
 ## Ongoing requirements

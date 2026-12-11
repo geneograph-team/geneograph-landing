@@ -9,8 +9,9 @@ Cloudflare deployment was verified and the old landing Pages workflow is retired
 Localized static generation (#11) is implemented and released. On 3 December
 2026 the founder confirmed browser QA passed and approved acceptance. The
 [validation and deployment run](https://github.com/geneograph-team/geneograph-landing/actions/runs/47101781647)
-for revision `e52ef5f` completed successfully. The redesign remains target
-architecture; its public relaunch requires separate authorization.
+for revision `e52ef5f` completed successfully. On 11 December 2026 the founder
+approved migrating the whole site to the Art of Discovery design and removing
+the former edition; the build has a single edition.
 
 The landing remains a static, framework-free, multi-page website for the
 GeneoGraph prototype. The interactive prototype remains a separate static
@@ -28,7 +29,7 @@ application with its own releases, Rollup build and direct-file compatibility.
 | Toolchain | Node.js, npm, ES-module build tooling | Common version and package conventions |
 | CI/CD | GitHub Actions + Wrangler | Common build/validation approach; provider-specific deployment |
 | Hosting | Cloudflare Workers Static Assets | Prototype stays on GitHub Pages |
-| Review | Founder-led local testing and separate hosted redesign preview | Independent release permissions |
+| Review | Founder-led local testing and the `stage` branch preview | Independent release permissions |
 | Production | Automatic validated deployment from `default` after cutover | Same release-ready default-branch principle |
 
 Use asset-only Workers; no application Worker script, server runtime, new paid
@@ -152,9 +153,9 @@ content section below records the architecture direction; finalize the exact
 schema and implement the parser and article routes under #12. The first-release
 page scope is owned by landing issue #12.
 
-## Redesign foundation (#10)
+## Design foundation (#10)
 
-The local redesign foundation pins prototype palette v3.3.0 at commit
+The design foundation pins prototype palette v3.3.0 at commit
 `9bfcb00e9f94423c618d385bfafd98a704375111`. Its JSON and CSS snapshots live
 in `build/redesign/palette-source/`; `node scripts/sync-redesign-palette.js
 --verify` checks source parity and generated CSS. The pinned source hashes are
@@ -164,12 +165,12 @@ in `build/redesign/palette-source/`; `node scripts/sync-redesign-palette.js
 change the pinned revision in the sync script, run `--write` and verify all
 roles and contrast. The unapproved #557 accent experiment remains excluded.
 
-Redesign assets use the existing explicit allowlist. EB Garamond variable
+Design assets use their own explicit allowlist, `build/redesign/assets-manifest.json`, and publish under `bin/redesign/`. EB Garamond variable
 roman and italic are locally hosted from Google Fonts revision
 `f8c1d3d6cc75e30d77130bdcbfbff27e3b6233fe`, with SIL OFL 1.1 notice.
 Manrope and its existing OFL notice remain unchanged. The local-only EN/RU
-showcases use the same semantic roles and controls and are excluded from both
-production editions, legacy output, public navigation and sitemap. No new
+showcases use the same semantic roles and controls and are excluded from
+production output, public navigation and sitemap. No new
 hosting or analytics is involved.
 
 Appearance preferences are separate from locale. The early local script applies
@@ -188,20 +189,19 @@ version and approval status before design implementation; pin the source
 commit/version and validate the local role mapping. Keep website editorial
 colors separate from product UI/status semantics. Prototype issue #557 is an
 experimental accent proposal, not production palette approval.
-DESIGN.md and its sidecar distinguish the implemented redesign foundation from the still-public legacy edition.
 
 ## Deployment and rollout boundaries
 
-Use founder-led local review and short-lived branches. Local-test output must not submit forms or contain live endpoints or keys; use a local HTTP server or Wrangler dev for routing checks. The founder approved one public, non-indexed redesign preview on 4 December 2026. Reuse the existing local-test redesign build; simulated forms, no live submission endpoint or key, and the existing `X-Robots-Tag: noindex, nofollow` header remain intact. No additional build mode, branch previews or privileged PR deployments. The preview is not the public relaunch. Historical feasibility evidence is in [the superseded investigation](historical-preview-investigation.md).
+Use founder-led local review and short-lived branches. Local-test output must not submit forms or contain live endpoints or keys; use a local HTTP server or Wrangler dev for routing checks. The founder approved one public, non-indexed preview on 4 December 2026 and, on 11 December 2026, turned it into a stage preview deployed from the `stage` branch. It reuses the local-test build; simulated forms, no live submission endpoint or key, and the existing `X-Robots-Tag: noindex, nofollow` header remain intact. No additional build mode, per-branch previews or privileged PR deployments. Historical feasibility evidence is in [the superseded investigation](historical-preview-investigation.md).
 
 Production deployment is a push to `default`, followed by GitHub Actions validation, an immutable artifact and Wrangler deployment through the `cloudflare-production` environment. A manual dispatch on `default` retries the same flow. Serialize workflow runs, reject stale revisions before upload and check again afterward. The deploy job consumes the build's immutable artifact by ID and checks digest and Git revision. `workers.dev` and version URLs stay disabled. The apex custom domain is managed in Cloudflare independently of the workflow; omit `route` and `routes` rather than manage the binding through Wrangler. The environment and API token must be restricted to the intended Worker and `default`; do not store credentials in source or logs. Recover using the retained known-good Worker version or verified release archive. The old landing Pages workflow can be restored from Git history only as an explicitly authorized disaster-recovery measure. See [the deployment runbook](cloudflare-cutover-draft.md).
 
-The preview has an independent workflow, immutable artifact, `cloudflare-preview` GitHub environment, and separate `geneograph-preview` Worker using `wrangler.preview.jsonc`. It builds `npm run build:local -- redesign` after the existing test suite. Its deployment cannot target `geneograph-landing`; both alternative Worker URLs stay disabled. The `preview.geneograph.com` custom domain is attached separately after the first successful upload. Production configuration and the legacy edition remain unchanged. Set up preview credentials independently; do not broaden or reuse the production token. The same noindex local-test canonical/sitemap behavior is retained; no additional indexing or access infrastructure. See the runbook for activation and verification.
+The stage preview has an independent workflow (`deploy-stage.yml`, triggered by pushes to `stage` or a manual dispatch on `stage`), immutable artifact, `cloudflare-preview` GitHub environment, and separate `geneograph-preview` Worker using `wrangler.preview.jsonc`. It builds `npm run build:local` after the existing test suite and rejects stale `stage` revisions. Its deployment cannot target `geneograph-landing`; both alternative Worker URLs stay disabled. The `preview.geneograph.com` custom domain is attached separately after the first successful upload. Production configuration remains unchanged. Set up preview credentials independently; do not broaden or reuse the production token. The same noindex local-test canonical/sitemap behavior is retained; no additional indexing or access infrastructure. See the runbook for activation and verification.
 
 1. Hosting migration (#21): verify unchanged output locally, inventory DNS and domain configuration, prepare an artifact and rollback plan, and obtain separate approval for production activation and cutover.
 2. Localization foundation (#11): introduce Eleventy, Nunjucks and i18next without redesigning the public site.
 3. Design system and content (#10, #12–#20): implement approved design and page scope in focused changes.
-4. Integration and relaunch (#22): keep legacy public output until a separately approved build-time content switch. Local-test versus production and legacy versus redesign are independent build choices. `build/site-edition.js` selects the checked-in production edition (legacy until relaunch approval); local build/watch default to redesign, with an explicit legacy override. Nunjucks receives `siteEdition` for conditional content, and `build/redesign/assets-manifest.json` exclusively allowlists redesign assets copied into `bin/redesign/`. The editions initially share the existing pages. Future routes and runtime messages must be edition-aware before adding redesign-only content. Both editions are checked in production and local-test modes; clean output on each build and exclude unpublished files.
+4. Integration and release (#22): the former edition switch was removed on 11 December 2026. Production and local-test are the only build choices; both render the same pages and differ only in live form configuration, `noindex` headers and local-only showcases. Clean output on each build and exclude unpublished files.
 
 The Cloudflare zone, intended Worker deployment, DNS preservation and domain binding were verified through Cloudflare; the founder confirmed live page checks. The first automatic deployment passed with the expected domain binding. Permanent artifact retention, controlled live form checks, hosting disclosure review and rollback rehearsal remain outstanding until separately recorded. Do not claim these checks passed until evidence exists.
 ## Documentation ownership and verification

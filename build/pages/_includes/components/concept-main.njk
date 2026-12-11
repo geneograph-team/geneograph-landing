@@ -1,8 +1,8 @@
 {% set captures = [
-    { key: 'build', anchor: 'build', number: '01', main: 'links.index.prototype_family_tree_hero_png_518056', mainAlt: 'home.hero.imageAlt', width: 2098, height: 1102, detail: 'links.index.prototype_people_profile_updated_png_107e1a', detailAlt: 'home.workspace.profile.imageAlt', detailWidth: 1908, detailHeight: 1180 },
-    { key: 'organize', anchor: 'organize', number: '02', main: 'links.index.prototype_archive_expanded_png_4caa52', mainAlt: 'home.organize.archive.imageAlt', width: 1448, height: 853, detail: 'links.index.prototype_notes_daisy_png_1d5f88', detailAlt: 'home.organize.notes.imageAlt', detailWidth: 1418, detailHeight: 962 },
-    { key: 'connect', anchor: 'connect', number: '03', main: 'links.index.prototype_people_profile_updated_png_107e1a', mainAlt: 'home.workspace.profile.imageAlt', width: 1908, height: 1180, detail: 'links.index.prototype_archive_expanded_png_4caa52', detailAlt: 'home.organize.archive.imageAlt', detailWidth: 1448, detailHeight: 853 },
-    { key: 'visualize', anchor: 'geneograph', number: '04', main: 'links.index.prototype_geneograph_household_png_4f63d1', mainAlt: 'home.geneograph.imageAlt', width: 1498, height: 899, detail: 'links.index.prototype_albums_expanded_png_6a3f24', detailAlt: 'home.organize.albums.imageAlt', detailWidth: 1505, detailHeight: 1134 }
+    { key: 'build', anchor: 'build', number: '01' },
+    { key: 'organize', anchor: 'organize', number: '02' },
+    { key: 'connect', anchor: 'connect', number: '03' },
+    { key: 'visualize', anchor: 'geneograph', number: '04' }
 ] %}
 <section class="concept-product" id="workspace" aria-labelledby="concept-product-title" tabindex="-1">
     <div class="concept-product__inner">
@@ -44,8 +44,6 @@
                         </a>
 <a class="capture-open build-capture--dark" href="/redesign/visualize-board-dark.webp" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ 'exhibition.boardCaptureAlt' | design(locale.id) }}">
                             <img src="/redesign/visualize-board-dark.webp" width="1843" height="1162" alt="{{ 'exhibition.boardCaptureAlt' | design(locale.id) }}" loading="lazy" decoding="async">
-                        </a>{% else %}<a class="capture-open" href="{{ item.main | link(locale.id) }}" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ item.mainAlt | tr(locale.id) }}">
-                            <img src="{{ item.main | link(locale.id) }}" width="{{ item.width }}" height="{{ item.height }}" alt="{{ item.mainAlt | tr(locale.id) }}" loading="lazy" decoding="async">
                         </a>{% endif %}
                     </div>
                     <figcaption class="spread-caption"><span class="capture-touch-hint">{{ 'exhibition.touchHint' | design(locale.id) }}</span>{{ 'exhibition.sampleCaption' | design(locale.id) }}</figcaption>
@@ -77,8 +75,6 @@
                         </a>
 <a class="detail-open build-capture--dark" href="/redesign/visualize-settings-dark.webp" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ 'exhibition.settingsCaptureAlt' | design(locale.id) }}">
                             <img src="/redesign/visualize-settings-dark.webp" width="1348" height="1105" alt="{{ 'exhibition.settingsCaptureAlt' | design(locale.id) }}" loading="lazy" decoding="async">
-                        </a>{% else %}<a class="detail-open" href="{{ item.detail | link(locale.id) }}" data-view-capture aria-label="{{ 'exhibition.enlarge' | design(locale.id) }}: {{ item.detailAlt | tr(locale.id) }}">
-                            <img src="{{ item.detail | link(locale.id) }}" width="{{ item.detailWidth }}" height="{{ item.detailHeight }}" alt="{{ item.detailAlt | tr(locale.id) }}" loading="lazy" decoding="async">
                         </a>{% endif %}
                         <figcaption><span class="capture-touch-hint">{{ 'exhibition.touchHint' | design(locale.id) }}</span>{{ ('exhibition.' + item.key + 'Detail') | design(locale.id) }}{% if item.key == 'connect' %}<br><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a>{% endif %}</figcaption>
                     </figure>

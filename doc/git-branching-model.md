@@ -35,6 +35,10 @@ The project follows linear history in order to:
   - Receives local commits directly, pushed only by the founder.
   - Receives cloud agent changes only through pull requests.
   - Protected as described in [Repository settings](#repository-settings).
+- `stage`:
+  - Optional preview branch. A push deploys local-test output (simulated forms, `noindex`) to the stage preview at `preview.geneograph.com`.
+  - The founder points it at the commit to review, typically `default` plus unpushed or proposed changes, and pushes it; agents never push it.
+  - Never merged into `default`: changes reach `default` through local commits or pull requests as usual. The founder may reset it to any commit.
 
 ### Working branches
 
@@ -86,7 +90,7 @@ For example: `feature/whats-new-page`
 
 1. Commit each verified logical change on `default`, unless the founder named another branch.
 2. Follow [Git commit style](git-commit-style.md): one commit per logical change.
-3. The founder reviews the local commits and pushes them. A push to `default` validates and deploys the production landing and the redesign preview to Cloudflare.
+3. The founder reviews the local commits and pushes them. A push to `default` validates and deploys the production landing to Cloudflare. To review changes first, the founder can push them to `stage`.
 
 ## Pull request procedure
 
@@ -114,4 +118,5 @@ These two routes need the following protection for `default` on GitHub. Agents d
 - **Restrict who can push to `default`** to the founder, so cloud agents (and the GitHub Apps they use) can push only working branches.
 - **Require linear history**, and use squash or rebase merges for pull requests.
 - **Block force pushes and deletion** of `default`.
+- **Stage preview:** the `cloudflare-preview` environment must allow deployments from the `stage` branch. Restrict who can push to `stage` to the founder; force pushes to `stage` may stay allowed so it can be reset.
 - No pull-request validation workflow exists yet, so no status check can be required. Adding one is a CI change and requires separate founder approval.

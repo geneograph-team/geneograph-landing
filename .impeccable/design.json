@@ -60,11 +60,6 @@
       "version": "3.3.0",
       "revision": "9bfcb00e9f94423c618d385bfafd98a704375111"
     },
-    "legacy": {
-      "status": "Public legacy edition remains unchanged until relaunch.",
-      "background": "#0b100e",
-      "primary": "#66d58f"
-    },
     "motion": [
       {
         "name": "reduced",
@@ -106,8 +101,7 @@
       "Real prototype evidence is distinct from illustrative artwork."
     ],
     "rules": [
-      "Legacy remains public until separately approved relaunch.",
-      "The shared redesign header uses a 1320px border-box grid with 28px gutters, independently centered navigation, compact utilities with direct appearance choices and full-width ivory menus. Header typography matches the reference system-ui rendering. Only completed localized destinations are linked; local-test can preview noninteractive planned labels. Homepage header tones follow the chapter at the measured lower edge of the sticky bar: Cover Green, theme-aware neutral, Editorial Blue, Burgundy and Cover Green again."
+      "The shared header uses a 1320px border-box grid with 28px gutters, independently centered navigation, compact utilities with direct appearance choices and full-width ivory menus. Header typography matches the reference system-ui rendering. Only completed localized destinations are linked; local-test can preview noninteractive planned labels. Homepage header tones follow the chapter at the measured lower edge of the sticky bar: Cover Green, theme-aware neutral, Editorial Blue, Burgundy and Cover Green again."
     ],
     "dos": [
       "Keep appearance preference independent of language.",

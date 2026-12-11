@@ -5,16 +5,15 @@ description: The Art of Discovery — design-system foundation
 
 # GeneoGraph landing design
 
-The active public edition remains the existing charcoal and green landing.
-The separately gated redesign follows the founder-approved **Art of Discovery**:
+The site follows the founder-approved **Art of Discovery**:
 contemporary editorial composition, confident typography and rich fixed color
-fields that introduce a connected genealogy research workspace. The redesign
-includes the editorial homepage and About page without changing prototype
-behavior.
+fields that introduce a connected genealogy research workspace. It covers the
+editorial homepage and the About, Getting started, Help, Contact and Legal
+pages without changing prototype behavior.
 
 ## Palette
 
-The redesign UI uses semantic roles from the prototype's GeneoGraph v3.3.0
+The site UI uses semantic roles from the prototype's GeneoGraph v3.3.0
 palette at commit `9bfcb00e9f94423c618d385bfafd98a704375111`.
 `build/redesign/palette-source/` stores the pinned JSON and CSS;
 `scripts/sync-redesign-palette.js --verify` compares both sources and the
@@ -49,13 +48,13 @@ and OFL notice remain in `src/fonts/`. Both typefaces were checked for the
 English and Russian alphabets. Display text uses Georgia and body copy uses
 system sans-serif as fallbacks.
 
-The layout baseline is 1320px. Reusable redesign styles live in
+The layout baseline is 1320px. Reusable design styles live in
 `build/redesign/assets/theme.css`; `.gg-button`, `.gg-control`, status
 messages, the editorial section, grid and surface roles are exercised in the
 local showcase. Keep native controls, meaningful labels, keyboard focus,
 readable contrast, no inline CSS/JS and complete static content when motion is
-reduced. Existing legacy styles remain authoritative only for the public legacy
-edition.
+reduced. `src/Main.css` keeps only the base layout, form and footer rules the
+pages still use.
 
 ## Appearance and motion
 
@@ -76,28 +75,27 @@ URL contract. Its existing `?lang=` handoff remains unchanged.
 Run `npm run build:local` followed by `npm run serve:bin`. The English and
 Russian local-only showcases are at `http://127.0.0.1:8787/design-system/`
 and `http://127.0.0.1:8787/ru/design-system/`. The showcase is non-submitting
-and excluded from both production editions and their sitemap. Final header
+and excluded from production output and the sitemap. Final header
 placement belongs to #14 and product exhibition/screenshot selection to #16.
 
 ## Boundaries
 
-Keep the public legacy edition unchanged until separately authorized relaunch.
 Do not present illustrative artwork as real product UI or fictional records as
 historical evidence. The founder created all landing screenshots and
 illustrations; their rights are confirmed (see COMPLIANCE.md). Preserve license, privacy, source access and existing form
 behavior. Founder browser review and acceptance remain required before #10
 closeout.
 
-## Shared redesign header
+## Shared header
 
 The localized header component owns the available Product destinations: Overview
 links to workspace and resets the exhibition to Build; Build, Organize,
 Connect and Visualize link to build, organize, connect and geneograph. Discover links to the fictional interactive example.
-About now links to its completed localized redesign-only routes. Resources
+About links to its localized routes. Resources
 remain unavailable until their localized routes are registered in
 `build/navigation.js`. Do not generate or link blank pages. Local-test
-redesign may preview the header composition with clearly identified,
-noninteractive planned resource entries. Production redesign omits them.
+output may preview the header composition with clearly identified,
+noninteractive planned resource entries. Production output omits them.
 The resource registry derives live entries from the planned list's availability flags.
 Desktop and mobile use the same definition. Language links retain the current
 fragment when JavaScript is available. The demo retains its locale parameter.
@@ -162,7 +160,7 @@ scrolled at least one header height. Editorial tones change immediately. Preserv
 focus and reduced-motion behavior. Rapid-scroll visual verification remains
 required in the browser.
 
-## Shared redesign footer
+## Shared footer
 
 The shared footer continues the #19 invitation in Cover Green with an
 ivory mark and type. Match the reference's 1320px grid, 1:2.4 signature and
@@ -226,7 +224,7 @@ The approved Thread artwork is stored at
 
 ## Homepage concept implementation
 
-The redesign includes the concept cover, Thread, product exhibition, fictional
+The homepage includes the concept cover, Thread, product exhibition, fictional
 discovery board, editorial chapter and closing invitation. The exhibition follows
 the reference's numbered horizontal index, theme-aware neutral surface, printed
 accent planes, large screenshot and adjacent story/detail/CTA column. It uses
@@ -312,9 +310,9 @@ in both desktop and mobile layouts. Below 850px the two paths stack.
 Preserve existing field names, notice version, consent, localized status/error
 and direct-contact fallback, no-JS production behavior, and non-submitting
 local-test simulation. Do not copy the concept's design-preview notice;
-the founder also removed the build-generated safety notice from the redesign
+the founder also removed the build-generated safety notice from the
 homepage. Local-test still strips live form configuration, disables submission
-until the mock script initializes and simulates success/error; legacy local-test notices remain unchanged.
+until the mock script initializes and simulates success/error.
 A fine divider at the invitation/footer boundary uses the same content
 gutters. Retain the prototype's verified no-account sample exploration and
 temporary session expectations, advising against using private records.
@@ -377,16 +375,15 @@ Ground direct industry criticism in personal research experience and
 rhetoric rather than quantitative competitor claims; no biography,
 roadmap, pricing promises or claims of released software.
 
-About is a real localized redesign-only route. Canonical URLs, hreflang,
+About is a real localized route. Canonical URLs, hreflang,
 sitemap and shared language/navigation derive from the existing registry.
 Unfinished Resources destinations remain unavailable.
 
 ## Getting started (#32)
 
-The founder deferred scenario writing and walkthrough validation. Both redesign
-editions expose the bilingual `/getting-started/` and `/ru/getting-started/`
-routes in shared Resources navigation. The existing legacy production edition
-remains unchanged until the approved relaunch. No additional draft gate.
+The founder deferred scenario writing and walkthrough validation. Both build
+modes expose the bilingual `/getting-started/` and `/ru/getting-started/`
+routes in shared Resources navigation. No additional draft gate.
 
 Use a compact Forest introduction with an accurate session-only notice and
 matching fixed Forest header with Ivory controls. Keep the hero demo action
@@ -420,15 +417,14 @@ FAQ content and scope. Final browser review and QA remain outstanding.
 Contact uses the footer’s fixed Cover Green (#143B2E)/Ivory field in both appearances,
 including the header, compact introduction and form. Sand field outlines, Ivory
 text and submit button follow the editorial signup treatment; status
-messages retain their semantic success/error colors. The redesign omits
-the local-test notice on Contact as well as the homepage, preserving mock
-submission behavior and the legacy edition's notices.
+messages retain their semantic success/error colors. Contact and the
+homepage omit the local-test notice while preserving mock submission
+behavior.
 Legal uses a fixed Ivory reading surface and Forest typography/header in
 both appearances; a left-hand sticky contents navigation matching Help
 Center, with the two existing privacy/license anchors. Readable sections,
 Sand dividers and underlined links; contents navigation stacks on small
 screens and is not sticky on short viewports. Retain the privacy and license anchors, localized notices,
 form contracts, and compatibility redirects. No artwork or runtime script.
-The visual changes are redesign-only; concise legal text and the link to
-the prototype's build-generated notices are shared with the legacy Legal
-page. Keep local landing GPL, font and map credits. See COMPLIANCE.md.
+Concise legal text links to the prototype's build-generated notices. Keep
+local landing GPL, font and map credits. See COMPLIANCE.md.

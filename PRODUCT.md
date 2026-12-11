@@ -34,7 +34,7 @@ Researchers often work across a family tree, scans, photographs, notes, spreadsh
 
 ## Brand Commitments
 
-Keep the current charcoal and green legacy edition until release. The approved redesign uses The Art of Discovery: expressive editorial typography and fixed mineral-color fields alongside prototype-aligned UI colors. Show meaningful genealogical relationships rather than fake dashboards or generic startup motifs.
+The site uses The Art of Discovery: expressive editorial typography and fixed mineral-color fields alongside prototype-aligned UI colors. Show meaningful genealogical relationships rather than fake dashboards or generic startup motifs.
 
 ## Evidence on Hand
 

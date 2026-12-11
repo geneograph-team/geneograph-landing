@@ -43,7 +43,7 @@ for (const catalog of Object.values(landingCatalogs))
 {
     checkSemanticKeys(catalog);
     assert.ok(catalog.legal.rights.accessAndCorrection);
-    assert.ok(catalog.home.organize.archive.description);
+    assert.ok(catalog.contact.intro.title);
 }
 validateCatalogs(landingCatalogs);
 console.log('Translation isolation, plural rules and catalog validation passed');

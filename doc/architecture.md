@@ -176,8 +176,8 @@ Appearance preferences are separate from locale. The early local script applies
 System/Light/Dark; motion follows the operating system without a stored manual
 preference. With no script or unavailable storage, System appearance applies. The prototype
 uses its own origin-local preference and has no supported theme URL handoff;
-locale handoff remains supported. Capture status is recorded in
-[the capture brief](redesign-capture-brief.md).
+locale handoff remains supported. Product capture conventions are in
+[DESIGN.md](../DESIGN.md#homepage-concept-implementation).
 
 ## Design synchronization
 

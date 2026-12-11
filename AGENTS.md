@@ -13,7 +13,7 @@ Read this file first, then the related issue, PR and relevant sections below. Cu
 | Product content and positioning | [PRODUCT.md](PRODUCT.md) |
 | Design, styling and accessibility | [DESIGN.md](DESIGN.md); `.impeccable/design.json` (machine-readable tokens) |
 | Build, localization, hosting and deployment | [Architecture](doc/architecture.md); [deployment runbook](doc/cloudflare-cutover-draft.md) |
-| Prototype captures | [Capture brief](doc/redesign-capture-brief.md) |
+| Prototype captures | [DESIGN.md](DESIGN.md#homepage-concept-implementation) |
 | Licensing, privacy and notices | [COMPLIANCE.md](COMPLIANCE.md) |
 | Documentation | [Documentation ownership](doc/architecture.md#documentation-ownership-and-verification) |
 | Connected GitHub PR | [Branching](doc/git-branching-model.md); [commit style](doc/git-commit-style.md) |

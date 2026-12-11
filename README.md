@@ -26,7 +26,7 @@ The local redesign build includes a non-submitting design-system showcase at
 `http://127.0.0.1:8787/design-system/` and
 `http://127.0.0.1:8787/ru/design-system/`. The showcase is excluded from all
 production artifacts and legacy output. Review palette provenance, typography,
-appearance controls and capture limitations in [DESIGN.md](DESIGN.md).
+appearance controls and product captures in [DESIGN.md](DESIGN.md).
 
 The local build and watcher default to the redesign edition; append `-- legacy`
 to review the existing website instead. `npm run build` selects the checked-in

@@ -78,8 +78,6 @@ Russian local-only showcases are at `http://127.0.0.1:8787/design-system/`
 and `http://127.0.0.1:8787/ru/design-system/`. The showcase is non-submitting
 and excluded from both production editions and their sitemap. Final header
 placement belongs to #14 and product exhibition/screenshot selection to #16.
-The prototype captures in the current landing are prior assets; fresh approved
-light and dark captures remain pending with provenance documented separately.
 
 ## Boundaries
 
@@ -232,14 +230,16 @@ The redesign includes the concept cover, Thread, product exhibition, fictional
 discovery board, editorial chapter and closing invitation. The exhibition follows
 the reference's numbered horizontal index, theme-aware neutral surface, printed
 accent planes, large screenshot and adjacent story/detail/CTA column. It uses
-Georgia and system-ui to match the reference rendering. Existing genuine prior
-prototype screenshots are interim assets, not current theme-specific evidence;
-their status is recorded in the capture brief and #16 rather than an on-page
-development notice. The main-image caption identifies the fictional sample
+Georgia and system-ui to match the reference rendering. Each outcome shows
+founder-accepted paired Light/Dark captures of the prototype's Whiskerfield
+sample with the interface in English (`<outcome>-<view>-light.webp` and
+`-dark.webp` in `build/redesign/assets/`); the resolved appearance selects
+the pair. Both locales use the same images with localized captions and
+alternative text. Connect uses Relationships as its main view and Places as
+its detail. The main-image caption identifies the fictional sample
 only; module names appear once in the story column. The outcome CTA uses the
 base accent with white text in Light and the lighter accent with dark text in
-Dark, including the OS fallback without JavaScript. Replace the interim
-images with reviewed Light/Dark captures under #16. Manual outcome links retain stable fragments; no-JS shows all four spreads.
+Dark, including the OS fallback without JavaScript. Manual outcome links retain stable fragments; no-JS shows all four spreads.
 The native modal viewer enhances direct image links with fit/actual-size,
 Escape and focus restoration. No mocked interface is presented as real software.
 
@@ -318,9 +318,8 @@ until the mock script initializes and simulates success/error; legacy local-test
 A fine divider at the invitation/footer boundary uses the same content
 gutters. Retain the prototype's verified no-account sample exploration and
 temporary session expectations, advising against using private records.
-The small Silver crop remains interim; replace with a reviewed optimized
-original under #19. Extracted artwork came from the supplied concept; its
-underlying rights require verification before public release.
+The Silver portrait (`concept-silver.webp`) is the founder-supplied
+replacement accepted under #19.
 
 ## About — fragmentation becoming clarity
 
@@ -402,7 +401,7 @@ row with alternating art/text sides, diagonal crop, fixed scenario accents
 and stacked narrow layouts. Scenario cards have no sequence numbers. The approved generated WebP illustrations are not
 historical evidence or prototype captures. The approved EN/RU scenario descriptions introduce independent journeys.
 Lorem ipsum remains in the walkthroughs; neutral screenshot slots are labeled. Native details require no script.
-Final content, captures and release review remain outstanding.
+Exact walkthrough steps and their prototype captures belong to #58; release review to #22.
 
 ## Help Center (#33)
 

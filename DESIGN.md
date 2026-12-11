@@ -110,7 +110,9 @@ offset. Discover and Overview align to their section starts; outcome links
 select the requested panel and align to the product section start. Gallery
 tabs still switch in place. Research Group targets the start of the final
 invitation and gives its signup button a brief one-time emphasis once
-visible (static outline with reduced motion). Preserve ordinary scroll
+visible (static outline with reduced motion). Section targets receive
+focus without a section-wide outline; reload or direct fragment entry
+only corrects the position. Preserve ordinary scroll
 visibility, keyboard focus, native fallback links, hashes and locale routes.
 All navigation honors OS reduced motion, avoiding duplicate scrolls. On
 other pages, homepage links retain their localized destination; legal

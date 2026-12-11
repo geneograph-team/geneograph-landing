@@ -81,7 +81,7 @@ permalink: "{{ locale.prefix }}legal/index.html"
                         <section>
                             <h3>{{ 'legal.thirdParty.title' | tr(locale.id) }}</h3>
                             <p>{{ 'legal.thirdParty.icons' | trLinks(locale.id, { svgrepo: 'https://www.svgrepo.com/', terms: 'https://www.svgrepo.com/page/licensing/' }) | safe }}</p>
-                            <p>{{ 'legal.thirdParty.attribution' | trLinks(locale.id, { contact: 'contact.html' }) | safe }}</p>
+                            <p>{{ 'legal.thirdParty.attribution' | trLinks(locale.id, { contact: '/' ~ locale.prefix ~ 'contact/index.html' }) | safe }}</p>
                         </section>
                     </div>
                 </section>

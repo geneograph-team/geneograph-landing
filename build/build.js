@@ -103,17 +103,10 @@ try
             {
                 if (!value || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(value)) return original;
                 const parsed = new URL(value.replaceAll('&amp;', '&'), oldBase);
+                // Root-relative links become relative to the page, with directory links
+                // pointing at their index.html.
                 let target = parsed.pathname;
-                const targetLocale = locales.filter(item => item.prefix && target.startsWith('/' + item.prefix)).sort((a, b) => b.prefix.length - a.prefix.length)[0];
-                const prefix = '/' + (targetLocale?.prefix ?? '');
-                const name = target.slice(prefix.length);
-                if (name === '' || name === 'index.html') target = prefix + 'index.html';
-                else if (name === 'contact.html' || name === 'legal.html') target = prefix + name.slice(0, -5) + '/index.html';
-                else if (name === 'privacy.html' || name === 'licenses.html')
-                {
-                    target = prefix + 'legal/index.html';
-                    if (!parsed.hash) parsed.hash = name === 'privacy.html' ? '#privacy' : '#licenses';
-                }
+                if (target.endsWith('/')) target += 'index.html';
                 const relative = path.posix.relative('/' + outputDirectory, target) || 'index.html';
                 const resolved = relative + parsed.search + parsed.hash;
                 return attribute + '="' + resolved.replaceAll('&', '&amp;').replaceAll('"', '&quot;') + '"';
@@ -129,11 +122,6 @@ try
             html = html.replace('</head>', () => headLinks);
             await writeFile(outputFile, html);
         }
-    }
-    for (const locale of locales)
-    {
-        for (const name of ['contact.html', 'legal.html', 'privacy.html', 'licenses.html'])
-            await rm(path.join('bin', locale.prefix, name), { force: true });
     }
     const urls = locales.flatMap(locale => publicPages.map(page => publicOrigin + '/' + locale.prefix + (page === 'index' ? '' : page + '/')));
     await writeFile('bin/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map(url => '<url><loc>' + url + '</loc></url>').join('') + '</urlset>\n');

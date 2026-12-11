@@ -31,7 +31,7 @@ permalink: "{{ locale.prefix }}contact/index.html"
                     <div class="contact-field"><label for="contact-subject">{{ 'contact.form.subjectLabel' | tr(locale.id) }}</label><input id="contact-subject" name="subject" type="text" maxlength="120" required=""></div>
                     <div class="contact-field"><label for="contact-question">{{ 'contact.form.questionLabel' | tr(locale.id) }}</label><textarea id="contact-question" name="message" rows="7" maxlength="5000" required=""></textarea></div>
                     <button class="button contact-submit" type="submit">{{ 'contact.form.submit' | tr(locale.id) }}</button>
-                    <p class="contact-privacy">{{ 'contact.form.privacyNote' | trLinks(locale.id, { privacy: 'legal.html#privacy' }) | safe }}</p>
+                    <p class="contact-privacy">{{ 'contact.form.privacyNote' | trLinks(locale.id, { privacy: '/' ~ locale.prefix ~ 'legal/index.html#privacy' }) | safe }}</p>
                     <p class="research-status" id="contact-status" role="status" aria-live="polite"></p>
                     <p class="research-error" id="contact-error" role="alert" hidden="">{{ 'contact.form.error' | tr(locale.id) }}</p>
                 </form>

@@ -33,6 +33,7 @@ What the website and demo do, as disclosed on the Legal page:
 | Demo maps and place search | Viewed map area, typed place names, IP address | OpenFreeMap; Geoapify, then LocationIQ if needed | — | Provider policies |
 | Demo photo import | Supported photo links from an imported GEDCOM file, at the user's request | The linked photo service | — | Provider policies |
 | Web Analytics (website and demo visits) | Page address, referring site, browser and device information, loading times; request IP address, which Cloudflare says it discards at the nearest data center | Cloudflare | Legitimate interest: understanding use and keeping the website fast | Aggregated statistics under Cloudflare's policies |
+| Demo usage events (PostHog) | A fixed list of named events (for example sample project opened, view switched, file imported, error shown) with page address, browser and device; no names, notes, places, file contents or typed text; IP not stored | PostHog (EU Cloud, Frankfurt) | Legitimate interest: understanding and improving the demo | Up to one year (PostHog free plan) |
 | Appearance choice | Light, Dark or System | Browser `localStorage` only | Interface preference, not tracking | Until the visitor changes it or clears site data |
 | Language choice or suggestion dismissal | Selected language | Browser `sessionStorage` only | Interface preference, not tracking | Current browser tab session |
 
@@ -44,6 +45,12 @@ What the website and demo do, as disclosed on the Legal page:
   (`demo.geneograph.com`, its own Web Analytics site) counts page visits only,
   never workspace actions or entered data. Stage and local origins are
   excluded.
+- PostHog (project in EU Cloud) runs only in the demo, in cookieless mode
+  with in-memory persistence. Autocapture, session replay, heatmaps,
+  surveys and exception autocapture are off in the project; client IP data
+  is discarded. Only events on the documented list are sent, and their
+  properties never carry user-entered content. Extending the list requires
+  updating the Legal page first.
 - Demo projects stay in the browser for the session; nothing is stored on a
   server.
 - Transfers outside the EEA: Cloudflare's DPA relies on the EU–U.S. Data

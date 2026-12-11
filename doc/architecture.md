@@ -230,7 +230,8 @@ Follow the prototype's single-authoritative-home principle.
 
 | Document | Owns |
 | --- | --- |
-| [README.md](../README.md) | Repository introduction, run instructions and navigation |
+| [README.md](../README.md) | Public project introduction, links and license |
+| [development.md](development.md) | Running, building, scripts, project layout and documentation index |
 | [AGENTS.md](../AGENTS.md) | Agent permissions, engineering and verification rules |
 | This document | Approved architecture, durable toolchain and cross-repository conventions |
 | [PRODUCT.md](../PRODUCT.md) | Product positioning and capability boundaries |

@@ -4,7 +4,7 @@ Guidelines for AI agents working on the GeneoGraph landing repository. These rul
 
 ## 1. Project and authoritative references
 
-GeneoGraph landing is a static multi-page site (English + Russian) for the GeneoGraph genealogy research workspace, built with Node/npm tooling into plain HTML, CSS and vanilla JavaScript. Eleventy, Nunjucks and build-time i18next generate the localized pages into `bin/`, which Cloudflare Workers Static Assets serves. The primary conversion is the "Try Demo" CTA pointing to `https://geneograph-team.github.io/geneograph-prototype/`. Run `npm ci`, `npm run build:local`, then `npm run serve:bin` and open `http://127.0.0.1:8787/`. See [README](README.md).
+GeneoGraph landing is a static multi-page site (English + Russian) for the GeneoGraph genealogy research workspace, built with Node/npm tooling into plain HTML, CSS and vanilla JavaScript. Eleventy, Nunjucks and build-time i18next generate the localized pages into `bin/`, which Cloudflare Workers Static Assets serves. The primary conversion is the "Try Demo" CTA pointing to `https://geneograph-team.github.io/geneograph-prototype/`. Run `npm ci`, `npm run build:local`, then `npm run serve:bin` and open `http://127.0.0.1:8787/`. See [development](doc/development.md).
 
 Read this file first, then the related issue, PR and relevant sections below. Current source and approved product decisions take precedence over stale descriptions; report discrepancies rather than choosing silently.
 

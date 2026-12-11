@@ -211,6 +211,14 @@ decisions. Update affected documentation with the change; keep issue bodies
 focused, link to durable requirements rather than repeating them, and do not
 mark unverified tests or planned behavior as complete.
 
+When documentation changes, review changed relative links and heading anchors
+against the current tree. As in the prototype, `.markdownlint-cli2.yaml` and
+`.markdownlint.yaml` hold an optional Markdown lint configuration: with
+markdownlint-cli2 installed separately, run `markdownlint-cli2 "**/*.md"` from
+the repository root, or pass the changed paths. It is not an npm dependency,
+npm script or CI check; report its findings separately and do not treat an
+unrun lint as passing.
+
 ## References
 
 The prototype was reviewed at

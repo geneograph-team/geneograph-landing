@@ -153,8 +153,8 @@ links and editorial artwork. Show both desktop menu images in their natural
 center the artwork card alongside the links. Preserve the full image in
 the mobile artwork strip too. The mobile overlay restores focus and background interaction on
 dismissal; no-JavaScript navigation remains visible. The mobile artwork strip
-currently reuses the already transferred Product menu artwork; the concept's
-separate mobile illustration is not yet a repository asset.
+reuses the Product menu artwork; the founder accepted this in place of the
+concept's separate mobile illustration.
 
 The shared header slides through its measured sticky top offset rather than
 transforming the sticky element. Scroll updates coalesce per animation frame;

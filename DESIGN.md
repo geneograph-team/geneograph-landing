@@ -400,8 +400,8 @@ fixed Ivory with Forest text in either appearance. Each of the four journeys occ
 row with alternating art/text sides, diagonal crop, fixed scenario accents
 and stacked narrow layouts. Scenario cards have no sequence numbers. The approved generated WebP illustrations are not
 historical evidence or prototype captures. The approved EN/RU scenario descriptions introduce independent journeys.
-Lorem ipsum remains in the walkthroughs; neutral screenshot slots are labeled. Native details require no script.
-Exact walkthrough steps and their prototype captures belong to #58; release review to #22.
+Each journey ends with a static “Walkthrough coming soon” label; exact
+steps and their prototype captures belong to #58 and do not block release.
 
 ## Help Center (#33)
 

@@ -102,36 +102,11 @@
 .start-card__copy p { color: var(--editorial-forest); font-size: clamp(16px, 1.5vw, 20px); line-height: 1.6; margin: 20px 0 0; max-width: 42ch; }
 .start-card:nth-child(even) .start-card__art { grid-column: 2; grid-row: 1; clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
 .start-card:nth-child(even) .start-card__copy { grid-column: 1; grid-row: 1; }
-.start-walkthrough { border-block-start: 1px solid var(--editorial-sand); }
-.start-walkthrough > summary {
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    min-height: 50px;
-    padding: 10px 24px;
-    color: var(--editorial-forest);
-    font-weight: 650;
-    list-style: none;
-}
-.start-walkthrough > summary::-webkit-details-marker { display: none; }
-.start-walkthrough > summary:hover { text-decoration: underline; }
-.start-walkthrough > summary:focus-visible { outline: 3px solid var(--editorial-forest); outline-offset: -4px; }
-.start-walkthrough__indicator { flex: 0 0 11px; height: 11px; border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; transform: rotate(45deg); margin: 0 4px 5px; }
-.start-walkthrough[open] .start-walkthrough__indicator { transform: rotate(225deg); margin-block: 5px 0; }
-.start-walkthrough__body { max-width: 920px; margin-inline: auto; padding: 20px 24px 32px; color: var(--editorial-forest); font-size: 15px; line-height: 1.65; }
-.start-steps { padding-inline-start: 1.5em; margin: 22px 0; }
-.start-steps li { padding-inline-start: 6px; margin-block: 22px; }
-.start-steps h4 { margin: 0 0 6px; font: 650 17px/1.4 Manrope, system-ui, sans-serif; }
-.start-steps p { margin: 0; color: var(--editorial-forest); }
-.start-capture { margin: 14px 0 0; border: 1px dashed var(--editorial-sand); background: var(--editorial-ivory); }
-.start-capture__slot { aspect-ratio: 16 / 9; background: color-mix(in srgb, var(--editorial-sand) 25%, var(--editorial-ivory)); }
-.start-capture figcaption { color: var(--editorial-forest); text-align: center; padding: 8px; font-size: 12px; }
+.start-walkthrough { margin: 0; border-block-start: 1px solid var(--editorial-sand); padding: 14px 24px; color: var(--editorial-forest); font-weight: 650; }
 @media (max-width: 760px) {
     .start-intro__grid, .start-journeys__heading { grid-template-columns: minmax(0, 1fr); }
     .start-card__lead { display: flex; flex-direction: column; min-height: 0; }
     .start-card:nth-child(n) .start-card__art { aspect-ratio: 16 / 9; min-height: 0; clip-path: none; }
     .start-card__copy { padding: 26px; }
-    .start-walkthrough > summary, .start-walkthrough__body { padding-inline: 20px; }
+    .start-walkthrough { padding-inline: 20px; }
 }

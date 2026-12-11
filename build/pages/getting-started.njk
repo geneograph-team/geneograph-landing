@@ -73,29 +73,7 @@ pagination:
                             <p>{{ ('gettingStarted.scenarios.' + scenario.key + '.summary') | design(locale.id) }}</p>
                         </div>
                     </div>
-                    <details class="start-walkthrough">
-                        <summary aria-label="{{ 'gettingStarted.instructions' | design(locale.id) }} — {{ scenarioTitle }}">
-                            <span>{{ 'gettingStarted.instructions' | design(locale.id) }}</span>
-                            <span class="start-walkthrough__indicator" aria-hidden="true"></span>
-                        </summary>
-                        <div class="start-walkthrough__body">
-                            <p lang="la">{{ 'gettingStarted.walkthroughIntro' | design(locale.id) }}</p>
-                            <ol class="start-steps">
-                                {% for step in ['one', 'two', 'three'] %}
-                                <li>
-                                    <h4 lang="la">{{ ('gettingStarted.steps.' + step + '.title') | design(locale.id) }}</h4>
-                                    <p lang="la">{{ ('gettingStarted.steps.' + step + '.body') | design(locale.id) }}</p>
-                                    {% if step != 'two' %}
-                                    <figure class="start-capture">
-                                        <div class="start-capture__slot" aria-hidden="true"></div>
-                                        <figcaption>{{ 'gettingStarted.capturePlaceholder' | design(locale.id) }}</figcaption>
-                                    </figure>
-                                    {% endif %}
-                                </li>
-                                {% endfor %}
-                            </ol>
-                        </div>
-                    </details>
+                    <p class="start-walkthrough">{{ 'gettingStarted.walkthroughSoon' | design(locale.id) }}</p>
                 </article>
                 {% endfor %}
             </div>

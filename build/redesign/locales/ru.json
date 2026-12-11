@@ -257,26 +257,10 @@
         "deviceNotice": "Для удобной работы используйте компьютер или ноутбук.",
         "tourTitle": "Знакомство с приложением",
         "journeysTitle": "Четыре пути к открытию",
-        "instructions": "Посмотреть инструкции",
-        "capturePlaceholder": "Место для снимка экрана прототипа",
+        "walkthroughSoon": "Пошаговое руководство появится скоро",
         "intro": "У каждого открытия есть своё начало. Следуйте за нитями семейной истории, находите связи между людьми и воспоминаниями, открывайте новые способы изучения прошлого.",
         "tourCopy": "Познакомьтесь с рабочим пространством в удобном темпе с помощью необязательного обзора приложения.",
         "journeysCopy": "От знакомых лиц до забытых историй — каждое путешествие открывает новый взгляд на прошлое. Выберите то, что вас вдохновляет.",
-        "walkthroughIntro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus in quam vitae ipsum pretium feugiat, non facilisis lectus.",
-        "steps": {
-            "one": {
-                "title": "Lorem ipsum dolor sit amet",
-                "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium."
-            },
-            "two": {
-                "title": "Consectetur adipiscing elit",
-                "body": "Integer ac mi non mauris faucibus laoreet. Donec vulputate, urna non interdum viverra, magna nisl feugiat sem, in pellentesque enim lorem id nisl."
-            },
-            "three": {
-                "title": "Ut enim ad minim veniam",
-                "body": "Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
-            }
-        },
         "scenarios": {
             "explore": {
                 "title": "Исследуйте семью",

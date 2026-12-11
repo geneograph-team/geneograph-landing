@@ -144,11 +144,11 @@ for (const [mode, edition] of [['production', 'legacy'], ['production', 'redesig
             assert.equal((startMain.match(/geneograph-prototype\/\?lang=/g) || []).length, 1);
             assert.doesNotMatch(draft, /<style\b|\son[a-z]+\s*=|\sstyle\s*=/i);
             assert.equal((draft.match(/class="start-card start-card--/g) || []).length, 4);
-            assert.equal((draft.match(/<details class="start-walkthrough">/g) || []).length, 4);
-            assert.equal((draft.match(/class="start-capture__slot"/g) || []).length, 8);
+            assert.equal((draft.match(/<p class="start-walkthrough">/g) || []).length, 4);
+            assert.doesNotMatch(draft, /start-capture|<details class="start-walkthrough"/);
             for (const slug of ['explore-a-family', 'follow-the-evidence', 'see-things-differently', 'bring-your-own-history'])
                 assert.ok(draft.includes('redesign/' + slug + '.webp'));
-            assert.match(draft, /Lorem ipsum/);
+            assert.doesNotMatch(draft, /Lorem ipsum/i);
             assert.match(draft, /geneograph-prototype\/\?lang=/);
             assert.match(draft, /href="(?:\.\.\/)+.*getting-started\/index\.html"[^>]*lang=/);
             assert.ok(draft.includes('lang="' + (locale ? 'ru' : 'en') + '"'));

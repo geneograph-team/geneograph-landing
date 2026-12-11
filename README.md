@@ -10,6 +10,8 @@ staged Cloudflare Workers, Eleventy and i18next foundation and conventions
 aligned with the prototype. The Cloudflare cutover is complete. Shared Nunjucks layouts and i18next catalogs now generate the existing English and Russian pages with Eleventy. A separate hosted redesign preview is configured for `preview.geneograph.com`; activation requires its own Worker deployment and custom domain.
 See [product positioning](PRODUCT.md), [design guidance](DESIGN.md) and
 [agent guidelines](AGENTS.md) for their respective responsibilities.
+Branch and commit conventions are in the [branching model](doc/git-branching-model.md)
+and [commit style](doc/git-commit-style.md).
 
 ## Local build
 

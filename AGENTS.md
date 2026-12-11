@@ -1,97 +1,138 @@
 # AGENTS.md
 
-Guidelines for AI agents working on the GeneoGraph landing repository.
+Guidelines for AI agents working on the GeneoGraph landing repository. These rules match the [prototype's agent rules](https://github.com/geneograph-team/geneograph-prototype/blob/default/AGENTS.md); landing-specific differences are stated explicitly. Apply the common rules and permissions for your assigned environment.
 
-## Project Overview
+## 1. Project and authoritative references
 
-GeneoGraph landing is a static multi-page site (English + Russian) for the GeneoGraph genealogy research workspace. It uses Node/npm build tooling and plain HTML, CSS and vanilla JavaScript. The public landing uses Cloudflare Workers Static Assets and the local build produces `bin/`. The primary conversion is the "Try Demo" CTA pointing to `https://geneograph-team.github.io/geneograph-prototype/`.
+GeneoGraph landing is a static multi-page site (English + Russian) for the GeneoGraph genealogy research workspace, built with Node/npm tooling into plain HTML, CSS and vanilla JavaScript. Eleventy, Nunjucks and build-time i18next generate the localized pages into `bin/`, which Cloudflare Workers Static Assets serves. The primary conversion is the "Try Demo" CTA pointing to `https://geneograph-team.github.io/geneograph-prototype/`. Run `npm ci`, `npm run build:local`, then `npm run serve:bin` and open `http://127.0.0.1:8787/`. See [README](README.md).
 
-The founder approved the static build and hosting migration; see [doc/architecture.md](doc/architecture.md). Eleventy, Nunjucks and build-time i18next generate the localized landing. The visual redesign remains separate work.
+Read this file first, then the related issue, PR and relevant sections below. Current source and approved product decisions take precedence over stale descriptions; report discrepancies rather than choosing silently.
 
-Before making content or design changes, read:
+| Task | Additional reading |
+| --- | --- |
+| Product content and positioning | [PRODUCT.md](PRODUCT.md) |
+| Design, styling and accessibility | [DESIGN.md](DESIGN.md); `.impeccable/design.json` (machine-readable tokens) |
+| Build, localization, hosting and deployment | [Architecture](doc/architecture.md); [deployment runbook](doc/cloudflare-cutover-draft.md) |
+| Prototype captures | [Capture brief](doc/redesign-capture-brief.md) |
+| Licensing, privacy and notices | [COMPLIANCE.md](COMPLIANCE.md) |
+| Documentation | [Documentation ownership](doc/architecture.md#documentation-ownership-and-verification) |
+| Connected GitHub PR | [Branching](doc/git-branching-model.md); [commit style](doc/git-commit-style.md) |
 
-- `doc/architecture.md` — approved target architecture, toolchain alignment, rollout boundaries and documentation ownership.
-- `PRODUCT.md` — product positioning, audience, capabilities and constraints, brand commitments.
-- `DESIGN.md` — design system: colors, typography, layout, components, do's and don'ts.
-- `.impeccable/design.json` — machine-readable design tokens (color ramps, shadows, motion, breakpoints).
+Retrieve targeted sections, not every document; expand as correctness requires. Follow documentation ownership rather than duplicating requirements.
 
-## Repository Structure
+### Repository structure
 
 - `src/` — explicitly allowlisted static assets, `Main.css`, `ResearchGroup.js` and `Language.js`. The latter two contain build-time message placeholders.
 - `build/pages/` — shared Nunjucks page templates and document layout. English routes live at `/`; Russian routes use `/ru/`. Only the documented prototype legal and Help link redirects are retained.
-- `build/languages.js` owns language IDs, native names, direction and route prefixes; `build/links.json` owns nontranslated links and asset paths.
-- `build/locales/{en,ru}.json` — landing translation catalogs, separate from the prototype. Update both locales and preserve interpolation and plural contracts.
+- `build/languages.js` owns language IDs, native names, direction and route prefixes; `build/links.json` owns nontranslated links and asset paths; `build/navigation.js` owns header/footer destinations and their availability.
+- `build/locales/{en,ru}.json` and `build/redesign/locales/{en,ru}.json` — landing translation catalogs, separate from the prototype. Update both locales and preserve interpolation and plural contracts.
 - `build/build.js`, `build/localization.js` — Eleventy rendering, strict locale validation, asset allowlist and production/local-test artifact creation.
 - `build/site-edition.js` — checked-in production edition and independent legacy/redesign selector. Keep redesign-only templates gated by `siteEdition` and assets in `build/redesign/assets/`, explicitly listed in `build/redesign/assets-manifest.json`.
-- Prototype screenshots and brand assets are binary source assets; do not edit them.
+- `scripts/` — pipeline-critical tools (build identity, redesign palette sync).
+- `tests/landing/` — maintained regression checks run by `npm test`; `tests/temp/` is ignored and disposable.
 - `.github/workflows/validate-landing.yml` — validation, immutable artifact retention and automatic Cloudflare deployment from `default` through `cloudflare-production`, with a manual retry on `default`.
 - `.github/workflows/deploy-preview.yml` — independent redesign local-test deployment to `geneograph-preview` through `cloudflare-preview`, from `default` only. Keep simulated forms and noindex headers; use `wrangler.preview.jsonc`. Never deploy the preview artifact to the production Worker.
-- `DESIGN.md`, `PRODUCT.md`, `.impeccable/design.json` — design and product sources of truth.
+- Prototype screenshots and brand assets are binary source assets; do not edit them.
 
-## Engineering workflow
+## 2. Agent workflows and permissions
 
-- Keep solutions proportionate to the current project and actual users. Do not invent speculative safeguards, extra build modes, feature gates, layers or abstractions for hypothetical risks. The existing legacy/redesign edition boundary and explicitly approved relaunch are sufficient for unfinished redesign work; make implemented redesign pages directly accessible in its navigation. Ask before adding restrictions or infrastructure beyond the agreed scope. Preserve established protections for real data, forms and deployment.
+### Execution continuity
 
-- Review-only and planning tasks do not authorize implementation. Keep authorized assignments focused; verify current source and relevant issues, and finish all in-scope work before handoff. Preserve unrelated edits and report blockers and unverified checks.
-- Connected GitHub implementation uses focused `feature/<short-name>` or `fix/<short-name>` branches from `default`, lowercase hyphenated names (maximum 30 characters), one commit per logical change with a capitalized imperative subject (maximum 72 characters, no conventional-commit prefix), and a reviewed PR. Batch related file changes; do not commit directly to `default`, force-push or merge without explicit authorization. Local workspace Git mutations require the founder's authorization.
-- Follow [doc/architecture.md](doc/architecture.md) for prototype-aligned build conventions and documentation ownership. Maintain one authoritative home per topic; update affected docs with the change and distinguish current implementation from planned requirements. Do not mark checks complete without evidence.
-- After build tooling is introduced, validate the generated `bin/` artifact and use pipeline checks in `scripts/`, reusable regression tests in `tests/`, and ignored disposable investigations in `tests/temp/`. Use proportionate checks and Node built-ins; do not add frameworks without a demonstrated need. Retain existing formatting conventions.
+**Complete the entire authorized assignment in the current session.** A plan, subtask, checklist item, passing check or progress report is not an approval gate. Do not expand into unassigned stages or unrelated fixes; discovery and review do not authorize implementation.
 
-## File Format Rules (from `.gitattributes` / `.editorconfig`)
+Batch changes and verification (section 6). Continue independent authorized work even when a dependent step or founder QA is pending. Pause only the affected work for a concrete blocker, explicit approval gate or material undecided choice (approved content, design, legal notices, deployment or ownership). Routine decisions within approved constraints need no confirmation.
 
-- Encoding is UTF-8 for all text files.
-- Line endings and indentation by file type:
-  - CRLF: `.txt`, `.md` (2-space indent), `.editorconfig` (4-space indent).
-  - LF: `.htm`, `.html`, `.css`, `.json`, `.js` (4-space indent), `.gitattributes`, `.gitignore` (tab indent).
-- Always end files with a final newline.
-- `.svg`, `.png`, `.webp`, `.ico` are binary — never normalize them as text.
+Finish when authorized work is complete or no further safe progress is possible. If blocked or limited, preserve a coherent increment and report completed work, exact blocker, remaining work and verification. Pending founder acceptance can prevent closeout, not independent implementation.
 
-## Coding Conventions
+### Local workspace agents
 
-- Keep runtime plain, standards-based HTML/CSS/JS; Wrangler is a pinned build and deployment dependency. Build-time dependencies and source restructuring are allowed only within the approved, separately assigned migration stages documented in `doc/architecture.md`.
-- JavaScript: Allman-style braces (opening brace on its own line), single quotes for strings, no semicolons omitted inconsistently (follow existing style in `ResearchGroup.js`).
-- CSS: custom properties in `:root` for tokens (`--bg`, `--green`, `--max`, etc.); reuse tokens instead of hard-coded values.
-- HTML: semantic elements (`section`, `figure`, `article`, `nav`), explicit `width`/`height` on images, `loading="lazy"`/`decoding="async"` for non-hero images, `fetchpriority="high"` only for the hero image.
+- Work only in `E:\Geneograph\Concept\geneograph-landing`; confirm the directory first. The prototype at `E:\Geneograph\Concept\geneograph-prototype` is a separate workspace and is read-only from landing work. Preserve all pre-existing files, staged and unstaged edits.
+- **Local commits only, on `default`.** Commit authorized work on `default` unless the founder explicitly names another branch; if the checkout is on a different branch, report it instead of switching. Make **one commit per logical change** (code, tests, localization and docs together), following [commit style](doc/git-commit-style.md). Stage only that change's files; never include unrelated or pre-existing edits. Keep all work on that one branch. Read-only Git inspection is allowed: `git --no-optional-locks status`, `git diff` (including staged), `git log`, `git show`, `git branch --list`, `git rev-parse`. Avoid optional index writes/external diff helpers. Inspect before editing.
+- Fetch from an existing configured remote only when its fetch refspec is limited to remote-tracking refs: `git fetch --no-prune --no-tags --no-recurse-submodules --no-auto-maintenance <remote>`. Fetch may update remote-tracking refs and FETCH_HEAD, not local branches, tags, index or working tree. Never add/reconfigure remotes, prune or fetch into local branches. If unsafe/unavailable, inspect existing history and report the limit.
+- **No other Git mutations:** amends, branch/tag creation/deletion, checkout/switch, reset/restore, stash, clean, cherry-pick, merge, rebase, pull, push, worktree/configuration changes or PRs. Never push: a push to `default` deploys the production landing and the redesign preview. Do not bypass via APIs, scripts or connected tools. Staging for the logical commit and fetch are the only exceptions; obey narrower assignment restrictions.
+- For explicitly assigned issues, connected Issues tools may update the issue description, checklist or progress only. Read it first, preserve scope/decisions, mark only checked or explicitly accepted tasks complete; pending checks stay pending. Update at meaningful status change or handoff. No closing/reopening, label/assignee/milestone changes, new issues or unrelated edits without specific authorization. If access fails, provide an issue-ready summary.
+
+### Connected GitHub PR agents
+
+- These are cloud agents, such as ChatGPT, working through the connected repository. Only explicit connected-repository implementation assignments authorize this workflow. A local agent must not switch to bypass permissions. Review/report requests authorize no edits. Inspect pushed `default`, affected source, related issues/PRs; unpushed local work is invisible.
+- Create a focused `feature/<short-name>` or `fix/<short-name>` branch from `default` (lowercase, hyphenated, maximum 30 characters). Never commit directly to `default`, force-push, overwrite unrelated work or merge without explicit authorization.
+- **One commit per logical change, never per file.** Include code, tests, localization and docs together using a batched Git tree, one commit and one branch-ref update; never a per-file Contents API commit loop. Split only genuinely independent changes or review follow-ups. Capitalized imperative header, maximum 72 characters, no conventional-commit prefix.
+- Review final diff/files, run available relevant checks and open a PR against `default`. The landing has no pull-request CI; record that checks were not run by CI. Link the issue as applicable; state root cause, scope, tests, limitations and manual QA. Leave unmerged; revise the existing PR branch when feasible.
+
+### Issue scoping and token efficiency
+
+Keep issues compact current implementation briefs, not transcripts. Prefer a few thousand characters when sufficient. Include goal/owner, approved requirements and unresolved decisions, scope/dependencies/non-goals, testable acceptance, source entry points and authoritative references. Use one owner per shared mechanism; avoid unnecessary serial dependencies, reopening accepted work or repeating generic rules.
+
+Assign permissions by workflow, not model name: planning/review agents for discovery and coordination, connected PR agents for small isolated changes, local agents for broad investigation, cross-page implementation, debugging and technical verification. Discovery is not implementation permission.
+
+Keep umbrellas shorter than child tasks. Preserve approved requirements regardless of size; before compressing an issue, preserve prior scope/evidence in a linked comment or authoritative document. Separate historical proposals from applicable requirements. Link detailed measurements/rationale rather than repeating them. Keep progress current in the issue or one concise handoff at meaningful status change, completion or a genuine blocker, not every subtask. Scope economy never waives investigation or verification.
+
+## 3. Investigate before implementing
+
+**Investigate comprehensively; implement proportionately.** Assess risk by affected behavior, editions and published content, not patch size.
+
+1. Establish intended end-to-end outcome, actual behavior and root cause. Screenshots/reports are evidence, not exhaustive acceptance criteria.
+2. Trace templates, includes, catalogs, navigation registry, CSS, scripts, asset allowlists and build checks that produce or consume the affected output.
+3. Check adjacent paths and both locales, both editions (legacy/redesign), both build modes (production/local-test), Light/Dark/System appearance, desktop/mobile layouts, no-JS and reduced-motion states as applicable.
+4. Identify approved acceptance criteria, dependent pages and proportionate checks before editing. Explain significant trade-offs; seek direction only for material undecided choices or explicit gates.
+5. Fix the owner, not symptoms. Reuse shared components, templates and tokens; reconcile superseded logic and selectors; avoid duplicate rules, unnecessary guards, `!important` and override layers. Explain compatibility exceptions.
+
+Search targeted symbols and bounded ranges first, expanding for dependencies and uncertainty. Do not infer full behavior from one snippet or read unrelated histories, raw logs and large files indiscriminately. Report unrelated cleanup separately.
+
+## 4. Architecture and coding constraints
+
+- **Simplicity first (KISS, YAGNI, pragmatic reuse).** Keep solutions proportionate to the current project and actual users. Do not invent speculative safeguards, extra build modes, feature gates, layers or abstractions for hypothetical risks. The existing legacy/redesign edition boundary and explicitly approved relaunch are sufficient for unfinished redesign work; make implemented redesign pages directly accessible in its navigation. Ask before adding restrictions or infrastructure beyond the agreed scope. Preserve established protections for real data, forms and deployment.
+- Follow [doc/architecture.md](doc/architecture.md) for prototype-aligned build conventions and documentation ownership. Build-time dependencies and source restructuring are allowed only within approved, separately assigned stages documented there. Wrangler is a pinned build and deployment dependency.
+- Use pinned npm dependencies. Avoid new dependencies, permanent tooling, test frameworks or fixtures without demonstrated need and founder authorization; use Node built-ins. Keep disposable work in ignored `tests/temp/`. Never commit credentials or private genealogy material.
 - Language switching navigates to equivalent localized pages. Build-time i18next generates text and interactive messages from the EN/RU catalogs. Preserve explicit language preference and never automatically redirect.
+- Local builds and watch default to redesign; append `-- legacy` to review the old edition. Production deploys only the checked-in edition. Do not change the production edition without explicit #22 relaunch authorization. New redesign-only routes, content and runtime messages must be gated at build time; never expose drafts in legacy output.
 
-## Mandatory Decomposition Rule
+### Mandatory decomposition rule
 
 The project must stay a decomposed static site at all times — during refactors, rewrites and redesigns alike:
 
-- **No inline CSS or JavaScript in HTML.** All styles live in `.css` files and all behavior lives in `.js` files, linked via `<link rel="stylesheet">` and `<script src="..." defer>`. Do not add `<style>` blocks, inline `style="..."` attributes, or `onclick`/inline event handlers in markup. If styling or behavior is needed, put it in the appropriate external file.
+- **No inline CSS or JavaScript in HTML.** All styles live in `.css` files and all behavior lives in `.js` files, linked via `<link rel="stylesheet">` and `<script src="..." defer>`. Do not add `<style>` blocks, inline `style="..."` attributes, or `onclick`/inline event handlers in markup.
 - **Keep markup structural.** HTML carries content and semantics only; presentation belongs in CSS, logic in JS.
-- **Keep the project static.** No client-side framework or server runtime. Current deployed output is generated static `bin/` from the scoped Node/npm build. No unnecessary bundler or runtime dependency.
-- Maintain shared templates, both locale catalogs and the static asset allowlist. Do not move unrelated assets merely for consistency.
+- **Keep the project static.** No client-side framework or server runtime. Deployed output is generated static `bin/`. No unnecessary bundler or runtime dependency.
+- Maintain shared templates, both locale catalogs and the static asset allowlists. Do not move unrelated assets merely for consistency.
 
-## Content and Design Rules
+### Coding conventions and file formats
 
-- Capitalization: the product is **GeneoGraph**; the visual board/workspace is **Geneograph**.
-- The interactive application is a prototype. Never present planned capabilities as shipped; distinguish prototype behavior from product direction.
-- Public privacy and license notices must use concise, professional, user-facing language. Include applicable rights, legal terms, material data flows, required notices and attribution; keep audit records, issue/PR references, internal deliberations, account/billing details and provenance discussions outside the website. Do not make unsupported claims about permissions or compliance. Preserve legally necessary disclosures, attribution and effective source access. Obtain approval before changing source-distribution or hosting arrangements.
-- Use the Whiskerfield sample project (Silver Whiskerfield, Luna Purrington, the Meowbridge marriage record) consistently across module views. This is sample data, not historical records.
-- Preserve the existing charcoal/green palette in the public legacy edition. The redesign uses the pinned prototype semantic palette and the separately approved editorial colors documented in DESIGN.md. Keep relationship and status semantics independent.
-- Typography: the legacy edition uses Manrope throughout; redesign editorial display uses EB Garamond and interface/body text uses Manrope. Content width is capped at 1320px.
-- Preserve the restrained legacy presentation. In the redesign, follow the approved Art of Discovery editorial direction and meaningful relationship visuals; do not introduce fake dashboards, glass/glow effects or generic startup motifs.
+- JavaScript: Allman-style braces (opening brace on its own line), single quotes for strings, consistent semicolons (follow existing style in `ResearchGroup.js`).
+- CSS: custom properties in `:root` for tokens (`--bg`, `--green`, `--max`, etc.); reuse tokens instead of hard-coded values.
+- HTML: semantic elements (`section`, `figure`, `article`, `nav`), explicit `width`/`height` on images, `loading="lazy"`/`decoding="async"` for non-hero images, `fetchpriority="high"` only for the hero image.
+- Encoding is UTF-8 for all text files; always end files with a final newline. Retain existing formatting conventions.
+- CRLF: `.txt`, `.md` (2-space indent), `.editorconfig` (4-space indent). LF: `.htm`, `.html`, `.css`, `.json`, `.js` (4-space indent), `.gitattributes`, `.gitignore` (tab indent).
+- `.svg`, `.png`, `.webp`, `.ico` are binary — never normalize them as text.
+
+## 5. Product, design and accessibility
+
+- **GeneoGraph** is the product; **Geneograph** the visual board/workspace. The interactive application is a prototype: never present planned or simulated capabilities as shipped; distinguish prototype behavior from product direction.
+- Use the fictional Whiskerfield sample project (Silver Whiskerfield, Luna Purrington, the Meowbridge marriage record) consistently. This is sample data, not historical records. Do not present illustrative artwork as real product UI.
+- Public privacy and license notices use concise, professional, user-facing language. Include applicable rights, legal terms, material data flows, required notices and attribution; keep audit records, issue/PR references, internal deliberations, account/billing details and provenance discussions outside the website. Do not make unsupported claims about permissions or compliance. Obtain approval before changing source-distribution or hosting arrangements.
+- Preserve the charcoal/green palette and Manrope typography in the public legacy edition. The redesign uses the pinned prototype semantic palette, the approved editorial colors, EB Garamond display and Manrope body text documented in DESIGN.md, following the Art of Discovery direction. Content width is capped at 1320px. No fake dashboards, glass/glow effects or generic startup motifs. Keep relationship and status semantics independent.
 - Prototype captures are static images identified as sample-project views; wrap wide ones in keyboard-focusable scroll regions (`.image-scroll` with `tabindex="0"`, `role="group"`, descriptive `aria-label`).
+- Maintain semantic heading hierarchy and skip link, native links and controls (`<a>`, `<button>`, `<details>`), `:focus-visible` outlines, focusable scroll regions, legible contrast (secondary text stays readable), reduced-motion support, non-color labels for uncertain relationship states and descriptive `alt` text (decorative images use `alt=""`).
 
-## Accessibility Requirements
+## 6. Verification and completion
 
-Maintain on every change:
+Verification follows regression impact, **not lines changed**.
 
-- Semantic heading hierarchy and skip link.
-- Keyboard focus styles (`:focus-visible` with the green outline) and `tabindex`-focusable scroll regions.
-- Native links and controls (`<a>`, `<button>`, `<details>`).
-- Legible contrast; secondary text must stay readable, not faint.
-- Reduced-motion support and non-color labels for uncertain relationship states.
-- Descriptive `alt` text for prototype captures; decorative images use `alt=""`.
+- **Low:** isolated docs/copy/noninteractive style: exact edits, formatting and applicable static checks.
+- **Medium:** interactions, navigation, shared components/styles, localization structure: `npm test`, affected locales/editions/states; founder-led visual/interactive QA.
+- **High:** forms and submission, legal/privacy notices, build/allowlist, routing/redirects, edition gating or deployment output: verify invariants in both build modes and editions, inspect the generated `bin/` artifact and require browser evidence even for a small patch.
 
-## Deployment
+Investigate, implement the authorized scope, then batch relevant checks; run intermediate checks when necessary for baseline, reproduction, prerequisites, safety or explicit requirements. Validate the generated `bin/` artifact; use `npm test` for broad changes and integrated closeout and targeted `tests/landing/` checks for narrow ones. Fix relevant failures and rerun affected checks. Tests protect stable behavior, not incidental implementation; no permanent test per issue, coverage quota or new framework. Founder approval is required to remove unique material coverage.
 
-- Pushes to `default` trigger Cloudflare build, validation and deployment. Keep `default` release-ready. Cloudflare is the only landing deployment workflow; the prototype's GitHub Pages deployment is independent. Keep `route` and `routes` absent from Wrangler configuration; domain bindings are managed separately, and routine CI must not edit DNS or routes.
-- Cloudflare serves the production `bin/` artifact. Run `npm run build:local` and open `bin/index.html` for non-submitting local review; use local HTTP/Wrangler dev for routing checks. The production build contains the live form configuration and requires controlled, authorized submission tests. The approved hosted redesign preview uses the same local-test output at `preview.geneograph.com`; no branch previews or live preview forms. Production deployment, cutover and rollback requirements are in `doc/architecture.md` and #21/#22.
-- Local builds and watch default to redesign; append `-- legacy` to review the old edition. CI tests both editions and production deploys only the checked-in edition. Do not change the production edition without explicit #22 relaunch authorization. New redesign-only routes, content and runtime messages must be gated at build time; never expose drafts in legacy output.
+Founder-led browser QA is the default. Provide a compact checklist with exact build/environment, setup, steps and expected outcomes. Agents may run minimal targeted browser tests when necessary evidence cannot reasonably come from deterministic tests or founder QA; explain why, limit scope, and seek approval for broad campaigns. Explicit founder QA assignments take precedence. No browser for docs-only changes. Use `npm run build:local` output for review; never submit the production form except in controlled, authorized tests.
+
+Never skip material correctness, security, accessibility, licensing or deployment evidence to save tokens. Distinguish implementation, agent checks, founder results and unperformed checks; do not claim unrun QA passed or mark checks complete without evidence. Update affected docs with the change, maintaining one authoritative home per topic and distinguishing current implementation from planned requirements. Review final diff/edited files, temporary artifacts and whitespace. Report commands/results, untested behavior and risks; give manual steps if automation is unavailable.
+
+## 7. Protected operations
+
+- **Every CI or deployment change requires separate, specific founder approval**, even with implementation authorization. This includes GitHub Actions workflows, Wrangler configuration, build/publish scripts, triggers, test jobs, environments, secrets and CI settings. Ask before modifying them; never alter CI just to run tests.
+- Pushes to `default` trigger validation and deployment of both the production landing (checked-in edition, live forms) and the redesign preview (local-test output, simulated forms, noindex). Keep `default` release-ready. Cloudflare is the only landing deployment provider; the prototype's GitHub Pages deployment is independent. Keep `route` and `routes` absent from Wrangler configuration; routine CI must not edit DNS or routes. Never deploy local-test output to the production Worker or production output to the preview Worker. Cutover and rollback requirements are in [doc/architecture.md](doc/architecture.md) and the [deployment runbook](doc/cloudflare-cutover-draft.md).
+- The production build contains the live form configuration; never publish it manually. Local-test output must not submit forms or contain live endpoints or keys.
 - The non-deployed `design-backups/` directory (if present) holds prior illustrative designs; do not link it into the live site.
-
-## License
-
-Repository contents are licensed under GNU GPL 3 (see `LICENSE.txt`). Do not add code with incompatible licenses.
+- Protect all user work and unrelated repository files. Never change agreed product scope or merge without authorization.
+- Repository content uses GNU GPL 3 (`LICENSE.txt`); do not introduce incompatible code or assets.

@@ -216,6 +216,7 @@ Follow the prototype's single-authoritative-home principle.
 | [PRODUCT.md](../PRODUCT.md) | Product positioning and capability boundaries |
 | [DESIGN.md](../DESIGN.md) and `.impeccable/design.json` | Design guidance and machine-readable tokens |
 | [COMPLIANCE.md](../COMPLIANCE.md) | License and compliance review |
+| [Git branching model](git-branching-model.md) and [commit style](git-commit-style.md) | Branch policy for local commits and cloud agent PRs, required repository settings, commit conventions (not agent Git permissions, owned by AGENTS.md) |
 | `tests/README.md` (once introduced) | Test ownership and commands |
 | GitHub issues | Scoped implementation tasks, acceptance and progress |
 

@@ -232,10 +232,14 @@ width (measured up to a 1920px viewport) and keep their design aspect ratio in
 that open in the full-size viewer keep their original files; they are not
 resized or recompressed.
 
-## Homepage concept implementation
+## Homepage implementation
 
-The homepage includes the concept cover, Thread, product exhibition, fictional
-discovery board, editorial chapter and closing invitation. The exhibition follows
+The homepage includes the cover, Thread, product exhibition, fictional
+discovery board, editorial chapter and closing invitation. Each is one partial
+in `src/templates/components/home/` (`cover`, `thread`, `product`, `discover`,
+`perspective`, `invitation`), with matching class names and `home.*`
+translation groups; `home.css` keeps them in the same order. The exhibition's
+screenshots come from one data list and a light/dark `capturePair` macro. The exhibition follows
 the reference's numbered horizontal index, theme-aware neutral surface, printed
 accent planes, large screenshot and adjacent story/detail/CTA column. It uses
 Georgia and system-ui to match the reference rendering. Each outcome shows

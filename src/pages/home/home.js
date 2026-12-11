@@ -1,6 +1,6 @@
 (function ()
 {
-    document.documentElement.dataset.conceptReady = 'true';
+    document.documentElement.dataset.homeReady = 'true';
     const cover = document.querySelector('.cover');
     const bridge = document.querySelector('.thread');
     const scene = bridge?.querySelector('.thread__scene');
@@ -162,7 +162,7 @@
     {
         const cards = Array.from(board.querySelectorAll('[data-board-card]'));
         const panels = Array.from(board.querySelectorAll('[data-board-panel]'));
-        const scene = board.querySelector('.concept-board__cards');
+        const scene = board.querySelector('.discover-board__cards');
         const connections = board.querySelector('[data-board-connections]');
         const order = ['anna', 'record', 'spouse', 'note', 'place'];
         // Evidence relations, not a prescribed reading order. A tentative
@@ -209,7 +209,7 @@
                 const bend = Math.min(24, Math.hypot(to[0] - from[0], to[1] - from[1]) * .08);
                 const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
                 path.setAttribute('d', 'M' + from.join(' ') + ' Q' + ((from[0] + to[0]) / 2) + ' ' + ((from[1] + to[1]) / 2 - bend) + ' ' + to.join(' '));
-                path.setAttribute('class', 'concept-board__connection' + (tentative ? ' concept-board__connection--tentative' : ''));
+                path.setAttribute('class', 'discover-board__connection' + (tentative ? ' discover-board__connection--tentative' : ''));
                 connections.append(path);
             }
         }

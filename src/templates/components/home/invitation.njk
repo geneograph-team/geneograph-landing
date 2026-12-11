@@ -1,0 +1,41 @@
+<section class="invitation" id="research-group" aria-labelledby="invitation-title" tabindex="-1">
+    <div class="invitation__art" aria-hidden="true">
+        <svg viewBox="0 0 360 280" preserveAspectRatio="xMaxYMin meet" focusable="false">
+            <path d="M360 0H120L360 200Z" fill="#703545"/>
+            <circle cx="325" cy="38" r="92" fill="#334E76"/>
+            <path d="M360 0H308V280L360 232Z" fill="#B94D32" opacity=".8"/>
+            <path d="M356 32H242Q207 32 207 67V99" fill="none" stroke="#BDA88A" stroke-width="1.2"/>
+            <circle cx="207" cy="99" r="4" fill="#BDA88A"/>
+        </svg>
+    </div>
+    <div class="invitation__inner" id="demo">
+        <div class="invitation__heading">
+            <h2 id="invitation-title">{{ 'home.invitation.title' | tr(locale.id) }}<em>{{ 'home.invitation.emphasis' | tr(locale.id) }}</em></h2>
+            <p>{{ 'home.invitation.text' | tr(locale.id) }}</p>
+        </div>
+        <div class="invitation__paths">
+            <div class="invitation__demo">
+                <div class="invitation__welcome">
+                    <figure>
+                        <img src="/assets/images/home/silver-portrait.webp" width="64" height="64" alt="{{ 'home.invitation.sampleAlt' | tr(locale.id) }}" loading="lazy" decoding="async">
+                        <figcaption>{{ 'home.invitation.silverName' | tr(locale.id) }}</figcaption>
+                    </figure>
+                    <div>
+                        <h3>{{ 'home.invitation.sample' | tr(locale.id) }}</h3>
+                        <p>{{ 'home.invitation.sampleText' | tr(locale.id) }}</p>
+                    </div>
+                </div>
+                <a class="invite-primary" href="{{ 'demo' | link(locale.id) }}">{{ 'cover.primary' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
+                <div class="invitation__expectations">
+                    <p><strong>{{ 'home.invitation.prototypeStart' | tr(locale.id) }}</strong> {{ 'home.invitation.prototypeText' | tr(locale.id) }}</p>
+                    <p><strong>{{ 'home.invitation.exploreStart' | tr(locale.id) }}</strong> {{ 'home.invitation.exploreText' | tr(locale.id) }}</p>
+                </div>
+            </div>
+            <div class="invitation__group">
+                <h3>{{ 'home.invitation.groupTitle' | tr(locale.id) }} <em>{{ 'home.invitation.groupEmphasis' | tr(locale.id) }}</em></h3>
+                <p>{{ 'home.invitation.groupText' | tr(locale.id) }}</p>
+                {% include 'components/home/research-form.njk' %}
+            </div>
+        </div>
+    </div>
+</section>

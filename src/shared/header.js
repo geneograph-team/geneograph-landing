@@ -7,16 +7,16 @@
     const panel = header.querySelector('[data-header-panel]');
     const details = Array.from(header.querySelectorAll('details'));
     const cover = document.querySelector('.hero');
-    const homepage = document.querySelector('.concept-product');
+    const homepage = document.querySelector('.product');
     const footer = homepage && document.querySelector('.editorial-footer');
     // Homepage chapters follow their actual background fields, including
     // the neutral reading-rule band immediately after the Thread artwork.
     const homeTones = homepage ? [
         [document.querySelector('.thread__footer'), 'neutral'],
         [homepage, 'neutral'],
-        [document.querySelector('.concept-discover'), 'blue'],
-        [document.querySelector('.concept-practice'), 'burgundy'],
-        [document.querySelector('.concept-invitation'), 'cover']
+        [document.querySelector('.discover'), 'blue'],
+        [document.querySelector('.perspective'), 'burgundy'],
+        [document.querySelector('.invitation'), 'cover']
     ] : [];
     const initiallyCover = header.classList.contains('editorial-header--cover');
     const aboutVision = header.classList.contains('editorial-header--about') ? document.querySelector('.about-vision') : null;
@@ -119,11 +119,11 @@
     {
         attentionObserver?.disconnect();
         attentionObserver = null;
-        document.querySelector('.concept-invitation .research-submit')?.removeAttribute('data-attention');
+        document.querySelector('.invitation .research-submit')?.removeAttribute('data-attention');
     }
     function highlightResearchGroup()
     {
-        const button = document.querySelector('.concept-invitation .research-submit');
+        const button = document.querySelector('.invitation .research-submit');
         if (!button) return;
         function highlight()
         {

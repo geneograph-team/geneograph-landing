@@ -130,6 +130,6 @@ console.log('Pinned palette, contrast and appearance preferences passed');
 
 await import('./header.test.js');
 
-await import('./concept.test.js');
+await import('./home.test.js');
 
 await import('./about.test.js');

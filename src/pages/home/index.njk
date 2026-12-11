@@ -17,9 +17,12 @@ permalink: "{{ locale.prefix }}index.html"
 {% set headerPage = 'index' %}{% include 'components/header.njk' %}
 
         <main id="main">
-{% include 'components/cover.njk' %}
-
-{% include 'components/home-main.njk' %}
+{% include 'components/home/cover.njk' %}
+{% include 'components/home/thread.njk' %}
+{% include 'components/home/product.njk' %}
+{% include 'components/home/discover.njk' %}
+{% include 'components/home/perspective.njk' %}
+{% include 'components/home/invitation.njk' %}
         </main>
 
 {% set footerPage = 'index' %}{% include 'components/footer.njk' %}

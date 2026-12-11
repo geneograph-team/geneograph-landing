@@ -104,7 +104,7 @@ const sections = {};
 for (const [id, y] of [['thread-footer', 700], ['workspace', 800], ['discover', 1800], ['practice', 2500], ['research-group', 3000]])
     sections[id] = { focus() { document.activeElement = this; }, getBoundingClientRect() { return { top: y - window.scrollY }; } };
 const attention = { active: false, setAttribute() { this.active = true; }, removeAttribute() { this.active = false; } };
-document.querySelector = s => s === '[data-header]' ? header : s === '.concept-product' ? sections.workspace : s === '.thread__footer' ? sections['thread-footer'] : s === '.concept-discover' ? sections.discover : s === '.concept-practice' ? sections.practice : s === '.concept-invitation' ? sections['research-group'] : s === '.editorial-footer' ? { getBoundingClientRect: () => ({ height: 240 }) } : s === '.concept-invitation .research-submit' ? attention : null;
+document.querySelector = s => s === '[data-header]' ? header : s === '.product' ? sections.workspace : s === '.thread__footer' ? sections['thread-footer'] : s === '.discover' ? sections.discover : s === '.perspective' ? sections.practice : s === '.invitation' ? sections['research-group'] : s === '.editorial-footer' ? { getBoundingClientRect: () => ({ height: 240 }) } : s === '.invitation .research-submit' ? attention : null;
 document.getElementById = id => sections[id];
 document.documentElement.scrollHeight = 4200;
 window.innerHeight = 800;
@@ -208,8 +208,8 @@ window.events.load();
 flushScroll();
 assert.equal(scrollCalls.at(-1).top, 1800);
 assert.equal(document.activeElement, focusedBeforeEntry);
-const conceptCss = await readFile('src/pages/home/home.css', 'utf8');
-assert.match(conceptCss, /:is\(\.concept-product, \.concept-discover, \.concept-invitation\):focus \{ outline: none; \}/);
+const homeCss = await readFile('src/pages/home/home.css', 'utf8');
+assert.match(homeCss, /:is\(\.product, \.discover, \.invitation\):focus \{ outline: none; \}/);
 console.log('Homepage section navigation targets, repeated links, focus and reduced motion passed');
 
 // Footer language select delegates to the existing localized links.

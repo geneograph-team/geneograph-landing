@@ -1,0 +1,21 @@
+<section class="hero cover" id="top" aria-labelledby="cover-title">
+    <div class="cover__art" aria-hidden="true">
+        <img src="/assets/images/home/cover-art.webp" width="2172" height="724" alt="" fetchpriority="high" decoding="async">
+        <div class="cover__glass"></div>
+    </div>
+    <div class="cover__inner">
+        <div class="cover__copy">
+            <p class="cover__category">{{ 'cover.category' | tr(locale.id) }}</p>
+            <h1 id="cover-title">{{ 'cover.headline' | tr(locale.id) }}<em>{{ 'cover.emphasis' | tr(locale.id) }}</em></h1>
+            <p class="cover__description">{{ 'cover.description' | tr(locale.id) }}</p>
+            <div class="cover__actions">
+                <a class="cover__primary" href="{{ 'demo' | link(locale.id) }}">{{ 'cover.primary' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
+                <a class="cover__secondary" href="#workspace">{{ 'cover.secondary' | tr(locale.id) }} <span aria-hidden="true">↓</span></a>
+            </div>
+            <p class="cover__note">{{ 'cover.note' | tr(locale.id) }}</p>
+        </div>
+    </div>
+    <div class="cover__foot">
+        <a href="#workspace">{{ 'cover.explore' | tr(locale.id) }} <span aria-hidden="true">↓</span></a>
+    </div>
+</section>

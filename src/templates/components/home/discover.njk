@@ -1,0 +1,58 @@
+<section class="discover" id="discover" aria-labelledby="discover-title" tabindex="-1">
+    <div class="discover__head">
+        <h2 id="discover-title">{{ 'home.discover.title' | tr(locale.id) }}<em>{{ 'home.discover.emphasis' | tr(locale.id) }}</em></h2>
+        <p>{{ 'home.discover.intro' | tr(locale.id) }}</p>
+    </div>
+    {% set evidenceImages = {
+        anna: { file: 'anna-portrait-card.webp', width: 807, height: 1100 },
+        record: { file: 'marriage-record-1908.webp', width: 1100, height: 672 },
+        spouse: { file: 'emil-portrait-card.webp', width: 794, height: 1100 },
+        place: { file: 'riverside-town-photo.webp', width: 1100, height: 805 }
+    } %}
+    <div class="discover-board" data-board>
+        <div class="discover-board__margin">
+            <div class="discover-board__question">
+                <small>{{ 'home.discover.researchLabel' | tr(locale.id) }}</small>
+                <h3>{{ 'home.discover.question' | tr(locale.id) }}</h3>
+                <p class="discover-board__instructions">{{ 'home.discover.instructions' | tr(locale.id) }}</p>
+            </div>
+            <div class="discover-board__context" aria-live="polite" aria-atomic="true" data-board-context>
+                {% for key in ['anna','record','spouse','note','place'] %}
+                <div data-board-panel="{{ key }}">
+                    <small>{{ ('home.discover.' + key + 'Kind') | tr(locale.id) }}</small>
+                    <h3>{{ ('home.discover.' + key + 'Title') | tr(locale.id) }}</h3>
+                    <p>{{ ('home.discover.' + key + 'Detail') | tr(locale.id) }}</p>
+                    <p class="discover-board__links">{{ ('home.discover.' + key + 'Links') | tr(locale.id) }}</p>
+                    {% if evidenceImages[key] %}
+                    <a class="discover-board__full-image" href="/assets/images/discovery/{{ evidenceImages[key].file }}" data-view-capture data-capture-alt="{{ ('home.discover.' + key) | tr(locale.id) }}">{{ 'home.discover.fullEvidenceImage' | tr(locale.id) }}</a>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="discover-board__cards" role="group" aria-label="{{ 'home.discover.boardLabel' | tr(locale.id) }}">
+            <img class="discover-board__back" src="/assets/images/discovery/installation-base.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" draggable="false">
+            <svg class="discover-board__connections" data-board-connections aria-hidden="true" focusable="false"></svg>
+            {% for key in ['record','anna','spouse','note','place'] %}
+            <div class="discover-board__card discover-board__card--{{ key }}">
+                <button class="discover-board__inspect" type="button" data-board-card="{{ key }}" aria-pressed="false" disabled>
+                    {% if key == 'note' %}
+                        <span class="discover-board__note-content">
+                            <small>{{ 'home.discover.noteType' | tr(locale.id) }}</small>
+                            <strong>{{ 'home.discover.note' | tr(locale.id) }}</strong>
+                            <span class="discover-board__note-text">{{ 'home.discover.notePaper' | tr(locale.id) }}</span>
+                        </span>
+                    {% else %}
+                        <img src="/assets/images/discovery/{{ evidenceImages[key].file }}" width="{{ evidenceImages[key].width }}" height="{{ evidenceImages[key].height }}" alt="" draggable="false" loading="lazy" decoding="async">
+                        <span class="discover-board__caption">
+                            <strong>{{ ('home.discover.' + key) | tr(locale.id) }}</strong>
+                            <small>{{ ('home.discover.' + key + 'Type') | tr(locale.id) }}</small>
+                        </span>
+                    {% endif %}
+                </button>
+            </div>
+            {% endfor %}
+            <img class="discover-board__foreground" src="/assets/images/discovery/installation-foreground.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" draggable="false">
+        </div>
+    </div>
+</section>

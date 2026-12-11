@@ -1,0 +1,76 @@
+{% set captures = [
+    { key: 'build', anchor: 'build', number: '01',
+        main: { file: 'build-tree', alt: 'treeCaptureAlt', light: [2559, 1242], dark: [2559, 1241] },
+        detail: { file: 'build-profile', alt: 'profileCaptureAlt', light: [1630, 832], dark: [1633, 836] } },
+    { key: 'organize', anchor: 'organize', number: '02',
+        main: { file: 'organize-albums', alt: 'albumsCaptureAlt', light: [2559, 1239], dark: [2559, 1239] },
+        detail: { file: 'organize-archive', alt: 'archiveCaptureAlt', light: [1632, 1147], dark: [1634, 1139] } },
+    { key: 'connect', anchor: 'connect', number: '03',
+        main: { file: 'connect-relationships', alt: 'relationshipsCaptureAlt', light: [2177, 1149], dark: [2188, 1162] },
+        detail: { file: 'connect-places', alt: 'placesCaptureAlt', light: [2000, 1177], dark: [2000, 1173] } },
+    { key: 'visualize', anchor: 'geneograph', number: '04',
+        main: { file: 'visualize-board', alt: 'boardCaptureAlt', light: [1879, 1168], dark: [1843, 1162] },
+        detail: { file: 'visualize-settings', alt: 'settingsCaptureAlt', light: [1347, 1096], dark: [1348, 1105] } }
+] %}
+{# One light/dark screenshot pair; the active appearance shows one of them. #}
+{% macro capturePair(openClass, shot, alt, enlarge) -%}
+<a class="{{ openClass }} capture--light" href="/assets/images/screenshots/{{ shot.file }}-light.webp" data-view-capture aria-label="{{ enlarge }}: {{ alt }}">
+                            <img src="/assets/images/screenshots/{{ shot.file }}-light.webp" width="{{ shot.light[0] }}" height="{{ shot.light[1] }}" alt="{{ alt }}" loading="lazy" decoding="async">
+                        </a>
+<a class="{{ openClass }} capture--dark" href="/assets/images/screenshots/{{ shot.file }}-dark.webp" data-view-capture aria-label="{{ enlarge }}: {{ alt }}">
+                            <img src="/assets/images/screenshots/{{ shot.file }}-dark.webp" width="{{ shot.dark[0] }}" height="{{ shot.dark[1] }}" alt="{{ alt }}" loading="lazy" decoding="async">
+                        </a>
+{%- endmacro %}
+<section class="product" id="workspace" aria-labelledby="product-title" tabindex="-1">
+    <div class="product__inner">
+        <div class="product__intro">
+            <h2 id="product-title">{{ 'home.product.complex' | tr(locale.id) }}<em>{{ 'home.product.simple' | tr(locale.id) }}</em></h2>
+            <p>{{ 'home.product.intro' | tr(locale.id) }}</p>
+        </div>
+        <div class="exhibition" data-exhibition data-active="build">
+            <nav class="exhibition__tabs" aria-label="{{ 'home.product.outcomes' | tr(locale.id) }}">
+                {% for item in captures %}<a href="#{{ item.anchor }}" data-exhibit="{{ item.key }}"{% if item.key == 'build' %} aria-current="true"{% endif %}>
+                    <span class="exhibit-number">{{ item.number }}</span>
+                    <strong>{{ ('header.' + item.key) | tr(locale.id) }}</strong>
+                    <span>{{ ('home.product.' + item.key) | tr(locale.id) }}</span>
+                </a>{% endfor %}
+            </nav>
+            {% for item in captures %}
+            <article id="{{ item.anchor }}" class="exhibition__stage" data-exhibit-panel="{{ item.key }}">
+                <figure class="spread-capture">
+                    <div class="capture-frame">
+                        <span class="capture-orbit" aria-hidden="true"></span>
+                        <span class="capture-rule" aria-hidden="true"></span>
+                        {{ capturePair('capture-open', item.main, ('home.product.' + item.main.alt) | tr(locale.id), 'home.product.enlarge' | tr(locale.id)) }}
+                    </div>
+                    <figcaption class="spread-caption"><span class="capture-touch-hint">{{ 'home.product.touchHint' | tr(locale.id) }}</span>{{ 'home.product.sampleCaption' | tr(locale.id) }}</figcaption>
+                </figure>
+                <div class="exhibition__copy">
+                    <div>
+                        <p class="story-modules">{{ ('home.product.' + item.key + 'Modules') | tr(locale.id) }}</p>
+                        <h3>{{ ('home.product.' + item.key + 'Start') | tr(locale.id) }} <em>{{ ('home.product.' + item.key + 'End') | tr(locale.id) }}</em></h3>
+                        <p>{{ ('home.product.' + item.key + 'Text') | tr(locale.id) }}</p>
+                    </div>
+                    <figure class="story-detail">
+                        {{ capturePair('detail-open', item.detail, ('home.product.' + item.detail.alt) | tr(locale.id), 'home.product.enlarge' | tr(locale.id)) }}
+                        <figcaption><span class="capture-touch-hint">{{ 'home.product.touchHint' | tr(locale.id) }}</span>{{ ('home.product.' + item.key + 'Detail') | tr(locale.id) }}{% if item.key == 'connect' %}<br><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a>{% endif %}</figcaption>
+                    </figure>
+                    <div class="story-actions">
+                        <a class="story-action" href="{{ 'demo' | link(locale.id) }}">{{ ('home.product.' + item.key + 'Action') | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
+                        <p>{{ ('home.product.' + item.key + 'Note') | tr(locale.id) }}</p>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+    <dialog class="capture-dialog" data-capture-dialog aria-label="{{ 'home.product.viewer' | tr(locale.id) }}">
+        <div class="capture-dialog__bar">
+            <p class="capture-dialog__caption" data-capture-caption aria-hidden="true"></p>
+            <button class="capture-dialog__close" type="button" data-capture-close aria-label="{{ 'home.product.close' | tr(locale.id) }}">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </div>
+        <div class="capture-dialog__image" data-capture-image></div>
+    </dialog>
+</section>

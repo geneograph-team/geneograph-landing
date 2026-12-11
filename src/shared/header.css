@@ -1,4 +1,4 @@
-/* Editorial header values from the approved standalone concept. */
+/* Editorial header values. */
 .editorial-header {
     font: 15px/1.6 system-ui, sans-serif;
     position: sticky;
@@ -132,7 +132,7 @@ html:not([data-theme]) .editorial-appearance { display: none; }
 }
 .editorial-disclosure summary { cursor: pointer; list-style: none; }
 .editorial-disclosure summary::-webkit-details-marker { display: none; }
-/* The concept uses a constant down chevron. Native disclosure conveys state. */
+/* A constant down chevron; the native disclosure conveys state. */
 .editorial-direct:hover, .editorial-disclosure summary:hover { text-decoration: underline; text-underline-offset: .3em; }
 .editorial-dropdown {
     position: absolute;

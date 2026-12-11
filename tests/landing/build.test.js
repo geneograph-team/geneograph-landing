@@ -294,7 +294,7 @@ for (const mode of ['production', 'local-test'])
             assert.match(html, /class="legal-nav"[^>]*>[\s\S]*?href="#privacy"[\s\S]*?href="#licenses"/);
             assert.match(html, /class="legal-content"/);
             assert.match(html, /assets\/supporting\.css/);
-            assert.match(html, /OFL-EBGaramond\.txt/);
+            assert.doesNotMatch(html, /\/fonts\//);
             const footer = html.match(/<footer class="editorial-footer"[^>]*>[\s\S]*?<\/footer>/)?.[0];
             assert.ok(footer);
             assert.ok(footer.includes('href="#privacy"'));

@@ -36,8 +36,8 @@ scripts and images in `src/assets/` publish under `/assets/`.
 
 `npm test` checks catalog completeness and plurals, generated pages,
 local links and stylesheet asset references, licensing, language preference,
-pseudo-locale expansion, form isolation, build identity, the palette and font
-coverage, and the header, homepage and About interaction scripts. Tests guard
+pseudo-locale expansion, form isolation, build identity, the palette, and the
+header, homepage and About interaction scripts. Tests guard
 behavior, accessibility and JS/CSS contracts rather than exact visual values,
 which are reviewed in the browser. `npm run build` generates production output with
 the live form configuration. Deploy local-test output only to the stage preview Worker, never to production. Templates
@@ -78,7 +78,6 @@ applicable terms; this does not alter existing grants or confer rights in
 third-party material.
 
 The deployed site exposes licenses and credits on the generated `/legal/#licenses` page
-and the [GPL text](src/LICENSE.txt). Manrope is distributed under the
-[SIL Open Font License 1.1](src/fonts/OFL.txt).
+and the [GPL text](src/LICENSE.txt).
 Keep the deployed GPL text byte-identical to the root license.
 See [compliance review and outstanding confirmations](COMPLIANCE.md).

@@ -1,5 +1,4 @@
-/* Editorial header values from the approved standalone concept. The reference
-   does not embed Manrope; use its rendered system-ui typography in this header. */
+/* Editorial header values from the approved standalone concept. */
 .editorial-header {
     font: 15px/1.6 system-ui, sans-serif;
     position: sticky;

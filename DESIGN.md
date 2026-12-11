@@ -40,26 +40,14 @@ text. Editorial fields are not substitutes for UI status colors.
 
 ## Typography and components
 
-The site currently renders two type pairings:
-
-- **Concept typography — Georgia display with system-ui text.** Used by the
-  shared header (including the mobile menu and menu artwork captions), the
-  shared footer, every homepage chapter including the Research Group form,
-  and About. This matches the approved concept's actual rendering; Georgia
-  and system-ui are not shipped, so they render with the visitor's system
-  fonts.
-- **Editorial typography — EB Garamond headings with Manrope text.** Used by
-  the main content of Getting started, Help Center, Contact, Legal, 404 and
-  the local design-system showcase. `theme.css` sets EB Garamond on `h1`–`h3`
-  and Manrope on `body`; the concept components above override both. Georgia
-  and system sans-serif are the fallbacks.
-
-EB Garamond variable roman and italic and Manrope are hosted locally in
-`src/fonts/` as WOFF2, converted from the pinned upstream TTF files without
-subsetting (see [COMPLIANCE.md](COMPLIANCE.md)). The EB Garamond files and OFL
-notice come from Google Fonts revision
-`f8c1d3d6cc75e30d77130bdcbfbff27e3b6233fe`. Both typefaces were
-checked for the English and Russian alphabets. Form controls inherit the
+Every page uses one type pairing, taken from the approved concept: **Georgia
+display with system-ui text**. Headings and editorial moments use Georgia at
+regular weight (italic for emphasis); body text, navigation, labels and forms
+use system-ui. `theme.css` sets system-ui on `body` and Georgia on `h1`–`h3`;
+components set their own sizes. Both are system fonts: the site ships no web
+fonts, so nothing is downloaded and no font license is distributed. Georgia
+and the common system sans-serif fonts cover the English and Russian
+alphabets. Form controls inherit the
 surrounding font family through a base rule in `theme.css`, because browsers
 do not do so by default.
 
@@ -146,9 +134,8 @@ header treatments remain unchanged.
 Use a 1320px border-box editorial header grid with 28px inline gutters and
 three independently balanced desktop zones (brand, centered navigation,
 utilities/demo). The wordmark is 21px with tight tracking; navigation
-is regular 14px. The header deliberately uses system-ui to match the actual
-standalone reference rendering (the concept declared Manrope without loading it),
-with Georgia for the mobile menu links and menu artwork captions.
+is regular 14px in system-ui, with Georgia for the mobile menu links and menu
+artwork captions.
 The 76px desktop bar transitions to a compact 64px mobile bar
 at 1120px to accommodate localized labels. The compact language and selected
 appearance-mode icons have accessible names; the existing appearance engine

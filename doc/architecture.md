@@ -156,12 +156,7 @@ in `build/palette-source/`; `node scripts/sync-palette.js
 change the pinned revision in the sync script, run `--write` and verify all
 roles and contrast. The unapproved #557 accent experiment remains excluded.
 
-All published assets live in `src/` and are listed in the single allowlist `build/assets-manifest.json`; page styles, scripts and images in `src/assets/` publish under `/assets/`, and fonts under `/fonts/`. EB Garamond variable
-roman and italic are locally hosted from Google Fonts revision
-`f8c1d3d6cc75e30d77130bdcbfbff27e3b6233fe`, with SIL OFL 1.1 notice, beside
-Manrope and its OFL notice. All three fonts are served as WOFF2 converted from
-the upstream TTF files without subsetting; `npm test` checks their EN/RU
-coverage. The local-only EN/RU
+All published assets live in `src/` and are listed in the single allowlist `build/assets-manifest.json`; page styles, scripts and images in `src/assets/` publish under `/assets/`. The site ships no web fonts; it uses Georgia and system-ui (see [DESIGN.md](../DESIGN.md#typography-and-components)). The local-only EN/RU
 showcases use the same semantic roles and controls and are excluded from
 production output, public navigation and sitemap. No new
 hosting or analytics is involved.

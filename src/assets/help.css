@@ -2,7 +2,7 @@
 .help-page {
     background: var(--editorial-ivory);
     color: var(--editorial-forest);
-    font-family: Manrope, system-ui, sans-serif;
+    font-family: system-ui, sans-serif;
     overflow-wrap: anywhere;
 }
 .help-wrap {
@@ -13,8 +13,8 @@
     padding-inline: clamp(20px, 3vw, 28px);
 }
 .help-page :is(h1, h2) {
-    font-family: 'EB Garamond', Georgia, serif;
-    font-weight: 500;
+    font-family: Georgia, serif;
+    font-weight: 400;
     letter-spacing: -.025em;
     margin: 0;
 }
@@ -33,7 +33,7 @@
     padding-block: clamp(40px, 6vw, 80px);
 }
 .help-topics { position: sticky; top: 100px; display: grid; align-content: start; gap: 4px; min-width: 0; }
-.help-topics h2 { font: 650 12px/1.5 Manrope, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; margin-block-end: 12px; }
+.help-topics h2 { font: 650 12px/1.5 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; margin-block-end: 12px; }
 .help-topics a {
     display: block;
     padding: 10px 0;

@@ -2,7 +2,7 @@
 .getting-started {
     background: var(--editorial-ivory);
     color: var(--editorial-forest);
-    font-family: Manrope, system-ui, sans-serif;
+    font-family: system-ui, sans-serif;
     overflow-wrap: anywhere;
 }
 .start-wrap {
@@ -24,14 +24,14 @@
     align-items: center;
 }
 .getting-started h1, .getting-started h2, .getting-started h3 {
-    font-family: 'EB Garamond', Georgia, serif;
-    font-weight: 500;
+    font-family: Georgia, serif;
+    font-weight: 400;
     letter-spacing: -.025em;
     margin: 0;
 }
 .start-intro h1 { font-size: clamp(48px, 6.5vw, 88px); line-height: .98; }
 .start-eyebrow {
-    font: 650 12px/1.5 Manrope, system-ui, sans-serif;
+    font: 650 12px/1.5 system-ui, sans-serif;
     letter-spacing: .12em;
     text-transform: uppercase;
     margin: 0 0 12px;

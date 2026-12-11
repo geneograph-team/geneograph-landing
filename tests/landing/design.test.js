@@ -3,7 +3,6 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
-import { brotliDecompressSync } from 'node:zlib';
 
 execFileSync(process.execPath, ['scripts/sync-palette.js', '--verify']);
 const snapshotDir = 'build/palette-source/';
@@ -72,75 +71,6 @@ for (const theme of ['light', 'dark'])
 for (const [a,b] of [['#153D29','#F3E9D7'],['#143B2E','#F3E9D7'],['#B94D32','#FFFFFF'],['#703545','#F3E9D7'],['#334E76','#F3E9D7'],['#BDA88A','#153D29']])
     assert.ok(contrast(a,b) >= 4.5, 'Editorial contrast ' + a + '/' + b);
 
-// Reads the cmap table from a WOFF2 file: table directory, then one Brotli stream.
-function woff2Cmap(file)
-{
-    assert.equal(file.toString('ascii', 0, 4), 'wOF2', 'Not a WOFF2 font');
-    const tableCount = file.readUInt16BE(12), compressedSize = file.readUInt32BE(20);
-    let at = 48, offset = 0, cmap = null;
-    const base128 = () =>
-    {
-        let value = 0;
-        for (let i = 0; i < 5; i++)
-        {
-            const byte = file[at++];
-            value = value * 128 + (byte & 0x7f);
-            if (!(byte & 0x80)) return value;
-        }
-        throw new Error('Invalid UIntBase128');
-    };
-    for (let i = 0; i < tableCount; i++)
-    {
-        const flags = file[at++], tag = flags & 0x3f, version = flags >> 6;
-        if (tag === 0x3f) at += 4;
-        const length = base128();
-        const transformed = tag === 10 || tag === 11 ? version !== 3 : version !== 0;
-        const stored = transformed ? base128() : length;
-        if (tag === 0) cmap = { offset, length };
-        offset += stored;
-    }
-    assert.ok(cmap, 'Missing cmap');
-    return brotliDecompressSync(file.subarray(at, at + compressedSize)).subarray(cmap.offset, cmap.offset + cmap.length);
-}
-
-function hasGlyph(font, codepoint)
-{
-    const cmap = 0;
-    const count=font.readUInt16BE(cmap+2);
-    for(let i=0;i<count;i++)
-    {
-        const sub=cmap+font.readUInt32BE(cmap+4+i*8+4), format=font.readUInt16BE(sub);
-        if(format===12)
-        {
-            const n=font.readUInt32BE(sub+12);
-            for(let j=0;j<n;j++)
-            {
-                const at=sub+16+j*12,start=font.readUInt32BE(at),end=font.readUInt32BE(at+4);
-                if(codepoint>=start && codepoint<=end && font.readUInt32BE(at+8)+(codepoint-start)!==0) return true;
-            }
-        }
-        else if(format===4 && codepoint<=0xffff)
-        {
-            const n=font.readUInt16BE(sub+6)/2,end=sub+14,start=end+2*n+2,delta=start+2*n,range=delta+2*n;
-            for(let j=0;j<n;j++)
-            {
-                const first=font.readUInt16BE(start+2*j),last=font.readUInt16BE(end+2*j);
-                if(codepoint<first||codepoint>last)continue;
-                const d=font.readInt16BE(delta+2*j),r=font.readUInt16BE(range+2*j);
-                if(!r)return ((codepoint+d)&0xffff)!==0;
-                const at=range+2*j+r+2*(codepoint-first);
-                if(at+2<=font.length){const glyph=font.readUInt16BE(at);return glyph!==0&&((glyph+d)&0xffff)!==0;}
-            }
-        }
-    }
-    return false;
-}
-const characters='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя';
-for(const file of ['src/fonts/EBGaramond-Variable.woff2','src/fonts/EBGaramond-Italic-Variable.woff2','src/fonts/Manrope-Variable.woff2'])
-{
-    const font=woff2Cmap(await readFile(file));
-    for(const character of characters) assert.ok(hasGlyph(font,character.codePointAt(0)), file+' missing '+character);
-}
 const source=await readFile('src/assets/appearance.js','utf8');
 function scenario(initial={}, dark=false, reduced=false, unavailable=false)
 {
@@ -196,7 +126,7 @@ assert.match(motionStyles, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.b
 const showcaseStyles=await readFile('build/showcase.css','utf8');
 assert.match(showcaseStyles, /\[data-motion="reduce"\] \.gg-motion-example:hover\s*\{\s*transform:\s*none/);
 assert.match(showcaseStyles, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.gg-motion-example:hover\s*\{\s*transform:\s*none/);
-console.log('Pinned palette, contrast, EN/RU font coverage and appearance preferences passed');
+console.log('Pinned palette, contrast and appearance preferences passed');
 
 await import('./header.test.js');
 

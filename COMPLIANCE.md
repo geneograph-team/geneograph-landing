@@ -8,17 +8,9 @@ decisions and confidential legal assessments in restricted records.
 
 ## Verified technical inventory
 
-- Manrope variable font and OFL 1.1 come from
-  [Google Fonts pinned revision](https://github.com/google/fonts/tree/b31870aff700ab7a1d74fa0c6887d95beb9e0037/ofl/manrope).
-  Font blob: `75274da58537d6123b14f2cd0c355ad4681fc2b3`.
-  License blob: `e271172a9ed0cddc895aabb6509f1c7d880b492d`.
-  The upstream metadata declares weights 200–800, Latin, Latin Extended,
-  Cyrillic and Cyrillic Extended (also Greek and Vietnamese). The license is
-  copied byte-identically. The upstream TTF (blob above) is served converted
-  to WOFF2 with fontTools, without subsetting or other changes; glyphs,
-  character map and weight axis match the source. EB Garamond is converted
-  the same way. The OFL notices name no Reserved Font Names.
-  No Google Fonts stylesheet or preconnect is needed.
+- No web fonts are distributed. Pages use the visitor's system fonts
+  (Georgia and system-ui), so no font files, font licenses or third-party
+  font requests are involved.
 - No bundled JS dependencies. ResearchGroup.js uses native browser form/fetch APIs
   with Web3Forms. Existing form endpoint and access key unchanged.
 - The project logo is project-created. Icons are project-created or sourced
@@ -45,7 +37,7 @@ assets. Source review at prototype
 confirms the generation and dependency-presence checks. The website links
 to that artifact rather than keeping a manually maintained package index
 and duplicate library license texts. Preserve the landing's own GPL text,
-Manrope and EB Garamond licenses, and map-style notice/attribution used by
+and map-style notice/attribution used by
 the landing. The prototype's existing source-distribution arrangements are
 unchanged; no new source-code announcement on Legal.
 
@@ -113,10 +105,8 @@ the assessment as legal clearance. No analytics or tracking banner was added.
 
 ## Appearance and typography
 
-The site loads EB Garamond locally from the pinned Google Fonts source and
-distributes its SIL OFL 1.1 notice alongside the existing Manrope notice.
-The Legal pages provide the font credit and license link. Build-only
-tools are not distributed as browser libraries.
+The site uses system fonts only and distributes no font files or font
+licenses. Build-only tools are not distributed as browser libraries.
 
 Only an explicit appearance selection writes persistent browser
 localStorage; the privacy notices disclose this and the absence of
@@ -134,7 +124,7 @@ Track the following in landing issue #4 and applicable prototype issues.
 - Verify processor/service terms, security, retention/deletion and consent
   and withdrawal processes for hosting, forms, email and optional demo
   services. Retain private agreements and verification evidence separately.
-- Maintain required third-party credits (fonts, icons, map data) and
+- Maintain required third-party credits (icons, map data) and
   rights-report handling.
   Resolve applicable licensing questions without publishing private evidence.
 - Keep the distributed GPL text byte-identical to the root license and verify
@@ -147,7 +137,7 @@ Track the following in landing issue #4 and applicable prototype issues.
 ## QA pending
 
 Test all six primary pages in both languages and their current legal anchors
-in a real browser at mobile/desktop widths; check keyboard, font loading, network/storage,
+in a real browser at mobile/desktop widths; check keyboard, network/storage,
 local license/source paths and form validation/success/error using controlled
 test data. Do not send unsolicited submissions. Verify exact deployed artifact
 and links after publication. Record results in the technical tracker.

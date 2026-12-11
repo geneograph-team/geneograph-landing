@@ -119,10 +119,6 @@
             "placeSearchIntro": ".\n                                Place search is provided by ",
             "providerSeparator": " and "
         },
-        "font": {
-            "title": "Fonts",
-            "description": "Manrope — copyright © 2019 the Manrope Project Authors. Licensed under the\n                                "
-        },
         "thirdParty": {
             "title": "Third-party materials",
             "iconsIntro": "This website includes icons from ",
@@ -158,9 +154,7 @@
         "system": "System",
         "light": "Light",
         "dark": "Dark",
-        "privacyNotice": "If you choose an appearance setting, this browser saves that choice until you clear its site data. This setting is not used for tracking.",
-        "fontCredit": "EB Garamond — copyright © 2017 The EB Garamond Project Authors. Licensed under the",
-        "fontLicense": "SIL Open Font License 1.1"
+        "privacyNotice": "If you choose an appearance setting, this browser saves that choice until you clear its site data. This setting is not used for tracking."
     },
     "showcase": {
         "title": "GeneoGraph design system",
@@ -172,7 +166,7 @@
         "type": "Typography",
         "typeSample": "Stories are connected.",
         "typeItalic": "Discover how.",
-        "bodySample": "Manrope supports clear, accessible explanations. EB Garamond gives editorial moments their own voice. Genealogy connects people, places and evidence.",
+        "bodySample": "System fonts keep explanations clear and accessible. Georgia gives editorial moments their own voice. Genealogy connects people, places and evidence.",
         "components": "Controls and feedback",
         "componentDescription": "These examples use the same semantic controls as the live pages. Nothing on this page is submitted.",
         "primary": "Primary action",

@@ -1,15 +1,8 @@
 /* Base: resets, typography defaults and shared controls used by every page. */
-@font-face {
-    font-family: Manrope;
-    src: url('../fonts/Manrope-Variable.woff2') format('woff2');
-    font-style: normal;
-    font-weight: 200 800;
-    font-display: swap;
-}
 :root { --max: 1320px; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; font-family: Manrope, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; font-family: system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-underline-offset: .2em; }
 button, input, select, textarea { font-family: inherit; }
 a:focus-visible { border-radius: 4px; }
@@ -41,20 +34,6 @@ p { line-height: 1.68; }
     .button, .research-submit { transition: none; }
 }
 
-@font-face {
-    font-family: 'EB Garamond';
-    src: url('../fonts/EBGaramond-Variable.woff2') format('woff2');
-    font-style: normal;
-    font-weight: 400 800;
-    font-display: swap;
-}
-@font-face {
-    font-family: 'EB Garamond';
-    src: url('../fonts/EBGaramond-Italic-Variable.woff2') format('woff2');
-    font-style: italic;
-    font-weight: 400 800;
-    font-display: swap;
-}
 :root {
     --editorial-forest: #153D29;
     --editorial-cover: #143B2E;
@@ -65,7 +44,7 @@ p { line-height: 1.68; }
     --editorial-sand: #BDA88A;
 }
 body { background: var(--gg-background); color: var(--gg-text); }
-h1, h2, h3 { font-family: 'EB Garamond', Georgia, serif; font-weight: 500; letter-spacing: -.025em; }
+h1, h2, h3 { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.025em; }
 a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
     outline: 3px solid var(--gg-primary); outline-offset: 3px;
 }
@@ -77,18 +56,18 @@ input, textarea, select, .research-form-row input, .contact-field input, .contac
 input::placeholder, textarea::placeholder { color: var(--gg-text-secondary); }
 .research-status { color: var(--gg-status-success-accent); }
 .research-error { color: var(--gg-status-error-accent); }
-.appearance-bar { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; padding: .65rem max(1.25rem, calc((100% - 1320px) / 2)); background: var(--gg-panel); color: var(--gg-text); border-bottom: 1px solid var(--gg-border); font: 500 .875rem/1.4 Manrope, system-ui, sans-serif; }
+.appearance-bar { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; padding: .65rem max(1.25rem, calc((100% - 1320px) / 2)); background: var(--gg-panel); color: var(--gg-text); border-bottom: 1px solid var(--gg-border); font: 500 .875rem/1.4 system-ui, sans-serif; }
 .appearance-bar label { display: grid; gap: .25rem; }
 .appearance-bar select { min-height: 2.5rem; border-radius: .25rem; padding: .35rem 2rem .35rem .65rem; font: inherit; }
 .gg-wrap { width: min(calc(100% - 3rem), 1320px); margin-inline: auto; }
 .gg-section { padding-block: clamp(3rem, 7vw, 6rem); }
 .gg-editorial { background: var(--editorial-cover); color: var(--editorial-ivory); }
-.gg-display { font: 500 clamp(3rem, 6vw, 5.75rem)/.98 'EB Garamond', Georgia, serif; letter-spacing: -.03em; max-width: 16ch; }
+.gg-display { font: 400 clamp(3rem, 6vw, 5.75rem)/.98 Georgia, serif; letter-spacing: -.03em; max-width: 16ch; }
 .gg-copy { max-width: 65ch; color: var(--gg-text-secondary); }
 .gg-editorial .gg-copy { color: var(--editorial-ivory); }
 .gg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem; }
 .gg-controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
-.gg-button { display: inline-flex; align-items: center; justify-content: center; padding: .8rem 1.2rem; border: 1px solid var(--gg-primary); border-radius: .35rem; background: var(--gg-primary); color: var(--gg-on-primary); font: 650 1rem/1.3 Manrope, system-ui, sans-serif; }
+.gg-button { display: inline-flex; align-items: center; justify-content: center; padding: .8rem 1.2rem; border: 1px solid var(--gg-primary); border-radius: .35rem; background: var(--gg-primary); color: var(--gg-on-primary); font: 650 1rem/1.3 system-ui, sans-serif; }
 .gg-button--secondary { background: transparent; color: var(--gg-primary); }
 .gg-control { display: grid; gap: .4rem; max-width: 30rem; }
 .gg-control input, .gg-control textarea { padding: .7rem; border-radius: .35rem; font: inherit; }

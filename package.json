@@ -5,7 +5,7 @@
     "scripts": {
         "build": "node build/build.js production",
         "build:local": "node build/build.js local-test",
-        "test": "node tests/landing/build.test.js && node tests/landing/build-info.test.cjs && node tests/landing/localization.test.js && node tests/landing/language.test.js && node tests/landing/form.test.js && node tests/landing/pseudo-build.test.js && node tests/landing/design.test.js",
+        "test": "node tests/landing/build.test.js && node tests/landing/build-info.test.cjs && node tests/landing/localization.test.js && node tests/landing/language.test.js && node tests/landing/form.test.js && node tests/landing/pseudo-build.test.js && node tests/landing/design.test.js && node tests/landing/about.test.js && node tests/landing/concept.test.js && node tests/landing/header.test.js",
         "build:watch": "node build/watch.js",
         "serve:bin": "wrangler dev --local --ip 127.0.0.1 --port 8787"
     },

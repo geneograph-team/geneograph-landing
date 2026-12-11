@@ -99,9 +99,8 @@
         {
             if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
             event?.preventDefault();
+            // Switching outcomes is in-page state; it leaves the address unchanged.
             select(button.dataset.exhibit);
-            const panel = panels.find(item => item.dataset.exhibitPanel === button.dataset.exhibit);
-            if (panel && typeof history !== 'undefined') history.replaceState(null, '', '#' + panel.id);
         });
         // Select before the shared header's section navigation, including repeated same-hash links.
         document.addEventListener?.('click', event =>
@@ -124,6 +123,7 @@
         {
             const imageContainer = dialog.querySelector('[data-capture-image]');
             const close = dialog.querySelector('[data-capture-close]');
+            const caption = dialog.querySelector('[data-capture-caption]');
             let opener = null;
             for (const link of document.querySelectorAll('[data-view-capture]')) link.addEventListener('click', event =>
             {
@@ -140,11 +140,14 @@
                     image.height = thumbnail.height;
                 }
                 imageContainer.replaceChildren(image);
+                if (caption) caption.textContent = image.alt;
                 dialog.showModal();
                 document.body.classList.add('capture-viewer-open');
                 close.focus();
             });
             close.addEventListener('click', () => dialog.close());
+            // A click on the dimmed page around the viewer closes it.
+            dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
             dialog.addEventListener('close', () =>
             {
                 document.body.classList.remove('capture-viewer-open');

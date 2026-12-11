@@ -16,12 +16,22 @@ const languageCopy = __GENEO_LANGUAGE_MESSAGES__;
     {
         try { sessionStorage.setItem(key, value); } catch { /* Optional preference storage. */ }
     }
+    // Keep the fragment only while its target is still on screen, so a stale
+    // section link does not pull the visitor back after they scrolled away.
+    function visibleHash()
+    {
+        if (!location.hash) return '';
+        let target = null;
+        try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { /* Malformed fragment. */ }
+        const box = target?.getBoundingClientRect();
+        return box && box.height > 0 && box.bottom > 0 && box.top < window.innerHeight ? location.hash : '';
+    }
     for (const link of links)
     {
         link.addEventListener('click', () =>
         {
             if (supported.includes(link.lang)) write(storageKey, link.lang);
-            if (location.hash) link.hash = location.hash;
+            link.hash = visibleHash();
         });
     }
     if (read(storageKey) || read(dismissedKey)) return;
@@ -49,9 +59,12 @@ const languageCopy = __GENEO_LANGUAGE_MESSAGES__;
     label.textContent = languageCopy[preferred].suggestion;
     const link = document.createElement('a');
     link.href = target.href;
-    if (location.hash) link.hash = location.hash;
     link.textContent = languageCopy[preferred].action;
-    link.addEventListener('click', () => write(storageKey, preferred));
+    link.addEventListener('click', () =>
+    {
+        write(storageKey, preferred);
+        link.hash = visibleHash();
+    });
     const dismiss = document.createElement('button');
     dismiss.type = 'button';
     dismiss.textContent = languageCopy[preferred].dismiss;

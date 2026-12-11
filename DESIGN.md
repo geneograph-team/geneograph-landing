@@ -103,7 +103,8 @@ output may preview the header composition with clearly identified,
 noninteractive planned resource entries. Production output omits them.
 The resource registry derives live entries from the planned list's availability flags.
 Desktop and mobile use the same definition. Language links retain the current
-fragment when JavaScript is available. The demo retains its locale parameter.
+fragment when JavaScript is available and its target is still on screen; a
+fragment the visitor has scrolled away from is dropped. The demo retains its locale parameter.
 Homepage header and footer section links use fragment-only URLs, including
 the logo and back-to-top, so the browser scrolls directly from the current
 position instead of navigating to an index.html alias. Smooth
@@ -248,9 +249,12 @@ alternative text. Connect uses Relationships as its main view and Places as
 its detail. The main-image caption identifies the fictional sample
 only; module names appear once in the story column. The outcome CTA uses the
 base accent with white text in Light and the lighter accent with dark text in
-Dark, including the OS fallback without JavaScript. Manual outcome links retain stable fragments; no-JS shows all four spreads.
-The native modal viewer enhances direct image links with fit/actual-size,
-Escape and focus restoration. No mocked interface is presented as real software.
+Dark, including the OS fallback without JavaScript. Outcome links keep stable fragments for
+direct entry and no-JS (which shows all four spreads), but selecting an
+outcome does not change the address. The native modal viewer enhances direct
+image links: a framed window up to 92% of the viewport with a caption bar and
+close button over the dimmed, still-visible page, closed by the button,
+Escape or a click outside, with focus restored. No mocked interface is presented as real software.
 
 ## The Anatomy of Discovery
 

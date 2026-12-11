@@ -27,7 +27,7 @@ const source = (await readFile('src/Language.js','utf8')).replace('__GENEO_LANGU
     ru: { label:'Русский', suggestion:'Русский?', action:'Русский', dismiss:'Закрыть' },
     'zh-Hant': { label:'繁體中文', suggestion:'繁體中文？', action:'繁體中文', dismiss:'關閉' }
 }));
-function run(initial = {}, requested = ['ru-RU'])
+function run(initial = {}, requested = ['ru-RU'], sectionTop = 100)
 {
     const storage = new Map(Object.entries(initial));
     const links = ['en','ru','zh-Hant'].map(lang => ({ lang, href: 'https://test/' + lang, handlers: {}, addEventListener(name, fn) { this.handlers[name] = fn; } }));
@@ -38,10 +38,11 @@ function run(initial = {}, requested = ['ru-RU'])
         const node = { tag, children: [], handlers: {}, setAttribute() {}, append(...items) { this.children.push(...items); }, addEventListener(name, fn) { this.handlers[name] = fn; }, remove() { this.removed = true; } };
         elements.push(node); return node;
     }
-    const document = { documentElement: { lang:'en' }, querySelectorAll: () => links, createElement: element, querySelector: () => ({ after(node) { inserted = node; } }) };
+    const section = { getBoundingClientRect: () => ({ top: sectionTop, bottom: sectionTop + 400, height: 400 }) };
+    const document = { documentElement: { lang:'en' }, querySelectorAll: () => links, createElement: element, querySelector: () => ({ after(node) { inserted = node; } }), getElementById: id => id === 'privacy' ? section : null };
     const sessionStorage = { getItem: key => storage.get(key) || null, setItem: (key, value) => storage.set(key, value) };
     const location = { hash:'#privacy' };
-    vm.runInNewContext(source, { document, sessionStorage, location, navigator:{ languages:requested } });
+    vm.runInNewContext(source, { document, sessionStorage, location, navigator:{ languages:requested }, window:{ innerHeight:800 } });
     return { links, inserted, storage, location };
 }
 const first = run();
@@ -56,7 +57,12 @@ assert.equal(first.inserted.removed, true);
 const chosen = run();
 chosen.links[1].handlers.click();
 assert.equal(chosen.storage.get('geneograph-landing-language'), 'ru');
-assert.equal(chosen.links[1].hash, '#privacy');
+assert.equal(chosen.links[1].hash, '#privacy', 'A fragment still on screen is kept');
+const scrolledAway = run({}, ['ru-RU'], -2000);
+scrolledAway.links[1].handlers.click();
+assert.equal(scrolledAway.links[1].hash, '', 'A fragment scrolled out of view is dropped');
+scrolledAway.inserted.children[1].handlers.click();
+assert.equal(scrolledAway.inserted.children[1].hash, '');
 assert.equal(run({ 'geneograph-landing-language':'en' }).inserted, undefined);
 assert.equal(run({ 'geneograph-landing-language-dismissed':'1' }).inserted, undefined);
 console.log('Language preference and unpublished pseudo-locale passed');

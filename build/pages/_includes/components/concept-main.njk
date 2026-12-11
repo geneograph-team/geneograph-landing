@@ -88,9 +88,12 @@
         </div>
     </div>
     <dialog class="capture-dialog" data-capture-dialog aria-label="{{ 'exhibition.viewer' | tr(locale.id) }}">
-        <button class="capture-dialog__close" type="button" data-capture-close aria-label="{{ 'exhibition.close' | tr(locale.id) }}">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
+        <div class="capture-dialog__bar">
+            <p class="capture-dialog__caption" data-capture-caption aria-hidden="true"></p>
+            <button class="capture-dialog__close" type="button" data-capture-close aria-label="{{ 'exhibition.close' | tr(locale.id) }}">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </div>
         <div class="capture-dialog__image" data-capture-image></div>
     </dialog>
 </section>

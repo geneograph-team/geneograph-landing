@@ -148,7 +148,7 @@ for (const mode of ['production', 'local-test'])
     for (const [file, home] of [['404.html', '/'], ['ru/404.html', '/ru/']])
     {
         const errorPage = await readFile(path.join('bin', file), 'utf8');
-        assert.ok(errorPage.includes('href="/Main.css"'));
+        assert.ok(errorPage.includes('href="/redesign/theme.css"'));
         assert.ok(errorPage.includes('href="' + home + '"'));
         assert.match(errorPage, /class="editorial-navigation"/);
         assert.doesNotMatch(errorPage, /href="[^"]*\/whats-new\/index\.html"/);

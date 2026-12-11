@@ -1,3 +1,6 @@
+/* Showcase section headings keep the base heading scale. */
+h2 { font-size: clamp(2.15rem, 3.8vw, 3.8rem); line-height: 1.12; }
+
 .gg-swatch { padding: 1.2rem; min-height: 7rem; display: flex; align-items: end; }
 .gg-swatch--forest { background: var(--editorial-forest); color: var(--editorial-ivory); }
 .gg-swatch--cover { background: var(--editorial-cover); color: var(--editorial-ivory); }

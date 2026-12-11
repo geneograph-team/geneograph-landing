@@ -22,7 +22,7 @@ Retrieve targeted sections, not every document; expand as correctness requires. 
 
 ### Repository structure
 
-- `src/` — explicitly allowlisted static assets, `Main.css`, `ResearchGroup.js` and `Language.js`. The latter two contain build-time message placeholders.
+- `src/` — explicitly allowlisted static assets, `ResearchGroup.js` and `Language.js`. The latter two contain build-time message placeholders.
 - `build/pages/` — shared Nunjucks page templates and document layout. English routes live at `/`; Russian routes use `/ru/`. Only the documented prototype legal and Help link redirects are retained.
 - `build/languages.js` owns language IDs, native names, direction and route prefixes; `build/links.json` owns nontranslated links and asset paths; `build/navigation.js` owns header/footer destinations and their availability.
 - `build/locales/{en,ru}.json` and `build/redesign/locales/{en,ru}.json` — landing translation catalogs, separate from the prototype. Update both locales and preserve interpolation and plural contracts.

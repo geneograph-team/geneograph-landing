@@ -242,6 +242,21 @@ html:not([data-theme]) .editorial-appearance { display: none; }
 html { scroll-padding-top: var(--header-height, 76px); }
 body.header-menu-open { overflow: hidden; }
 
+/* Session-only language suggestion inserted below the header by Language.js. */
+.language-suggestion {
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 16px;
+    padding: 10px max(20px, calc((100% - 1320px) / 2));
+    background: var(--editorial-ivory); color: var(--editorial-forest);
+    border-bottom: 1px solid var(--editorial-sand);
+    font: 500 14px/1.4 system-ui, sans-serif;
+}
+.language-suggestion a { color: inherit; font-weight: 650; text-underline-offset: .2em; }
+.language-suggestion button {
+    min-height: 36px; padding: 6px 14px; border: 1px solid var(--editorial-forest); border-radius: 4px;
+    background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+.language-suggestion button:hover { background: var(--editorial-forest); color: var(--editorial-ivory); }
+.language-suggestion :is(a, button):focus-visible { outline: 3px solid var(--editorial-forest); outline-offset: 3px; }
 @media (max-width: 1120px) {
     .editorial-header__inner {
         grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) 44px;

@@ -53,8 +53,10 @@ The layout baseline is 1320px. Reusable design styles live in
 messages, the editorial section, grid and surface roles are exercised in the
 local showcase. Keep native controls, meaningful labels, keyboard focus,
 readable contrast, no inline CSS/JS and complete static content when motion is
-reduced. `src/Main.css` keeps only the base layout, form and footer rules the
-pages still use.
+reduced. Base resets, typography defaults, the shared wrap/section layout,
+skip link and form basics sit at the top of `theme.css`; Contact and Legal
+layout lives in `supporting.css`, and the language suggestion bar in
+`header.css`.
 
 ## Appearance and motion
 

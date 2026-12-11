@@ -1,3 +1,45 @@
+/* Base: resets, typography defaults and shared controls used by every page. */
+@font-face {
+    font-family: Manrope;
+    src: url('../fonts/Manrope-Variable.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+}
+:root { --max: 1320px; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: Manrope, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: .2em; }
+a:focus-visible { border-radius: 4px; }
+img { max-width: 100%; }
+h1, h2, h3, p, figure { margin: 0; }
+h2 { max-width: 18ch; }
+p { line-height: 1.68; }
+.wrap { width: min(calc(100% - 72px), var(--max)); margin-inline: auto; }
+.section { padding-block: clamp(76px, 8vw, 118px); border-top: 1px solid var(--gg-border); }
+.skip-link { position: absolute; z-index: 50; top: -100px; left: 20px; padding: 12px 18px; background: var(--gg-primary); color: var(--gg-background); font-weight: 800; }
+.skip-link:focus { top: 12px; }
+.language-options { z-index: 20; top: calc(100% + 6px); right: 0; min-width: 150px; border-radius: 8px; }
+.language-options a { display: block; border-radius: 5px; text-decoration: none; white-space: nowrap; }
+.button { display: inline-flex; align-items: center; justify-content: center; padding: 13px 23px; font-size: 14px; font-weight: 800; transition: background .2s ease, transform .2s ease; }
+.button:hover { transform: translateY(-2px); }
+.research-form > label { display: block; }
+.research-form-row { display: grid; }
+.research-submit { cursor: pointer; transition: background .2s ease, color .2s ease; }
+.research-submit:focus-visible { outline: 3px solid var(--gg-primary); outline-offset: 4px; }
+.research-submit:disabled { opacity: .65; cursor: wait; }
+.research-botcheck { display: none; }
+.research-form .research-status, .research-form .research-error { margin-top: 15px; }
+@media (max-width: 700px) {
+    .wrap { width: min(calc(100% - 36px), var(--max)); }
+    .section { padding-block: 75px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .button, .research-submit { transition: none; }
+}
+
 @font-face {
     font-family: 'EB Garamond';
     src: url('fonts/EBGaramond-Variable.ttf') format('truetype');
@@ -20,15 +62,6 @@
     --editorial-burgundy: #703545;
     --editorial-blue: #334E76;
     --editorial-sand: #BDA88A;
-    --bg: var(--gg-background);
-    --surface: var(--gg-panel);
-    --surface-2: var(--gg-raised);
-    --ink: var(--gg-text);
-    --soft: var(--gg-text-secondary);
-    --muted: var(--gg-text-muted);
-    --green: var(--gg-primary);
-    --line: var(--gg-border);
-    --line-faint: var(--gg-border);
 }
 body { background: var(--gg-background); color: var(--gg-text); }
 h1, h2, h3 { font-family: 'EB Garamond', Georgia, serif; font-weight: 500; letter-spacing: -.025em; }

@@ -163,7 +163,7 @@ assert.match(styles, /:root:not\(\[data-theme\]\)/);
 const motionStyles=await readFile('build/redesign/assets/theme.css','utf8');
 assert.match(motionStyles, /prefers-reduced-motion: reduce/);
 assert.match(motionStyles, /html:not\(\[data-theme\]\) \.appearance-bar/);
-// The forms have more specific base selectors in Main.css than generic controls.
+// Form controls keep their component selectors so they outrank generic control styles.
 assert.match(motionStyles, /\.research-form-row input, \.contact-field input, \.contact-field textarea\s*\{[^}]*border:\s*1px solid var\(--gg-outline\)/);
 assert.match(motionStyles, /\.research-status\s*\{\s*color:\s*var\(--gg-status-success-accent\)/);
 assert.match(motionStyles, /\[data-motion="reduce"\] \.button:hover\s*\{\s*transform:\s*none/);

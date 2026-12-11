@@ -1,7 +1,7 @@
 # Landing compliance handoff — issue #2
 
 This is a technical implementation record, not legal certification.
-The landing is proprietary (all rights reserved; see `LICENSE.txt`) and publishes no license text of its own; the interactive demo remains GPL-3.0. The landing now uses Cloudflare Workers Static Assets; the separate prototype remains on GitHub Pages. See [deployment and rollback runbook](doc/deployment-runbook.md). The hosting-specific transparency review is recorded below. This is not a certification of GDPR compliance; verify account-specific contractual arrangements and retention separately. Historical findings below describe the earlier GitHub Pages deployment.
+The landing is proprietary (all rights reserved; see `LICENSE.txt`) and publishes no license text of its own; all contributors agreed to the change from GPL-3.0 on 11 December 2026; the interactive demo remains GPL-3.0. The landing now uses Cloudflare Workers Static Assets; the separate prototype remains on GitHub Pages. See [deployment and rollback runbook](doc/deployment-runbook.md). The hosting-specific transparency review is recorded below. This is not a certification of GDPR compliance; verify account-specific contractual arrangements and retention separately. Historical findings below describe the earlier GitHub Pages deployment.
 Ongoing requirements are tracked in [landing issue #4](https://github.com/geneograph-team/geneograph-landing/issues/4).
 Keep personal information, account-specific evidence, contracts, internal
 decisions and confidential legal assessments in restricted records.
@@ -138,6 +138,6 @@ Track the following in landing issue #4 and applicable prototype issues.
 
 Test all six primary pages in both languages and their current legal anchors
 in a real browser at mobile/desktop widths; check keyboard, network/storage,
-local license/source paths and form validation/success/error using controlled
+local license and credit links and form validation/success/error using controlled
 test data. Do not send unsolicited submissions. Verify exact deployed artifact
 and links after publication. Record results in the technical tracker.

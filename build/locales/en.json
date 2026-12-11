@@ -47,7 +47,7 @@
             "title": "Legal",
             "navigationLabel": "Legal information sections",
             "description": "This notice explains how personal information is handled when you use the GeneoGraph website, contact form, Research Group signup or interactive demo.",
-            "updated": "Updated 4 December 2026"
+            "updated": "Updated 11 December 2026"
         },
         "controller": {
             "title": "Who handles your information",
@@ -186,7 +186,6 @@
         "workspace": "Workspace",
         "researchGroup": "Research Group",
         "contact": "Contact",
-        "source": "Source code",
         "privacy": "Privacy",
         "licenses": "Licenses",
         "top": "Back to top",

@@ -47,6 +47,21 @@ try
     assert.match(third, />Français<\/a>/);
     assert.match(await readFile(path.join(fixture, 'bin/fr/about/index.html'), 'utf8'), /hreflang="fr"/);
 
+    // Replacement sequences in translations must reach generated scripts literally.
+    const catalogFile = path.join(fixture, 'locales/en.json');
+    const catalog = JSON.parse(await readFile(catalogFile, 'utf8'));
+    const literal = "Costs $& and $' and $` and $$";
+    catalog.form.sending = literal;
+    catalog.language.action = literal;
+    await writeFile(catalogFile, JSON.stringify(catalog));
+    execFileSync(process.execPath, ['build/build.js', 'local-test'], { cwd: fixture, stdio: 'pipe' });
+    for (const script of ['bin/assets/shared/forms.js', 'bin/assets/core/language.js'])
+    {
+        const output = await readFile(path.join(fixture, script), 'utf8');
+        assert.ok(output.includes(JSON.stringify(literal).slice(1, -1)), script + ' keeps replacement sequences literal');
+        assert.doesNotMatch(output, /__GENEO_/);
+    }
+
     const template = path.join(fixture, 'src/pages/contact/contact.njk');
     await writeFile(template, (await readFile(template, 'utf8')).replace('{% block body %}', "{% block body %}{{ 'absent.from.every.catalog' | tr(locale.id) }}"));
     assert.throws(() => execFileSync(process.execPath, ['build/build.js', 'local-test'], { cwd: fixture, stdio: 'pipe' }), error => /Missing translation en: absent.from.every.catalog/.test(String(error.stderr)));

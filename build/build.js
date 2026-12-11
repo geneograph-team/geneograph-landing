@@ -125,7 +125,8 @@ try
                 return '<link rel="alternate" hreflang="' + lang + '" href="' + publicOrigin + route + '">';
             }).join('\n        ');
             const defaultRoute = '/' + locales.find(item => item.id === defaultLanguage).prefix + (page === 'index' ? '' : page + '/');
-            html = html.replace('</head>', '<link rel="canonical" href="' + publicOrigin + canonicalPath + '">\n        ' + alternates + '\n        <link rel="alternate" hreflang="x-default" href="' + publicOrigin + defaultRoute + '">\n    </head>');
+            const headLinks = '<link rel="canonical" href="' + publicOrigin + canonicalPath + '">\n        ' + alternates + '\n        <link rel="alternate" hreflang="x-default" href="' + publicOrigin + defaultRoute + '">\n    </head>';
+            html = html.replace('</head>', () => headLinks);
             await writeFile(outputFile, html);
         }
     }
@@ -137,6 +138,8 @@ try
     const urls = locales.flatMap(locale => publicPages.map(page => publicOrigin + '/' + locale.prefix + (page === 'index' ? '' : page + '/')));
     await writeFile('bin/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map(url => '<url><loc>' + url + '</loc></url>').join('') + '</urlset>\n');
 
+    // Generated payloads are inserted with callbacks so `$&` and similar
+    // sequences in translations stay literal.
     const fields = ['sending', 'researchPending', 'researchSuccess', 'contactPending', 'contactSuccess'];
     const messages = Object.fromEntries(Object.keys(translators).map((locale) =>
         [locale, Object.fromEntries(fields.map((field) => [field, translators[locale](`form.${field}`)]))]));
@@ -144,7 +147,7 @@ try
     let handler = await readFile(handlerFile, 'utf8');
     const marker = '__GENEO_FORM_MESSAGES__';
     if (!handler.includes(marker)) throw new Error('Form translation marker missing');
-    handler = handler.replace(marker, JSON.stringify(messages) + "[document.documentElement.lang]");
+    handler = handler.replace(marker, () => JSON.stringify(messages) + '[document.documentElement.lang]');
     await writeFile(handlerFile, handler);
 
     const languageMessages = Object.fromEntries(Object.keys(translators).map((locale) =>
@@ -152,8 +155,8 @@ try
     const languageFile = 'bin/assets/core/language.js';
     let languageScript = await readFile(languageFile, 'utf8');
     if (!languageScript.includes('__GENEO_LANGUAGE_MESSAGES__')) throw new Error('Language translation marker missing');
-    languageScript = languageScript.replace('__GENEO_LANGUAGE_MESSAGES__', JSON.stringify(languageMessages));
-    languageScript = languageScript.replace('__GENEO_LANGUAGES__', JSON.stringify(Object.fromEntries(locales.map(({ id, dir }) => [id, dir]))));
+    languageScript = languageScript.replace('__GENEO_LANGUAGE_MESSAGES__', () => JSON.stringify(languageMessages));
+    languageScript = languageScript.replace('__GENEO_LANGUAGES__', () => JSON.stringify(Object.fromEntries(locales.map(({ id, dir }) => [id, dir]))));
     await writeFile(languageFile, languageScript);
 
 

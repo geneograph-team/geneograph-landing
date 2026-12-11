@@ -180,8 +180,9 @@ Curate development updates as repository Markdown with stable IDs, dates,
 localized metadata/body and optional credited screenshots. Validate locale
 coverage, draft exclusion and safe rendered markup. The future curated updates
 content section below records the architecture direction; finalize the exact
-schema and implement the parser and article routes under #12. The first-release
-page scope is owned by landing issue #12.
+schema and implement the parser and article routes under
+[#34](https://github.com/geneograph-team/geneograph-landing/issues/34), which
+owns the What's new page.
 
 ## Design foundation
 
@@ -225,7 +226,7 @@ Production deployment is a push to `default`, followed by GitHub Actions validat
 
 The stage preview has an independent workflow (`deploy-stage.yml`, triggered by pushes to `stage` or a manual dispatch on `stage`), immutable artifact, `cloudflare-preview` GitHub environment, and separate `geneograph-preview` Worker using `wrangler.preview.jsonc`. It builds `npm run build:local` after the existing test suite and rejects stale `stage` revisions. Its deployment cannot target `geneograph-landing`; both alternative Worker URLs stay disabled. The `preview.geneograph.com` custom domain is attached separately after the first successful upload. Production configuration remains unchanged. Set up preview credentials independently; do not broaden or reuse the production token. The same noindex local-test canonical/sitemap behavior is retained; no additional indexing or access infrastructure. See the runbook for activation and verification.
 
-Production and local-test are the only build modes; both render the same pages and differ only in live form configuration, `noindex` headers and local-only showcases. Clean output on each build and exclude unpublished files. Permanent retention of a known-good release artifact is still unconfirmed, and release checks for the current site (live browser QA and a controlled form test) are tracked in [#22](https://github.com/geneograph-team/geneograph-landing/issues/22). Do not claim these checks passed until evidence exists.
+Production and local-test are the only build modes; both render the same pages and differ only in live form configuration, `noindex` headers and local-only showcases. Clean output on each build and exclude unpublished files. Release QA for the current site was accepted by the founder on 11 December 2026 ([#22](https://github.com/geneograph-team/geneograph-landing/issues/22)). Permanent retention of a known-good release artifact is still unconfirmed; do not claim it until evidence exists.
 
 ## Documentation ownership and verification
 
@@ -270,9 +271,11 @@ architecture.
 - [Programme #8](https://github.com/geneograph-team/geneograph-landing/issues/8)
 - [Design system #10](https://github.com/geneograph-team/geneograph-landing/issues/10)
 - [Static localization #11](https://github.com/geneograph-team/geneograph-landing/issues/11)
-- [Content scope #12](https://github.com/geneograph-team/geneograph-landing/issues/12)
+- [Content scope #12](https://github.com/geneograph-team/geneograph-landing/issues/12) (closed)
 - [Hosting migration #21](https://github.com/geneograph-team/geneograph-landing/issues/21)
-- [Controlled relaunch #22](https://github.com/geneograph-team/geneograph-landing/issues/22)
+- [Controlled relaunch #22](https://github.com/geneograph-team/geneograph-landing/issues/22) (closed)
+- [What's new #34](https://github.com/geneograph-team/geneograph-landing/issues/34)
+- [Maintenance plan #86](https://github.com/geneograph-team/geneograph-landing/issues/86)
 - [Prototype localization #555](https://github.com/geneograph-team/geneograph-prototype/issues/555)
 - [Prototype palette experiment #557](https://github.com/geneograph-team/geneograph-prototype/issues/557)
 

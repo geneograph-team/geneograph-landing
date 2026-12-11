@@ -81,16 +81,15 @@ URL contract. Its existing `?lang=` handoff remains unchanged.
 Run `npm run build:local` followed by `npm run serve:bin`. The English and
 Russian local-only showcases are at `http://127.0.0.1:8787/design-system/`
 and `http://127.0.0.1:8787/ru/design-system/`. The showcase is non-submitting
-and excluded from production output and the sitemap. Final header
-placement belongs to #14 and product exhibition/screenshot selection to #16.
+and excluded from production output and the sitemap. Header
+placement (#14) and the product exhibition screenshots (#16) are accepted.
 
 ## Boundaries
 
 Do not present illustrative artwork as real product UI or fictional records as
 historical evidence. The founder created all landing screenshots and
 illustrations; their rights are confirmed (see [compliance.md](compliance.md)). Preserve license, privacy and existing form
-behavior. Founder browser review and acceptance remain required before #10
-closeout.
+behavior.
 
 ## Shared header
 
@@ -200,8 +199,7 @@ hierarchy, italic Thread heading, continuous vector path and fine footer rule.
 Keep the localized “People, evidence and ideas — together. One discovery
 leads to another.” as one paragraph with unified typography in the Thread
 copy, wrapping naturally at narrower widths, not in the footer.
-The localized cover links to the real demo and workspace; #16 owns the final
-exhibition destination. The founder approved the second generated Art Deco
+The localized cover links to the real demo and workspace. The founder approved the second generated Art Deco
 Thread artwork on 4 December 2026: document, portrait and riverside town,
 with translucent geometry and localized archival textures. Use the full
 1981:793 artwork as three precisely aligned diagonal masks of the full
@@ -425,7 +423,7 @@ single Contact action. No artwork, search, new script, service or dependency.
 Use existing bilingual routes and registry, including equivalent locale
 links. Keep What's new unlinked until its actual routes are implemented.
 Current-demo limitations and future plans are distinct; #33 owns approved
-FAQ content and scope. Release browser QA is tracked in #22.
+FAQ content and scope. Release browser QA was accepted under #22.
 
 ## Contact and Legal (#35)
 

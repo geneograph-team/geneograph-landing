@@ -9,7 +9,7 @@
 <body>{% if page.fileSlug == "showcase" %}{% include "components/appearance.njk" %}{% else %}<a class="skip-link" href="#main">{{ 'shared.skipToContent' | tr(locale.id) }}</a>{% endif %}{{ '\n' -}}
 {% block body %}{% endblock %}
 {% if buildMode == 'production' and page.fileSlug != '404' %}
-<script src="/assets/core/analytics.js" defer></script>
+<script src="/assets/core/analytics.js" data-analytics="dee15279b8bb461e9c21462c5121c37b" defer></script>
 {% endif %}{{ '\n' -}}
 </body>{{ '\n' -}}
 </html>{{ '\n' -}}

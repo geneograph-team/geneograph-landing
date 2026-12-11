@@ -229,8 +229,8 @@ for (const mode of ['production', 'local-test'])
         assert.match(html, /demo\.geneograph\.com\/\?lang=/);
         if (mode === 'production')
         {
-            assert.match(html, /data-analytics=""/);
-            assert.match(html, /core\/analytics\.js/);
+            assert.match(html, /<script src="[^"]*core\/analytics\.js" data-analytics="[a-f0-9]{32}" defer><\/script>/);
+            assert.doesNotMatch(html, /data-analytics-allow|data-analytics-withdraw/);
         }
         else
         {

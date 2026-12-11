@@ -12,19 +12,25 @@ Check each production run after merge, including build, artifact verification, d
 
 The founder configured `cloudflare-production` and its secrets; the manual deployment succeeded. Independently verifying GitHub environment settings and secret names is still blocked by connector access. Restrict to `default`, keep administrator bypass disabled, and remove required reviewers when routine automatic deployment is approved. Verify token scope and expiration; rotate before expiry without printing or sharing values. Keep Cloudflare infrastructure-administration credentials separate from CI. No DNS Write or Workers Routes Write is needed by routine CI. Shared Zero Trust settings remain unchanged.
 
-## Optional Web Analytics
+## Web Analytics
 
-The production footer offers an opt-in control on the public landing host.
-An empty beacon identifier keeps the loader disabled. Visitors open the demo
-directly. The prototype does not load Cloudflare Web Analytics.
+Production pages load Cloudflare Web Analytics through `core/analytics.js`,
+without cookies, browser storage or a consent step. The beacon identifier is
+the `data-analytics` attribute in the base layout; it is public by design. The
+loader runs only on `https://geneograph.com`, only on the public pages and
+only when neither the page nor its referrer carries a query string or
+fragment. Local-test, stage and the demo load nothing.
 
-For a separately authorized activation, verify zone-wide automatic
-injection is off, confirm the landing site's manual configuration, and
-set the browser-published beacon identifier in the footer. Do not use a
-Cloudflare API credential. Verify collection after opt-in, withdrawal,
-reporting and absence of duplicate or excluded-environment requests. If
-verification fails, disable the manual site and restore the empty
-identifier. Keep automatic injection off during rollback.
+In the Cloudflare dashboard the `geneograph.com` Web Analytics site stays in
+**Enable with JS Snippet installation** mode, so Cloudflare never injects the
+snippet itself (that would also measure excluded pages and double-count).
+Do not use a Cloudflare API credential for it.
+
+After a deployment that changes analytics, check in a browser that a public
+page sends one beacon request, that a page with a query string sends none,
+and that visits appear under Web Analytics within a few minutes. To switch it
+off, set the identifier to an empty string and deploy; to stop collection
+immediately, set the dashboard site to **Disable**.
 
 ## Preserve release artifacts
 

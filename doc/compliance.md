@@ -32,16 +32,14 @@ What the website and demo do, as disclosed on the Legal page:
 | Research Group signup | Email, notice version, interface language | Web3Forms, then the project's Gmail inbox | Consent | Until consent is withdrawn or the group ends |
 | Demo maps and place search | Viewed map area, typed place names, IP address | OpenFreeMap; Geoapify, then LocationIQ if needed | — | Provider policies |
 | Demo photo import | Supported photo links from an imported GEDCOM file, at the user's request | The linked photo service | — | Provider policies |
+| Web Analytics | Page address, referring site, browser and device information, loading times; request IP address, which Cloudflare says it discards at the nearest data center | Cloudflare | Legitimate interest: understanding use and keeping the website fast | Aggregated statistics under Cloudflare's policies |
 | Appearance choice | Light, Dark or System | Browser `localStorage` only | Interface preference, not tracking | Until the visitor changes it or clears site data |
 | Language choice or suggestion dismissal | Selected language | Browser `sessionStorage` only | Interface preference, not tracking | Current browser tab session |
 
 - No advertising or tracking cookies. Cloudflare may set security cookies.
-- The optional analytics control stores a consent flag in session storage.
-  With consent and a configured beacon, Cloudflare receives visit and
-  performance measurements on production landing pages. The demo, stage
-  and local origins are excluded. The shared
-  Legal page explains how to withdraw consent. Cloudflare says its edge
-  discards the source IP after receiving the beacon request.
+- Web Analytics is cookieless and stores nothing in the browser, so it runs
+  without a consent step. It measures only production landing pages without
+  a query string or fragment; the demo, stage and local origins are excluded.
 - Demo projects stay in the browser for the session; nothing is stored on a
   server.
 - Transfers outside the EEA: Cloudflare's DPA relies on the EU–U.S. Data
@@ -55,10 +53,12 @@ What the website and demo do, as disclosed on the Legal page:
 - **Notice follows behavior.** Before releasing a new data flow, provider,
   form field, cookie or browser storage, update the Legal page in every
   published language and its "Updated" date, then this file.
-- **No tracking by default.** Do not add analytics, advertising, tracking or
-  other nonessential storage without first assessing consent requirements.
-  Leave Web Analytics disabled unless the opt-in controls and matching
-  notices are in place. Assess bot detection challenges and log export separately.
+- **No tracking without assessment.** Do not add advertising, cookies,
+  cross-site tracking, session recording or other nonessential storage without
+  first assessing consent requirements. Cloudflare Web Analytics is the
+  approved cookieless measurement; keep it in manual snippet mode and do not
+  extend what it collects without updating the Legal page. Assess bot
+  detection challenges and log export separately.
 - **No unsupported promises.** Do not claim EU-only processing, fixed provider
   log retention or compliance that has not been verified.
 - **Forms.** Only production output contains the live Web3Forms

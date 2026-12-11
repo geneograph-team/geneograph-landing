@@ -27,4 +27,4 @@ heading, not a finished release.
 
 Copyright © 2026 The GeneoGraph authors. All rights reserved. This repository
 is not open source; see [LICENSE.txt](LICENSE.txt). The interactive demo is a
-separate project under GPL-3.0.
+separate project under its own proprietary license.

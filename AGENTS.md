@@ -135,4 +135,4 @@ Never skip material correctness, security, accessibility, licensing or deploymen
 - The production build contains the live form configuration; never publish it manually. Local-test output must not submit forms or contain live endpoints or keys.
 - The non-deployed `design-backups/` directory (if present) holds prior illustrative designs; do not link it into the live site.
 - Protect all user work and unrelated repository files. Never change agreed product scope or merge without authorization.
-- The landing is proprietary, all rights reserved (`LICENSE.txt`); it is not open source. Do not add code or assets whose license would require releasing the landing's source (for example GPL code copied from the prototype), and keep third-party notices required by included material.
+- The landing is proprietary, all rights reserved (`LICENSE.txt`); it is not open source. Do not add code or assets whose license would require releasing the landing's source (for example GPL or AGPL code), and keep third-party notices required by included material.

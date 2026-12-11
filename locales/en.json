@@ -82,7 +82,7 @@
         },
         "softwareLicense": {
             "title": "Software license",
-            "description": "The GeneoGraph website is proprietary; all rights reserved. The interactive demo software is distributed under the <license>GNU General Public License, version 3 (GPL-3.0)</license>, which sets out your rights to use, modify and redistribute it."
+            "description": "The GeneoGraph website and the interactive demo software are proprietary; all rights reserved. The demo's source code is public so it can be read, but its <license>license</license> grants no right to copy, modify, redistribute or host it. Earlier versions of the demo were released under the GNU General Public License, version 3, which still applies to those versions only."
         },
         "libraries": {
             "title": "Third-party software",

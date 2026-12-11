@@ -99,18 +99,20 @@ try
             const outputFile = path.join('bin', outputDirectory, 'index.html');
             let html = await readFile(outputFile, 'utf8');
             const oldBase = publicOrigin + '/' + (locale.sourcePrefix ?? locale.prefix);
-            html = html.replace(/\b(href|src)="([^"]*)"/g, (original, attribute, value) =>
+            // Root-relative links become relative to the page, with directory links
+            // pointing at their index.html.
+            const relativeUrl = value =>
             {
-                if (!value || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(value)) return original;
+                if (!value || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(value)) return value;
                 const parsed = new URL(value.replaceAll('&amp;', '&'), oldBase);
-                // Root-relative links become relative to the page, with directory links
-                // pointing at their index.html.
                 let target = parsed.pathname;
                 if (target.endsWith('/')) target += 'index.html';
                 const relative = path.posix.relative('/' + outputDirectory, target) || 'index.html';
-                const resolved = relative + parsed.search + parsed.hash;
-                return attribute + '="' + resolved.replaceAll('&', '&amp;').replaceAll('"', '&quot;') + '"';
-            });
+                return (relative + parsed.search + parsed.hash).replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+            };
+            html = html.replace(/\b(href|src)="([^"]*)"/g, (original, attribute, value) => attribute + '="' + relativeUrl(value) + '"');
+            html = html.replace(/\bsrcset="([^"]*)"/g, (original, value) =>
+                'srcset="' + value.split(',').map(candidate => candidate.trim().replace(/^\S+/, url => relativeUrl(url))).join(', ') + '"');
             const canonicalPath = '/' + outputDirectory;
             const alternates = locales.map(({ id: lang, prefix: localePrefix }) => {
                 const prefix = '/' + localePrefix;

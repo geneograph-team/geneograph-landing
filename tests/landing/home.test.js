@@ -194,7 +194,7 @@ assert.ok(sceneMotion.getBoundingClientRect().top>=0);
 const coverStyles = await readFile('src/pages/home/home.css', 'utf8');
 assert.match(coverStyles, /calc\(-50% \+ var\(--cover-scroll, 0px\)\)/);
 const coverTemplate = await readFile('src/templates/components/home/cover.njk', 'utf8');
-assert.match(coverTemplate, /cover-art\.webp" width="2172" height="724"/);
+assert.match(coverTemplate, /cover-art\.webp 2172w" sizes="[^"]+" width="2172" height="724"/);
 assert.match(coverStyles, /html\[data-long-headlines\] \.cover h1\s*\{[^}]*overflow-wrap: normal;[^}]*word-break: normal;/);
 assert.match(coverStyles, /@media \(prefers-reduced-motion: reduce\) \{\s*\.thread__line \{ display: none; \}/);
 assert.match(coverStyles, /@media \(prefers-reduced-motion: no-preference\)/);

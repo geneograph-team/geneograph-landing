@@ -230,7 +230,12 @@ Decorative illustrations are stored at about twice their largest displayed
 width (measured up to a 1920px viewport) and keep their design aspect ratio in
 `width`/`height` attributes and CSS. Prototype captures and the evidence items
 that open in the full-size viewer keep their original files; they are not
-resized or recompressed.
+resized or recompressed. The four evidence photos also have `-small` copies
+(460–700px) that the discovery cards display, so the viewer still opens the
+originals. The cover adds 1200px and 1800px copies through `srcset`, chosen
+only below the 600px layout where it is drawn at about 147vw; desktop keeps
+the 2172px original. Root paths in `srcset` are made page-relative like `href`
+and `src`.
 
 ## Homepage implementation
 

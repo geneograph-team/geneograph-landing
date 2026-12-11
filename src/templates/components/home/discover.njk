@@ -3,11 +3,12 @@
         <h2 id="discover-title">{{ 'home.discover.title' | tr(locale.id) }}<em>{{ 'home.discover.emphasis' | tr(locale.id) }}</em></h2>
         <p>{{ 'home.discover.intro' | tr(locale.id) }}</p>
     </div>
+    {# Cards show a smaller copy; the viewer opens the full-size image. #}
     {% set evidenceImages = {
-        anna: { file: 'anna-portrait-card.webp', width: 807, height: 1100 },
-        record: { file: 'marriage-record-1908.webp', width: 1100, height: 672 },
-        spouse: { file: 'emil-portrait-card.webp', width: 794, height: 1100 },
-        place: { file: 'riverside-town-photo.webp', width: 1100, height: 805 }
+        anna: { file: 'anna-portrait-card.webp', card: 'anna-portrait-card-small.webp', width: 480, height: 654 },
+        record: { file: 'marriage-record-1908.webp', card: 'marriage-record-1908-small.webp', width: 700, height: 428 },
+        spouse: { file: 'emil-portrait-card.webp', card: 'emil-portrait-card-small.webp', width: 460, height: 637 },
+        place: { file: 'riverside-town-photo.webp', card: 'riverside-town-photo-small.webp', width: 560, height: 410 }
     } %}
     <div class="discover-board" data-board>
         <div class="discover-board__margin">
@@ -43,7 +44,7 @@
                             <span class="discover-board__note-text">{{ 'home.discover.notePaper' | tr(locale.id) }}</span>
                         </span>
                     {% else %}
-                        <img src="/assets/images/discovery/{{ evidenceImages[key].file }}" width="{{ evidenceImages[key].width }}" height="{{ evidenceImages[key].height }}" alt="" draggable="false" loading="lazy" decoding="async">
+                        <img src="/assets/images/discovery/{{ evidenceImages[key].card }}" width="{{ evidenceImages[key].width }}" height="{{ evidenceImages[key].height }}" alt="" draggable="false" loading="lazy" decoding="async">
                         <span class="discover-board__caption">
                             <strong>{{ ('home.discover.' + key) | tr(locale.id) }}</strong>
                             <small>{{ ('home.discover.' + key + 'Type') | tr(locale.id) }}</small>

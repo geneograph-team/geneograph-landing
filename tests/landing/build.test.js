@@ -350,6 +350,13 @@ for (const mode of ['production', 'local-test'])
             assert.doesNotMatch(html, /data-board-thread|discover-board__anchor/);
             for (const name of ['installation-base.webp', 'installation-foreground.webp', 'anna-portrait-card.webp', 'marriage-record-1908.webp', 'emil-portrait-card.webp', 'riverside-town-photo.webp', 'research-note-card.webp'])
                 assert.ok(output.includes('assets/images/discovery/' + name));
+            // Cards use the smaller copies; the viewer links keep the full-size images.
+            for (const name of ['anna-portrait-card', 'marriage-record-1908', 'emil-portrait-card', 'riverside-town-photo'])
+            {
+                assert.match(html, new RegExp('<img src="[^"]*discovery/' + name + '-small\\.webp"'));
+                assert.match(html, new RegExp('href="[^"]*discovery/' + name + '\\.webp" data-view-capture'));
+            }
+            assert.match(html, /cover-art-1200\.webp 1200w, [^"]*cover-art-1800\.webp 1800w, [^"]*cover-art\.webp 2172w" sizes="\(max-width: 600px\) 147vw, 2172px"/);
             assert.equal((html.match(/data-board-card="[^"]+" aria-pressed="false" disabled/g) || []).length, 5);
             assert.equal((html.match(/data-board-panel="/g) || []).length, 5);
             assert.match(html, /class="discover-board__note-content"/);
@@ -391,7 +398,7 @@ for (const mode of ['production', 'local-test'])
             assert.doesNotMatch(html, /api\.web3forms\.com\/submit|name="access_key"/);
         else
             for (const match of html.matchAll(/name="access_key" value="([^"]+)"/g)) productionKeys.add(match[1]);
-        for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g))
+        for (const match of [...html.matchAll(/\b(?:href|src)="([^"]+)"/g), ...[...html.matchAll(/\bsrcset="([^"]+)"/g)].flatMap(set => set[1].split(',').map(candidate => [, candidate.trim().split(/\s+/)[0]]))])
         {
             const value = match[1].replaceAll('&amp;', '&');
             if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(value)) continue;

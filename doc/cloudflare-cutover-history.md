@@ -1,6 +1,10 @@
-# Cloudflare deployment and rollback runbook
+# Cloudflare cutover history
 
-Status: the apex custom domain is attached to the production Worker, and the founder confirmed the live page checklist. PR #25 configured automatic Cloudflare deployment on `default` and made the Pages workflow manual-only. The first manual and subsequent automatic deployments passed. This change removes the manual Pages workflow; the founder performs any remaining Pages/account operations separately. Merge only after the retirement prerequisites below are confirmed. No prototype, email or shared Zero Trust migration. Earlier branch previews were retired; [historical investigation](historical-preview-investigation.md) records the evidence. The founder subsequently approved a single standalone redesign preview on 4 December 2026; see the activation instructions below.
+Record of the December 2026 migration of the landing from GitHub Pages to Cloudflare Workers Static Assets. It is evidence, not current instructions: the [deployment runbook](deployment-runbook.md) owns routine deployment and rollback.
+
+## Status at the end of the cutover
+
+Status: the apex custom domain is attached to the production Worker, and the founder confirmed the live page checklist. PR #25 configured automatic Cloudflare deployment on `default` and made the Pages workflow manual-only. The first manual and subsequent automatic deployments passed. This change removes the manual Pages workflow; the founder performs any remaining Pages/account operations separately. Merge only after the retirement prerequisites below are confirmed. No prototype, email or shared Zero Trust migration. Earlier branch previews were retired; the [superseded investigation](#superseded-hosted-preview-investigation) records the evidence. The founder subsequently approved a single standalone redesign preview on 4 December 2026; it is now the stage preview described in the [runbook](deployment-runbook.md#stage-preview).
 
 ## Historical inventory before cutover — 2 December 2026
 
@@ -28,35 +32,11 @@ A normalized DNS-only import file was prepared locally at `tests/temp/geneograph
 - On founder approval, attached apex `geneograph.com` to `geneograph-landing` after removing the eight conflicting GitHub Pages apex A/AAAA records. Cloudflare domain ID `e1fb97ea98b3c4ee085e3306072f817be7a6cbfc` enabled, previews disabled; generated proxied AAAA `100::` with automatic TTL. Universal SSL certificate pack active for apex and wildcard. Demo CNAME and MX/TXT values, priority, IDs, TTL and proxy settings verified unchanged. Nameservers and DNSSEC unchanged.
 - Founder confirmed live English and Russian homepages, Contact, legacy Privacy, Legal and prototype browser checks passed. This is founder-reported HTTP/browser evidence, not an independently retrieved HTTP response. Real form delivery, missing-page status, exact browser fragments, mail after cutover and rollback rehearsal remain to be verified separately.
 
-## Current release and trigger verification
+## Release and trigger verification
 
 - PR #25 was merged and manually deployed in [run 46945732898](https://github.com/geneograph-team/geneograph-landing/actions/runs/46945732898) at revision `1512610edfbde2c77cb2288009b1ee04e946b0bc`. Both jobs passed, including the inner tar checksum. Cloudflare confirmed version `d87c37b7-1c3b-4b9e-9bea-43700da0fe79`, deployment `100549f5-3f19-49c4-a4ce-d0597f937c43`, at 100% traffic, with the existing custom domain preserved and preview endpoints disabled.
 - The founder subsequently linearized history; default was `caed5afc6db806f89b8306a880e42a8f88f60a4f`. Its Git tree `d2327e811654285c4382681edb51b338a681da90` is identical to the manually deployed revision's tree. Preserve the artifact's original revision metadata; do not relabel it as a different commit.
 - Delayed push-triggered runs #5 and #8 eventually appeared for older revisions; both rejected stale default revisions before deployment. Their logs confirm the safeguard worked. Root cause of event delay unconfirmed. [Automatic run #9](https://github.com/geneograph-team/geneograph-landing/actions/runs/46949423544) for `484087556a1b4283dd897198d544e7888c23bebb` used event `push` and passed build, artifact checksum and deploy. Cloudflare version `5a54fb88-a099-42e2-97e4-980501138f98`, deployment `3e94d989-8d37-4afb-85e4-9d1b2972d7d6`, was independently confirmed at 100%, with custom domain intact and preview endpoints disabled. The prior successful version `d87c37b7-1c3b-4b9e-9bea-43700da0fe79` and current version are both retrievable through the versions API. This confirms rollback candidates exist, not that a live rollback has been executed.
-
-## Preserve release artifacts
-
-Download both ZIPs from the verified manual run and retain in protected long-term project storage outside the checkout:
-
-| Artifact | ZIP SHA-256 |
-| --- | --- |
-| [Build 15640981895](https://github.com/geneograph-team/geneograph-landing/actions/runs/46945732898/artifacts/15640981895) | `4e3f73d8508ef479545ff1cae0a63afea64b7fa57c0878e3925f20d8fc896a79` |
-| [Deployment evidence 15641741493](https://github.com/geneograph-team/geneograph-landing/actions/runs/46945732898/artifacts/15641741493) | `2fbf1584641d47fae3511ebe2c433f4f3668d173adab9ba266af945d829f6201` |
-
-Both expire on 2 March 2027 at 18:57:54 UTC. Check each original ZIP's SHA-256, extract into a disposable local directory, verify the inner `landing.tar` against `landing.tar.sha256`, and match the build-info revision to the successful run. Retain the deployment metadata and original ZIPs alongside the original DNS export. Retain the first verified automatic run too:
-
-| Artifact | ZIP SHA-256 |
-| --- | --- |
-| [Build 15640604602](https://github.com/geneograph-team/geneograph-landing/actions/runs/46949423544/artifacts/15640604602) | `1cb08812f19f0e49d3e437a250bbf145b4dce62c70011b95a0d7d5fadefc6805` |
-| [Deployment evidence 15642143378](https://github.com/geneograph-team/geneograph-landing/actions/runs/46949423544/artifacts/15642143378) | `4e81924e7463ff23433300a70ced3e6979d5f8ff19e8ea381bd421634dc0cb31` |
-
-These expire on 2 March 2027 at 19:15:10 UTC. Long-term storage and independent archive extraction have not yet been confirmed.
-
-## Routine deployment
-
-Push reviewed changes to `default`. The [Cloudflare workflow](../.github/workflows/validate-landing.yml) validates the same immutable artifact used for upload, including Git revision and tar checksum, with serial workflow execution. Manual dispatch from `default` retries deployment; do not dispatch an old revision. Other refs skip the build and deploy jobs. The `cloudflare-production` environment must allow `default`; remove mandatory reviewers for routine automatic deployment only with founder approval. The production token remains scoped to this Worker, with no DNS or route writes. The configuration deliberately omits both `route` and `routes`, preserving dashboard-managed custom domains (see [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/) and [Worker roles](https://developers.cloudflare.com/workers/authorization/workers/)). Keep workers.dev and preview URLs disabled. Do not introduce routes in CI.
-
-Check each production run after merge, including build, artifact verification, deploy and metadata. Compare the active Worker version, domain, DNS and live pages; preserve the preceding known-good version. A successful upload is not a browser or form test. Failure after upload can mean a new version is already serving; inspect remote state before retrying. The stale-head check is not atomic; pushes during upload can advance default. Check the newest default run actually deployed; if concurrency or reruns leave it pending or skipped, dispatch the current revision again. Do not broaden CI credentials just to fix an unexplained permission error.
 
 ## Final retirement gate
 
@@ -66,25 +46,10 @@ The first automatic Cloudflare deployment succeeded. The former Pages workflow i
 2. Record the landing repository's Settings → Pages configuration, custom domain and HTTPS setting. Preserve organization-level domain verification and any associated DNS record. Inspect the prototype repository separately only to confirm it is unaffected; do not change its Pages settings.
 3. After founder authorizes removal, remove the old apex custom-domain association only from the landing repository and unpublish its Pages site using the repository settings. See [custom domain management](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) and [unpublishing](https://docs.github.com/en/pages/getting-started-with-github-pages/unpublishing-a-github-pages-site). Preserve the Cloudflare Worker-managed apex record and demo CNAME, mail and TXT records. Recheck landing and demo after unpublishing. The actual Pages settings cannot be inspected or changed through the connected GitHub tools. The founder reported live sites working following the retirement instructions and subsequently confirmed obsolete preview environment and tokens removed. Do not infer more detailed account verification than the founder reported.
 4. Merge the reviewed workflow-removal change and verify the resulting automatic Cloudflare run and public URLs. Keep the previous workflow recoverable at revision `484087556a1b4283dd897198d544e7888c23bebb`, but do not restore or execute it without a reviewed recovery plan.
-5. Obsolete branch-preview environments and tokens were removed. `cloudflare-preview` is now in use by the [stage preview](#stage-preview); keep it. Preserve `cloudflare-production`, active deployment tokens, prototype and shared Zero Trust resources.
+5. Obsolete branch-preview environments and tokens were removed. `cloudflare-preview` is now in use by the [stage preview](deployment-runbook.md#stage-preview); keep it. Preserve `cloudflare-production`, active deployment tokens, prototype and shared Zero Trust resources.
 6. Review actual hosting-related privacy disclosures and source access. The hosting-specific review and bilingual disclosure changes are documented in COMPLIANCE.md. Verify account-specific processing arrangements and the published notices after deployment; ongoing compliance remains tracked in #4.
 
 No live rollback, real form submission, Pages setting change or token revocation is performed by this repository change.
-
-## Cloudflare limits and retention
-
-Cloudflare documentation reviewed 2 December 2026 states that requests served as static assets are free, while Worker-script invocations use Workers pricing. The Workers Free limit is 20,000 static files per version and 25 MiB per file; Worker versions are retained for 30 days. The local artifact contains far fewer files and its largest file is approximately 1.3 MiB. Verify the actual account plan and current limits before cutover. Retain a known-good artifact separately because neither Cloudflare version history nor the proposed 90-day GitHub Actions artifact is a permanent backup.
-
-Sources: https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/ ; https://developers.cloudflare.com/workers/platform/limits/ ; https://developers.cloudflare.com/workers/authorization/workers/
-## Production environment and credentials
-
-The founder configured `cloudflare-production` and its secrets; the manual deployment succeeded. Independently verifying GitHub environment settings and secret names is still blocked by connector access. Restrict to `default`, keep administrator bypass disabled, and remove required reviewers when routine automatic deployment is approved. Verify token scope and expiration; rotate before expiry without printing or sharing values. Keep Cloudflare infrastructure-administration credentials separate from CI. No DNS Write or Workers Routes Write is needed by routine CI. After confirming no consumers of the obsolete preview environment and token, retire only those credentials. Shared Zero Trust settings remain unchanged.
-
-## Rollback
-
-**Worker version:** If a later upload regresses the landing, inspect the active version in Cloudflare and the corresponding CI run. With founder approval, roll back to the verified known-good version through the dashboard or `npx wrangler rollback <version-id>` (confirm Worker and version). Verify the domain binding and live site, then revert the offending source change on default to avoid reintroducing it. If the known-good version expires, rebuild from the recorded revision or deploy the verified retained archive using its matching configuration. Do not roll back to retired previews or placeholder versions. Record the new deployment and active version. Authorized live version-switching rehearsal completed on 2 December 2026: switched to preceding version `5a54fb88-a099-42e2-97e4-980501138f98` (deployment `a3be88b2-65fe-4598-8037-3298109a891a`) and independently confirmed 100% allocation, then restored `c64b5df9-0915-4d6d-9044-857569db930a` (deployment `1fb1d0c5-ec6c-45f9-9723-786c598f50f6`) at 100%. The custom domain remained attached, and the two releases have identical production source/build inputs. No DNS or source change; browser behavior during the switch was not independently tested.
-
-**Hosting fallback:** Preserve the original zone export and GitHub Pages domain/TLS settings. If the Worker cannot be recovered, prepare a separately approved disaster-recovery PR restoring the archived Pages workflow from `484087556a1b4283dd897198d544e7888c23bebb` and the known-good landing content; confirm the hosting settings and validated artifact before running it. With founder approval, detach only the apex custom domain, verify its managed record is gone, and restore the four A and four AAAA records recorded above as DNS-only with TTL 900. Do not change the demo CNAME, MX, TXT, nameservers or DNSSEC. Verify public DNS, HTTPS, EN/RU and legal routes, demo and mail; if Pages has been unpublished, restore its deployment and verified custom-domain binding first in a safe coordinated order. A Worker rollback cannot restore DNS or Pages settings. Recovery timing and full rollback rehearsal remain unverified. Keep the stable Cloudflare version and archived artifact as the primary recovery path.
 
 ## Verification evidence
 
@@ -92,14 +57,16 @@ On 2 December 2026 local Wrangler tests of both local-test and production artifa
 
 A local candidate archive is at `tests/temp/landing-candidate-20261202.tar`, SHA-256 `0564efe2084851274ed658491147995c55d4833dc5488e4f4ff0ee6de355c4eb`. Its Git metadata records revision `733cc919751d1922a77b5d0827100450dad1a235`, tag `v0.1.0`, distance 15; the source tree was dirty, so the revision is not a complete provenance record. This local file is mutable and is not the final immutable release artifact. Durable archive retention remains unconfirmed. Worker version-switching rehearsal is recorded above; disaster-recovery from a local archive or DNS fallback has not been rehearsed.
 
-## Stage preview
+## Rollback rehearsal
 
-Approved 4 December 2026 and converted to a stage preview on 11 December 2026. The [stage workflow](../.github/workflows/deploy-stage.yml) and configuration are separate from the production deployment. Pushes to the `stage` branch deploy local-test output, including its non-submitting form handler and noindex response header, so changes can be reviewed before they reach `default`. The production Worker and apex domain are unaffected.
+Authorized live version-switching rehearsal completed on 2 December 2026: switched to preceding version `5a54fb88-a099-42e2-97e4-980501138f98` (deployment `a3be88b2-65fe-4598-8037-3298109a891a`) and independently confirmed 100% allocation, then restored `c64b5df9-0915-4d6d-9044-857569db930a` (deployment `1fb1d0c5-ec6c-45f9-9723-786c598f50f6`) at 100%. The custom domain remained attached, and the two releases have identical production source/build inputs. No DNS or source change; browser behavior during the switch was not independently tested.
 
-1. Configure the repository's `cloudflare-preview` GitHub Actions environment for the `stage` branch only, with environment secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Reuse the existing account ID, not the production token. Issue a dedicated deployment token with the required Workers upload permissions and restrict it to the preview Worker where supported. No DNS or route writes are needed in CI. Do not paste credentials into source or chat.
-2. Push the commit to review to `stage`, or run **Deploy stage preview to Cloudflare** on `stage` manually. The workflow validates the build, retains its immutable archive, and deploys using `wrangler.preview.jsonc`. A successful first deployment creates `geneograph-preview` with workers.dev and version URLs disabled.
-3. In Cloudflare, attach only `preview.geneograph.com` as a custom domain to `geneograph-preview` once that Worker exists. Cloudflare handles the custom-domain DNS record and certificate. Keep the existing apex, demo and mail records unchanged. Initial inspection on 4 December found no Worker or DNS record for this preview; check again before binding.
-4. Verify HTTPS for the English and Russian homepage, Contact, Legal and resource pages. Confirm `X-Robots-Tag: noindex, nofollow` on the preview, no real form network requests on simulated submissions, and that production keeps its normal form configuration. The preview is publicly accessible to anyone with its URL; noindex is not authentication.
-5. Each validated `stage` push updates the preview independently of production; pushes to `default` no longer update it. Remove the preview custom domain and disable its workflow when no longer needed, with founder approval.
+## Superseded hosted-preview investigation
 
-Setup is pending until the dedicated environment credentials, first deployment and domain binding are confirmed. No new hosting resources or permissions have been created by this configuration change.
+The founder removed hosted previews from the approved landing architecture on 2 December 2026. This record is historical; it does not prescribe current deployment behavior.
+
+A temporary Worker-specific preview-only Cloudflare Access application restricted sign-in to the founder through One-time PIN. Anonymous requests for stable and unique URLs redirected to Access. The founder reported successful sign-in, English and Russian rendering, legal links, assets, and mock form success and error behavior. The landing artifact excluded live form endpoints and keys. These results established technical feasibility, not production readiness.
+
+A proposed PR-triggered workflow conflicted with the `default`-only GitHub environment rule because GitHub evaluates the workflow run ref. A possible `workflow_run` design required careful artifact provenance, untrusted archive handling, stale-run checks, cleanup races and separation of credentials from PR-controlled code. This design was not implemented or activated and is superseded by founder-led local review and default-only production deployment.
+
+On 2 December 2026 the preview URLs were disabled; anonymous requests to all four stable and unique URLs returned 404, and the founder confirmed the prior authenticated browser could no longer see either preview. Both preview instances were deleted before the Worker-specific Access application was removed. The landing Worker and shared Zero Trust identity providers were retained. No production DNS changes were made.

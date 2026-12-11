@@ -12,7 +12,7 @@ Read this file first, then the related issue, PR and relevant sections below. Cu
 | --- | --- |
 | Product content and positioning | [PRODUCT.md](PRODUCT.md) |
 | Design, styling and accessibility | [DESIGN.md](DESIGN.md); `.impeccable/design.json` (machine-readable tokens) |
-| Build, localization, hosting and deployment | [Architecture](doc/architecture.md); [deployment runbook](doc/cloudflare-cutover-draft.md) |
+| Build, localization, hosting and deployment | [Architecture](doc/architecture.md); [deployment runbook](doc/deployment-runbook.md) |
 | Prototype captures | [DESIGN.md](DESIGN.md#homepage-concept-implementation) |
 | Licensing, privacy and notices | [COMPLIANCE.md](COMPLIANCE.md) |
 | Documentation | [Documentation ownership](doc/architecture.md#documentation-ownership-and-verification) |
@@ -131,7 +131,7 @@ Never skip material correctness, security, accessibility, licensing or deploymen
 ## 7. Protected operations
 
 - **Every CI or deployment change requires separate, specific founder approval**, even with implementation authorization. This includes GitHub Actions workflows, Wrangler configuration, build/publish scripts, triggers, test jobs, environments, secrets and CI settings. Ask before modifying them; never alter CI just to run tests.
-- Pushes to `default` trigger validation and deployment of the production landing (live forms). Pushes to `stage` deploy the stage preview (local-test output, simulated forms, noindex). Keep `default` release-ready. Cloudflare is the only landing deployment provider; the prototype's GitHub Pages deployment is independent. Keep `route` and `routes` absent from Wrangler configuration; routine CI must not edit DNS or routes. Never deploy local-test output to the production Worker or production output to the preview Worker. Cutover and rollback requirements are in [doc/architecture.md](doc/architecture.md) and the [deployment runbook](doc/cloudflare-cutover-draft.md).
+- Pushes to `default` trigger validation and deployment of the production landing (live forms). Pushes to `stage` deploy the stage preview (local-test output, simulated forms, noindex). Keep `default` release-ready. Cloudflare is the only landing deployment provider; the prototype's GitHub Pages deployment is independent. Keep `route` and `routes` absent from Wrangler configuration; routine CI must not edit DNS or routes. Never deploy local-test output to the production Worker or production output to the preview Worker. Deployment and rollback requirements are in [doc/architecture.md](doc/architecture.md) and the [deployment runbook](doc/deployment-runbook.md).
 - The production build contains the live form configuration; never publish it manually. Local-test output must not submit forms or contain live endpoints or keys.
 - The non-deployed `design-backups/` directory (if present) holds prior illustrative designs; do not link it into the live site.
 - Protect all user work and unrelated repository files. Never change agreed product scope or merge without authorization.

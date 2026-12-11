@@ -434,7 +434,7 @@ single Contact action. No artwork, search, new script, service or dependency.
 Use existing bilingual routes and registry, including equivalent locale
 links. Keep What's new unlinked until its actual routes are implemented.
 Current-demo limitations and future plans are distinct; #33 owns approved
-FAQ content and scope. Final browser review and QA remain outstanding.
+FAQ content and scope. Release browser QA is tracked in #22.
 
 ## Contact and Legal (#35)
 

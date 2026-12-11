@@ -1,7 +1,7 @@
 # Landing compliance handoff — issue #2
 
 This is a technical implementation record, not legal certification.
-The public repository retains GPL-3.0. The landing now uses Cloudflare Workers Static Assets; the separate prototype remains on GitHub Pages. See [deployment and rollback runbook](doc/cloudflare-cutover-draft.md). The hosting-specific transparency review is recorded below. This is not a certification of GDPR compliance; verify account-specific contractual arrangements and retention separately. Historical findings below describe the earlier GitHub Pages deployment.
+The public repository retains GPL-3.0. The landing now uses Cloudflare Workers Static Assets; the separate prototype remains on GitHub Pages. See [deployment and rollback runbook](doc/deployment-runbook.md). The hosting-specific transparency review is recorded below. This is not a certification of GDPR compliance; verify account-specific contractual arrangements and retention separately. Historical findings below describe the earlier GitHub Pages deployment.
 Ongoing requirements are tracked in [landing issue #4](https://github.com/geneograph-team/geneograph-landing/issues/4).
 Keep personal information, account-specific evidence, contracts, internal
 decisions and confidential legal assessments in restricted records.

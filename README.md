@@ -46,7 +46,7 @@ templates. Generated interactive messages come from the same catalogs. Narrow
 redirects preserve the prototype's current legal and Help links until its
 separately coordinated update. Other former URLs are not supported.
 
-Pushes to `default` validate and deploy the immutable production artifact through `cloudflare-production`; a manual dispatch from `default` retries deployment. Pushes to the `stage` branch build local-test output, retaining simulated forms and noindex headers, and deploy it to the stage preview through `cloudflare-preview`; use it to review changes before they reach `default`. Cloudflare is the sole routine landing deployment provider. The former GitHub Pages workflow has been removed; keep the version and archived artifact as the primary recovery path. See the [deployment and rollback runbook](doc/cloudflare-cutover-draft.md) for operational instructions, evidence and remaining migration checks.
+Pushes to `default` validate and deploy the immutable production artifact through `cloudflare-production`; a manual dispatch from `default` retries deployment. Pushes to the `stage` branch build local-test output, retaining simulated forms and noindex headers, and deploy it to the stage preview through `cloudflare-preview`; use it to review changes before they reach `default`. Cloudflare is the sole routine landing deployment provider. The former GitHub Pages workflow has been removed; keep the version and archived artifact as the primary recovery path. See the [deployment and rollback runbook](doc/deployment-runbook.md) for operational instructions; the finished migration from GitHub Pages is recorded in the [cutover history](doc/cloudflare-cutover-history.md).
 
 ## Adding a language
 

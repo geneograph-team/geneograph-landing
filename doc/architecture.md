@@ -2,16 +2,12 @@
 
 ## Status and scope
 
-Approved architecture and prototype-alignment decisions, 2 December 2026.
-The hosting foundation is implemented and the founder verified the public
-Cloudflare landing after the custom-domain cutover. The first automatic
-Cloudflare deployment was verified and the old landing Pages workflow is retired.
-Localized static generation (#11) is implemented and released. On 3 December
-2026 the founder confirmed browser QA passed and approved acceptance. The
-[validation and deployment run](https://github.com/geneograph-team/geneograph-landing/actions/runs/47101781647)
-for revision `e52ef5f` completed successfully. On 11 December 2026 the founder
-approved migrating the whole site to the Art of Discovery design and removing
-the former edition; the build has a single edition.
+Architecture and prototype-alignment decisions approved on 2 December 2026,
+as currently implemented: the landing is served from Cloudflare (see the
+[deployment runbook](deployment-runbook.md)), localized static generation is
+released, and the whole site uses the Art of Discovery design in a single
+build. The finished hosting migration is recorded in the
+[cutover history](cloudflare-cutover-history.md).
 
 The landing remains a static, framework-free, multi-page website for the
 GeneoGraph prototype. The interactive prototype remains a separate static
@@ -153,7 +149,7 @@ content section below records the architecture direction; finalize the exact
 schema and implement the parser and article routes under #12. The first-release
 page scope is owned by landing issue #12.
 
-## Design foundation (#10)
+## Design foundation
 
 The design foundation pins prototype palette v3.3.0 at commit
 `9bfcb00e9f94423c618d385bfafd98a704375111`. Its JSON and CSS snapshots live
@@ -194,18 +190,14 @@ experimental accent proposal, not production palette approval.
 
 ## Deployment and rollout boundaries
 
-Use founder-led local review and short-lived branches. Local-test output must not submit forms or contain live endpoints or keys; use a local HTTP server or Wrangler dev for routing checks. The founder approved one public, non-indexed preview on 4 December 2026 and, on 11 December 2026, turned it into a stage preview deployed from the `stage` branch. It reuses the local-test build; simulated forms, no live submission endpoint or key, and the existing `X-Robots-Tag: noindex, nofollow` header remain intact. No additional build mode, per-branch previews or privileged PR deployments. Historical feasibility evidence is in [the superseded investigation](historical-preview-investigation.md).
+Use founder-led local review and short-lived branches. Local-test output must not submit forms or contain live endpoints or keys; use a local HTTP server or Wrangler dev for routing checks. The founder approved one public, non-indexed preview on 4 December 2026 and, on 11 December 2026, turned it into a stage preview deployed from the `stage` branch. It reuses the local-test build; simulated forms, no live submission endpoint or key, and the existing `X-Robots-Tag: noindex, nofollow` header remain intact. No additional build mode, per-branch previews or privileged PR deployments. Earlier feasibility evidence is in the [cutover history](cloudflare-cutover-history.md#superseded-hosted-preview-investigation).
 
-Production deployment is a push to `default`, followed by GitHub Actions validation, an immutable artifact and Wrangler deployment through the `cloudflare-production` environment. A manual dispatch on `default` retries the same flow. Serialize workflow runs, reject stale revisions before upload and check again afterward. The deploy job consumes the build's immutable artifact by ID and checks digest and Git revision. `workers.dev` and version URLs stay disabled. The apex custom domain is managed in Cloudflare independently of the workflow; omit `route` and `routes` rather than manage the binding through Wrangler. The environment and API token must be restricted to the intended Worker and `default`; do not store credentials in source or logs. Recover using the retained known-good Worker version or verified release archive. The old landing Pages workflow can be restored from Git history only as an explicitly authorized disaster-recovery measure. See [the deployment runbook](cloudflare-cutover-draft.md).
+Production deployment is a push to `default`, followed by GitHub Actions validation, an immutable artifact and Wrangler deployment through the `cloudflare-production` environment. A manual dispatch on `default` retries the same flow. Serialize workflow runs, reject stale revisions before upload and check again afterward. The deploy job consumes the build's immutable artifact by ID and checks digest and Git revision. `workers.dev` and version URLs stay disabled. The apex custom domain is managed in Cloudflare independently of the workflow; omit `route` and `routes` rather than manage the binding through Wrangler. The environment and API token must be restricted to the intended Worker and `default`; do not store credentials in source or logs. Recover using the retained known-good Worker version or verified release archive. The old landing Pages workflow can be restored from Git history only as an explicitly authorized disaster-recovery measure. See [the deployment runbook](deployment-runbook.md).
 
 The stage preview has an independent workflow (`deploy-stage.yml`, triggered by pushes to `stage` or a manual dispatch on `stage`), immutable artifact, `cloudflare-preview` GitHub environment, and separate `geneograph-preview` Worker using `wrangler.preview.jsonc`. It builds `npm run build:local` after the existing test suite and rejects stale `stage` revisions. Its deployment cannot target `geneograph-landing`; both alternative Worker URLs stay disabled. The `preview.geneograph.com` custom domain is attached separately after the first successful upload. Production configuration remains unchanged. Set up preview credentials independently; do not broaden or reuse the production token. The same noindex local-test canonical/sitemap behavior is retained; no additional indexing or access infrastructure. See the runbook for activation and verification.
 
-1. Hosting migration (#21): verify unchanged output locally, inventory DNS and domain configuration, prepare an artifact and rollback plan, and obtain separate approval for production activation and cutover.
-2. Localization foundation (#11): introduce Eleventy, Nunjucks and i18next without redesigning the public site.
-3. Design system and content (#10, #12–#20): implement approved design and page scope in focused changes.
-4. Integration and release (#22): the former edition switch was removed on 11 December 2026. Production and local-test are the only build choices; both render the same pages and differ only in live form configuration, `noindex` headers and local-only showcases. Clean output on each build and exclude unpublished files.
+Production and local-test are the only build modes; both render the same pages and differ only in live form configuration, `noindex` headers and local-only showcases. Clean output on each build and exclude unpublished files. Permanent retention of a known-good release artifact is still unconfirmed, and release checks for the current site (live browser QA and a controlled form test) are tracked in [#22](https://github.com/geneograph-team/geneograph-landing/issues/22). Do not claim these checks passed until evidence exists.
 
-The Cloudflare zone, intended Worker deployment, DNS preservation and domain binding were verified through Cloudflare; the founder confirmed live page checks. The first automatic deployment passed with the expected domain binding. Permanent artifact retention, controlled live form checks, hosting disclosure review and rollback rehearsal remain outstanding until separately recorded. Do not claim these checks passed until evidence exists.
 ## Documentation ownership and verification
 
 Follow the prototype's single-authoritative-home principle.
@@ -218,6 +210,8 @@ Follow the prototype's single-authoritative-home principle.
 | [PRODUCT.md](../PRODUCT.md) | Product positioning and capability boundaries |
 | [DESIGN.md](../DESIGN.md) and `.impeccable/design.json` | Design guidance and machine-readable tokens |
 | [COMPLIANCE.md](../COMPLIANCE.md) | License and compliance review |
+| [Deployment runbook](deployment-runbook.md) | Routine deployment, credentials, rollback and the stage preview |
+| [Cutover history](cloudflare-cutover-history.md) | Evidence from the December 2026 hosting migration (record only) |
 | [Git branching model](git-branching-model.md) and [commit style](git-commit-style.md) | Branch policy for local commits and cloud agent PRs, required repository settings, commit conventions (not agent Git permissions, owned by AGENTS.md) |
 | `tests/README.md` (once introduced) | Test ownership and commands |
 | GitHub issues | Scoped implementation tasks, acceptance and progress |

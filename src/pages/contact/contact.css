@@ -53,7 +53,7 @@ body:has(.contact-main--editorial),
     border: 1px solid var(--editorial-sand);
     border-radius: 4px;
 }
-.contact-main--editorial .contact-privacy { font-size: 14px; color: #E3E5D7; }
+.contact-main--editorial .contact-privacy { max-width: 64ch; font-size: 14px; color: #E3E5D7; }
 .contact-main--editorial .contact-privacy a { color: inherit; text-decoration-color: currentColor; }
 .contact-main--editorial .contact-submit {
     min-height: 48px;

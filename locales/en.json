@@ -213,7 +213,7 @@
             "title": "Contact — GeneoGraph"
         },
         "intro": {
-            "title": "Contact GeneoGraph.",
+            "title": "Contact GeneoGraph",
             "description": "Have a question about the project or the demo? Send us a message and we’ll reply by email."
         },
         "form": {
@@ -393,6 +393,7 @@
         "artOfDiscovery": "The Art of Discovery",
         "seoDescription": "Discover your family history with GeneoGraph — an intuitive, creative workspace for exploring people, memories and connections.",
         "note": "Interactive prototype · No account required",
+        "deviceNote": "Best on a desktop or laptop",
         "explore": "Explore the workspace",
         "footer": "People, evidence and ideas — together.",
         "threadStart": "Follow",

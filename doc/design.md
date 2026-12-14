@@ -237,6 +237,11 @@ only below the 600px layout where it is drawn at about 147vw; desktop keeps
 the 2172px original. Root paths in `srcset` are made page-relative like `href`
 and `src`.
 
+Keep interface text at 12px or more, and at 13px or more when it carries
+information; standalone links are at least 24px high. Body text stays within
+about 75 characters per line. Below 600px the cover note also says that the
+demo is best on a desktop or laptop.
+
 ## Homepage implementation
 
 The homepage includes the cover, Thread, product exhibition, editorial

@@ -33,7 +33,7 @@
     padding-block: clamp(40px, 6vw, 80px);
 }
 .help-topics { position: sticky; top: 100px; display: grid; align-content: start; gap: 4px; min-width: 0; }
-.help-topics h2 { font: 650 12px/1.5 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; margin-block-end: 12px; }
+.help-topics h2 { font: 650 13px/1.5 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; margin-block-end: 12px; }
 .help-topics a {
     display: block;
     padding: 10px 0;
@@ -82,7 +82,7 @@
 }
 .help-question__indicator::after { transform: rotate(90deg); }
 .help-question[open] .help-question__indicator::after { display: none; }
-.help-answer { max-width: 76ch; padding: 0 32px 20px 4px; font-size: 16px; line-height: 1.7; }
+.help-answer { max-width: 66ch; padding: 0 32px 20px 4px; font-size: 16px; line-height: 1.7; }
 .help-answer p { color: inherit; margin: 0; }
 .help-answer p + p { margin-block-start: 12px; }
 .help-answer a { color: var(--editorial-forest); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }

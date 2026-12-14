@@ -211,20 +211,19 @@ artwork, preserving its aspect ratio and leaving the separate Discovery
 illustrations unchanged. Slightly desaturate and darken the artwork and
 use a soft Cover Green edge overlay below the trace, echoing the hero.
 The outer crops begin up to 50px apart from their assembled positions
-(capped at 8vw on narrow screens). They assemble during the first 30% of
-the existing scroll progress; then a single warm Ivory light travels along a graceful two-loop SVG path from outside
-the left edge to beyond the right edge, with a short, progressively fading
-trail. The 2.3px Ivory trail uses stronger graduated opacity and a soft
-glow. No pins, static full cord or timer-driven repetition. A more generous
-420px desktop band and responsive padding give the chapter room to breathe.
-Wait until the whole green band is visible (or the whole artwork for
-taller stacked content). Scroll progress spans 78% of viewport height,
-capped at 660px and the natural visible travel before the artwork reaches
-the viewport top. No sticky interval or extra scroll spacer: the green
-band ends immediately after its normal content padding. Derive the dot
-and all visible trail segments from the same SVG route geometry so the
-trail always meets the dot. Reduced motion and no JS show the complete
-artwork without a moving trace. The cover artwork remains unchanged. The new artwork is
+(capped at 8vw on narrow screens). The motion plays by itself, once, when
+60% of the artwork is in view; scrolling starts it but never drives it. The
+crops glide together in 1.3 seconds, then a golden cord in the colors of the
+One clue thread draws itself across all three in about three seconds, led by
+a small light, and stays. Its path crosses the letter, loops once, passes
+below the portrait's face and winds around the church tower, where a mask
+hides the part behind the spire. The fine footer rule follows last. Build the
+cord from layered strokes of one SVG path instead of blur filters, so it draws
+smoothly. No repetition, pins or sticky interval. A more generous
+420px desktop band and responsive padding give the chapter room to breathe;
+the green band ends immediately after its normal content padding. Reduced
+motion and no JS show the assembled artwork with the finished cord.
+The cover artwork remains unchanged. The new artwork is
 illustrative, not a product screenshot or verified historical record.
 The approved Thread artwork is stored at
 `src/images/home/thread-art.webp`, resized to 1480 × 592 without other

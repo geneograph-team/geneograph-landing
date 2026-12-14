@@ -156,8 +156,6 @@ html[data-long-headlines] .cover__art::after {
     background: var(--gg-background);
     color: var(--gg-text);
     overflow: clip;
-    --thread-connection: 1;
-    --thread-factor: 0;
 }
 .thread__band { background: var(--editorial-cover); color: var(--editorial-ivory); overflow: hidden; }
 .thread__grid {
@@ -220,29 +218,33 @@ html[data-long-headlines] .cover__art::after {
     pointer-events: none;
 }
 .thread__line { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; overflow: hidden; }
-.thread__trail {
-    fill: none;
-    stroke: var(--editorial-ivory);
-    stroke-width: 2.3;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    vector-effect: non-scaling-stroke;
-    filter: drop-shadow(0 0 3px #F3E9D788);
-}
-.thread__trail--tail { opacity: .25; }
-.thread__trail--middle { opacity: .38; }
-.thread__trail--head { opacity: .65; }
-.thread__dot { fill: #FFF4DC; filter: drop-shadow(0 0 3px #F3E9D7AA); }
+/* The golden cord of the One clue section, in artwork pixels. Layered strokes
+   stand in for blur, so drawing it stays light. */
+.thread__strand { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: calc(var(--strand) * var(--thread-scale, 1)); }
+.thread__strand--shadow { --strand: 6px; stroke: #0A0405; opacity: .24; transform: translate(2px, 5px); }
+.thread__strand--aura { --strand: 34px; stroke: #E8962E; opacity: .05; }
+.thread__strand--halo { --strand: 24px; stroke: #E8962E; opacity: .07; }
+.thread__strand--bloom { --strand: 15px; stroke: #F2A743; opacity: .11; }
+.thread__strand--glow { --strand: 8.5px; stroke: #FFC35C; opacity: .24; }
+.thread__strand--cord { --strand: 4px; stroke: #D08F35; }
+.thread__strand--core { --strand: 1.7px; stroke: #FFEDBE; }
+.thread__strand--gleam { --strand: 4.5px; stroke: #FFFBEA; opacity: 0; }
 .thread__footer { display: flex; align-items: center; justify-content: flex-end; padding-block: 18px 16px; }
 .thread__footer-rule { display: block; width: 24%; height: 1px; flex-shrink: 0; background: var(--editorial-sand); transform-origin: left; }
 @media (prefers-reduced-motion: no-preference) {
     html[data-home-ready] .cover__art img { transform: translate(calc(-1 * var(--cover-art-anchor)), calc(-50% + var(--cover-scroll, 0px))); transition: transform .65s cubic-bezier(.15, .7, .25, 1); }
-    html[data-home-ready] .thread__fragment { transform: translateX(calc(var(--thread-factor) * var(--thread-shift))); }
-    html[data-home-ready] .thread__footer-rule { transform: scaleX(var(--thread-connection)); }
+    .thread[data-thread-state] .thread__fragment { transition: transform 1.3s cubic-bezier(.22, 1, .36, 1); }
+    .thread[data-thread-state="apart"] .thread__fragment { transform: translateX(var(--thread-shift)); will-change: transform; }
+    .thread[data-thread-state] .thread__strand { stroke-dasharray: 1 1.1; stroke-dashoffset: 1; }
+    .thread[data-thread-state="joined"] .thread__strand { animation: thread-draw 3.2s .75s cubic-bezier(.45, .05, .4, 1) forwards; }
+    /* The light leads the cord and leaves with it. */
+    .thread[data-thread-state] .thread__strand--gleam { stroke-dasharray: .018 2; stroke-dashoffset: .018; }
+    .thread[data-thread-state="joined"] .thread__strand--gleam { animation-name: thread-lead; }
+    .thread[data-thread-state] .thread__footer-rule { transition: transform 1s 3.3s cubic-bezier(.22, 1, .36, 1); }
+    .thread[data-thread-state="apart"] .thread__footer-rule { transform: scaleX(0); }
 }
-@media (prefers-reduced-motion: reduce) {
-    .thread__line { display: none; }
-}
+@keyframes thread-draw { to { stroke-dashoffset: 0; } }
+@keyframes thread-lead { 0% { opacity: 0; } 4%, 96% { opacity: .95; } 100% { stroke-dashoffset: -.982; opacity: 0; } }
 @media (max-width: 1120px) {
     .cover { --cover-header-height: var(--header-height, 65px); }
     .cover__inner, .cover__foot, .thread__grid, .thread__footer { padding-inline: 18px; }
@@ -266,6 +268,7 @@ html[data-long-headlines] .cover__art::after {
     .thread__footer { font-size: 11px; }
 }
 @media (max-width: 600px) {
+    .thread__line { --thread-scale: 1.7; }
     .cover { min-height: 0; justify-content: flex-start; }
     .cover__inner { padding: 30px 22px 0; margin: 0 auto; }
     .cover__copy { width: 100%; }

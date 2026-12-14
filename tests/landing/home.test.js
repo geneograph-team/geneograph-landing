@@ -185,87 +185,45 @@ listButton.events.click();
 assert.equal(clueMedia.childNodes[0], notePreview, 'Reopening keeps the preview and its loaded pictures');
 console.log('Photograph story passed');
 
-// Motion follows scroll and the live OS preference; no stored override is read.
+// The cover drifts with scroll and follows the live OS preference.
 const media={matches:false,addEventListener(name,fn){this.change=fn;}};
-const styles=()=>({values:{},setProperty(key,value){this.values[key]=value;}});
-let bandTop=700, bandHeight=420, sceneHeight=300, sceneOffset=60;
-const svgNode = () => ({ attrs: {}, setAttribute(name, value) { this.attrs[name] = value; } });
-const trace = svgNode(), dot = svgNode(), trails = [svgNode(), svgNode(), svgNode()];
-const route = { getTotalLength: () => 800, getPointAtLength: distance => ({ x: distance - 16, y: 185 }) };
-const sceneMotion={
-    getBoundingClientRect:()=>({top:bandTop+sceneOffset,height:sceneHeight}),
-    querySelector: selector => selector === '[data-thread-trace]' ? trace : selector === '[data-thread-dot]' ? dot : selector === '[data-thread-route]' ? route : null,
-    querySelectorAll: selector => selector === '[data-thread-trail]' ? trails : []
-};
-const bandMotion={getBoundingClientRect:()=>({top:bandTop,height:bandHeight})};
-const cover={style:styles()}, bridge={style:styles(),querySelector:selector=>selector==='.thread__scene'?sceneMotion:selector==='.thread__band'?bandMotion:null};
+const cover={style:{values:{},setProperty(key,value){this.values[key]=value;}}};
 const listeners={};
-const page={documentElement:{dataset:{}},querySelector:selector=>selector==='.cover'?cover:selector==='.thread'?bridge:null};
-const view={matchMedia:()=>media,innerHeight:800,scrollY:100,addEventListener:(name,fn)=>{listeners[name]=fn;},requestAnimationFrame:fn=>fn()};
+const threadArtwork={};
+const thread={dataset:{},querySelector:selector=>selector==='.thread__scene'?threadArtwork:null};
+const page={documentElement:{dataset:{}},querySelector:selector=>selector==='.cover'?cover:selector==='.thread'?thread:null};
+const view={matchMedia:()=>media,scrollY:100,addEventListener:(name,fn)=>{listeners[name]=fn;},requestAnimationFrame:fn=>fn()};
 vm.runInNewContext(source,{document:page,window:view});
 assert.equal(cover.style.values['--cover-scroll'],'4.5px');
-assert.equal(bridge.style.values['--thread-connection'], '0');
-assert.equal(bridge.style.values['--thread-factor'], '1');
-const progress=()=>Number(bridge.style.values['--thread-connection']);
-const start=800-420;
-const travel=440;
-// The artwork is fully visible before the band has entered completely.
-bandTop=start+30; listeners.scroll(); assert.equal(progress(),0);
-bandTop=start; listeners.scroll(); assert.equal(progress(),0);
-bandTop=start-travel/2; listeners.scroll(); assert.ok(Math.abs(progress()-.5)<.000001);
-assert.equal(bridge.style.values['--thread-factor'], '0');
-assert.equal(trace.attrs.opacity, '1');
-const headProgress = (.5 - .30) / .70;
-assert.ok(Math.abs(Number(dot.attrs.cx) - (headProgress * 800 - 16)) < .000001);
-function assertConnected()
+assert.equal(thread.dataset.threadState,undefined,'Without an observer the Thread artwork stays complete');
+view.scrollY=200;listeners.scroll();assert.equal(cover.style.values['--cover-scroll'],'9px');
+media.matches=true;media.change();assert.equal(cover.style.values['--cover-scroll'],'0px');
+// The Thread plays once, when most of the artwork is in view, independent of further scrolling.
+let observed, watching=false;
+class IntersectionObserver
 {
-    for (const trail of trails)
-        assert.ok(trail.attrs.d.endsWith(' L' + dot.attrs.cx + ' ' + dot.attrs.cy));
+    constructor(callback, options) { observed = { callback, options }; }
+    observe(target) { watching = target; }
+    disconnect() { watching = false; }
 }
-assertConnected();
-for (const [index, span] of [.14, .09, .04].entries())
-{
-    const first = Number(trails[index].attrs.d.slice(1).split(' ')[0]);
-    assert.ok(Math.abs(first - ((headProgress-span)*800-16)) < .000001);
-}
-// Progress follows ordinary scrolling without a sticky interval.
-bandTop=100; listeners.scroll();
-const earlierProgress=progress();
-bandTop=0; listeners.scroll();
-assert.ok(progress()>earlierProgress);
-assertConnected();
-bandTop=start-travel; listeners.scroll(); assert.ok(Math.abs(progress()-1)<.000001);
-assert.equal(trace.attrs.opacity, '0');
-bandTop=700; listeners.scroll(); assert.equal(progress(),0);
-assert.equal(trace.attrs.opacity, '0');
-bandTop=start-travel*.15; listeners.scroll();
-assert.ok(Math.abs(Number(bridge.style.values['--thread-factor'])-.5)<.000001);
-assert.equal(trace.attrs.opacity, '0');
-bandTop=start-travel*.30; listeners.scroll();
-assert.ok(Math.abs(Number(bridge.style.values['--thread-factor']))<.000001);
-assert.equal(trace.attrs.opacity, '0');
-bandTop=start-travel*.325; listeners.scroll();
-assert.ok(Number(trace.attrs.opacity)>0);
-assert.ok(trails[0].attrs.d.startsWith('M-16 185'));
-assertConnected();
-bandTop=700; listeners.scroll();
-media.matches=true;media.change();assert.equal(cover.style.values['--cover-scroll'],'0px');assert.equal(bridge.style.values['--thread-factor'],'0');
-assert.equal(bridge.style.values['--thread-connection'],'1');
-assert.equal(trace.attrs.opacity, '0');
-media.matches=false;media.change();assert.equal(progress(),0);
-// Stacked content taller than the viewport starts when the artwork is visible.
-view.innerHeight=500; bandHeight=540; sceneHeight=200; sceneOffset=300;
-bandTop=1; listeners.resize(); assert.equal(progress(),0);
-bandTop=-150; listeners.scroll(); assert.ok(Math.abs(progress()-.5)<.000001);
-assertConnected();
-bandTop=-300; listeners.scroll(); assert.equal(progress(),1);
-assert.ok(sceneMotion.getBoundingClientRect().top>=0);
+vm.runInNewContext(source,{document:page,window:view,IntersectionObserver});
+assert.equal(thread.dataset.threadState,'apart');
+assert.equal(watching,threadArtwork);
+assert.equal(observed.options.threshold,.6);
+observed.callback([{isIntersecting:false}]);
+assert.equal(thread.dataset.threadState,'apart');
+observed.callback([{isIntersecting:true}]);
+assert.equal(thread.dataset.threadState,'joined');
+assert.equal(watching,false);
 const coverStyles = await readFile('src/pages/home/home.css', 'utf8');
 assert.match(coverStyles, /calc\(-50% \+ var\(--cover-scroll, 0px\)\)/);
 const coverTemplate = await readFile('src/templates/components/home/cover.njk', 'utf8');
 assert.match(coverTemplate, /cover-art\.webp 2172w" sizes="[^"]+" width="2172" height="724"/);
 assert.match(coverStyles, /html\[data-long-headlines\] \.cover h1\s*\{[^}]*overflow-wrap: normal;[^}]*word-break: normal;/);
-assert.match(coverStyles, /@media \(prefers-reduced-motion: reduce\) \{\s*\.thread__line \{ display: none; \}/);
+// All Thread motion sits inside the no-preference query; otherwise the finished artwork and cord show.
+const motionRules = coverStyles.match(/@media \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}/)[0];
+assert.match(motionRules, /data-thread-state="joined"\] \.thread__strand \{ animation: thread-draw/);
+assert.doesNotMatch(coverStyles.replace(motionRules, ''), /data-thread-state/);
 assert.match(coverStyles, /@media \(prefers-reduced-motion: no-preference\)/);
 
 const exhibitionStyles = await readFile('src/pages/home/home.css', 'utf8');

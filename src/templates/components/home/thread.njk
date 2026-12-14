@@ -10,14 +10,17 @@
                 <div class="thread__fragment thread__fragment--document"></div>
                 <div class="thread__fragment thread__fragment--portrait"></div>
                 <div class="thread__fragment thread__fragment--place"></div>
-                {% set tracePath = 'M-16 185 C45 185 70 128 118 120 C165 112 172 64 140 65 C104 66 103 112 151 143 C197 173 230 216 300 210 S405 156 435 127 C467 97 513 98 514 131 C515 163 472 160 473 135 C475 106 550 86 680 116' %}
-                <svg class="thread__line" viewBox="0 0 620 248" preserveAspectRatio="none" focusable="false">
-                    <g data-thread-trace opacity="0">
-                        <path data-thread-route d="{{ tracePath }}" fill="none" stroke="none"/>
-                        <path class="thread__trail thread__trail--tail" data-thread-trail/>
-                        <path class="thread__trail thread__trail--middle" data-thread-trail/>
-                        <path class="thread__trail thread__trail--head" data-thread-trail/>
-                        <circle class="thread__dot" data-thread-dot cx="-16" cy="185" r="3.6"/>
+                {# One cord in artwork pixels. The mask hides it where it passes behind the church spire. #}
+                <svg class="thread__line" viewBox="0 0 1480 592" focusable="false">
+                    <defs>
+                        <path id="thread-route" pathLength="1" d="M-30 452C70 468 150 352 262 306C372 262 428 158 350 146C270 136 252 252 366 340C470 420 560 532 724 514C900 494 1000 388 1096 318C1180 258 1262 268 1322 258C1392 246 1392 196 1322 194C1252 192 1262 238 1330 236C1404 234 1440 176 1512 150"/>
+                        <mask id="thread-depth" maskUnits="userSpaceOnUse" x="-40" y="0" width="1560" height="592">
+                            <path fill="#FFF" d="M-40 0H1520V592H-40Z"/>
+                            <path fill="#000" d="M1313 170H1327L1337 216H1307Z"/>
+                        </mask>
+                    </defs>
+                    <g mask="url(#thread-depth)">
+                        {% for strand in ['shadow', 'aura', 'halo', 'bloom', 'glow', 'cord', 'core', 'gleam'] %}<use class="thread__strand thread__strand--{{ strand }}" href="#thread-route"/>{% endfor %}
                     </g>
                 </svg>
             </div>

@@ -332,15 +332,10 @@ for (const mode of ['production', 'local-test'])
             assert.match(html, /class="cover__glass"/);
             assert.match(html, /class="thread"/);
             assert.match(html, /id="thread-title"[^>]*>[^<]+<em>[^<]+<\/em>/);
-            assert.match(html, /class="thread__line"[^>]*preserveAspectRatio="none"/);
-            assert.equal((html.match(/data-thread-route\b/g) || []).length, 1);
-            assert.equal((html.match(/data-thread-trail\b/g) || []).length, 3);
+            assert.equal((html.match(/id="thread-route" pathLength="1"/g) || []).length, 1);
+            assert.equal((html.match(/<use class="thread__strand thread__strand--[a-z]+" href="#thread-route"\/>/g) || []).length, 8);
+            assert.match(html, /<mask id="thread-depth"/);
             assert.match(html, /class="thread"[^>]*>\s*<div class="thread__band">/);
-            assert.doesNotMatch(html, /class="thread__track"/);
-            assert.doesNotMatch(html, /data-thread-trail[^>]*pathLength=/);
-            assert.equal((html.match(/data-thread-dot\b/g) || []).length, 1);
-            assert.match(html, /data-thread-trace opacity="0"/);
-            assert.doesNotMatch(html, /thread__line-edge/);
             assert.ok(output.includes('assets/images/home/thread-art.webp'));
             assert.match(html, /class="thread__footer-rule"/);
             assert.match(html, /class="thread__message">[^<]+<\/p>/);

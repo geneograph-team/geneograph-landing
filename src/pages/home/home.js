@@ -2,75 +2,38 @@
 {
     document.documentElement.dataset.homeReady = 'true';
     const cover = document.querySelector('.cover');
-    const bridge = document.querySelector('.thread');
-    const scene = bridge?.querySelector('.thread__scene');
-    const band = bridge?.querySelector('.thread__band');
-    if (cover && bridge && scene && band && typeof window.matchMedia === 'function')
+    if (cover && typeof window.matchMedia === 'function')
     {
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const trace = scene.querySelector('[data-thread-trace]');
-        const trails = Array.from(scene.querySelectorAll('[data-thread-trail]'));
-        const dot = scene.querySelector('[data-thread-dot]');
-        const path = scene.querySelector('[data-thread-route]');
-        const pathLength = path?.getTotalLength() || 0;
-        const trailSpans = [.14, .09, .04];
         let pending = false;
-        function updateTrace(progress)
+        function updateCover()
         {
-            if (!trace || !dot || !pathLength) return;
-            // Build the visible trail directly from the route geometry.
-            // The stroke and dot share the exact same endpoint, regardless
-            // of SVG scaling or non-scaling-stroke dash behavior.
-            const opacity = Math.max(0, Math.min(1, progress / .035, (1 - progress) / .065));
-            trace.setAttribute('opacity', String(opacity));
-            if (opacity === 0) return;
-            const distance = progress * pathLength;
-            const point = path.getPointAtLength(distance);
-            for (const [index, trail] of trails.entries())
-            {
-                const start = Math.max(0, distance - trailSpans[index] * pathLength);
-                const first = path.getPointAtLength(start);
-                let segment = 'M' + first.x + ' ' + first.y;
-                for (let at = start + 2; at < distance; at += 2)
-                {
-                    const sample = path.getPointAtLength(at);
-                    segment += ' L' + sample.x + ' ' + sample.y;
-                }
-                trail.setAttribute('d', segment + ' L' + point.x + ' ' + point.y);
-            }
-            dot.setAttribute('cx', String(point.x));
-            dot.setAttribute('cy', String(point.y));
-        }
-        function updateMotion()
-        {
-            // Wait for the full band, or the full artwork if stacked content
-            // is taller than the viewport. Use only its natural scroll range.
-            const viewport = window.innerHeight;
-            const rect = scene.getBoundingClientRect();
-            const bandRect = band.getBoundingClientRect();
-            const start = viewport - (bandRect.height <= viewport
-                ? bandRect.height - (rect.top - bandRect.top) : rect.height);
-            const travel = Math.max(1, Math.min(viewport * .78, 660, start));
-            const progress = reduced.matches ? 1 : Math.max(0, Math.min(1, (start - rect.top) / travel));
-            // Assemble the three crops before the light starts its journey.
-            const assembly = Math.min(1, progress / .30);
-            const traceProgress = Math.max(0, (progress - .30) / .70);
-            bridge.style.setProperty('--thread-factor', String(1 - assembly));
-            bridge.style.setProperty('--thread-connection', String(progress));
-            updateTrace(reduced.matches ? 0 : Math.min(1, traceProgress));
             cover.style.setProperty('--cover-scroll', (reduced.matches ? 0 : Math.min(22, Math.max(0, window.scrollY) * .045)) + 'px');
         }
-        function scheduleMotion()
+        window.addEventListener('scroll', () =>
         {
             if (pending) return;
             pending = true;
-            window.requestAnimationFrame(() => { pending = false; updateMotion(); });
-        }
-        window.addEventListener('scroll', scheduleMotion, { passive: true });
-        window.addEventListener('resize', scheduleMotion);
-        if (reduced.addEventListener) reduced.addEventListener('change', updateMotion);
-        else if (reduced.addListener) reduced.addListener(updateMotion);
-        updateMotion();
+            window.requestAnimationFrame(() => { pending = false; updateCover(); });
+        }, { passive: true });
+        if (reduced.addEventListener) reduced.addEventListener('change', updateCover);
+        else if (reduced.addListener) reduced.addListener(updateCover);
+        updateCover();
+    }
+    // The panels meet and the thread runs once, when most of the artwork is in
+    // view. Scrolling only starts it; the styles own the motion.
+    const thread = document.querySelector('.thread');
+    const artwork = thread?.querySelector('.thread__scene');
+    if (artwork && typeof IntersectionObserver === 'function')
+    {
+        thread.dataset.threadState = 'apart';
+        const observer = new IntersectionObserver(entries =>
+        {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            observer.disconnect();
+            thread.dataset.threadState = 'joined';
+        }, { threshold: .6 });
+        observer.observe(artwork);
     }
     const exhibition = document.querySelector('[data-exhibition]');
     if (exhibition)

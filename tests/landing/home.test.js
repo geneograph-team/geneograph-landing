@@ -242,6 +242,7 @@ assert.match(coverStyles, /@media \(prefers-reduced-motion: no-preference\)/);
 const exhibitionStyles = await readFile('src/pages/home/home.css', 'utf8');
 assert.match(exhibitionStyles, /\.discover:not\(\[data-discover-ready\]\) \.discover__texts \{ display: grid;/);
 assert.doesNotMatch(exhibitionStyles, /backface-visibility|perspective: \d|rotateY/, 'The photograph is flat at rest');
-assert.match(exhibitionStyles, /\.clue--photo:not\(\.is-seen\) \.clue__person:not\(\.clue__person--alice\), \.is-turned \.clue__person \{ visibility: hidden; \}/);
+assert.match(exhibitionStyles, /\n\.is-turned \.clue__person \{ visibility: hidden; \}/, 'Faces can be pointed at from the start');
+assert.match(exhibitionStyles, /\.clue--photo:not\(\.is-seen\) \.clue__face-name--unknown \+ \.clue__face-name, \.is-seen \.clue__face-name--unknown \{ display: none; \}/);
 assert.match(exhibitionStyles, /\.discover__strand \{ animation: none; stroke-dashoffset: 0; \}/);
 assert.match(exhibitionStyles, /html\[data-theme="dark"\] \.product \.story-action \{ background: var\(--ex-accent\); color: #14251C; \}/);

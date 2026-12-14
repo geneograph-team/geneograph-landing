@@ -99,7 +99,8 @@
             "people": {
                 "alice": "Alice Hartley",
                 "bartholomew": "Bartholomew?",
-                "henrietta": "Henrietta?"
+                "henrietta": "Henrietta?",
+                "unknown": "Who is this?"
             },
             "columns": {
                 "date": "Date",

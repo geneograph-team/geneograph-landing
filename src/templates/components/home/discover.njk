@@ -4,8 +4,11 @@
 {% macro caption(id, neighbours) %}<small data-caption data-type="{{ ('home.discover.items.' + id + '.type') | tr(locale.id) }}"{% for other in neighbours %} data-reason-{{ other }}="{{ ('home.discover.reasons.' + id + '.' + other) | tr(locale.id) }}"{% endfor %}>{{ ('home.discover.items.' + id + '.type') | tr(locale.id) }}</small>{% endmacro %}
 {% macro name(id) %}<strong>{{ ('home.discover.items.' + id + '.name') | tr(locale.id) }}</strong>{% endmacro %}
 {% macro paper(file, width, height, alt) %}<img class="clue__paper" src="/assets/images/discovery/{{ file }}" width="{{ width }}" height="{{ height }}" alt="{{ alt }}" draggable="false" loading="lazy" decoding="async">{% endmacro %}
-{% macro person(id) %}<span class="clue__person clue__person--{{ id }}"><span class="clue__face"><span class="clue__face-name">{{ ('home.discover.people.' + id) | tr(locale.id) }}</span></span></span>{% endmacro %}
+{# The cats are strangers until the back has been read. #}
+{% macro person(id) %}<span class="clue__person clue__person--{{ id }}"><span class="clue__face">{% if id != 'alice' %}<span class="clue__face-name clue__face-name--unknown">{{ 'home.discover.people.unknown' | tr(locale.id) }}</span>{% endif %}<span class="clue__face-name">{{ ('home.discover.people.' + id) | tr(locale.id) }}</span></span></span>{% endmacro %}
 {% macro label(id) %}{{ ('home.discover.items.' + id + '.name') | tr(locale.id) }}. {{ ('home.discover.items.' + id + '.type') | tr(locale.id) }}{% endmacro %}
+{# The handwriting on these two papers is part of the picture, so Russian has its own. #}
+{% set hand = '-ru' if locale.id == 'ru' else '' %}
 <section class="discover" id="discover" aria-labelledby="discover-title" tabindex="-1" data-discover>
     {# Slightly uneven ink edges for the words written and printed on the items. #}
     <svg class="discover__filters" width="0" height="0" aria-hidden="true" focusable="false"><filter id="discover-ink" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale=".8" result="edge"/><feColorMatrix in="grain" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 1.2 0 0 .42" result="flow"/><feComposite in="edge" in2="flow" operator="in"/></filter></svg>
@@ -23,17 +26,17 @@
             <span class="discover__back"><img src="/assets/images/discovery/installation-base.webp" width="1672" height="941" alt="" draggable="false" loading="lazy" decoding="async"></span>
             <svg class="discover__thread" viewBox="0 84 1672 766" data-thread-strands aria-hidden="true" focusable="false"></svg>
             <button class="clue clue--record" type="button" data-clue="record" aria-label="{{ label('record') }}" disabled>
-                <span class="clue__sheet">{{ paper('marriage-record.webp', 1300, 946, 'home.discover.recordAlt' | tr(locale.id)) }}<span class="clue__caption">{{ name('record') }}{{ caption('record', ['photo', 'place']) }}</span><span class="clue__columns">{% for key in ['date', 'names', 'residence'] %}<span>{{ ('home.discover.columns.' + key) | tr(locale.id) }}</span>{% endfor %}</span></span>
+                <span class="clue__sheet">{{ paper('marriage-record' + hand + '.webp', 1300, 946, 'home.discover.recordAlt' | tr(locale.id)) }}<span class="clue__caption">{{ name('record') }}{{ caption('record', ['photo', 'place']) }}</span><span class="clue__columns">{% for key in ['date', 'names', 'residence'] %}<span>{{ ('home.discover.columns.' + key) | tr(locale.id) }}</span>{% endfor %}</span></span>
             </button>
             <button class="clue clue--photo" type="button" data-clue="photo" aria-label="{{ label('photo') }}" disabled>
                 <span class="clue__flip">
                     <span class="clue__sheet clue__front">{{ paper('photo-mount.webp', 944, 1280, '') }}<span class="clue__picture"><img src="/assets/images/discovery/shop-photo.webp" width="1122" height="1402" alt="{{ 'home.discover.photoAlt' | tr(locale.id) }}" draggable="false" loading="lazy" decoding="async">{{ person('alice') }}{{ person('bartholomew') }}{{ person('henrietta') }}</span><span class="clue__caption">{{ name('photo') }}{{ caption('photo', ['record', 'note']) }}</span></span>
-                    <span class="clue__sheet clue__reverse">{{ paper('photo-back.webp', 944, 1280, 'home.discover.backAlt' | tr(locale.id)) }}</span>
+                    <span class="clue__sheet clue__reverse">{{ paper('photo-back' + hand + '.webp', 944, 1280, 'home.discover.backAlt' | tr(locale.id)) }}</span>
                 </span>
             </button>
             <div class="discover__turn"><button class="turn-button turn-button--icon" type="button" data-turn data-over="{{ 'home.discover.turn' | tr(locale.id) }}" data-again="{{ 'home.discover.turnBack' | tr(locale.id) }}" aria-label="{{ 'home.discover.turn' | tr(locale.id) }}" title="{{ 'home.discover.turn' | tr(locale.id) }}"><span aria-hidden="true">⟲</span></button></div>
             <button class="clue clue--place" type="button" data-clue="place" aria-label="{{ label('place') }}" disabled>
-                <span class="clue__sheet">{{ paper('map-mount.webp', 900, 835, '') }}<span class="clue__picture"><img src="/assets/images/discovery/yard-map.webp" width="1200" height="900" alt="" draggable="false" loading="lazy" decoding="async"><span class="clue__yard">Binders’ Yard</span></span><span class="clue__caption">{{ name('place') }}{{ caption('place', ['record', 'note']) }}</span></span>
+                <span class="clue__sheet">{{ paper('map-mount.webp', 900, 835, '') }}<span class="clue__picture"><img src="/assets/images/discovery/yard-map.webp" width="1200" height="900" alt="" draggable="false" loading="lazy" decoding="async"><span class="clue__yard">{{ 'home.discover.items.place.name' | tr(locale.id) }}</span></span><span class="clue__caption">{{ name('place') }}{{ caption('place', ['record', 'note']) }}</span></span>
             </button>
             <button class="clue clue--note" type="button" data-clue="note" aria-label="{{ label('note') }}" disabled>
                 <span class="clue__sheet">{{ paper('note-paper.webp', 900, 730, '') }}<span class="clue__caption">{{ name('note') }}<span class="clue__writing">{{ 'home.discover.notePaper' | tr(locale.id) }}</span>{{ caption('note', ['place', 'photo']) }}</span></span>

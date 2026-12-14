@@ -321,7 +321,9 @@ replaced the Anna Keller example.
   1672 × 941 installation, shown from row 84 to row 850. Item names, captions
   and column headings are localized text set in the item's own ink, so they
   read as part of the object. The handwriting on the record and on the back of
-  the photograph is part of the image and is repeated in its alternative text.
+  the photograph is part of the image and is repeated in its alternative text,
+  so Russian has its own copies of both (`marriage-record-ru.webp`,
+  `photo-back-ru.webp`).
 - One golden thread runs photograph, record, yard, note and back to the
   photograph. Pointing at or focusing an item shows the two stretches that
   touch it, and the neighbours' captions change to what connects them. Each
@@ -330,8 +332,9 @@ replaced the Anna Keller example.
 - A small icon turns the photograph over. Both sides are flat at rest; depth
   exists only while it turns, because standing 3D layers sometimes vanished. People are marked with the
   GeneoGraph face frame only when pointed at (focused or tapped in the
-  viewer). The cats can be named only after the back has been read, and never
-  while the photograph is turned over.
+  viewer). The cats ask “Who is this?” until the back has been read and carry
+  their likely names after that; nobody is marked while the photograph is
+  turned over.
 - Selecting an item opens it in a native modal viewer with its explanation and
   “Follow the thread” to the next item. After the back and all three clues
   have been seen, the photograph's text and Silver's line change to his
@@ -341,7 +344,8 @@ The handwriting uses fonts already on the visitor's system (Segoe Script and
 Segoe Print on Windows, Bradley Hand or Noteworthy on Apple systems) with a
 generic cursive fallback, as the site has no web fonts.
 
-Below 1100px the text moves above the scene and the empty wall on the left is
+When the section is at most 1500px wide the scene shrinks to 91% and moves
+right, so the text gets a third of the width. Below 1100px the text moves above the scene and the empty wall on the left is
 cropped. Below 700px only the photograph stays in the scene; the other items
 become a list with thumbnails and the viewer fills the screen. No JS shows the
 still scene and every clue's text in flow. Reduced motion removes the thread's

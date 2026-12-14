@@ -353,7 +353,9 @@ for (const mode of ['production', 'local-test'])
             assert.match(html, /<dialog class="capture-dialog"/);
             const discover = html.match(/<section class="discover"[^>]*>[\s\S]*?<\/section>/)?.[0];
             assert.ok(discover);
-            assert.deepEqual(output.filter(name => name.includes('images/discovery/')).sort(), ['installation-base', 'map-mount', 'marriage-record', 'note-paper', 'photo-back', 'photo-mount', 'shop-photo', 'yard-map'].map(name => 'assets/images/discovery/' + name + '.webp'));
+            assert.deepEqual(output.filter(name => name.includes('images/discovery/')).sort(), ['installation-base', 'map-mount', 'marriage-record', 'marriage-record-ru', 'note-paper', 'photo-back', 'photo-back-ru', 'photo-mount', 'shop-photo', 'yard-map'].map(name => 'assets/images/discovery/' + name + '.webp').sort());
+            const papers = [...discover.matchAll(/discovery\/((?:marriage-record|photo-back)[^"]*)\.webp/g)].map(match => match[1]);
+            assert.deepEqual(papers, ['marriage-record', 'photo-back'].map(name => language === 'ru' ? name + '-ru' : name), 'The handwriting follows the page language');
             for (const [image] of discover.matchAll(/<img[^>]*>/g))
                 assert.match(image, /src="(?:\.\.\/)*assets\/images\/[^"]+" width="\d+" height="\d+" alt="[^"]*".*loading="lazy" decoding="async"/);
             // Until the script runs, the items are inert and every clue is readable in flow.

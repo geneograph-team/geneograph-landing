@@ -485,7 +485,7 @@ body.capture-viewer-open { overflow: hidden; }
 .discover :is(h2, h3, p, ul) { margin: 0; color: inherit; }
 .discover button { color: inherit; }
 .discover__filters { position: absolute; }
-.discover__stage { --discover-gold: #E8D0A8; position: relative; max-width: min(1760px, 182svh); min-width: min(100%, 1101px); margin-inline: auto; }
+.discover__stage { --discover-gold: #E8D0A8; position: relative; max-width: min(1760px, 182svh); min-width: min(100%, 1101px); margin-inline: auto; container: discover / inline-size; }
 .clue-viewer { --discover-gold: #E8D0A8; }
 
 /* The wall text stays clear of the first plinth. */
@@ -500,7 +500,7 @@ body.capture-viewer-open { overflow: hidden; }
 .discover .discover__hint { margin-top: 10px; max-width: 30ch; font-size: clamp(13px, .95vw, 16px); line-height: 1.5; }
 .discover__voice { margin-top: auto; display: flex; gap: 12px; align-items: flex-start; min-height: 112px; }
 .discover__voice img, .clue-text__aside img { flex: none; width: 44px; height: 44px; object-fit: cover; border-radius: 50%; border: 1.5px solid var(--discover-gold); }
-.discover__voice p { max-width: 26ch; font: italic 400 clamp(15px, 1.12vw, 19px)/1.35 Georgia, serif; }
+.discover__voice p { max-width: 26ch; text-wrap: balance; font: italic 400 clamp(15px, 1.12vw, 19px)/1.35 Georgia, serif; }
 .discover__voice small { display: block; margin-top: 5px; text-wrap: balance; font: 13px/1.4 system-ui, sans-serif; color: var(--discover-gold); }
 .discover__fictional { display: block; color: var(--editorial-ivory); }
 
@@ -577,8 +577,8 @@ button.clue:disabled { cursor: default; }
 .is-turned .clue__reverse { visibility: visible; }
 
 /* People in the photograph, marked the way GeneoGraph marks faces: the frame and
-   the name appear when you point at the person. The cats can be named only
-   after the back has been read. */
+   the name appear when you point at the person. The cats get their likely names
+   only after the back has been read. */
 .clue__person { position: absolute; }
 .clue__person--alice { left: 66%; top: 22%; width: 24%; height: 64%; }
 .clue__person--alice .clue__face { left: 18%; width: 54%; height: 19%; }
@@ -586,7 +586,8 @@ button.clue:disabled { cursor: default; }
 .clue__person--bartholomew .clue__face { left: 12%; width: 63%; height: 35%; }
 .clue__person--henrietta { left: 29.6%; top: 45.6%; width: 9%; height: 13.6%; }
 .clue__person--henrietta .clue__face { left: 37%; width: 61%; height: 36%; }
-.clue--photo:not(.is-seen) .clue__person:not(.clue__person--alice), .is-turned .clue__person { visibility: hidden; }
+.is-turned .clue__person { visibility: hidden; }
+.clue--photo:not(.is-seen) .clue__face-name--unknown + .clue__face-name, .is-seen .clue__face-name--unknown { display: none; }
 .clue__face { position: absolute; top: 0; box-sizing: border-box; border: 2px solid #2FAE74; border-radius: 4px; background: #2FAE741F; box-shadow: 0 0 0 1px #14201899; opacity: 0; transition: opacity .18s; }
 .clue__person:not(.clue__person--alice) .clue__face { border-style: dashed; }
 .clue__face-name { position: absolute; bottom: 100%; right: -2px; padding: .15em .55em; border: 1px solid #2FAE74; border-radius: 4px 4px 0 0; background: #FBF8F0; color: #22302A; font: 600 max(11px, 3.7cqw)/1.4 system-ui, sans-serif; white-space: nowrap; }
@@ -637,9 +638,17 @@ button.clue:disabled { cursor: default; }
 .clue-viewer__close { position: absolute; z-index: 2; top: 10px; right: 10px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #FFFFFF14; font-size: 25px; line-height: 1; cursor: pointer; }
 .clue-viewer__close:hover { background: #FFFFFF2E; }
 
+/* On laptops the scene gives way to the text: a wider column, a smaller room. */
+@container discover (max-width: 1500px) {
+    .discover__intro { width: 34%; }
+    .discover__room { width: 91%; margin-left: 9%; }
+    .discover .discover__hint, .discover__voice p { max-width: none; }
+    .discover .discover__hint { font-size: 15px; }
+    .discover__voice p { font-size: 17px; }
+}
 @media (max-width: 1100px) {
     .discover__stage { min-width: 0; }
-    .discover__intro { position: relative; width: auto; padding: 30px 24px 0; display: grid; grid-template-columns: 1.3fr 1fr; gap: 4px 30px; }
+    .discover__intro { position: relative; width: auto; padding: 30px 24px 0; display: grid; grid-template: auto auto 1fr / 1.3fr 1fr; gap: 4px 30px; }
     .discover__intro h2 { grid-column: 1 / -1; font-size: clamp(38px, 6vw, 54px); }
     .discover__question, .discover__hint { grid-column: 1; }
     .discover__voice { grid-area: 2 / 2 / 4 / 3; margin-top: 18px; min-height: 100px; }

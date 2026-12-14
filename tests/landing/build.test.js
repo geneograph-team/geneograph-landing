@@ -154,6 +154,8 @@ for (const mode of ['production', 'local-test'])
         const errorPage = await readFile(path.join('bin', file), 'utf8');
         assert.ok(errorPage.includes('href="/assets/core/base.css"'));
         assert.ok(errorPage.includes('href="' + home + '"'));
+        assert.ok(errorPage.includes('href="/assets/404/404.css"'));
+        assert.match(errorPage, /<main class="not-found"[\s\S]*src="\/assets\/images\/getting-started\/see-things-differently\.webp"/);
         assert.match(errorPage, /class="editorial-navigation"/);
         assert.doesNotMatch(errorPage, /href="[^"]*\/whats-new\/index\.html"/);
     }

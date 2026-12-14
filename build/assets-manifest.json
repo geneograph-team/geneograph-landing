@@ -43,6 +43,7 @@
     "images/screenshots/visualize-settings-dark.webp",
     "images/screenshots/visualize-settings-light.webp",
     "logo.svg",
+    "pages/404/404.css",
     "pages/about/about.css",
     "pages/about/about.js",
     "pages/contact/contact.css",

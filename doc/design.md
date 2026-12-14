@@ -465,6 +465,14 @@ links. Keep What's new unlinked until its actual routes are implemented.
 Current-demo limitations and future plans are distinct; #33 owns approved
 FAQ content and scope. Release browser QA was accepted under #22.
 
+## Not found
+
+One Editorial Blue field in both appearances, with a matching header: the
+plain heading, one sentence in the site's voice, links to the homepage and the
+Help Center, and the “See things differently” artwork as decoration. The
+footer stays at the bottom of tall screens. All addresses are root-relative,
+because the page answers missing addresses at any depth.
+
 ## Contact and Legal (#35)
 
 Contact uses the footer’s fixed Cover Green (#143B2E)/Ivory field in both appearances,

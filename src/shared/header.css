@@ -20,7 +20,7 @@
 .editorial-header[data-home-tone="blue"] { background: var(--editorial-blue); }
 .editorial-header[data-home-tone="burgundy"] { background: var(--editorial-burgundy); }
 .editorial-header--getting-started { background: var(--editorial-forest); }
-.editorial-header--help { background: var(--editorial-blue); }
+.editorial-header--help, .editorial-header--not-found { background: var(--editorial-blue); }
 .editorial-header--contact { background: var(--editorial-cover); }
 .editorial-header--legal {
     background: var(--editorial-ivory);

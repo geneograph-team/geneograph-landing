@@ -295,7 +295,7 @@
     },
     "notFound": {
         "title": "Page not found",
-        "message": "We could not find this page.",
+        "message": "The trail ends here. The page may have moved, or there may be a mistake in the address.",
         "home": "Return to the homepage"
     },
     "analytics": {

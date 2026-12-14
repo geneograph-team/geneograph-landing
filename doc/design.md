@@ -254,7 +254,7 @@ sample with the interface in English (`<outcome>-<view>-light.webp` and
 `-dark.webp` in `src/images/screenshots/`); the resolved appearance selects
 the pair. Both locales use the same images with localized captions and
 alternative text. Connect uses Relationships as its main view and Places as
-its detail. The main-image caption identifies the fictional sample
+its detail. The main-image caption identifies the sample project
 only; module names appear once in the story column.
 
 The section keeps one size whichever outcome is selected, in both
@@ -283,6 +283,7 @@ family, and wonders whether two cats in it belong to his cat family. The
 founder approved the story and the working mockup in December 2026. It
 replaced the Anna Keller example.
 
+- “A fictional story” stands under Silver's name, apart from the instructions.
 - Silver is the narrator. His portrait introduces his line under the heading
   and his thought or hint in the viewer. Do not add status labels such as
   “Supported”. The connection stays probable: the last text says he still

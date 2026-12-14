@@ -448,6 +448,7 @@ body.capture-viewer-open { overflow: hidden; }
 .discover__voice img, .clue-text__aside img { flex: none; width: 44px; height: 44px; object-fit: cover; border-radius: 50%; border: 1.5px solid var(--discover-gold); }
 .discover__voice p { max-width: 26ch; font: italic 400 clamp(15px, 1.12vw, 19px)/1.35 Georgia, serif; }
 .discover__voice small { display: block; margin-top: 5px; font: 12px/1.4 system-ui, sans-serif; color: var(--discover-gold); }
+.discover__fictional { display: block; color: var(--editorial-ivory); }
 
 /* The approved 1672 × 941 artwork, shown from row 84 to row 850. */
 .discover__room { position: relative; isolation: isolate; aspect-ratio: 1672 / 766; }
@@ -617,7 +618,7 @@ button.clue:disabled { cursor: default; }
     .clue-viewer__close { position: fixed; background: #14243AE6; }
 }
 /* With no JS, the scene stays still and every clue is explained in flow. */
-.discover:not([data-discover-ready]) :is(.discover__action, .discover__turn, .discover__list) { display: none; }
+.discover:not([data-discover-ready]) :is(.discover__hint, .discover__turn, .discover__list) { display: none; }
 .discover:not([data-discover-ready]) .discover__texts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 34px 40px; padding: 10px clamp(20px, 3.6vw, 64px) 48px; }
 @media (prefers-reduced-motion: reduce) {
     .clue, .clue__front, .clue__reverse, .clue__face, .clue__caption small { transition: none; }

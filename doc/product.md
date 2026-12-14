@@ -38,7 +38,9 @@ The site uses The Art of Discovery: expressive editorial typography and fixed mi
 
 ## Evidence on Hand
 
-The website shows screenshots of the demo's fictional Whiskerfield sample project. Silver Whiskerfield, Luna Purrington, their Meowbridge marriage record, photograph and note are recurring example records. The homepage's “One clue” section adds one more fictional story, about a 1910 photograph and Silver's possible ancestors. They are sample data, not historical records or customer work. Illustrations are artwork, not product UI.
+The website shows screenshots of the demo's fictional Whiskerfield sample project. Silver Whiskerfield, Luna Purrington, their Meowbridge marriage record, photograph and note are recurring example records. The homepage's “One clue” section adds one more fictional story, about a 1910 photograph and Silver's possible ancestors.
+
+Call the project the Whiskerfield sample and let the cats speak for themselves. Say “fictional” only where a visitor could take something for real history: once beside the “One clue” story, whose 1910 photograph looks genuine, and once in the Help answer about the sample project. They are sample data, not historical records or customer work. Illustrations are artwork, not product UI.
 
 ## Product Principles
 

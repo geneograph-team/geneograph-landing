@@ -13,10 +13,10 @@
         <div class="discover__intro">
             <h2 id="discover-title">{{ 'home.discover.title' | tr(locale.id) }}<em>{{ 'home.discover.emphasis' | tr(locale.id) }}</em></h2>
             <p class="discover__question">{{ 'home.discover.question' | tr(locale.id) }}</p>
-            <p class="discover__hint"><span class="discover__action">{{ 'home.discover.instructions' | tr(locale.id) }} </span>{{ 'home.discover.fictional' | tr(locale.id) }}</p>
+            <p class="discover__hint">{{ 'home.discover.instructions' | tr(locale.id) }}</p>
             <div class="discover__voice">
                 <img src="/assets/images/home/silver-portrait.webp" width="290" height="240" alt="" loading="lazy" decoding="async">
-                <p aria-live="polite">{% for key in ['start', 'back', 'again', 'likely'] %}<span data-voice="{{ key }}"{% if key != 'start' %} hidden{% endif %}>{{ ('home.discover.voice.' + key) | tr(locale.id) }}</span>{% endfor %}<small>{{ 'home.discover.narrator' | tr(locale.id) }}</small></p>
+                <p aria-live="polite">{% for key in ['start', 'back', 'again', 'likely'] %}<span data-voice="{{ key }}"{% if key != 'start' %} hidden{% endif %}>{{ ('home.discover.voice.' + key) | tr(locale.id) }}</span>{% endfor %}<small>{{ 'home.discover.narrator' | tr(locale.id) }}<span class="discover__fictional">{{ 'home.discover.fictional' | tr(locale.id) }}</span></small></p>
             </div>
         </div>
         <div class="discover__room" data-room role="group" aria-label="{{ 'home.discover.sceneLabel' | tr(locale.id) }}">

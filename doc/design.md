@@ -327,7 +327,8 @@ replaced the Anna Keller example.
   touch it, and the neighbours' captions change to what connects them. Each
   end has its own wording, and the stretches do not cross. There is no
   permanent thread and no required order.
-- A small icon turns the photograph over. People are marked with the
+- A small icon turns the photograph over. Both sides are flat at rest; depth
+  exists only while it turns, because standing 3D layers sometimes vanished. People are marked with the
   GeneoGraph face frame only when pointed at (focused or tapped in the
   viewer). The cats can be named only after the back has been read, and never
   while the photograph is turned over.

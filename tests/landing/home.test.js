@@ -100,6 +100,8 @@ class Node
     prepend(...nodes) { this.childNodes.unshift(...nodes); }
     replaceChildren(...nodes) { this.childNodes = nodes; }
     matches() { return true; }
+    getAnimations() { return this.animations ?? []; }
+    animate(frames, options) { (this.animations ??= []).push({ frames, options, cancel: () => { this.animations = []; } }); }
     focus() { this.focused = true; }
     showModal() { this.open = true; }
     close() { this.open = false; this.events.close(); }
@@ -126,8 +128,12 @@ const story = new Node({}, {
     '[data-voice]': voices, '[data-turn]': [turnIcon, turnButton], '[data-clue-thumb]': thumb, '[data-open-clue]': listButton, '.clue--photo': clues.photo
 });
 const storyBody = new Node();
-const storyPage = { documentElement: { dataset: {} }, body: storyBody, querySelector: s => s === '[data-discover]' ? story : null, createElement: () => new Node(), createElementNS: () => new Node() };
-vm.runInNewContext(source, { document: storyPage, window: { addEventListener() {} } });
+const storyPage = { documentElement: { dataset: {} }, body: storyBody, querySelector: s => s === '[data-discover]' ? story : null, createElement: () => new Node({}, { '.clue__front': new Node(), '.clue__reverse': new Node() }), createElementNS: () => new Node() };
+const sides = [new Node(), new Node()];
+clues.photo.parts['.clue__front'] = sides[0];
+clues.photo.parts['.clue__reverse'] = sides[1];
+const storyMotion = { matches: false };
+vm.runInNewContext(source, { document: storyPage, window: { addEventListener() {}, matchMedia: () => storyMotion } });
 const visible = (nodes, key) => nodes.filter(node => !node.hidden).map(node => node.dataset[key]).join();
 assert.equal(story.dataset.discoverReady, 'true');
 assert.equal(Object.values(clues).some(node => node.disabled), false);
@@ -160,7 +166,12 @@ assert.equal(visible(clueTexts, 'clueText') + visible(voices, 'voice'), 'backbac
 assert.equal(clues.photo.classList.contains('is-turned'), true);
 assert.equal(clues.photo.classList.contains('is-seen'), false, 'The cats have no names before the back is read');
 assert.equal(turnText.textContent + turnIcon.attrs['aria-label'], 'Turn backTurn back');
+// The turn swaps sides at the edge and leaves no depth behind.
+const turnOf = side => side.animations.map(({ frames }) => frames.map(frame => frame.transform.match(/rotateY\((.+)deg/)[1]).join(' to ')).join();
+assert.deepEqual(sides.map(turnOf), ['0 to -90', '90 to 0']);
+assert.equal(sides[1].animations[0].options.delay, sides[0].animations[0].options.duration);
 turnButton.events.click();
+assert.deepEqual(sides.map(turnOf), ['-90 to 0', '0 to 90']);
 assert.equal(visible(clueTexts, 'clueText') + visible(voices, 'voice'), 'photoAgainagain');
 assert.equal(clues.photo.classList.contains('is-seen'), true);
 for (const id of ['record', 'place', 'note', 'photo'])
@@ -230,6 +241,7 @@ assert.match(coverStyles, /@media \(prefers-reduced-motion: no-preference\)/);
 
 const exhibitionStyles = await readFile('src/pages/home/home.css', 'utf8');
 assert.match(exhibitionStyles, /\.discover:not\(\[data-discover-ready\]\) \.discover__texts \{ display: grid;/);
+assert.doesNotMatch(exhibitionStyles, /backface-visibility|perspective: \d|rotateY/, 'The photograph is flat at rest');
 assert.match(exhibitionStyles, /\.clue--photo:not\(\.is-seen\) \.clue__person:not\(\.clue__person--alice\), \.is-turned \.clue__person \{ visibility: hidden; \}/);
 assert.match(exhibitionStyles, /\.discover__strand \{ animation: none; stroke-dashoffset: 0; \}/);
 assert.match(exhibitionStyles, /html\[data-theme="dark"\] \.product \.story-action \{ background: var\(--ex-accent\); color: #14251C; \}/);

@@ -278,6 +278,26 @@
             follow.querySelector('[data-follow-name]').textContent = items[next].name;
             follow.querySelector('[data-follow-reason]').textContent = reason(next, current);
         }
+        // The side in view turns to its edge, then the other one opens from there.
+        function turnOver()
+        {
+            turned = !turned;
+            if (!turned) seen = true;
+            update();
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const turn = angle => 'perspective(1600px) rotateY(' + angle + 'deg)';
+            const away = turned ? -90 : 90;
+            for (const photo of [items.photo.node, previews.photo])
+            {
+                const sides = [photo.querySelector('.clue__front'), photo.querySelector('.clue__reverse')];
+                for (const side of sides) for (const running of side.getAnimations()) running.cancel();
+                const [leaving, arriving] = turned ? sides : sides.reverse();
+                leaving.animate([{ transform: turn(0), visibility: 'visible' }, { transform: turn(away), visibility: 'visible' }],
+                    { duration: 300, easing: 'cubic-bezier(.5, 0, .9, .6)' });
+                arriving.animate([{ transform: turn(-away), visibility: 'hidden' }, { transform: turn(0), visibility: 'visible' }],
+                    { delay: 300, duration: 450, fill: 'backwards', easing: 'cubic-bezier(.1, .5, .3, 1)' });
+            }
+        }
         function openClue(id)
         {
             current = id;
@@ -302,12 +322,7 @@
             node.addEventListener('click', () => openClue(id));
         }
         for (const button of discover.querySelectorAll('[data-open-clue]')) button.addEventListener('click', () => openClue(button.dataset.openClue));
-        for (const button of turns) button.addEventListener('click', () =>
-        {
-            turned = !turned;
-            if (!turned) seen = true;
-            update();
-        });
+        for (const button of turns) button.addEventListener('click', turnOver);
         follow.addEventListener('click', () =>
         {
             openClue(story[current].next);

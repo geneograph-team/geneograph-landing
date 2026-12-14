@@ -583,13 +583,14 @@ button.clue:disabled { cursor: default; }
 .clue__picture { position: relative; display: block; flex: 1; min-height: 0; overflow: hidden; box-shadow: 0 0 0 1px #3A261880, 0 1px 3px #2A180E99; }
 .clue__picture img { display: block; width: 100%; max-width: none; height: 100%; object-fit: cover; }
 
-.clue__flip { display: grid; height: 100%; perspective: 1600px; }
-.clue__front, .clue__reverse { grid-area: 1 / 1; backface-visibility: hidden; transition: transform .75s cubic-bezier(.3, .1, .2, 1), visibility .75s; }
-.clue__front { transform: rotateY(0); padding: 5.2cqw 5.2cqw 0; }
+/* Both sides lie flat. home.js adds depth only while the photograph turns:
+   standing 3D layers can drop out of the picture in Chromium browsers. */
+.clue__flip { display: grid; height: 100%; }
+.clue__front, .clue__reverse { grid-area: 1 / 1; }
+.clue__front { padding: 5.2cqw 5.2cqw 0; }
 .clue__front .clue__caption { box-sizing: border-box; height: 17cqw; padding: 0 1.5cqw 2.4cqw; display: flex; flex-direction: column; justify-content: center; white-space: nowrap; }
-.clue__reverse { transform: rotateY(180deg); visibility: hidden; }
-.is-turned .clue__front { transform: rotateY(-180deg); visibility: hidden; }
-.is-turned .clue__reverse { transform: rotateY(0); visibility: visible; }
+.clue__reverse, .is-turned .clue__front { visibility: hidden; }
+.is-turned .clue__reverse { visibility: visible; }
 
 /* People in the photograph, marked the way GeneoGraph marks faces: the frame and
    the name appear when you point at the person. The cats can be named only
@@ -691,7 +692,7 @@ button.clue:disabled { cursor: default; }
 .discover:not([data-discover-ready]) :is(.discover__hint, .discover__turn, .discover__list) { display: none; }
 .discover:not([data-discover-ready]) .discover__texts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 34px 40px; padding: 10px clamp(20px, 3.6vw, 64px) 48px; }
 @media (prefers-reduced-motion: reduce) {
-    .clue, .clue__front, .clue__reverse, .clue__face, .clue__caption small { transition: none; }
+    .clue, .clue__face, .clue__caption small { transition: none; }
     .discover__strand { animation: none; stroke-dashoffset: 0; }
     .discover__strand--gleam { display: none; }
 }

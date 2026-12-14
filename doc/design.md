@@ -305,6 +305,9 @@ founder approved the story and the working mockup in December 2026. It
 replaced the Anna Keller example.
 
 - “A fictional story” stands under Silver's name, apart from the instructions.
+- Silver is introduced in steps: the exhibition caption names his family, the
+  line under his quote says he traces both his families, and the closing
+  invitation refers back to his clues and to “the rest of the Whiskerfields”.
 - Silver is the narrator. His portrait introduces his line under the heading
   and his thought or hint in the viewer. Do not add status labels such as
   “Supported”. The connection stays probable: the last text says he still

@@ -516,7 +516,7 @@ body.capture-viewer-open { overflow: hidden; }
 .discover__voice { margin-top: auto; display: flex; gap: 12px; align-items: flex-start; min-height: 112px; }
 .discover__voice img, .clue-text__aside img { flex: none; width: 44px; height: 44px; object-fit: cover; border-radius: 50%; border: 1.5px solid var(--discover-gold); }
 .discover__voice p { max-width: 26ch; font: italic 400 clamp(15px, 1.12vw, 19px)/1.35 Georgia, serif; }
-.discover__voice small { display: block; margin-top: 5px; font: 13px/1.4 system-ui, sans-serif; color: var(--discover-gold); }
+.discover__voice small { display: block; margin-top: 5px; text-wrap: balance; font: 13px/1.4 system-ui, sans-serif; color: var(--discover-gold); }
 .discover__fictional { display: block; color: var(--editorial-ivory); }
 
 /* The approved 1672 × 941 artwork, shown from row 84 to row 850. */

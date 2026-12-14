@@ -20,7 +20,7 @@
             "connectText": "See people, places and historical evidence together.",
             "visualizeText": "Bring different research materials and ideas together on the Geneograph board.",
             "outcomes": "Research outcomes",
-            "sampleCaption": "Whiskerfield sample project",
+            "sampleCaption": "Silver Whiskerfield’s family · Sample project",
             "touchHint": "Tap to enlarge",
             "enlarge": "Enlarge prototype capture",
             "viewer": "Prototype screenshot",
@@ -65,7 +65,7 @@
             "instructions": "Turn the photograph over, or open any item.",
             "fictional": "A fictional story",
             "sceneLabel": "A photograph and three clues that lead from it",
-            "narrator": "Silver Whiskerfield",
+            "narrator": "Silver Whiskerfield, tracing both his families",
             "voice": {
                 "start": "Everyone knows Alice. I was looking at the cats.",
                 "back": "The second line says Pawford. Only cats say Pawford.",
@@ -182,8 +182,8 @@
         "invitation": {
             "title": "Your next discovery",
             "emphasis": "starts here.",
-            "text": "Discover what a more connected way of researching can mean for you.",
-            "sample": "Meet the Whiskerfields.",
+            "text": "Silver’s began with a photograph, a record, a map and a note. Where will yours begin?",
+            "sample": "Meet the rest of the Whiskerfields.",
             "sampleText": "Step into a cat family’s research project. Browse generations, open documents and photos, or follow your own ideas on the Geneograph board.",
             "groupTitle": "Help shape",
             "groupEmphasis": "what comes next.",

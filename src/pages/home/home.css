@@ -429,6 +429,69 @@ body.capture-viewer-open { overflow: hidden; }
     .story-action { width: fit-content; min-width: min(230px, 100%); max-width: 100%; }
 }
 
+/* Freedom of perspective: compact editorial spread. */
+.perspective {
+    background: var(--editorial-burgundy);
+    color: var(--editorial-ivory);
+    padding: clamp(44px, 5.6vw, 86px) 0;
+    isolation: isolate;
+    font: 15px/1.6 system-ui, sans-serif;
+}
+.perspective__inner {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1320px;
+    padding-inline: 28px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, .82fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 76px);
+}
+.perspective__figure { margin: 0; min-width: 0; position: relative; }
+.perspective__figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.55;
+    object-fit: cover;
+    object-position: 49% 52%;
+    border: 1px solid #F3E9D743;
+}
+.perspective__copy { min-width: 0; }
+.perspective h2 {
+    color: inherit;
+    max-width: none;
+    font: 400 clamp(38px, 4vw, 62px)/1.02 Georgia, serif;
+    letter-spacing: -.04em;
+    margin: 0 0 20px;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+}
+.perspective h2 em { display: block; font-weight: 400; }
+.perspective p {
+    color: inherit;
+    font-size: clamp(15px, 1.25vw, 17px);
+    line-height: 1.62;
+    margin: 0;
+    max-width: 38ch;
+}
+/* Retain the common grid gutters at the header/cover breakpoint. */
+@media (max-width: 1120px) {
+    .perspective__inner { padding-inline: 18px; }
+}
+@media (max-width: 900px) {
+    .perspective__inner { gap: 28px; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
+    .perspective h2 { font-size: clamp(34px, 4.7vw, 47px); }
+    .perspective__figure img { aspect-ratio: 1.16; }
+}
+@media (max-width: 700px) {
+    .perspective__inner { grid-template-columns: 1fr; gap: 26px; }
+    .perspective h2 { font-size: clamp(36px, 8.5vw, 52px); margin-bottom: 18px; }
+    .perspective__figure img { aspect-ratio: 1.55; }
+    .perspective p { max-width: 45ch; }
+}
+
 /* Discovery: one photograph and the thread that leads from it. */
 .discover { background: var(--editorial-blue); color: var(--editorial-ivory); overflow: hidden; font: 15px/1.5 system-ui, sans-serif; }
 .discover :is(h2, h3, p, ul) { margin: 0; color: inherit; }
@@ -627,69 +690,6 @@ button.clue:disabled { cursor: default; }
     .clue, .clue__front, .clue__reverse, .clue__face, .clue__caption small { transition: none; }
     .discover__strand { animation: none; stroke-dashoffset: 0; }
     .discover__strand--gleam { display: none; }
-}
-
-/* Freedom of perspective: compact editorial spread. */
-.perspective {
-    background: var(--editorial-burgundy);
-    color: var(--editorial-ivory);
-    padding: clamp(44px, 5.6vw, 86px) 0;
-    isolation: isolate;
-    font: 15px/1.6 system-ui, sans-serif;
-}
-.perspective__inner {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 1320px;
-    padding-inline: 28px;
-    margin-inline: auto;
-    display: grid;
-    grid-template-columns: minmax(0, 1.22fr) minmax(0, .82fr);
-    align-items: center;
-    gap: clamp(32px, 5vw, 76px);
-}
-.perspective__figure { margin: 0; min-width: 0; position: relative; }
-.perspective__figure img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1.55;
-    object-fit: cover;
-    object-position: 49% 52%;
-    border: 1px solid #F3E9D743;
-}
-.perspective__copy { min-width: 0; }
-.perspective h2 {
-    color: inherit;
-    max-width: none;
-    font: 400 clamp(38px, 4vw, 62px)/1.02 Georgia, serif;
-    letter-spacing: -.04em;
-    margin: 0 0 20px;
-    text-wrap: balance;
-    overflow-wrap: break-word;
-}
-.perspective h2 em { display: block; font-weight: 400; }
-.perspective p {
-    color: inherit;
-    font-size: clamp(15px, 1.25vw, 17px);
-    line-height: 1.62;
-    margin: 0;
-    max-width: 38ch;
-}
-/* Retain the common grid gutters at the header/cover breakpoint. */
-@media (max-width: 1120px) {
-    .perspective__inner { padding-inline: 18px; }
-}
-@media (max-width: 900px) {
-    .perspective__inner { gap: 28px; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
-    .perspective h2 { font-size: clamp(34px, 4.7vw, 47px); }
-    .perspective__figure img { aspect-ratio: 1.16; }
-}
-@media (max-width: 700px) {
-    .perspective__inner { grid-template-columns: 1fr; gap: 26px; }
-    .perspective h2 { font-size: clamp(36px, 8.5vw, 52px); margin-bottom: 18px; }
-    .perspective__figure img { aspect-ratio: 1.55; }
-    .perspective p { max-width: 45ch; }
 }
 
 /* Closing invitation: shared editorial grid, demo-first hierarchy and readable consent. */

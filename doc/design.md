@@ -239,10 +239,11 @@ and `src`.
 
 ## Homepage implementation
 
-The homepage includes the cover, Thread, product exhibition, fictional
-photograph story, editorial chapter and closing invitation. Each is one partial
-in `src/templates/components/home/` (`cover`, `thread`, `product`, `discover`,
-`perspective`, `invitation`), with matching class names and `home.*`
+The homepage includes the cover, Thread, product exhibition, editorial
+chapter, fictional photograph story and closing invitation. The editorial
+chapter is a pause between the two interactive sections. Each is one partial
+in `src/templates/components/home/` (`cover`, `thread`, `product`, `perspective`,
+`discover`, `invitation`), with matching class names and `home.*`
 translation groups; `home.css` keeps them in the same order. The exhibition's
 screenshots come from one data list and a light/dark `capturePair` macro. The exhibition follows
 the reference's numbered horizontal index, theme-aware neutral surface, printed
@@ -272,6 +273,22 @@ outcome does not change the address. The native modal viewer enhances direct
 image links: a framed window up to 92% of the viewport with a caption bar and
 close button over the dimmed, still-visible page, closed by the button,
 Escape or a click outside, with focus restored. No mocked interface is presented as real software.
+
+## Freedom of perspective
+
+The manifesto follows the exact reference's compact Burgundy/Ivory split
+spread, using the common 1320px grid, 1.22:.82 column ratio, artwork crop
+(1.55 aspect ratio and 49%/52% focal point), Georgia heading and system-ui
+body. At tablet widths the artwork crop becomes closer to square; at 700px
+and below the figure and copy stack. Use `geneograph-prism-of-history.webp`
+for the replacement artwork. Retain `about-practice.webp` for the About
+principles spread. The homepage artwork has a localized
+accessible description, but no visible artwork caption, as requested by the
+founder. The heading is “One family. *Many stories.*”: “perspective” belongs
+to the cover, the One clue section and the footer tagline, so other headings
+avoid it. Keep the message short with an italic second headline; no CTA,
+sample invitation or prototype instructions. Those belong to the final
+invitation. Both themes retain the fixed editorial colors.
 
 ## The Anatomy of Discovery
 
@@ -321,20 +338,6 @@ drawing, the moving gleam and the turning animation. The script copies the
 items into the list and viewer, so each is described once in
 `discover.njk`; texts live in `home.discover`. The images are illustrative,
 not historical evidence, and are named explicitly in the asset allowlist.
-
-## Freedom of perspective
-
-The manifesto follows the exact reference's compact Burgundy/Ivory split
-spread, using the common 1320px grid, 1.22:.82 column ratio, artwork crop
-(1.55 aspect ratio and 49%/52% focal point), Georgia heading and system-ui
-body. At tablet widths the artwork crop becomes closer to square; at 700px
-and below the figure and copy stack. Use `geneograph-prism-of-history.webp`
-for the replacement artwork. Retain `about-practice.webp` for the About
-principles spread. The homepage artwork has a localized
-accessible description, but no visible artwork caption, as requested by the
-founder. Keep the approved short bilingual message and italic second
-headline; no CTA, sample invitation or prototype instructions. Those belong
-to the final invitation. Both themes retain the fixed editorial colors.
 
 ## Closing invitation
 

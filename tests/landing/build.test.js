@@ -364,6 +364,8 @@ for (const mode of ['production', 'local-test'])
             const practice = html.match(/<section class="perspective"[^>]*>[\s\S]*?<\/section>/)?.[0];
             assert.ok(practice);
             assert.match(practice, /id="practice"/);
+            // A quiet editorial spread separates the two interactive sections.
+            assert.ok(html.indexOf('class="product') < html.indexOf(practice) && html.indexOf(practice) < html.indexOf(discover));
             assert.match(practice, /class="perspective__figure"/);
             assert.match(practice, /<img[^>]*src="(?:\.\.\/)*\/?assets\/images\/home\/geneograph-prism-of-history\.webp"[^>]*alt="[^"]+"/);
             assert.match(practice, /id="perspective-title"[^>]*>[^<]+<em>[^<]+<\/em>/);

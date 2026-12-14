@@ -10,14 +10,14 @@
         "product": {
             "complex": "Complex histories.",
             "simple": "Beautifully simple tools.",
-            "intro": "One connected workspace. Different ways to explore, understand and visualize your research.",
+            "intro": "One connected workspace. Different ways to organize, understand and visualize your research.",
             "build": "Explore generations",
             "organize": "Gather evidence",
             "connect": "Discover relationships",
             "visualize": "See the bigger picture",
-            "buildText": "See generations in context, then explore the individual and the evidence behind each name.",
+            "buildText": "See generations in context, then look closer at the person and the evidence behind each name.",
             "organizeText": "Give records, photographs and research notes a connected home.",
-            "connectText": "Explore people, places and historical evidence together.",
+            "connectText": "See people, places and historical evidence together.",
             "visualizeText": "Bring different research materials and ideas together on the Geneograph board.",
             "outcomes": "Research outcomes",
             "sampleCaption": "Whiskerfield sample project",
@@ -28,7 +28,7 @@
             "buildModules": "Family Tree · People",
             "buildStart": "Every person.",
             "buildEnd": "Every generation.",
-            "buildDetail": "Explore the person behind the tree in the profile.",
+            "buildDetail": "Meet the person behind the tree in their profile.",
             "buildAction": "Explore family relationships",
             "buildNote": "Open the sample workspace and choose Family Tree.",
             "organizeModules": "Archive · Albums · Notes",
@@ -174,9 +174,9 @@
             }
         },
         "perspective": {
-            "title": "One history.",
-            "emphasis": "Many perspectives.",
-            "text": "A person in your family tree. A name in a document. A face in a photograph. Explore the same research from different perspectives, without losing the connections you’ve already made.",
+            "title": "One family.",
+            "emphasis": "Many stories.",
+            "text": "A person in your family tree. A name in a document. A face in a photograph. Bring them together without losing the connections you’ve already made.",
             "imageAlt": "Sculptural installation of archival portraits, letters and maps in layered burgundy, ivory and blue forms."
         },
         "invitation": {
@@ -184,7 +184,7 @@
             "emphasis": "starts here.",
             "text": "Discover what a more connected way of researching can mean for you.",
             "sample": "Meet the Whiskerfields.",
-            "sampleText": "Step into a cat family’s research project. Browse generations, explore documents and photos, or follow your own ideas on the Geneograph board.",
+            "sampleText": "Step into a cat family’s research project. Browse generations, open documents and photos, or follow your own ideas on the Geneograph board.",
             "groupTitle": "Help shape",
             "groupEmphasis": "what comes next.",
             "groupText": "GeneoGraph grew from real family-history research. Join our Research Group to follow development, test new features when available and share what matters in your own research.",
@@ -193,7 +193,7 @@
             "prototypeStart": "Interactive prototype.",
             "prototypeText": "No account required. A desktop or laptop is recommended.",
             "exploreStart": "Make yourself at home.",
-            "exploreText": "Open the sample project and choose any view to explore. Changes are temporary and reset when you reload. Use sample data rather than private family records."
+            "exploreText": "Open the sample project and choose any view. Changes are temporary and reset when you reload. Use sample data rather than private family records."
         },
         "researchGroup": {
             "form": {
@@ -423,10 +423,10 @@
         "originTwo": "For all the possibilities of modern technology, meaningful innovation in genealogy software has often felt painfully slow. An expensive subscription is not innovation. Neither is another table, another isolated feature or another tool that leaves you to assemble the bigger picture yourself.",
         "originThree": "We kept asking a simple question: why should the tools make research more complicated than it already is?",
         "principleLabel": "02 / The art of research",
-        "principleTitle": "Complex histories.",
-        "principleEmphasis": "Simple tools.",
+        "principleTitle": "Think freely.",
+        "principleEmphasis": "Keep every connection.",
         "principleIntro": "Research is an art: the freedom to follow unexpected clues, question assumptions, make connections and see familiar stories in a new light.",
-        "perspectiveTitle": "One record. Many perspectives.",
+        "perspectiveTitle": "No more copies.",
         "perspectiveText": "A person can belong in a family tree, a photograph, a document and a visual investigation. Why should each perspective require a separate copy or a separate workflow? We believe the same research should remain connected as you look at it in different ways.",
         "freedomTitle": "Room for curiosity.",
         "freedomText": "Structure should support exploration, not prescribe it. Sometimes the answer is in a table; sometimes it is in a photograph, a map or an arrangement of ideas. The tool should adapt to your thinking, not the other way around.",

@@ -14,8 +14,8 @@
     const homeTones = homepage ? [
         [document.querySelector('.thread__footer'), 'neutral'],
         [homepage, 'neutral'],
-        [document.querySelector('.discover'), 'blue'],
         [document.querySelector('.perspective'), 'burgundy'],
+        [document.querySelector('.discover'), 'blue'],
         [document.querySelector('.invitation'), 'cover']
     ] : [];
     const initiallyCover = header.classList.contains('editorial-header--cover');

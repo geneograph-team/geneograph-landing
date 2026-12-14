@@ -96,7 +96,7 @@ console.log('Header overlay, focus, scroll visibility, section tones and resize 
 
 // Homepage destinations use the section start, not the native header offset.
 const sections = {};
-for (const [id, y] of [['thread-footer', 700], ['workspace', 800], ['discover', 1800], ['practice', 2500], ['research-group', 3000]])
+for (const [id, y] of [['thread-footer', 700], ['workspace', 800], ['practice', 1800], ['discover', 2500], ['research-group', 3000]])
     sections[id] = { focus() { document.activeElement = this; }, getBoundingClientRect() { return { top: y - window.scrollY }; } };
 const attention = { active: false, setAttribute() { this.active = true; }, removeAttribute() { this.active = false; } };
 document.querySelector = s => s === '[data-header]' ? header : s === '.product' ? sections.workspace : s === '.thread__footer' ? sections['thread-footer'] : s === '.discover' ? sections.discover : s === '.perspective' ? sections.practice : s === '.invitation' ? sections['research-group'] : s === '.editorial-footer' ? { getBoundingClientRect: () => ({ height: 240 }) } : s === '.invitation .research-submit' ? attention : null;
@@ -134,35 +134,35 @@ assertTone(607, 'cover');
 assertTone(608, 'neutral');
 assertTone(800, 'neutral');
 assertTone(1707, 'neutral');
-assertTone(1708, 'blue');
-assertTone(2407, 'blue');
-assertTone(2408, 'burgundy');
-assertTone(2907, 'burgundy');
+assertTone(1708, 'burgundy');
+assertTone(2407, 'burgundy');
+assertTone(2408, 'blue');
+assertTone(2907, 'blue');
 assertTone(2908, 'cover');
 assertTone(3950, 'cover');
-assertTone(2907, 'burgundy');
-assertTone(2407, 'blue');
+assertTone(2907, 'blue');
+assertTone(2407, 'burgundy');
 assertTone(1707, 'neutral');
 assertTone(607, 'cover');
 header.offsetHeight = 64;
 assertTone(1735, 'neutral');
-assertTone(1736, 'blue');
+assertTone(1736, 'burgundy');
 header.offsetHeight = 92;
 window.events.resize();
-assert.equal(header.dataset.homeTone, 'blue');
+assert.equal(header.dataset.homeTone, 'burgundy');
 window.scrollY = 2500;
 window.events.load();
-assert.equal(header.dataset.homeTone, 'burgundy');
+assert.equal(header.dataset.homeTone, 'blue');
 assertTone(1500, 'neutral');
 assert.match(css, /\.editorial-header\[data-home-tone="neutral"\] \{ background: var\(--gg-background\); \}/);
 assert.match(css, /\.editorial-header\[data-home-tone="blue"\] \{ background: var\(--editorial-blue\); \}/);
 assert.match(css, /\.editorial-header\[data-home-tone="burgundy"\] \{ background: var\(--editorial-burgundy\); \}/);
 assert.equal(follow('#discover'), true);
-assert.equal(scrollCalls.at(-1).top, 1800);
+assert.equal(scrollCalls.at(-1).top, 2500);
 assert.equal(scrollCalls.at(-1).behavior, 'smooth');
 assert.equal(header.dataset.hidden, 'true');
 assert.equal(document.activeElement, sections.discover);
-scrollTo(1700); scrollTo(1800);
+scrollTo(2400); scrollTo(2500);
 assert.equal(header.dataset.hidden, 'true');
 for (const hash of ['#workspace', '#build', '#organize', '#connect', '#geneograph'])
 {
@@ -185,8 +185,8 @@ reduced.matches = true;
 assert.equal(follow('#discover'), true);
 assert.equal(scrollCalls.at(-1).behavior, 'instant');
 assert.equal(attention.active, false);
-scrollTo(1800);
-scrollTo(1780);
+scrollTo(2500);
+scrollTo(2480);
 assert.equal(header.dataset.hidden, 'false');
 location.hash = '#organize';
 window.events.hashchange();
@@ -201,7 +201,7 @@ location.hash = '#discover';
 vm.runInNewContext(source, { document, window, matchMedia: s => s.includes('reduced-motion') ? reduced : mobile, location, history, URL });
 window.events.load();
 flushScroll();
-assert.equal(scrollCalls.at(-1).top, 1800);
+assert.equal(scrollCalls.at(-1).top, 2500);
 assert.equal(document.activeElement, focusedBeforeEntry);
 const homeCss = await readFile('src/pages/home/home.css', 'utf8');
 assert.match(homeCss, /:is\(\.product, \.discover, \.invitation\):focus \{ outline: none; \}/);

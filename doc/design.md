@@ -387,12 +387,13 @@ below and beside the copy. Relative targets follow the measured layout;
 the artwork can extend outside its column but not outside the chapter.
 The copy uses individual soft Ivory shields beneath the headline and
 paragraphs, rather than an opaque column. Initial satellite targets that
-intersect the copy are adjusted to available peripheral space. Scroll progress
-translates and rotates each shard reversibly with quintic easing and 600px
-additional desktop travel, completing before the sticky stage leaves the
-section. Compact layouts retain their contained scatter field and
-natural-flow behavior. No-JS and reduced-motion states show the assembled
-composition without additional scroll travel. No scroll interception,
+intersect the copy are adjusted to available peripheral space. The shards
+rest scattered until the first scroll, which starts a 1.8-second assembly that
+plays by itself, once. The page keeps scrolling normally and the section adds
+no scroll travel. On short screens the assembly waits until half of the
+artwork is visible; a page opened or restored further down shows it assembled.
+Compact layouts retain their contained scatter field. No-JS and
+reduced-motion states show the assembled composition. No scroll interception,
 loop, private records or simulated product UI.
 
 ### Editorial and navigation

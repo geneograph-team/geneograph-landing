@@ -13,36 +13,28 @@
     const art = hero.querySelector('.about-hero__art');
     const svg = art.querySelector('svg');
     const copy = hero.querySelector('.about-hero__copy');
-    const header = document.querySelector('[data-header]');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const desktop = window.matchMedia('(min-width: 900px) and (min-height: 700px)');
     const wide = window.matchMedia('(min-width: 1121px) and (min-height: 700px)');
+    const duration = 1800;
     let pending = false;
+    let started = null;
+    // A page opened further down, or returned to, has nothing left to play.
+    let t = window.scrollY > 0 ? 1 : 0;
     function update()
     {
         if (reduced.matches)
         {
-            hero.dataset.aboutMotion = 'false';
             hero.dataset.aboutScattered = 'false';
             stage.removeAttribute('transform');
             for (const { node } of shards) node.removeAttribute('transform');
             return;
         }
-        hero.dataset.aboutMotion = 'true';
-        const top = desktop.matches ? hero.getBoundingClientRect().top : art.getBoundingClientRect().top;
-        const headerHeight = header?.offsetHeight ?? 0;
-        // End assembly before the sticky panel leaves its containing section.
-        const paddingBottom = desktop.matches ? parseFloat(window.getComputedStyle(hero).paddingBottom) || 0 : 0;
-        const travel = desktop.matches
-            ? Math.max(120, hero.offsetHeight - inner.offsetHeight - paddingBottom)
-            : Math.max(100, Math.min(260, art.offsetHeight * .65));
-        const start = desktop.matches ? headerHeight : Math.min(window.innerHeight * .8, headerHeight + art.offsetTop);
-        const t = Math.max(0, Math.min(1, (start - top) / travel));
-        const remaining = 1 - t * t * t * (t * (t * 6 - 15) + 10);
+        // Quick to answer the first scroll, slow to settle.
+        const remaining = (1 - t) ** 3 * (1 + 3 * t);
         // All pieces sample the same master. The assembled state uses the
         // uncut master to avoid antialiasing gaps along the clip boundaries.
         // On wide desktops use a field around the entire editorial block,
-        // anchored to the sticky inner layout instead of the left SVG viewport.
+        // anchored to the inner layout instead of the left SVG viewport.
         // Convert screen-relative targets to the shared master coordinates.
         let field = null;
         if (wide.matches && t < 1)
@@ -105,18 +97,34 @@
             node.setAttribute('transform', 'translate(' + (dx * remaining) + ' ' + (dy * remaining) + ') rotate(' + (angle * remaining) + ' ' + cx + ' ' + cy + ')');
         }
     }
+    function play(now)
+    {
+        started ??= now;
+        t = reduced.matches ? 1 : Math.min(1, (now - started) / duration);
+        update();
+        if (t < 1) window.requestAnimationFrame(play);
+    }
+    // The first scroll starts the assembly, which then plays by itself. The
+    // page keeps scrolling normally. On short screens it waits for the artwork.
+    function start()
+    {
+        const box = art.getBoundingClientRect();
+        if (t === 0 && box.top + box.height / 2 > window.innerHeight) return;
+        window.removeEventListener('scroll', start);
+        if (t === 0) window.requestAnimationFrame(play);
+    }
     function schedule()
     {
         if (pending) return;
         pending = true;
         window.requestAnimationFrame(() => { pending = false; update(); });
     }
-    for (const query of [reduced, desktop, wide])
+    for (const query of [reduced, wide])
     {
         if (query.addEventListener) query.addEventListener('change', update);
         else if (query.addListener) query.addListener(update);
     }
-    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('scroll', start, { passive: true });
     window.addEventListener('resize', schedule);
     document.fonts?.ready.then(schedule);
     update();

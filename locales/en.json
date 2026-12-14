@@ -61,43 +61,117 @@
         "discover": {
             "title": "One clue.",
             "emphasis": "A new perspective.",
-            "intro": "A name in a record. A face in a photograph. A place on a map. Follow the evidence and see how a new perspective begins to emerge.",
-            "question": "Where did Anna marry?",
-            "fullEvidenceImage": "View full image",
-            "instructions": "Select any piece of evidence in this fictional research example.",
-            "anna": "Anna Keller",
-            "annaDetail": "Anna is the subject of our research. Her marriage entry provides a name, a year and a place to investigate.",
-            "record": "Marriage entry · 1908",
-            "recordDetail": "The marriage entry names Emil Weber and identifies a riverside town. Does the photograph show the same Emil?",
-            "spouse": "Emil Weber?",
-            "spouseDetail": "The photograph may show the Emil named in Anna’s marriage entry. A matching name is a clue, not proof of identity.",
-            "place": "The riverside town",
-            "placeDetail": "The marriage entry identifies the riverside town. It gives the researcher a starting point for finding more records.",
-            "note": "Could this be the missing link?",
-            "noteDetail": "Compare the portrait inscription with the marriage entry, then look for corroborating records in the town.",
-            "researchLabel": "Research question",
-            "annaKind": "Person · Anna Keller",
-            "annaTitle": "The person behind the record.",
-            "annaLinks": "Next clue: the marriage entry.",
-            "annaType": "Person",
-            "recordKind": "Record · 1908",
-            "recordTitle": "A name, a date, a place.",
-            "recordLinks": "Recorded evidence: Anna, Emil and the town.",
-            "recordType": "Record",
-            "spouseKind": "Photograph · possible match",
-            "spouseTitle": "A face to investigate.",
-            "spouseLinks": "Unverified identification: compare the inscription.",
-            "spouseType": "Photograph · possible match",
-            "noteKind": "Research note · open question",
-            "noteTitle": "One discovery leads to another.",
-            "noteLinks": "Next step: investigate the location.",
-            "noteType": "Research note",
-            "placeKind": "Place · geographic context",
-            "placeTitle": "A place to look further.",
-            "placeLinks": "The recorded location is known; the portrait remains unverified.",
-            "placeType": "Place",
-            "boardLabel": "Fictional research installation with five clues",
-            "notePaper": "Compare the portrait inscription with the marriage entry."
+            "question": "Were our families connected before me?",
+            "instructions": "Turn the photograph over, or open any item.",
+            "fictional": "The story is fictional.",
+            "sceneLabel": "A fictional photograph and three clues that lead from it",
+            "narrator": "Silver Whiskerfield",
+            "voice": {
+                "start": "Everyone knows Alice. I was looking at the cats.",
+                "back": "The second line says Pawford. Only cats say Pawford.",
+                "again": "Two initials on the back, two cats in the picture. Could they be my family?",
+                "likely": "I thought I was the first of us to live with the Hartleys. I may be about ninety years late."
+            },
+            "thought": "Silver’s thought",
+            "advice": "Silver’s hint",
+            "turn": "Turn it over",
+            "turnBack": "Look again",
+            "close": "Close",
+            "follow": "Follow the thread",
+            "items": {
+                "photo": {
+                    "name": "The shop door",
+                    "type": "Photograph, 1910"
+                },
+                "record": {
+                    "name": "Marriage record",
+                    "type": "Cat archive, 1910"
+                },
+                "place": {
+                    "name": "Binders’ Yard",
+                    "type": "York, also Pawford"
+                },
+                "note": {
+                    "name": "One dark paw",
+                    "type": "Family memory"
+                }
+            },
+            "people": {
+                "alice": "Alice Hartley",
+                "bartholomew": "Bartholomew?",
+                "henrietta": "Henrietta?"
+            },
+            "columns": {
+                "date": "Date",
+                "names": "Names of parties",
+                "residence": "Residence"
+            },
+            "notePaper": "Dad says Henrietta was white, with one dark paw.",
+            "photoAlt": "Old photograph: Alice Hartley in the doorway of a bookbinder’s shop. A striped cat sits on the step beside her. A white cat with one dark front paw sits in the window.",
+            "backAlt": "Two handwritten lines in different hands: “Alice at the shop, York, 1910” and “B. & H., Pawford”.",
+            "recordAlt": "Handwritten entry: 1910, Bartholomew Whiskerfield & Henrietta Inkpaw, Binders’ Yard, Pawford.",
+            "reasons": {
+                "photo": {
+                    "record": "“B. & H.” on the back",
+                    "note": "A white cat in the window"
+                },
+                "record": {
+                    "photo": "The same initials",
+                    "place": "They lived in this yard"
+                },
+                "place": {
+                    "record": "The same address",
+                    "note": "Henrietta’s home"
+                },
+                "note": {
+                    "place": "Henrietta lived here",
+                    "photo": "Matches the white cat"
+                }
+            },
+            "clues": {
+                "photo": {
+                    "kind": "Photograph, 1910",
+                    "title": "Everyone knows Alice.",
+                    "detail": "Alice Hartley, at the door of the family shop. The Hartleys have always known who she is. But I was looking at the cats.",
+                    "aside": "Nobody ever asked about the cats. I would look at the back."
+                },
+                "back": {
+                    "kind": "Back of the photograph",
+                    "title": "Two lines, two hands.",
+                    "detail": "The first is about Alice. The second says “B. & H., Pawford”. Pawford is what cats call York.",
+                    "aside": "B. and H. could be anyone. But my family had a Bartholomew and a Henrietta."
+                },
+                "photoAgain": {
+                    "kind": "Photograph, 1910",
+                    "title": "Two cats, two initials.",
+                    "detail": "Alice is still at the door. But the cats may be Bartholomew and Henrietta, my great-great-grandparents.",
+                    "aside": "Two initials prove nothing yet. Look at the record, the yard and the note."
+                },
+                "photoLikely": {
+                    "kind": "Photograph, 1910",
+                    "title": "One picture, two families.",
+                    "detail": "Alice is still at the door. And the cats are probably Bartholomew and Henrietta, my great-great-grandparents.",
+                    "aside": "The year, the yard and the paw all fit. I still can’t prove it."
+                },
+                "record": {
+                    "kind": "Cat marriage record, 1910",
+                    "title": "B. and H.",
+                    "detail": "Bartholomew and Henrietta, my great-great-grandparents. They married in 1910 and lived in Binders’ Yard.",
+                    "aside": "The initials fit, and so does the year. Now, where was Binders’ Yard?"
+                },
+                "place": {
+                    "kind": "Place with two names",
+                    "title": "The same yard.",
+                    "detail": "Alice’s husband had his bookbinding shop in Binders’ Yard. Her York and my Pawford are one town.",
+                    "aside": "Both families, one yard, the same year. They could hardly have missed each other."
+                },
+                "note": {
+                    "kind": "Family memory",
+                    "title": "Look at the window again.",
+                    "detail": "My father was told that Henrietta was white, with one dark paw. There is a white cat in the shop window.",
+                    "aside": "It is only a family story. But how many white cats have one dark paw?"
+                }
+            }
         },
         "perspective": {
             "title": "One history.",

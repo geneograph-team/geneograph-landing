@@ -133,12 +133,9 @@
                 const image = document.createElement('img');
                 const thumbnail = link.querySelector('img');
                 image.src = link.href;
-                image.alt = thumbnail?.alt ?? link.dataset.captureAlt;
-                if (thumbnail)
-                {
-                    image.width = thumbnail.width;
-                    image.height = thumbnail.height;
-                }
+                image.alt = thumbnail.alt;
+                image.width = thumbnail.width;
+                image.height = thumbnail.height;
                 imageContainer.replaceChildren(image);
                 if (caption) caption.textContent = image.alt;
                 dialog.showModal();
@@ -157,84 +154,192 @@
             });
         }
     }
-    const board = document.querySelector('[data-board]');
-    if (board)
+    const discover = document.querySelector('[data-discover]');
+    const viewer = discover?.querySelector('[data-clue-viewer]');
+    if (discover && typeof viewer?.showModal === 'function')
     {
-        const cards = Array.from(board.querySelectorAll('[data-board-card]'));
-        const panels = Array.from(board.querySelectorAll('[data-board-panel]'));
-        const scene = board.querySelector('.discover-board__cards');
-        const connections = board.querySelector('[data-board-connections]');
-        const order = ['anna', 'record', 'spouse', 'note', 'place'];
-        // Evidence relations, not a prescribed reading order. A tentative
-        // connection to the portrait must never imply a verified identity.
-        const edges = [
-            ['anna', 'record', false],
-            ['record', 'spouse', true],
-            ['record', 'place', false],
-            ['record', 'note', false],
-            ['spouse', 'note', true],
-            ['note', 'place', false]
-        ];
-        const inspected = new Set();
-        function select(id, reveal = false)
+        // One thread through the story, in artwork pixels. Every item has its
+        // own tie points for the stretch that arrives and the one that leaves,
+        // so the two never meet or cross.
+        const story = {
+            photo: { next: 'record', curve: [[828, 215], [945, 346], [1085, 326], [1188, 214]] },
+            record: { next: 'place', curve: [[1190, 405], [1090, 372], [1012, 430], [1022, 566]] },
+            place: { next: 'note', curve: [[1126, 664], [1168, 712], [1192, 700], [1246, 618]] },
+            note: { next: 'photo', curve: [[1246, 500], [1120, 534], [960, 534], [828, 492]] }
+        };
+        const evidence = ['record', 'place', 'note'];
+        const room = discover.querySelector('[data-room]');
+        const strands = discover.querySelector('[data-thread-strands]');
+        const texts = Array.from(discover.querySelectorAll('[data-clue-text]'));
+        const voices = Array.from(discover.querySelectorAll('[data-voice]'));
+        const turns = Array.from(discover.querySelectorAll('[data-turn]'));
+        const media = viewer.querySelector('[data-clue-media]');
+        const closeButton = viewer.querySelector('[data-clue-close]');
+        const follow = viewer.querySelector('[data-follow]');
+        const items = Object.fromEntries(Object.keys(story).map(id =>
         {
-            inspected.add(id);
-            const related = edges.filter(edge => edge[0] === id || edge[1] === id);
-            for (const card of cards)
-            {
-                const key = card.dataset.boardCard;
-                card.disabled = false;
-                card.setAttribute('aria-pressed', String(key === id));
-                card.setAttribute('data-related', String(related.some(edge => edge.includes(key) && key !== id)));
-                card.setAttribute('data-inspected', String(inspected.has(key)));
-            }
-            for (const panel of panels) panel.hidden = panel.dataset.boardPanel !== id;
-            connections.replaceChildren();
-            if (reveal) drawConnections(id, related);
+            const node = room.querySelector('[data-clue="' + id + '"]');
+            return [id, { node, name: node.querySelector('strong').textContent, caption: node.querySelector('[data-caption]') }];
+        }));
+        const opened = new Set();
+        let turned = false;
+        let seen = false;
+        let current = null;
+
+        function textKey(id)
+        {
+            if (id !== 'photo') return id;
+            if (turned) return 'back';
+            if (!seen) return 'photo';
+            return evidence.every(name => opened.has(name)) ? 'photoLikely' : 'photoAgain';
         }
-        function drawConnections(id, related)
+        function reason(id, neighbour)
         {
-            if (!scene.clientWidth || !scene.clientHeight || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-            const bounds = scene.getBoundingClientRect();
-            const center = key =>
+            return items[id].caption.getAttribute('data-reason-' + neighbour);
+        }
+        // Points along the curve, moved sideways in a fine twist for the two plies.
+        function twist([a, b, c, d], phase, width)
+        {
+            const points = [];
+            for (let index = 0; index <= 140; index++)
             {
-                const rect = cards.find(card => card.dataset.boardCard === key).getBoundingClientRect();
-                return [rect.left + rect.width / 2 - bounds.left, rect.top + rect.height / 2 - bounds.top];
-            };
-            const from = center(id);
-            connections.setAttribute('viewBox', '0 0 ' + scene.clientWidth + ' ' + scene.clientHeight);
-            for (const [a, b, tentative] of related)
+                const t = index / 140;
+                const u = 1 - t;
+                const at = axis => u * u * u * a[axis] + 3 * u * u * t * b[axis] + 3 * u * t * t * c[axis] + t * t * t * d[axis];
+                const slope = axis => 3 * u * u * (b[axis] - a[axis]) + 6 * u * t * (c[axis] - b[axis]) + 3 * t * t * (d[axis] - c[axis]);
+                const length = Math.hypot(slope(0), slope(1)) || 1;
+                const offset = Math.sin(t * 92 + phase) * width;
+                points.push((at(0) - slope(1) / length * offset).toFixed(1) + ' ' + (at(1) + slope(0) / length * offset).toFixed(1));
+            }
+            return 'M' + points.join('L');
+        }
+        function drawStretch(curve)
+        {
+            const line = twist(curve, 0, 0);
+            const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            for (const [name, shape] of [
+                ['shadow', line], ['halo', line], ['glow', line],
+                ['ply', twist(curve, 0, 1.1)], ['ply', twist(curve, Math.PI, 1.1)], ['gleam', line]
+            ])
             {
-                const to = center(a === id ? b : a);
-                const bend = Math.min(24, Math.hypot(to[0] - from[0], to[1] - from[1]) * .08);
                 const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-                path.setAttribute('d', 'M' + from.join(' ') + ' Q' + ((from[0] + to[0]) / 2) + ' ' + ((from[1] + to[1]) / 2 - bend) + ' ' + to.join(' '));
-                path.setAttribute('class', 'discover-board__connection' + (tentative ? ' discover-board__connection--tentative' : ''));
-                connections.append(path);
+                path.setAttribute('d', shape);
+                path.setAttribute('pathLength', '1');
+                path.setAttribute('class', 'discover__strand discover__strand--' + name);
+                group.append(path);
+            }
+            strands.append(group);
+        }
+        function hideThread()
+        {
+            strands.replaceChildren();
+            room.classList.remove('is-linking');
+            for (const { node, caption } of Object.values(items))
+            {
+                node.classList.remove('is-active', 'is-linked');
+                caption.textContent = caption.dataset.type;
             }
         }
-        if (connections && scene && order.every(id => cards.some(card => card.dataset.boardCard === id)))
+        // Each item has two neighbours; both say what connects them to it.
+        function showThread(id)
         {
-            board.dataset.boardReady = 'true';
-            for (const card of cards) card.addEventListener('click', () => select(card.dataset.boardCard, true));
-            window.addEventListener('resize', () => connections.replaceChildren());
-            // Only the architectural raster layers move, by at most two
-            // pixels; the actual evidence controls remain stable.
-            const parallax = window.matchMedia?.('(min-width: 1101px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-            scene.addEventListener('pointermove', event =>
+            hideThread();
+            room.classList.add('is-linking');
+            items[id].node.classList.add('is-active');
+            for (const [from, { next, curve }] of Object.entries(story))
             {
-                if (!parallax?.matches || event.pointerType !== 'mouse') return;
-                const rect = scene.getBoundingClientRect();
-                if (!rect.width || !rect.height) return;
-                scene.style.setProperty('--scene-x', ((event.clientX - rect.left) / rect.width * 4 - 2) + 'px');
-                scene.style.setProperty('--scene-y', ((event.clientY - rect.top) / rect.height * 4 - 2) + 'px');
-            });
-            scene.addEventListener('pointerleave', () =>
-            {
-                scene.style.setProperty('--scene-x', '0px');
-                scene.style.setProperty('--scene-y', '0px');
-            });
-            select('anna');
+                if (from !== id && next !== id) continue;
+                const other = from === id ? next : from;
+                drawStretch(curve);
+                items[other].node.classList.add('is-linked');
+                items[other].caption.textContent = reason(other, id);
+            }
         }
+        function copyOf(id, className)
+        {
+            const copy = document.createElement('div');
+            copy.className = 'clue clue--' + id + (className ? ' ' + className : '');
+            copy.append(...Array.from(items[id].node.childNodes, node => node.cloneNode(true)));
+            return copy;
+        }
+        function update()
+        {
+            const voice = { photo: 'start', back: 'back', photoAgain: 'again', photoLikely: 'likely' }[textKey('photo')];
+            for (const line of voices) line.hidden = line.dataset.voice !== voice;
+            for (const photo of discover.querySelectorAll('.clue--photo'))
+            {
+                photo.classList.toggle('is-turned', turned);
+                photo.classList.toggle('is-seen', seen);
+            }
+            for (const button of turns)
+            {
+                const text = turned ? button.dataset.again : button.dataset.over;
+                const label = button.querySelector('[data-turn-label]');
+                if (label)
+                {
+                    label.textContent = text;
+                    button.hidden = current !== 'photo';
+                }
+                else
+                {
+                    button.title = text;
+                    button.setAttribute('aria-label', text);
+                }
+            }
+            if (!current) return;
+            const key = textKey(current);
+            for (const text of texts) text.hidden = text.dataset.clueText !== key;
+            viewer.setAttribute('aria-labelledby', 'clue-' + key);
+            const { next } = story[current];
+            follow.querySelector('[data-follow-name]').textContent = items[next].name;
+            follow.querySelector('[data-follow-reason]').textContent = reason(next, current);
+        }
+        function openClue(id)
+        {
+            current = id;
+            opened.add(id);
+            hideThread();
+            media.replaceChildren(copyOf(id));
+            // Touch and keyboard reach the names here; in the scene the whole photograph is one button.
+            for (const person of media.querySelectorAll('.clue__person')) person.setAttribute('tabindex', '0');
+            update();
+            if (!viewer.open) viewer.showModal();
+            document.body.classList.add('capture-viewer-open');
+            viewer.scrollTop = 0;
+        }
+
+        viewer.querySelector('[data-clue-panel]').prepend(discover.querySelector('[data-clue-texts]'));
+        for (const thumb of discover.querySelectorAll('[data-clue-thumb]')) thumb.append(copyOf(thumb.dataset.clueThumb, 'clue--thumb'));
+        for (const [id, { node }] of Object.entries(items))
+        {
+            node.disabled = false;
+            node.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') showThread(id); });
+            node.addEventListener('pointerleave', hideThread);
+            node.addEventListener('focus', () => { if (node.matches(':focus-visible')) showThread(id); });
+            node.addEventListener('blur', hideThread);
+            node.addEventListener('click', () => openClue(id));
+        }
+        for (const button of discover.querySelectorAll('[data-open-clue]')) button.addEventListener('click', () => openClue(button.dataset.openClue));
+        for (const button of turns) button.addEventListener('click', () =>
+        {
+            turned = !turned;
+            if (!turned) seen = true;
+            update();
+        });
+        follow.addEventListener('click', () =>
+        {
+            openClue(story[current].next);
+            closeButton.focus();
+        });
+        closeButton.addEventListener('click', () => viewer.close());
+        // A click on the dimmed page around the viewer closes it.
+        viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+        viewer.addEventListener('close', () =>
+        {
+            current = null;
+            document.body.classList.remove('capture-viewer-open');
+        });
+        discover.dataset.discoverReady = 'true';
+        update();
     }
 })();

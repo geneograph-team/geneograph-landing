@@ -1,59 +1,70 @@
-<section class="discover" id="discover" aria-labelledby="discover-title" tabindex="-1">
-    <div class="discover__head">
-        <h2 id="discover-title">{{ 'home.discover.title' | tr(locale.id) }}<em>{{ 'home.discover.emphasis' | tr(locale.id) }}</em></h2>
-        <p>{{ 'home.discover.intro' | tr(locale.id) }}</p>
-    </div>
-    {# Cards show a smaller copy; the viewer opens the full-size image. #}
-    {% set evidenceImages = {
-        anna: { file: 'anna-portrait-card.webp', card: 'anna-portrait-card-small.webp', width: 480, height: 654 },
-        record: { file: 'marriage-record-1908.webp', card: 'marriage-record-1908-small.webp', width: 700, height: 428 },
-        spouse: { file: 'emil-portrait-card.webp', card: 'emil-portrait-card-small.webp', width: 460, height: 637 },
-        place: { file: 'riverside-town-photo.webp', card: 'riverside-town-photo-small.webp', width: 560, height: 410 }
-    } %}
-    <div class="discover-board" data-board>
-        <div class="discover-board__margin">
-            <div class="discover-board__question">
-                <small>{{ 'home.discover.researchLabel' | tr(locale.id) }}</small>
-                <h3>{{ 'home.discover.question' | tr(locale.id) }}</h3>
-                <p class="discover-board__instructions">{{ 'home.discover.instructions' | tr(locale.id) }}</p>
-            </div>
-            <div class="discover-board__context" aria-live="polite" aria-atomic="true" data-board-context>
-                {% for key in ['anna','record','spouse','note','place'] %}
-                <div data-board-panel="{{ key }}">
-                    <small>{{ ('home.discover.' + key + 'Kind') | tr(locale.id) }}</small>
-                    <h3>{{ ('home.discover.' + key + 'Title') | tr(locale.id) }}</h3>
-                    <p>{{ ('home.discover.' + key + 'Detail') | tr(locale.id) }}</p>
-                    <p class="discover-board__links">{{ ('home.discover.' + key + 'Links') | tr(locale.id) }}</p>
-                    {% if evidenceImages[key] %}
-                    <a class="discover-board__full-image" href="/assets/images/discovery/{{ evidenceImages[key].file }}" data-view-capture data-capture-alt="{{ ('home.discover.' + key) | tr(locale.id) }}">{{ 'home.discover.fullEvidenceImage' | tr(locale.id) }}</a>
-                    {% endif %}
-                </div>
-                {% endfor %}
+{# The photograph, record, map and note are drawn once here; the script copies
+   them into the phone list and the viewer. The small caption doubles as the
+   place where a neighbour's reason appears. #}
+{% macro caption(id, neighbours) %}<small data-caption data-type="{{ ('home.discover.items.' + id + '.type') | tr(locale.id) }}"{% for other in neighbours %} data-reason-{{ other }}="{{ ('home.discover.reasons.' + id + '.' + other) | tr(locale.id) }}"{% endfor %}>{{ ('home.discover.items.' + id + '.type') | tr(locale.id) }}</small>{% endmacro %}
+{% macro name(id) %}<strong>{{ ('home.discover.items.' + id + '.name') | tr(locale.id) }}</strong>{% endmacro %}
+{% macro paper(file, width, height, alt) %}<img class="clue__paper" src="/assets/images/discovery/{{ file }}" width="{{ width }}" height="{{ height }}" alt="{{ alt }}" draggable="false" loading="lazy" decoding="async">{% endmacro %}
+{% macro person(id) %}<span class="clue__person clue__person--{{ id }}"><span class="clue__face"><span class="clue__face-name">{{ ('home.discover.people.' + id) | tr(locale.id) }}</span></span></span>{% endmacro %}
+{% macro label(id) %}{{ ('home.discover.items.' + id + '.name') | tr(locale.id) }}. {{ ('home.discover.items.' + id + '.type') | tr(locale.id) }}{% endmacro %}
+<section class="discover" id="discover" aria-labelledby="discover-title" tabindex="-1" data-discover>
+    {# Slightly uneven ink edges for the words written and printed on the items. #}
+    <svg class="discover__filters" width="0" height="0" aria-hidden="true" focusable="false"><filter id="discover-ink" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale=".8" result="edge"/><feColorMatrix in="grain" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 1.2 0 0 .42" result="flow"/><feComposite in="edge" in2="flow" operator="in"/></filter></svg>
+    <div class="discover__stage">
+        <div class="discover__intro">
+            <h2 id="discover-title">{{ 'home.discover.title' | tr(locale.id) }}<em>{{ 'home.discover.emphasis' | tr(locale.id) }}</em></h2>
+            <p class="discover__question">{{ 'home.discover.question' | tr(locale.id) }}</p>
+            <p class="discover__hint"><span class="discover__action">{{ 'home.discover.instructions' | tr(locale.id) }} </span>{{ 'home.discover.fictional' | tr(locale.id) }}</p>
+            <div class="discover__voice">
+                <img src="/assets/images/home/silver-portrait.webp" width="290" height="240" alt="" loading="lazy" decoding="async">
+                <p aria-live="polite">{% for key in ['start', 'back', 'again', 'likely'] %}<span data-voice="{{ key }}"{% if key != 'start' %} hidden{% endif %}>{{ ('home.discover.voice.' + key) | tr(locale.id) }}</span>{% endfor %}<small>{{ 'home.discover.narrator' | tr(locale.id) }}</small></p>
             </div>
         </div>
-        <div class="discover-board__cards" role="group" aria-label="{{ 'home.discover.boardLabel' | tr(locale.id) }}">
-            <img class="discover-board__back" src="/assets/images/discovery/installation-base.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" draggable="false">
-            <svg class="discover-board__connections" data-board-connections aria-hidden="true" focusable="false"></svg>
-            {% for key in ['record','anna','spouse','note','place'] %}
-            <div class="discover-board__card discover-board__card--{{ key }}">
-                <button class="discover-board__inspect" type="button" data-board-card="{{ key }}" aria-pressed="false" disabled>
-                    {% if key == 'note' %}
-                        <span class="discover-board__note-content">
-                            <small>{{ 'home.discover.noteType' | tr(locale.id) }}</small>
-                            <strong>{{ 'home.discover.note' | tr(locale.id) }}</strong>
-                            <span class="discover-board__note-text">{{ 'home.discover.notePaper' | tr(locale.id) }}</span>
-                        </span>
-                    {% else %}
-                        <img src="/assets/images/discovery/{{ evidenceImages[key].card }}" width="{{ evidenceImages[key].width }}" height="{{ evidenceImages[key].height }}" alt="" draggable="false" loading="lazy" decoding="async">
-                        <span class="discover-board__caption">
-                            <strong>{{ ('home.discover.' + key) | tr(locale.id) }}</strong>
-                            <small>{{ ('home.discover.' + key + 'Type') | tr(locale.id) }}</small>
-                        </span>
-                    {% endif %}
-                </button>
+        <div class="discover__room" data-room role="group" aria-label="{{ 'home.discover.sceneLabel' | tr(locale.id) }}">
+            <span class="discover__back"><img src="/assets/images/discovery/installation-base.webp" width="1672" height="941" alt="" draggable="false" loading="lazy" decoding="async"></span>
+            <svg class="discover__thread" viewBox="0 84 1672 766" data-thread-strands aria-hidden="true" focusable="false"></svg>
+            <button class="clue clue--record" type="button" data-clue="record" aria-label="{{ label('record') }}" disabled>
+                <span class="clue__sheet">{{ paper('marriage-record.webp', 1300, 946, 'home.discover.recordAlt' | tr(locale.id)) }}<span class="clue__caption">{{ name('record') }}{{ caption('record', ['photo', 'place']) }}</span><span class="clue__columns">{% for key in ['date', 'names', 'residence'] %}<span>{{ ('home.discover.columns.' + key) | tr(locale.id) }}</span>{% endfor %}</span></span>
+            </button>
+            <button class="clue clue--photo" type="button" data-clue="photo" aria-label="{{ label('photo') }}" disabled>
+                <span class="clue__flip">
+                    <span class="clue__sheet clue__front">{{ paper('photo-mount.webp', 944, 1280, '') }}<span class="clue__picture"><img src="/assets/images/discovery/shop-photo.webp" width="1122" height="1402" alt="{{ 'home.discover.photoAlt' | tr(locale.id) }}" draggable="false" loading="lazy" decoding="async">{{ person('alice') }}{{ person('bartholomew') }}{{ person('henrietta') }}</span><span class="clue__caption">{{ name('photo') }}{{ caption('photo', ['record', 'note']) }}</span></span>
+                    <span class="clue__sheet clue__reverse">{{ paper('photo-back.webp', 944, 1280, 'home.discover.backAlt' | tr(locale.id)) }}</span>
+                </span>
+            </button>
+            <div class="discover__turn"><button class="turn-button turn-button--icon" type="button" data-turn data-over="{{ 'home.discover.turn' | tr(locale.id) }}" data-again="{{ 'home.discover.turnBack' | tr(locale.id) }}" aria-label="{{ 'home.discover.turn' | tr(locale.id) }}" title="{{ 'home.discover.turn' | tr(locale.id) }}"><span aria-hidden="true">⟲</span></button></div>
+            <button class="clue clue--place" type="button" data-clue="place" aria-label="{{ label('place') }}" disabled>
+                <span class="clue__sheet">{{ paper('map-mount.webp', 900, 835, '') }}<span class="clue__picture"><img src="/assets/images/discovery/yard-map.webp" width="1200" height="900" alt="" draggable="false" loading="lazy" decoding="async"><span class="clue__yard">Binders’ Yard</span></span><span class="clue__caption">{{ name('place') }}{{ caption('place', ['record', 'note']) }}</span></span>
+            </button>
+            <button class="clue clue--note" type="button" data-clue="note" aria-label="{{ label('note') }}" disabled>
+                <span class="clue__sheet">{{ paper('note-paper.webp', 900, 730, '') }}<span class="clue__caption">{{ name('note') }}<span class="clue__writing">{{ 'home.discover.notePaper' | tr(locale.id) }}</span>{{ caption('note', ['place', 'photo']) }}</span></span>
+            </button>
+        </div>
+        <ul class="discover__list">
+            {% for key in ['record', 'place', 'note'] %}
+            <li><button type="button" data-open-clue="{{ key }}"><span data-clue-thumb="{{ key }}" aria-hidden="true"></span><span class="discover__list-text"><strong>{{ ('home.discover.items.' + key + '.name') | tr(locale.id) }}</strong><small>{{ ('home.discover.items.' + key + '.type') | tr(locale.id) }}</small></span><span aria-hidden="true">→</span></button></li>
+            {% endfor %}
+        </ul>
+        {# In flow without JavaScript; the script moves the texts into the viewer. #}
+        <div class="discover__texts" data-clue-texts>
+            {% for key in ['photo', 'back', 'photoAgain', 'photoLikely', 'record', 'place', 'note'] %}
+            <div class="clue-text" data-clue-text="{{ key }}"{% if key in ['photoAgain', 'photoLikely'] %} hidden{% endif %}>
+                <small>{{ ('home.discover.clues.' + key + '.kind') | tr(locale.id) }}</small>
+                <h3 id="clue-{{ key }}">{{ ('home.discover.clues.' + key + '.title') | tr(locale.id) }}</h3>
+                <p>{{ ('home.discover.clues.' + key + '.detail') | tr(locale.id) }}</p>
+                <div class="clue-text__aside">
+                    <img src="/assets/images/home/silver-portrait.webp" width="290" height="240" alt="" loading="lazy" decoding="async">
+                    <p><small>{{ ('home.discover.' + ('advice' if key in ['photo', 'photoAgain'] else 'thought')) | tr(locale.id) }}</small>{{ ('home.discover.clues.' + key + '.aside') | tr(locale.id) }}</p>
+                </div>
             </div>
             {% endfor %}
-            <img class="discover-board__foreground" src="/assets/images/discovery/installation-foreground.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" draggable="false">
         </div>
     </div>
+    <dialog class="clue-viewer" data-clue-viewer aria-labelledby="clue-photo">
+        <button class="clue-viewer__close" type="button" data-clue-close aria-label="{{ 'home.discover.close' | tr(locale.id) }}"><span aria-hidden="true">×</span></button>
+        <div class="clue-viewer__media" data-clue-media></div>
+        <div class="clue-viewer__text" data-clue-panel>
+            <button class="turn-button" type="button" data-turn data-over="{{ 'home.discover.turn' | tr(locale.id) }}" data-again="{{ 'home.discover.turnBack' | tr(locale.id) }}"><span aria-hidden="true">⟲</span> <span data-turn-label>{{ 'home.discover.turn' | tr(locale.id) }}</span></button>
+            <button class="clue-viewer__follow" type="button" data-follow><small>{{ 'home.discover.follow' | tr(locale.id) }}</small><span data-follow-name></span><em data-follow-reason></em></button>
+        </div>
+    </dialog>
 </section>

@@ -232,11 +232,8 @@ changes.
 
 Decorative illustrations are stored at about twice their largest displayed
 width (measured up to a 1920px viewport) and keep their design aspect ratio in
-`width`/`height` attributes and CSS. Prototype captures and the evidence items
-that open in the full-size viewer keep their original files; they are not
-resized or recompressed. The four evidence photos also have `-small` copies
-(460–700px) that the discovery cards display, so the viewer still opens the
-originals. The cover adds 1200px and 1800px copies through `srcset`, chosen
+`width`/`height` attributes and CSS. Prototype captures keep their original
+files; they are not resized or recompressed. The cover adds 1200px and 1800px copies through `srcset`, chosen
 only below the 600px layout where it is drawn at about 147vw; desktop keeps
 the 2172px original. Root paths in `srcset` are made page-relative like `href`
 and `src`.
@@ -244,7 +241,7 @@ and `src`.
 ## Homepage implementation
 
 The homepage includes the cover, Thread, product exhibition, fictional
-discovery board, editorial chapter and closing invitation. Each is one partial
+photograph story, editorial chapter and closing invitation. Each is one partial
 in `src/templates/components/home/` (`cover`, `thread`, `product`, `discover`,
 `perspective`, `invitation`), with matching class names and `home.*`
 translation groups; `home.css` keeps them in the same order. The exhibition's
@@ -279,45 +276,51 @@ Escape or a click outside, with focus restored. No mocked interface is presented
 
 ## The Anatomy of Discovery
 
-Keep the fixed Editorial Blue chapter, heading “One clue. *A new
-perspective.*” (replaced the earlier slogan under #82), and fictional Anna Keller research question. The founder approved
-a sculptural Art Deco installation on 4 December 2026: deep navy, directional
-sunlight, burgundy and terracotta curves, smooth glass, stone platforms and a
-bronze podium. Use the approved 1672 × 941 architectural base and a separately
-masked foreground arch, with four transparent archival images and a paper note
-as independent native controls. Feather all four edges of the decorative
-raster layers into Editorial Blue using wider, graduated alpha stops
-(12% on the sides, 14% at the top and 16% at the bottom). Apply identical
-masks to the architectural base, foreground arch and atmospheric scrim;
-the desktop scrim gently darkens the left and upper field. Keep evidence
-and live text unfaded, without a rectangular image boundary.
-Captions, question, note and context stay localized HTML. The illustrative marriage record contains invented period
-details; do not treat them as new facts or make the possible portrait identity
-certain.
+The fixed Editorial Blue chapter keeps the heading “One clue. *A new
+perspective.*” and tells one fictional story from the Whiskerfield world:
+Silver finds a 1910 photograph of Alice Hartley, a woman from his human
+family, and wonders whether two cats in it belong to his cat family. The
+founder approved the story and the working mockup in December 2026. It
+replaced the Anna Keller example.
 
-Place Anna on the left stone ledge, the record against the central glass,
-Emil's possible portrait on the right burgundy pedestal, the town on the lower
-platform and the note on the bronze podium. Place the town card in front of
-the foreground arch so its full caption remains legible. Align the note's
-live text with the slanted paper plane, preserving its aspect ratio and
-inner margins. Use contact shadows, subtle hover lift and an illuminated
-selected edge with a check. The selected and keyboard-focused evidence
-stays above decorative layers, including when hovered. Highlight related evidence,
-remember which objects have been inspected during the visit and briefly reveal
-only relevant light traces on selection. Tentative portrait connections are
-dashed. Do not use permanent strings, pins, or a required discovery sequence.
-All five clues are available from the beginning. Keep the existing live
-localized context and initial Anna selection. Subtle pointer parallax affects
-only the background and foreground together, never the controls.
+- Silver is the narrator. His portrait introduces his line under the heading
+  and his thought or hint in the viewer. Do not add status labels such as
+  “Supported”. The connection stays probable: the last text says he still
+  cannot prove it.
+- The cats are cats, and people do not notice their society. Pawford is the
+  cats' name for York. The story is about connections, never about who owns
+  whom.
+- The photograph, marriage record, yard map and note stand on the approved
+  1672 × 941 installation, shown from row 84 to row 850. Item names, captions
+  and column headings are localized text set in the item's own ink, so they
+  read as part of the object. The handwriting on the record and on the back of
+  the photograph is part of the image and is repeated in its alternative text.
+- One golden thread runs photograph, record, yard, note and back to the
+  photograph. Pointing at or focusing an item shows the two stretches that
+  touch it, and the neighbours' captions change to what connects them. Each
+  end has its own wording, and the stretches do not cross. There is no
+  permanent thread and no required order.
+- A small icon turns the photograph over. People are marked with the
+  GeneoGraph face frame only when pointed at (focused or tapped in the
+  viewer). The cats can be named only after the back has been read, and never
+  while the photograph is turned over.
+- Selecting an item opens it in a native modal viewer with its explanation and
+  “Follow the thread” to the next item. After the back and all three clues
+  have been seen, the photograph's text and Silver's line change to his
+  conclusion. Nothing is stored between visits.
 
-Below 1100px, move the question above the scene and context below it. Below
-700px, use an accessible two-column archival arrangement with the installation
-as a backdrop. No JS shows all clues and explanatory text in flow. OS reduced
-motion disables lifting, parallax and connection animation. Keep visible
-keyboard focus and explicit uncertainty language. No extra demo CTA or new
-dependencies. The new generated images are illustrative, not historical
-evidence. Seven optimized WebP binaries are included in
-`src/images/discovery/` and named explicitly in the asset allowlist. Existing unrelated artwork and the hero and Thread remain intact.
+The handwriting uses fonts already on the visitor's system (Segoe Script and
+Segoe Print on Windows, Bradley Hand or Noteworthy on Apple systems) with a
+generic cursive fallback, as the site has no web fonts.
+
+Below 1100px the text moves above the scene and the empty wall on the left is
+cropped. Below 700px only the photograph stays in the scene; the other items
+become a list with thumbnails and the viewer fills the screen. No JS shows the
+still scene and every clue's text in flow. Reduced motion removes the thread's
+drawing, the moving gleam and the turning animation. The script copies the
+items into the list and viewer, so each is described once in
+`discover.njk`; texts live in `home.discover`. The images are illustrative,
+not historical evidence, and are named explicitly in the asset allowlist.
 
 ## Freedom of perspective
 

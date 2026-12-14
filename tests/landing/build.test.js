@@ -350,29 +350,22 @@ for (const mode of ['production', 'local-test'])
             assert.match(html, /assets\/images\/home\/cover-art\.webp/);
             for (const id of ['build', 'organize', 'connect', 'geneograph'])
                 assert.match(html, new RegExp('id="' + id + '" class="exhibition__stage"'));
-            assert.equal((html.match(/data-view-capture/g) || []).length, 20);
-            assert.equal((html.match(/class="discover-board__full-image"[^>]*data-view-capture/g) || []).length, 4);
+            assert.equal((html.match(/data-view-capture/g) || []).length, 16);
             assert.equal((html.match(/class="spread-caption"><span class="capture-touch-hint">[^<]+<\/span>[^<]+<\/figcaption>/g) || []).length, 4);
             assert.doesNotMatch(html, /class="exhibition-note"/);
             assert.match(html, /<dialog class="capture-dialog"/);
-            assert.match(html, /class="discover-board__back" src="(?:\.\.\/)*assets\/images\/discovery\/installation-base\.webp"/);
-            assert.match(html, /class="discover-board__foreground" src="(?:\.\.\/)*assets\/images\/discovery\/installation-foreground\.webp"/);
-            assert.match(html, /data-board-connections/);
-            assert.doesNotMatch(html, /data-board-thread|discover-board__anchor/);
-            for (const name of ['installation-base.webp', 'installation-foreground.webp', 'anna-portrait-card.webp', 'marriage-record-1908.webp', 'emil-portrait-card.webp', 'riverside-town-photo.webp', 'research-note-card.webp'])
-                assert.ok(output.includes('assets/images/discovery/' + name));
-            // Cards use the smaller copies; the viewer links keep the full-size images.
-            for (const name of ['anna-portrait-card', 'marriage-record-1908', 'emil-portrait-card', 'riverside-town-photo'])
-            {
-                assert.match(html, new RegExp('<img src="[^"]*discovery/' + name + '-small\\.webp"'));
-                assert.match(html, new RegExp('href="[^"]*discovery/' + name + '\\.webp" data-view-capture'));
-            }
+            const discover = html.match(/<section class="discover"[^>]*>[\s\S]*?<\/section>/)?.[0];
+            assert.ok(discover);
+            assert.deepEqual(output.filter(name => name.includes('images/discovery/')).sort(), ['installation-base', 'map-mount', 'marriage-record', 'note-paper', 'photo-back', 'photo-mount', 'shop-photo', 'yard-map'].map(name => 'assets/images/discovery/' + name + '.webp'));
+            for (const [image] of discover.matchAll(/<img[^>]*>/g))
+                assert.match(image, /src="(?:\.\.\/)*assets\/images\/[^"]+" width="\d+" height="\d+" alt="[^"]*".*loading="lazy" decoding="async"/);
+            // Until the script runs, the items are inert and every clue is readable in flow.
+            assert.deepEqual([...discover.matchAll(/data-clue="([^"]+)" aria-label="[^"]+" disabled/g)].map(match => match[1]), ['record', 'photo', 'place', 'note']);
+            assert.deepEqual([...discover.matchAll(/data-clue-text="([^"]+)">/g)].map(match => match[1]), ['photo', 'back', 'record', 'place', 'note']);
+            assert.deepEqual([...discover.matchAll(/data-clue-text="([^"]+)" hidden>/g)].map(match => match[1]), ['photoAgain', 'photoLikely']);
+            assert.equal((discover.match(/data-reason-/g) || []).length, 8);
+            assert.match(discover, /<dialog class="clue-viewer"[^>]*aria-labelledby="clue-photo"/);
             assert.match(html, /cover-art-1200\.webp 1200w, [^"]*cover-art-1800\.webp 1800w, [^"]*cover-art\.webp 2172w" sizes="\(max-width: 600px\) 147vw, 2172px"/);
-            assert.equal((html.match(/data-board-card="[^"]+" aria-pressed="false" disabled/g) || []).length, 5);
-            assert.equal((html.match(/data-board-panel="/g) || []).length, 5);
-            assert.match(html, /class="discover-board__note-content"/);
-            assert.match(html, /class="discover-board__note-text"/);
-            assert.doesNotMatch(html, /discover-board__fallback|discover__foot|discover__demo/);
             const practice = html.match(/<section class="perspective"[^>]*>[\s\S]*?<\/section>/)?.[0];
             assert.ok(practice);
             assert.match(practice, /id="practice"/);

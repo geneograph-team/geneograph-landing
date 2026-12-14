@@ -5,16 +5,8 @@ const source = await readFile('src/pages/home/home.js', 'utf8');
 function button(name, field) { return { dataset:{ [field]:name }, attrs:{}, addEventListener(event, fn) { this.click=fn; }, setAttribute(key, value) { this.attrs[key]=value; }, removeAttribute(key) { delete this.attrs[key]; } }; }
 const tabs=['build','organize'].map(name=>button(name,'exhibit'));
 const exhibits=['build','organize'].map(name=>({id:name,dataset:{exhibitPanel:name},hidden:false,scrolls:[],scrollIntoView(options) { this.scrolls.push(options); }}));
-const cards=['anna','record'].map(name=>button(name,'boardCard'));
-const contexts=['anna','record','spouse','note','place'].map(name=>({dataset:{boardPanel:name},hidden:false}));
 const exhibition={dataset:{},querySelectorAll:s=>s.includes('panel')?exhibits:tabs};
-const centers = { anna:[190,190], record:[460,55], spouse:[760,85], note:[825,415], place:[575,365] };
-for (const name of ['spouse','note','place']) cards.push(button(name,'boardCard'));
-for (const card of cards) card.getBoundingClientRect = () => ({left:centers[card.dataset.boardCard][0]-10,top:centers[card.dataset.boardCard][1]-10,width:20,height:20});
-const connections={children:[],setAttribute(){},replaceChildren(){this.children=[];},append(node){this.children.push(node);}};
-const scene={clientWidth:1000,clientHeight:600,events:{},style:{values:{},setProperty(k,v){this.values[k]=v;}},getBoundingClientRect:()=>({left:0,top:0,width:1000,height:600}),addEventListener(name,fn){this.events[name]=fn;}};
-const board={dataset:{},querySelectorAll:s=>s.includes('panel')?contexts:cards,querySelector:s=>s.includes('connections')?connections:scene};
-const document={documentElement:{dataset:{}},createElementNS:(ns,tag)=>({tag,attrs:{},children:[],setAttribute(k,v){this.attrs[k]=v;},append(node){this.children.push(node);}}),querySelector:s=>s==='[data-exhibition]'?exhibition:s==='[data-board]'?board:null};
+const document={documentElement:{dataset:{}},querySelector:s=>s==='[data-exhibition]'?exhibition:null};
 const handlers={},window={addEventListener:(name,fn)=>{handlers[name]=fn;},matchMedia:query=>({matches:query.includes('min-width')})},location={hash:'',href:'http://127.0.0.1:8787/ru/',origin:'http://127.0.0.1:8787',pathname:'/ru/',search:''};
 document.addEventListener = (name, fn) => { handlers[name] = fn; };
 let addressChanges = 0;
@@ -22,37 +14,6 @@ const history = { replaceState() { addressChanges++; }, pushState() { addressCha
 vm.runInNewContext(source,{document,window,location,URL,history});
 tabs[1].click({ preventDefault() {} }); assert.equal(addressChanges, 0, 'Outcome tabs leave the address unchanged'); assert.equal(location.hash, '');
 tabs[1].click(); assert.equal(tabs[1].attrs['aria-current'],'true'); assert.equal(tabs[0].attrs['aria-current'],undefined); assert.equal(exhibits[0].hidden,true); assert.equal(exhibits[1].hidden,false);
-assert.equal(board.dataset.boardReady,'true');
-assert.equal(cards[0].attrs['aria-pressed'],'true');
-assert.equal(cards[0].attrs['data-inspected'],'true');
-assert.equal(cards[1].attrs['data-related'],'true');
-assert.equal(cards[2].attrs['data-related'],'false');
-assert.equal(contexts.find(panel=>panel.dataset.boardPanel==='anna').hidden,false);
-assert.equal(contexts.filter(panel=>!panel.hidden).length,1);
-assert.equal(connections.children.length,0);
-cards[1].click();
-assert.equal(connections.children.length,4);
-assert.equal(connections.children.filter(node=>node.attrs.class.includes('tentative')).length,1);
-assert.equal(connections.children.every(node=>node.tag==='path'),true);
-assert.equal(connections.children.every(node=>node.attrs.d.startsWith('M460 55 Q')),true);
-assert.equal(cards[0].attrs['data-inspected'],'true');
-handlers.resize();
-assert.equal(connections.children.length,0);
-scene.events.pointermove({pointerType:'mouse',clientX:1000,clientY:600});
-assert.equal(scene.style.values['--scene-x'],'2px');
-assert.equal(scene.style.values['--scene-y'],'2px');
-scene.events.pointerleave();
-assert.equal(scene.style.values['--scene-x'],'0px');
-for (const card of cards)
-{
-    card.click();
-    assert.equal(card.attrs['aria-pressed'],'true');
-    assert.equal(card.attrs['data-inspected'],'true');
-    assert.equal(card.disabled,false);
-    assert.equal(cards.filter(item=>item.attrs['aria-pressed']==='true').length,1);
-    assert.equal(contexts.filter(panel=>!panel.hidden).length,1);
-    assert.equal(contexts.find(panel=>panel.dataset.boardPanel===card.dataset.boardCard).hidden,false);
-}
 location.hash='#organize'; handlers.hashchange(); assert.equal(exhibits[1].hidden,false);
 location.hash='#workspace'; handlers.hashchange(); assert.equal(exhibits[0].hidden,false); assert.equal(exhibits[1].hidden,true);
 location.hash='#build'; handlers.hashchange(); assert.equal(tabs[0].attrs['aria-current'],'true');
@@ -78,7 +39,7 @@ assert.equal(exhibits[1].hidden,true);
 location.hash='#organize'; handlers.hashchange();
 assert.equal(exhibits[1].hidden,false);
 assert.equal(exhibits[1].scrolls.length,previousScrolls);
-console.log('Exhibition and fictional discovery selection passed');
+console.log('Exhibition selection passed');
 
 // Native modal viewer enhancement leaves the underlying full-image href usable.
 const eventTarget = () => ({ events: {}, addEventListener(name, fn) { this.events[name] = fn; } });
@@ -89,8 +50,8 @@ const dialog = { ...eventTarget(), dataset: {}, open: false, querySelector(s) { 
 const link = { ...eventTarget(), href: '/assets/images/screenshots/build-tree-light.webp', querySelector() { return { alt: 'Sample tree', width: 2098, height: 1102 }; }, focus() { this.focused = true; } };
 const bodyClasses = new Set();
 const gallery = { dataset: {}, querySelectorAll() { return []; } };
-const evidence = { ...eventTarget(), href: '/assets/images/discovery/marriage-record-1908.webp', dataset: { captureAlt: 'Marriage entry' }, querySelector() { return null; }, focus() { this.focused = true; } };
-const modalPage = { querySelectorAll(s) { return s === '[data-view-capture]' ? [link, evidence] : []; }, documentElement: { dataset: {} }, querySelector(s) { return s === '[data-exhibition]' ? gallery : s === '[data-capture-dialog]' ? dialog : null; }, createElement() { return {}; }, body: { classList: { add(v) { bodyClasses.add(v); }, remove(v) { bodyClasses.delete(v); } } } };
+const detail = { ...eventTarget(), href: '/assets/images/screenshots/build-person-light.webp', querySelector() { return { alt: 'Sample person', width: 900, height: 700 }; }, focus() { this.focused = true; } };
+const modalPage = { querySelectorAll(s) { return s === '[data-view-capture]' ? [link, detail] : []; }, documentElement: { dataset: {} }, querySelector(s) { return s === '[data-exhibition]' ? gallery : s === '[data-capture-dialog]' ? dialog : null; }, createElement() { return {}; }, body: { classList: { add(v) { bodyClasses.add(v); }, remove(v) { bodyClasses.delete(v); } } } };
 vm.runInNewContext(source, { document: modalPage, window: { addEventListener() {} }, location: { hash: '' } });
 let intercepted = false;
 link.events.click({ preventDefault() { intercepted = true; } });
@@ -108,13 +69,117 @@ assert.equal(dialog.open, false);
 assert.equal(bodyClasses.has('capture-viewer-open'), false);
 assert.equal(link.focused, true);
 assert.equal(imageContainer.children.length, 0);
-evidence.events.click({ preventDefault() {} });
+detail.events.click({ preventDefault() {} });
 assert.equal(dialog.open, true);
-assert.equal(imageContainer.children[0].src, evidence.href);
-assert.equal(imageContainer.children[0].alt, 'Marriage entry');
+assert.equal(imageContainer.children[0].src, detail.href);
+assert.equal(imageContainer.children[0].alt, 'Sample person');
 dialog.events.click({ target: dialog });
 assert.equal(dialog.open, false, 'Clicking the dimmed page closes the viewer');
-assert.equal(evidence.focused, true);
+assert.equal(detail.focused, true);
+
+// The photograph story: both ends of the thread, turning, and what Silver concludes.
+class Node
+{
+    constructor(dataset = {}, parts = {}, attrs = {})
+    {
+        const names = this.names = new Set();
+        Object.assign(this, { dataset, parts, attrs, events: {}, childNodes: [], hidden: false, textContent: '' });
+        this.classList = {
+            add(...items) { for (const item of items) names.add(item); },
+            remove(...items) { for (const item of items) names.delete(item); },
+            toggle(name, on) { if (on) names.add(name); else names.delete(name); },
+            contains: name => names.has(name)
+        };
+    }
+    querySelector(selector) { return [].concat(this.parts[selector] ?? [])[0] ?? null; }
+    querySelectorAll(selector) { return [].concat(this.parts[selector] ?? []); }
+    addEventListener(name, fn) { this.events[name] = fn; }
+    getAttribute(name) { return this.attrs[name]; }
+    setAttribute(name, value) { this.attrs[name] = value; }
+    append(...nodes) { this.childNodes.push(...nodes); }
+    prepend(...nodes) { this.childNodes.unshift(...nodes); }
+    replaceChildren(...nodes) { this.childNodes = nodes; }
+    matches() { return true; }
+    focus() { this.focused = true; }
+    showModal() { this.open = true; }
+    close() { this.open = false; this.events.close(); }
+}
+const neighbours = { photo: ['record', 'note'], record: ['photo', 'place'], place: ['record', 'note'], note: ['place', 'photo'] };
+const clues = Object.fromEntries(Object.entries(neighbours).map(([id, others]) =>
+{
+    const label = new Node({ type: id + ' type' }, {}, Object.fromEntries(others.map(other => ['data-reason-' + other, id + ' because of ' + other])));
+    const title = new Node();
+    title.textContent = id + ' name';
+    return [id, Object.assign(new Node({ clue: id }, { strong: title, '[data-caption]': label }), { label, disabled: true })];
+}));
+const strandGroups = new Node(), storyTexts = new Node(), thumb = new Node({ clueThumb: 'note' }), listButton = new Node({ openClue: 'note' });
+const room = new Node({}, Object.fromEntries(Object.entries(clues).map(([id, node]) => ['[data-clue="' + id + '"]', node])));
+const clueTexts = ['photo', 'back', 'photoAgain', 'photoLikely', 'record', 'place', 'note'].map(id => new Node({ clueText: id }));
+const voices = ['start', 'back', 'again', 'likely'].map(id => new Node({ voice: id }));
+const turnLabels = { over: 'Turn', again: 'Turn back' };
+const turnText = new Node(), turnIcon = new Node({ ...turnLabels }), turnButton = new Node({ ...turnLabels }, { '[data-turn-label]': turnText });
+const nextName = new Node(), nextReason = new Node(), followButton = new Node({}, { '[data-follow-name]': nextName, '[data-follow-reason]': nextReason });
+const clueClose = new Node(), clueMedia = new Node(), cluePanel = new Node();
+const clueViewer = new Node({}, { '[data-clue-media]': clueMedia, '[data-clue-close]': clueClose, '[data-follow]': followButton, '[data-clue-panel]': cluePanel });
+const story = new Node({}, {
+    '[data-clue-viewer]': clueViewer, '[data-room]': room, '[data-thread-strands]': strandGroups, '[data-clue-texts]': storyTexts, '[data-clue-text]': clueTexts,
+    '[data-voice]': voices, '[data-turn]': [turnIcon, turnButton], '[data-clue-thumb]': thumb, '[data-open-clue]': listButton, '.clue--photo': clues.photo
+});
+const storyBody = new Node();
+const storyPage = { documentElement: { dataset: {} }, body: storyBody, querySelector: s => s === '[data-discover]' ? story : null, createElement: () => new Node(), createElementNS: () => new Node() };
+vm.runInNewContext(source, { document: storyPage, window: { addEventListener() {} } });
+const visible = (nodes, key) => nodes.filter(node => !node.hidden).map(node => node.dataset[key]).join();
+assert.equal(story.dataset.discoverReady, 'true');
+assert.equal(Object.values(clues).some(node => node.disabled), false);
+assert.equal(cluePanel.childNodes[0], storyTexts, 'The viewer takes over the clue texts');
+assert.equal(visible(voices, 'voice'), 'start');
+for (const [id, others] of Object.entries(neighbours))
+{
+    clues[id].events.pointerenter({ pointerType: 'mouse' });
+    assert.equal(strandGroups.childNodes.length, 2, 'Both stretches of the thread are shown');
+    assert.equal(clues[id].classList.contains('is-active'), true);
+    for (const [other, node] of Object.entries(clues))
+    {
+        assert.equal(node.classList.contains('is-linked'), others.includes(other));
+        assert.equal(node.label.textContent, others.includes(other) ? other + ' because of ' + id : other + ' type');
+    }
+    clues[id].events.pointerleave();
+    assert.equal(strandGroups.childNodes.length, 0);
+}
+clues.photo.events.pointerenter({ pointerType: 'touch' });
+assert.equal(strandGroups.childNodes.length, 0, 'A tap opens the item without a stray thread');
+clues.photo.events.focus();
+assert.equal(strandGroups.childNodes.length, 2, 'Keyboard focus shows the thread too');
+clues.photo.events.click();
+assert.equal(clueViewer.open, true);
+assert.equal(storyBody.classList.contains('capture-viewer-open'), true);
+assert.equal(visible(clueTexts, 'clueText'), 'photo');
+assert.equal(turnButton.hidden, false);
+turnButton.events.click();
+assert.equal(visible(clueTexts, 'clueText') + visible(voices, 'voice'), 'backback');
+assert.equal(clues.photo.classList.contains('is-turned'), true);
+assert.equal(clues.photo.classList.contains('is-seen'), false, 'The cats have no names before the back is read');
+assert.equal(turnText.textContent + turnIcon.attrs['aria-label'], 'Turn backTurn back');
+turnButton.events.click();
+assert.equal(visible(clueTexts, 'clueText') + visible(voices, 'voice'), 'photoAgainagain');
+assert.equal(clues.photo.classList.contains('is-seen'), true);
+for (const id of ['record', 'place', 'note', 'photo'])
+{
+    assert.equal(nextName.textContent, id + ' name');
+    followButton.events.click();
+    assert.equal(visible(clueTexts, 'clueText'), id === 'photo' ? 'photoLikely' : id);
+    assert.equal(clueViewer.attrs['aria-labelledby'], 'clue-' + visible(clueTexts, 'clueText'));
+    assert.equal(turnButton.hidden, id !== 'photo');
+}
+assert.equal(visible(voices, 'voice'), 'likely');
+clueViewer.events.click({ target: clueMedia });
+assert.equal(clueViewer.open, true);
+clueViewer.events.click({ target: clueViewer });
+assert.equal(clueViewer.open, false);
+assert.equal(storyBody.classList.contains('capture-viewer-open'), false);
+listButton.events.click();
+assert.equal(visible(clueTexts, 'clueText'), 'note');
+console.log('Photograph story passed');
 
 // Motion follows scroll and the live OS preference; no stored override is read.
 const media={matches:false,addEventListener(name,fn){this.change=fn;}};
@@ -200,9 +265,7 @@ assert.match(coverStyles, /@media \(prefers-reduced-motion: reduce\) \{\s*\.thre
 assert.match(coverStyles, /@media \(prefers-reduced-motion: no-preference\)/);
 
 const exhibitionStyles = await readFile('src/pages/home/home.css', 'utf8');
-assert.doesNotMatch(exhibitionStyles, /\.discover-board__inspect\s*\{[^}]*mask-image:|\.discover-board__cards\s*\{[^}]*mask-image:/);
-assert.match(exhibitionStyles, /\.discover-board__card:has\(\.discover-board__inspect\[aria-pressed="true"\]\),\s*\.discover-board__card:focus-within \{[^}]*z-index:/);
-assert.match(exhibitionStyles, /\.discover-board__inspect\[aria-pressed="true"\]::after \{[^}]*pointer-events: none;/);
-assert.match(exhibitionStyles, /\.discover-board__inspect:not\(:disabled\):not\(\[aria-pressed="true"\]\):hover/);
-assert.match(exhibitionStyles, /\.discover-board__connection--tentative \{[^}]*stroke-dasharray:/);
+assert.match(exhibitionStyles, /\.discover:not\(\[data-discover-ready\]\) \.discover__texts \{ display: grid;/);
+assert.match(exhibitionStyles, /\.clue--photo:not\(\.is-seen\) \.clue__person:not\(\.clue__person--alice\), \.is-turned \.clue__person \{ visibility: hidden; \}/);
+assert.match(exhibitionStyles, /\.discover__strand \{ animation: none; stroke-dashoffset: 0; \}/);
 assert.match(exhibitionStyles, /html\[data-theme="dark"\] \.product \.story-action \{ background: var\(--ex-accent\); color: #14251C; \}/);

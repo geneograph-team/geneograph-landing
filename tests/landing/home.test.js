@@ -198,23 +198,25 @@ assert.equal(cover.style.values['--cover-scroll'],'4.5px');
 assert.equal(thread.dataset.threadState,undefined,'Without an observer the Thread artwork stays complete');
 view.scrollY=200;listeners.scroll();assert.equal(cover.style.values['--cover-scroll'],'9px');
 media.matches=true;media.change();assert.equal(cover.style.values['--cover-scroll'],'0px');
-// The Thread plays once, when most of the artwork is in view, independent of further scrolling.
-let observed, watching=false;
+// The Thread plays when most of the artwork is in view and resets out of view.
+let observed; const watching=[];
 class IntersectionObserver
 {
     constructor(callback, options) { observed = { callback, options }; }
-    observe(target) { watching = target; }
-    disconnect() { watching = false; }
+    observe(target) { watching.push(target); }
 }
 vm.runInNewContext(source,{document:page,window:view,IntersectionObserver});
 assert.equal(thread.dataset.threadState,'apart');
-assert.equal(watching,threadArtwork);
-assert.equal(observed.options.threshold,.6);
-observed.callback([{isIntersecting:false}]);
-assert.equal(thread.dataset.threadState,'apart');
-observed.callback([{isIntersecting:true}]);
-assert.equal(thread.dataset.threadState,'joined');
-assert.equal(watching,false);
+assert.deepEqual(watching,[thread,threadArtwork]);
+assert.deepEqual([...observed.options.threshold],[0,.6]);
+const seen=(target,intersectionRatio,top=100)=>{observed.callback([{target,intersectionRatio,isIntersecting:intersectionRatio>0,boundingClientRect:{top}}]);return thread.dataset.threadState;};
+assert.equal(seen(thread,.3),'apart');
+assert.equal(seen(threadArtwork,.4),'apart');
+assert.equal(seen(threadArtwork,.6),'joined');
+assert.equal(seen(threadArtwork,0,-400),'joined','The rule below the artwork is still visible');
+assert.equal(seen(thread,0,-500),'apart');
+assert.equal(seen(threadArtwork,.7),'joined');
+assert.equal(seen(threadArtwork,0,900),'apart','Scrolling back up resets it too');
 const coverStyles = await readFile('src/pages/home/home.css', 'utf8');
 assert.match(coverStyles, /calc\(-50% \+ var\(--cover-scroll, 0px\)\)/);
 const coverTemplate = await readFile('src/templates/components/home/cover.njk', 'utf8');

@@ -211,15 +211,17 @@ artwork, preserving its aspect ratio and leaving the separate Discovery
 illustrations unchanged. Slightly desaturate and darken the artwork and
 use a soft Cover Green edge overlay below the trace, echoing the hero.
 The outer crops begin up to 50px apart from their assembled positions
-(capped at 8vw on narrow screens). The motion plays by itself, once, when
-60% of the artwork is in view; scrolling starts it but never drives it. The
+(capped at 8vw on narrow screens). The motion plays by itself when
+60% of the artwork is in view; scrolling starts it but never drives it. When
+it has left the screen in either direction it resets at once and plays again
+on return. The
 crops glide together in 1.3 seconds, then a golden cord in the colors of the
 One clue thread draws itself across all three in about three seconds, led by
 a small light, and stays. Its path crosses the letter, loops once, passes
 below the portrait's face and winds around the church tower, where a mask
 hides the part behind the spire. The fine footer rule follows last. Build the
 cord from layered strokes of one SVG path instead of blur filters, so it draws
-smoothly. No repetition, pins or sticky interval. A more generous
+smoothly. No looping, pins or sticky interval. A more generous
 420px desktop band and responsive padding give the chapter room to breathe;
 the green band ends immediately after its normal content padding. Reduced
 motion and no JS show the assembled artwork with the finished cord.

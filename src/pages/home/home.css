@@ -235,14 +235,15 @@ html[data-long-headlines] .cover__art::after {
 .thread__footer-rule { display: block; width: 24%; height: 1px; flex-shrink: 0; background: var(--editorial-sand); transform-origin: left; }
 @media (prefers-reduced-motion: no-preference) {
     html[data-home-ready] .cover__art img { transform: translate(calc(-1 * var(--cover-art-anchor)), calc(-50% + var(--cover-scroll, 0px))); transition: transform .65s cubic-bezier(.15, .7, .25, 1); }
-    .thread[data-thread-state] .thread__fragment { transition: transform 1.3s cubic-bezier(.22, 1, .36, 1); }
+    /* Only joining is animated; the reset happens at once, out of view. */
+    .thread[data-thread-state="joined"] .thread__fragment { transition: transform 1.3s cubic-bezier(.22, 1, .36, 1); }
     .thread[data-thread-state="apart"] .thread__fragment { transform: translateX(var(--thread-shift)); will-change: transform; }
     .thread[data-thread-state] .thread__strand { stroke-dasharray: 1 1.1; stroke-dashoffset: 1; }
     .thread[data-thread-state="joined"] .thread__strand { animation: thread-draw 3.2s .75s cubic-bezier(.45, .05, .4, 1) forwards; }
     /* The light leads the cord and leaves with it. */
     .thread[data-thread-state] .thread__strand--gleam { stroke-dasharray: .018 2; stroke-dashoffset: .018; }
     .thread[data-thread-state="joined"] .thread__strand--gleam { animation-name: thread-lead; }
-    .thread[data-thread-state] .thread__footer-rule { transition: transform 1s 3.3s cubic-bezier(.22, 1, .36, 1); }
+    .thread[data-thread-state="joined"] .thread__footer-rule { transition: transform 1s 3.3s cubic-bezier(.22, 1, .36, 1); }
     .thread[data-thread-state="apart"] .thread__footer-rule { transform: scaleX(0); }
 }
 @keyframes thread-draw { to { stroke-dashoffset: 0; } }

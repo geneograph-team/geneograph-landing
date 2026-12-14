@@ -20,8 +20,10 @@
         else if (reduced.addListener) reduced.addListener(updateCover);
         updateCover();
     }
-    // The panels meet and the thread runs once, when most of the artwork is in
-    // view. Scrolling only starts it; the styles own the motion.
+    // The panels meet and the thread runs when most of the artwork is in view.
+    // Once out of view it resets, ready to play again: below the screen as
+    // soon as the artwork has left, above it only with the rule that follows.
+    // Scrolling only starts it; the styles own the motion.
     const thread = document.querySelector('.thread');
     const artwork = thread?.querySelector('.thread__scene');
     if (artwork && typeof IntersectionObserver === 'function')
@@ -29,10 +31,13 @@
         thread.dataset.threadState = 'apart';
         const observer = new IntersectionObserver(entries =>
         {
-            if (!entries.some(entry => entry.isIntersecting)) return;
-            observer.disconnect();
-            thread.dataset.threadState = 'joined';
-        }, { threshold: .6 });
+            for (const entry of entries)
+            {
+                if (entry.target === artwork && entry.intersectionRatio >= .6) thread.dataset.threadState = 'joined';
+                else if (!entry.isIntersecting && (entry.target === thread || entry.boundingClientRect.top > 0)) thread.dataset.threadState = 'apart';
+            }
+        }, { threshold: [0, .6] });
+        observer.observe(thread);
         observer.observe(artwork);
     }
     const exhibition = document.querySelector('[data-exhibition]');

@@ -335,3 +335,7 @@ body.header-menu-open { overflow: hidden; }
 }
 [data-motion="reduce"] .editorial-header { transition: none; }
 @media (prefers-reduced-motion: reduce) { .editorial-header { transition: none; } }
+/* The narrowest phones keep the demo action on one line. */
+@media (max-width: 350px) {
+    .editorial-demo--mobile { font-size: 12px; white-space: nowrap; }
+}

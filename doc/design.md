@@ -335,6 +335,12 @@ replaced the Anna Keller example.
   viewer). The cats ask “Who is this?” until the back has been read and carry
   their likely names after that; nobody is marked while the photograph is
   turned over.
+- Silver's line follows what is in hand: each clue, a cat and the back of the
+  photograph have their own. Then he returns to his opening line, or to his
+  conclusion once the back and all three clues have been seen. He waits a
+  quarter of a second, so crossing the scene does not set him off, and stays
+  quiet while the viewer is open. All lines share one cell, so nothing moves.
+  Out of view the story starts over, as the Thread does.
 - Selecting an item opens it in a native modal viewer with its explanation and
   “Follow the thread” to the next item. After the back and all three clues
   have been seen, the photograph's text and Silver's line change to his

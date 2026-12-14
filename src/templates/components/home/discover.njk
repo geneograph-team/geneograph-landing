@@ -5,7 +5,7 @@
 {% macro name(id) %}<strong>{{ ('home.discover.items.' + id + '.name') | tr(locale.id) }}</strong>{% endmacro %}
 {% macro paper(file, width, height, alt) %}<img class="clue__paper" src="/assets/images/discovery/{{ file }}" width="{{ width }}" height="{{ height }}" alt="{{ alt }}" draggable="false" loading="lazy" decoding="async">{% endmacro %}
 {# The cats are strangers until the back has been read. #}
-{% macro person(id) %}<span class="clue__person clue__person--{{ id }}"><span class="clue__face">{% if id != 'alice' %}<span class="clue__face-name clue__face-name--unknown">{{ 'home.discover.people.unknown' | tr(locale.id) }}</span>{% endif %}<span class="clue__face-name">{{ ('home.discover.people.' + id) | tr(locale.id) }}</span></span></span>{% endmacro %}
+{% macro person(id) %}<span class="clue__person clue__person--{{ id }}"{% if id != 'alice' %} data-cat{% endif %}><span class="clue__face">{% if id != 'alice' %}<span class="clue__face-name clue__face-name--unknown">{{ 'home.discover.people.unknown' | tr(locale.id) }}</span>{% endif %}<span class="clue__face-name">{{ ('home.discover.people.' + id) | tr(locale.id) }}</span></span></span>{% endmacro %}
 {% macro label(id) %}{{ ('home.discover.items.' + id + '.name') | tr(locale.id) }}. {{ ('home.discover.items.' + id + '.type') | tr(locale.id) }}{% endmacro %}
 {# The handwriting on these two papers is part of the picture, so Russian has its own. #}
 {% set hand = '-ru' if locale.id == 'ru' else '' %}
@@ -19,7 +19,7 @@
             <p class="discover__hint">{{ 'home.discover.instructions' | tr(locale.id) }}</p>
             <div class="discover__voice">
                 <img src="/assets/images/home/silver-portrait.webp" width="290" height="240" alt="" loading="lazy" decoding="async">
-                <p aria-live="polite">{% for key in ['start', 'back', 'again', 'likely'] %}<span data-voice="{{ key }}"{% if key != 'start' %} hidden{% endif %}>{{ ('home.discover.voice.' + key) | tr(locale.id) }}</span>{% endfor %}<small>{{ 'home.discover.narrator' | tr(locale.id) }}<span class="discover__fictional">{{ 'home.discover.fictional' | tr(locale.id) }}</span></small></p>
+                <p><span class="discover__lines" aria-live="polite">{% for key in ['start', 'cat', 'back', 'again', 'record', 'place', 'note', 'likely'] %}<span data-voice="{{ key }}"{% if key != 'start' %} hidden{% endif %}>{{ ('home.discover.voice.' + key) | tr(locale.id) }}</span>{% endfor %}</span><small>{{ 'home.discover.narrator' | tr(locale.id) }}<span class="discover__fictional">{{ 'home.discover.fictional' | tr(locale.id) }}</span></small></p>
             </div>
         </div>
         <div class="discover__room" data-room role="group" aria-label="{{ 'home.discover.sceneLabel' | tr(locale.id) }}">

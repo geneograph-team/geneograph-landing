@@ -498,7 +498,12 @@ body.capture-viewer-open { overflow: hidden; }
 .discover__intro h2 em { display: block; font-weight: 400; }
 .discover .discover__question { margin-top: clamp(14px, 1.5vw, 26px); font: italic 400 clamp(19px, 1.6vw, 27px)/1.2 Georgia, serif; color: var(--discover-gold); text-wrap: balance; }
 .discover .discover__hint { margin-top: 10px; max-width: 30ch; font-size: clamp(13px, .95vw, 16px); line-height: 1.5; }
-.discover__voice { margin-top: auto; display: flex; gap: 12px; align-items: flex-start; min-height: 112px; }
+/* Every line keeps its place in one cell, so a change moves nothing. The old
+   line is gone before the new one appears. */
+.discover__voice { margin-top: auto; display: flex; gap: 12px; align-items: flex-end; }
+.discover__lines { display: grid; align-items: end; }
+.discover__lines span { grid-area: 1 / 1; transition: opacity .3s .15s, visibility 0s .15s; }
+.discover__lines span[hidden] { visibility: hidden; opacity: 0; transition-duration: .15s, 0s; transition-delay: 0s, .15s; }
 .discover__voice img, .clue-text__aside img { flex: none; width: 44px; height: 44px; object-fit: cover; border-radius: 50%; border: 1.5px solid var(--discover-gold); }
 .discover__voice p { max-width: 26ch; text-wrap: balance; font: italic 400 clamp(15px, 1.12vw, 19px)/1.35 Georgia, serif; }
 .discover__voice small { display: block; margin-top: 5px; text-wrap: balance; font: 13px/1.4 system-ui, sans-serif; color: var(--discover-gold); }
@@ -651,7 +656,7 @@ button.clue:disabled { cursor: default; }
     .discover__intro { position: relative; width: auto; padding: 30px 24px 0; display: grid; grid-template: auto auto 1fr / 1.3fr 1fr; gap: 4px 30px; }
     .discover__intro h2 { grid-column: 1 / -1; font-size: clamp(38px, 6vw, 54px); }
     .discover__question, .discover__hint { grid-column: 1; }
-    .discover__voice { grid-area: 2 / 2 / 4 / 3; margin-top: 18px; min-height: 100px; }
+    .discover__voice { grid-area: 2 / 2 / 4 / 3; margin-top: 18px; align-self: end; }
     /* Crop the empty wall on the left and let the plinths fill the width. */
     .discover__room { width: 136%; margin-left: -36%; }
     .discover__back::after { display: none; }
@@ -660,7 +665,7 @@ button.clue:disabled { cursor: default; }
 }
 @media (max-width: 700px) {
     .discover__intro { display: block; padding: 28px 20px 0; }
-    .discover__voice { margin-top: 16px; min-height: 92px; }
+    .discover__voice { margin-top: 16px; }
     .discover .discover__hint { max-width: none; font-size: 15px; }
     .discover__voice p { max-width: none; font-size: 17px; }
     /* Only the photograph's plinth stays in frame; the other items become a list. */
@@ -685,7 +690,7 @@ button.clue:disabled { cursor: default; }
 .discover:not([data-discover-ready]) :is(.discover__hint, .discover__turn, .discover__list) { display: none; }
 .discover:not([data-discover-ready]) .discover__texts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 34px 40px; padding: 10px clamp(20px, 3.6vw, 64px) 48px; }
 @media (prefers-reduced-motion: reduce) {
-    .clue, .clue__face, .clue__caption small { transition: none; }
+    .clue, .clue__face, .clue__caption small, .discover__lines span, .discover__lines span[hidden] { transition: none; }
     .discover__strand { animation: none; stroke-dashoffset: 0; }
     .discover__strand--gleam { display: none; }
 }

@@ -117,7 +117,10 @@ const clues = Object.fromEntries(Object.entries(neighbours).map(([id, others]) =
 const strandGroups = new Node(), storyTexts = new Node(), thumb = new Node({ clueThumb: 'note' }), listButton = new Node({ openClue: 'note' });
 const room = new Node({}, Object.fromEntries(Object.entries(clues).map(([id, node]) => ['[data-clue="' + id + '"]', node])));
 const clueTexts = ['photo', 'back', 'photoAgain', 'photoLikely', 'record', 'place', 'note'].map(id => new Node({ clueText: id }));
-const voices = ['start', 'back', 'again', 'likely'].map(id => new Node({ voice: id }));
+const voices = ['start', 'cat', 'back', 'again', 'record', 'place', 'note', 'likely'].map(id => new Node({ voice: id }));
+for (const line of voices) line.hidden = line.dataset.voice !== 'start';
+const cat = new Node();
+clues.photo.parts['[data-cat]'] = cat;
 const turnLabels = { over: 'Turn', again: 'Turn back' };
 const turnText = new Node(), turnIcon = new Node({ ...turnLabels }), turnButton = new Node({ ...turnLabels }, { '[data-turn-label]': turnText });
 const nextName = new Node(), nextReason = new Node(), followButton = new Node({}, { '[data-follow-name]': nextName, '[data-follow-reason]': nextReason });
@@ -133,12 +136,28 @@ const sides = [new Node(), new Node()];
 clues.photo.parts['.clue__front'] = sides[0];
 clues.photo.parts['.clue__reverse'] = sides[1];
 const storyMotion = { matches: false };
-vm.runInNewContext(source, { document: storyPage, window: { addEventListener() {}, matchMedia: () => storyMotion } });
+let waiting, leaveView;
+class StoryObserver
+{
+    constructor(callback) { leaveView = () => callback([{ isIntersecting: false }]); }
+    observe(target) { assert.equal(target, story); }
+}
+vm.runInNewContext(source, {
+    document: storyPage, window: { addEventListener() {}, matchMedia: () => storyMotion }, IntersectionObserver: StoryObserver,
+    setTimeout: (fn, wait) => { waiting = { fn, wait }; }, clearTimeout: () => { waiting = null; }
+});
+// Lets the pause before Silver speaks run out and returns his line.
+const silver = () =>
+{
+    waiting?.fn();
+    waiting = null;
+    return visible(voices, 'voice');
+};
 const visible = (nodes, key) => nodes.filter(node => !node.hidden).map(node => node.dataset[key]).join();
 assert.equal(story.dataset.discoverReady, 'true');
 assert.equal(Object.values(clues).some(node => node.disabled), false);
 assert.equal(cluePanel.childNodes[0], storyTexts, 'The viewer takes over the clue texts');
-assert.equal(visible(voices, 'voice'), 'start');
+assert.equal(silver(), 'start');
 for (const [id, others] of Object.entries(neighbours))
 {
     clues[id].events.pointerenter({ pointerType: 'mouse' });
@@ -149,9 +168,27 @@ for (const [id, others] of Object.entries(neighbours))
         assert.equal(node.classList.contains('is-linked'), others.includes(other));
         assert.equal(node.label.textContent, others.includes(other) ? other + ' because of ' + id : other + ' type');
     }
+    assert.ok(waiting.wait > 0, 'Crossing the scene does not set him off');
+    assert.equal(silver(), id === 'photo' ? 'start' : id, 'Silver talks about the item in hand');
     clues[id].events.pointerleave();
+    assert.equal(silver(), 'start', 'and comes back to his opening line');
     assert.equal(strandGroups.childNodes.length, 0);
 }
+cat.events.pointerenter({ pointerType: 'mouse' });
+assert.equal(silver(), 'cat');
+cat.events.pointerleave();
+assert.equal(silver(), 'start');
+turnIcon.events.click();
+assert.equal(silver(), 'back');
+turnIcon.events.click();
+assert.equal(silver(), 'start', 'Turning the photograph back brings the opening line back');
+cat.events.pointerenter({ pointerType: 'mouse' });
+assert.equal(silver(), 'again', 'The initials on the back may name the cats');
+turnIcon.events.click();
+leaveView();
+assert.equal(silver(), 'start', 'Out of view the story starts over');
+assert.equal(clues.photo.classList.contains('is-turned') || clues.photo.classList.contains('is-seen'), false);
+for (const side of sides) side.animations = [];
 clues.photo.events.pointerenter({ pointerType: 'touch' });
 assert.equal(strandGroups.childNodes.length, 0, 'A tap opens the item without a stray thread');
 clues.photo.events.focus();
@@ -162,7 +199,8 @@ assert.equal(storyBody.classList.contains('capture-viewer-open'), true);
 assert.equal(visible(clueTexts, 'clueText'), 'photo');
 assert.equal(turnButton.hidden, false);
 turnButton.events.click();
-assert.equal(visible(clueTexts, 'clueText') + visible(voices, 'voice'), 'backback');
+assert.equal(visible(clueTexts, 'clueText'), 'back');
+assert.equal(silver(), 'start', 'He stays quiet behind the viewer');
 assert.equal(clues.photo.classList.contains('is-turned'), true);
 assert.equal(clues.photo.classList.contains('is-seen'), false, 'The cats have no names before the back is read');
 assert.equal(turnText.textContent + turnIcon.attrs['aria-label'], 'Turn backTurn back');
@@ -172,7 +210,7 @@ assert.deepEqual(sides.map(turnOf), ['0 to -90', '90 to 0']);
 assert.equal(sides[1].animations[0].options.delay, sides[0].animations[0].options.duration);
 turnButton.events.click();
 assert.deepEqual(sides.map(turnOf), ['-90 to 0', '0 to 90']);
-assert.equal(visible(clueTexts, 'clueText') + visible(voices, 'voice'), 'photoAgainagain');
+assert.equal(visible(clueTexts, 'clueText'), 'photoAgain');
 assert.equal(clues.photo.classList.contains('is-seen'), true);
 for (const id of ['record', 'place', 'note', 'photo'])
 {
@@ -182,12 +220,14 @@ for (const id of ['record', 'place', 'note', 'photo'])
     assert.equal(clueViewer.attrs['aria-labelledby'], 'clue-' + visible(clueTexts, 'clueText'));
     assert.equal(turnButton.hidden, id !== 'photo');
 }
-assert.equal(visible(voices, 'voice'), 'likely');
+leaveView();
+assert.equal(clues.photo.classList.contains('is-seen'), true, 'An open viewer keeps the story');
 clueViewer.events.click({ target: clueMedia });
 assert.equal(clueViewer.open, true);
 clueViewer.events.click({ target: clueViewer });
 assert.equal(clueViewer.open, false);
 assert.equal(storyBody.classList.contains('capture-viewer-open'), false);
+assert.equal(silver(), 'likely', 'Back and three clues read: he comes back to his conclusion');
 listButton.events.click();
 assert.equal(visible(clueTexts, 'clueText'), 'note');
 const notePreview = clueMedia.childNodes[0];

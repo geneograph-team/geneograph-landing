@@ -67,9 +67,13 @@
             "sceneLabel": "A photograph and three clues that lead from it",
             "narrator": "Silver Whiskerfield, tracing both his families",
             "voice": {
-                "start": "Everyone knows Alice. I was looking at the cats.",
+                "start": "Everyone knows Alice. But who were the cats?",
+                "cat": "Maybe someone wrote their names on the back.",
                 "back": "The second line says Pawford. Only cats say Pawford.",
                 "again": "Two initials on the back, two cats in the picture. Could they be my family?",
+                "record": "A wedding in 1910. The same year as the photograph.",
+                "place": "People call it York. We call it Pawford.",
+                "note": "There is a white cat in the shop window, too.",
                 "likely": "I thought I was the first of us to live with the Hartleys. I may be about ninety years late."
             },
             "thought": "Silver’s thought",
@@ -133,8 +137,8 @@
                 "photo": {
                     "kind": "Photograph, 1910",
                     "title": "Everyone knows Alice.",
-                    "detail": "Alice Hartley, at the door of the family shop. The Hartleys have always known who she is. But I was looking at the cats.",
-                    "aside": "Nobody ever asked about the cats. I would look at the back."
+                    "detail": "Alice Hartley, at the door of the family shop. The Hartleys have always known who she is. But who were the cats?",
+                    "aside": "Nobody ever asked. I would look at the back."
                 },
                 "back": {
                     "kind": "Back of the photograph",

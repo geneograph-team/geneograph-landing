@@ -153,6 +153,8 @@
         let turned = false;
         let seen = false;
         let current = null;
+        let pointed = null;
+        let pause;
 
         function textKey(id)
         {
@@ -160,6 +162,32 @@
             if (turned) return 'back';
             if (!seen) return 'photo';
             return evidence.every(name => opened.has(name)) ? 'photoLikely' : 'photoAgain';
+        }
+        // Silver talks about what is in hand, then comes back to his opening line,
+        // or to his conclusion once the back and all three clues have been seen.
+        function voiceKey()
+        {
+            if (evidence.includes(pointed)) return pointed;
+            if (turned) return 'back';
+            if (pointed === 'cat') return seen ? 'again' : 'cat';
+            return textKey('photo') === 'photoLikely' ? 'likely' : 'start';
+        }
+        // A short wait lets the pointer cross the scene without setting him off.
+        // Behind the viewer he stays quiet and catches up when it closes.
+        function speak(wait)
+        {
+            clearTimeout(pause);
+            pause = setTimeout(() =>
+            {
+                if (viewer.open) return;
+                const key = voiceKey();
+                for (const line of voices) line.hidden = line.dataset.voice !== key;
+            }, wait);
+        }
+        function point(target)
+        {
+            pointed = target;
+            speak(250);
         }
         function reason(id, neighbour)
         {
@@ -230,6 +258,16 @@
             copy.append(...Array.from(items[id].node.childNodes, node => node.cloneNode(true)));
             return copy;
         }
+        function pickUp(id)
+        {
+            showThread(id);
+            point(id);
+        }
+        function letGo()
+        {
+            hideThread();
+            point(null);
+        }
         // Each preview is copied once and takes its pictures as soon as the scene
         // has them, so opening it never waits for another download.
         const previews = Object.fromEntries(Object.entries(items).map(([id, { node }]) =>
@@ -248,8 +286,6 @@
         }));
         function update()
         {
-            const voice = { photo: 'start', back: 'back', photoAgain: 'again', photoLikely: 'likely' }[textKey('photo')];
-            for (const line of voices) line.hidden = line.dataset.voice !== voice;
             for (const photo of discover.querySelectorAll('.clue--photo'))
             {
                 photo.classList.toggle('is-turned', turned);
@@ -284,6 +320,7 @@
             turned = !turned;
             if (!turned) seen = true;
             update();
+            speak(0);
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             const turn = angle => 'perspective(1600px) rotateY(' + angle + 'deg)';
             const away = turned ? -90 : 90;
@@ -302,7 +339,7 @@
         {
             current = id;
             opened.add(id);
-            hideThread();
+            letGo();
             media.replaceChildren(previews[id]);
             update();
             if (!viewer.open) viewer.showModal();
@@ -315,11 +352,16 @@
         for (const [id, { node }] of Object.entries(items))
         {
             node.disabled = false;
-            node.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') showThread(id); });
-            node.addEventListener('pointerleave', hideThread);
-            node.addEventListener('focus', () => { if (node.matches(':focus-visible')) showThread(id); });
-            node.addEventListener('blur', hideThread);
+            node.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') pickUp(id); });
+            node.addEventListener('pointerleave', letGo);
+            node.addEventListener('focus', () => { if (node.matches(':focus-visible')) pickUp(id); });
+            node.addEventListener('blur', letGo);
             node.addEventListener('click', () => openClue(id));
+        }
+        for (const cat of items.photo.node.querySelectorAll('[data-cat]'))
+        {
+            cat.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') point('cat'); });
+            cat.addEventListener('pointerleave', () => point('photo'));
         }
         for (const button of discover.querySelectorAll('[data-open-clue]')) button.addEventListener('click', () => openClue(button.dataset.openClue));
         for (const button of turns) button.addEventListener('click', turnOver);
@@ -335,7 +377,21 @@
         {
             current = null;
             document.body.classList.remove('capture-viewer-open');
+            speak(250);
         });
+        // Out of view the story starts over, like the Thread above it.
+        if (typeof IntersectionObserver === 'function')
+        {
+            new IntersectionObserver(entries =>
+            {
+                if (entries.at(-1).isIntersecting || viewer.open) return;
+                turned = seen = false;
+                opened.clear();
+                letGo();
+                update();
+                speak(0);
+            }).observe(discover);
+        }
         discover.dataset.discoverReady = 'true';
         update();
     }

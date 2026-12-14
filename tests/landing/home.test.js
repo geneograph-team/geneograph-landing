@@ -179,6 +179,10 @@ assert.equal(clueViewer.open, false);
 assert.equal(storyBody.classList.contains('capture-viewer-open'), false);
 listButton.events.click();
 assert.equal(visible(clueTexts, 'clueText'), 'note');
+const notePreview = clueMedia.childNodes[0];
+clueViewer.close();
+listButton.events.click();
+assert.equal(clueMedia.childNodes[0], notePreview, 'Reopening keeps the preview and its loaded pictures');
 console.log('Photograph story passed');
 
 // Motion follows scroll and the live OS preference; no stored override is read.

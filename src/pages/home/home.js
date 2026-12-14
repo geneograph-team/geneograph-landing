@@ -262,6 +262,22 @@
             copy.append(...Array.from(items[id].node.childNodes, node => node.cloneNode(true)));
             return copy;
         }
+        // Each preview is copied once and takes its pictures as soon as the scene
+        // has them, so opening it never waits for another download.
+        const previews = Object.fromEntries(Object.entries(items).map(([id, { node }]) =>
+        {
+            const preview = copyOf(id);
+            // Touch and keyboard reach the names here; in the scene the whole photograph is one button.
+            for (const person of preview.querySelectorAll('.clue__person')) person.setAttribute('tabindex', '0');
+            const pictures = preview.querySelectorAll('img');
+            node.querySelectorAll('img').forEach((picture, index) =>
+            {
+                const keep = () => { pictures[index].loading = 'eager'; };
+                if (picture.naturalWidth) keep();
+                else picture.addEventListener('load', keep, { once: true });
+            });
+            return [id, preview];
+        }));
         function update()
         {
             const voice = { photo: 'start', back: 'back', photoAgain: 'again', photoLikely: 'likely' }[textKey('photo')];
@@ -299,9 +315,7 @@
             current = id;
             opened.add(id);
             hideThread();
-            media.replaceChildren(copyOf(id));
-            // Touch and keyboard reach the names here; in the scene the whole photograph is one button.
-            for (const person of media.querySelectorAll('.clue__person')) person.setAttribute('tabindex', '0');
+            media.replaceChildren(previews[id]);
             update();
             if (!viewer.open) viewer.showModal();
             document.body.classList.add('capture-viewer-open');

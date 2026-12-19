@@ -20,7 +20,7 @@ Different parts of genealogy research have proper homes but behave like one conn
 
 ## Operating Context
 
-Researchers often work across a family tree, scans, photographs, notes, spreadsheets and unresolved questions. Geneograph is the free-form visual board for arranging this material and exploring relationships, including tentative ones.
+Researchers often work across a family tree, scans, photographs, notes, spreadsheets and unresolved questions. Geneograph is the free-form visual canvas for arranging this material and exploring relationships, including tentative ones.
 
 ## Capabilities and Constraints
 
@@ -38,7 +38,7 @@ The site uses The Art of Discovery: expressive editorial typography and fixed mi
 
 ## Evidence on Hand
 
-The website shows screenshots of the demo's fictional Whiskerfield sample project. Silver Whiskerfield, Luna Purrington, their Meowbridge marriage record, photograph and note are recurring example records. The homepage's “One clue” section adds one more fictional story, about a 1910 photograph and Silver's possible ancestors.
+The website shows screenshots of the demo's fictional Whiskerfield sample project. Silver Whiskerfield tells its story: he researches his own family, the Whiskerfields, and the Hartleys, the people he lives with. The homepage's “One clue” section and the sample canvas “The names on the back” follow the same question: whether the two families were already connected in 1910.
 
 Call the project the Whiskerfield sample and let the cats speak for themselves. Say “fictional” only where a visitor could take something for real history: once beside the “One clue” story, whose 1910 photograph looks genuine, and once in the Help answer about the sample project. They are sample data, not historical records or customer work. Illustrations are artwork, not product UI.
 

@@ -89,7 +89,7 @@ placement (#14) and the product exhibition screenshots (#16) are accepted.
 
 Do not present illustrative artwork as real product UI or fictional records as
 historical evidence. The founder created all landing screenshots and
-illustrations; their rights are confirmed (see [compliance.md](compliance.md)). Preserve license, privacy and existing form
+illustrations; the sample project in the screenshots also contains CC0 and public-domain photographs (see [compliance.md](compliance.md)). Preserve license, privacy and existing form
 behavior.
 
 ## Shared header
@@ -261,7 +261,9 @@ sample with the interface in English (`<outcome>-<view>-light.webp` and
 `-dark.webp` in `src/images/screenshots/`); the resolved appearance selects
 the pair. Both locales use the same images with localized captions and
 alternative text. Connect uses Relationships as its main view and Places as
-its detail. The main-image caption identifies the sample project
+its detail. Silver’s link to Sandra Mackerelton in the Relationships capture was
+added for the screenshot only: in the demo, Fiona and her daughters are an
+unconfirmed branch on the canvas. The main-image caption identifies the sample project
 only; module names appear once in the story column.
 
 The section keeps one size whichever outcome is selected, in both

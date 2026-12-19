@@ -107,8 +107,8 @@ The project must stay a decomposed static site at all times — during refactors
 
 ## 5. Product, design and accessibility
 
-- **GeneoGraph** is the product; **Geneograph** the visual board/workspace. The interactive application is a prototype: never present planned or simulated capabilities as shipped; distinguish prototype behavior from product direction.
-- Use the fictional Whiskerfield sample project (Silver Whiskerfield, Luna Purrington, the Meowbridge marriage record) consistently. This is sample data, not historical records. Do not present illustrative artwork as real product UI.
+- **GeneoGraph** is the product; **Geneograph** the visual canvas. The interactive application is a prototype: never present planned or simulated capabilities as shipped; distinguish prototype behavior from product direction.
+- Use the fictional Whiskerfield sample project (Silver Whiskerfield as the narrator, his family and the Hartleys) consistently. This is sample data, not historical records. Do not present illustrative artwork as real product UI.
 - Public privacy and license notices use concise, professional, user-facing language. Include applicable rights, legal terms, material data flows, required notices and attribution; keep audit records, issue/PR references, internal deliberations, account/billing details and provenance discussions outside the website. Do not make unsupported claims about permissions or compliance. Obtain approval before changing source-distribution or hosting arrangements.
 - The site uses the pinned prototype semantic palette, the approved editorial colors and the single Georgia/system-ui type pairing documented in [design.md](doc/design.md) (no web fonts), following the Art of Discovery direction. Content width is capped at 1320px. No fake dashboards, glass/glow effects or generic startup motifs. Keep relationship and status semantics independent.
 - Prototype captures are static images identified as sample-project views; wrap wide ones in keyboard-focusable scroll regions (`.image-scroll` with `tabindex="0"`, `role="group"`, descriptive `aria-label`).

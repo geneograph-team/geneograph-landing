@@ -137,7 +137,9 @@ for (const mode of ['production', 'local-test'])
         assert.equal((draft.match(/<li class="start-step">/g) || []).length, 17);
         assert.equal((draft.match(/<p class="start-question">/g) || []).length, 4);
         assert.doesNotMatch(draft, /<details[^>]* open|getting-started\/steps\/[^"]+\.webp"[^>]* alt=""/);
-        for (const [, russian] of draft.matchAll(/getting-started\/steps\/[a-z]+-\d(-ru)?\.webp/g))
+        for (const theme of ['light', 'dark'])
+            assert.equal((draft.match(new RegExp('<img class="capture--' + theme + '" src="[^"]+' + (theme === 'dark' ? '-dark' : '\\d(?:-ru)?') + '\\.webp"', 'g')) || []).length, 17);
+        for (const [, russian] of draft.matchAll(/getting-started\/steps\/[a-z]+-\d(-ru)?(?:-dark)?\.webp/g))
             assert.equal(Boolean(russian), language === 'ru');
         for (const slug of ['explore-a-family', 'follow-the-evidence', 'see-things-differently', 'bring-your-own-history'])
             assert.ok(draft.includes('assets/images/getting-started/' + slug + '.webp'));

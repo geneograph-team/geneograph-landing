@@ -81,7 +81,9 @@ permalink: "{{ locale.prefix }}getting-started/index.html"
                                 {% for number in range(1, scenario.steps + 1) %}
                                 {% set stepKey = scenarioKey + '.steps.step' + number %}
                                 <li class="start-step">
-                                    <img src="/assets/images/getting-started/steps/{{ scenario.capture }}-{{ number }}{{ captureSuffix }}.webp" width="1440" height="900" alt="{{ (stepKey + '.alt') | tr(locale.id) }}" loading="lazy" decoding="async">
+                                    {% for theme in ['light', 'dark'] %}
+                                    <img class="capture--{{ theme }}" src="/assets/images/getting-started/steps/{{ scenario.capture }}-{{ number }}{{ captureSuffix }}{{ '-dark' if theme == 'dark' }}.webp" width="1440" height="900" alt="{{ (stepKey + '.alt') | tr(locale.id) }}" loading="lazy" decoding="async">
+                                    {% endfor %}
                                     <div class="start-step__copy">
                                         <h4>{{ (stepKey + '.title') | tr(locale.id) }}</h4>
                                         <p>{{ (stepKey + '.text') | tr(locale.id) }}</p>

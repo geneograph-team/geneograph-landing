@@ -132,10 +132,11 @@ for (const mode of ['production', 'local-test'])
         assert.equal((startMain.match(/demo\.geneograph\.com\/\?lang=/g) || []).length, 1);
         assert.doesNotMatch(draft, /<style\b|\son[a-z]+\s*=|\sstyle\s*=/i);
         assert.equal((draft.match(/class="start-card start-card--/g) || []).length, 4);
-        assert.equal((draft.match(/<ol class="start-steps /g) || []).length, 4);
-        assert.equal((draft.match(/<li class="start-step">/g) || []).length, 15);
+        assert.equal((draft.match(/<details class="start-walkthrough">\s*<summary/g) || []).length, 4);
+        assert.equal((draft.match(/<ol class="start-steps">/g) || []).length, 4);
+        assert.equal((draft.match(/<li class="start-step">/g) || []).length, 17);
         assert.equal((draft.match(/<p class="start-question">/g) || []).length, 4);
-        assert.doesNotMatch(draft, /start-walkthrough|getting-started\/steps\/[^"]+\.webp"[^>]* alt=""/);
+        assert.doesNotMatch(draft, /<details[^>]* open|getting-started\/steps\/[^"]+\.webp"[^>]* alt=""/);
         for (const [, russian] of draft.matchAll(/getting-started\/steps\/[a-z]+-\d(-ru)?\.webp/g))
             assert.equal(Boolean(russian), language === 'ru');
         for (const slug of ['explore-a-family', 'follow-the-evidence', 'see-things-differently', 'bring-your-own-history'])

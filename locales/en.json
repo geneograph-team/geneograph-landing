@@ -455,101 +455,132 @@
         "journeysTitle": "Four ways to explore",
         "intro": "Every discovery begins somewhere. Follow the threads of a family story, uncover connections between people and memories, and find new ways to explore the past.",
         "tourCopy": "Explore the workspace at your own pace with the optional in-app product tour.",
-        "journeysCopy": "Silver has two families and one old photograph. Open the demo, choose “Explore on my own”, and see what connects them.",
+        "journeysCopy": "From familiar faces to forgotten stories, each journey opens a different window into the past. Choose the one that inspires you.",
         "scenarios": {
             "explore": {
-                "title": "Meet Silver’s two families",
-                "summary": "Silver was born a Whiskerfield and grew up with the Hartleys. One small button switches between the two.",
-                "question": "Which of Silver’s families would you explore first?",
+                "title": "Explore a family",
+                "summary": "A family tree is only the beginning. Explore the lives behind its branches, discover their relationships and see how individual stories become part of a greater whole.",
+                "lead": "Silver has two families. Find both.",
                 "steps": {
                     "step1": {
-                        "text": "Open “Family Tree”. Silver is in the middle, with his parents Barnaby and Daisy above him.",
-                        "alt": "Family tree with Silver Whiskerfield below his parents, Barnaby and Daisy."
+                        "title": "Open the sample project",
+                        "text": "Try the demo, choose “Explore on my own”, and press “Open” under “Whiskerfield Family Tree”.",
+                        "alt": "Projects page with the Open button of the Whiskerfield Family Tree highlighted."
                     },
                     "step2": {
-                        "text": "Press “+1” above Silver and choose Thomas and Helen Hartley, who raised him.",
-                        "alt": "Menu above Silver’s card listing his two pairs of parents."
+                        "title": "Find Silver",
+                        "text": "Choose “Family Tree” at the top. Silver is in the middle, with his parents Barnaby and Daisy above him.",
+                        "alt": "Family tree with the Family Tree tab and Silver’s card highlighted."
                     },
                     "step3": {
-                        "text": "Press “Focus” above Thomas, then Robert, then Arthur. Each press takes you back a generation.",
-                        "alt": "Thomas Hartley in the tree with his parents, Robert and Margaret, above him."
+                        "title": "Switch to his other family",
+                        "text": "Silver was born a Whiskerfield and grew up with the Hartleys. Press “+1” above his card and choose Thomas and Helen Hartley.",
+                        "alt": "Menu opened from the +1 button, with Thomas and Helen Hartley highlighted."
                     },
                     "step4": {
-                        "text": "Stop at Alice Hartley, born in 1882. You’re about to see her again.",
-                        "alt": "Alice and William Hartley above their son Arthur."
+                        "title": "Go back a generation",
+                        "text": "Press “Focus” above Thomas. The tree turns to him and his parents, Robert and Margaret.",
+                        "alt": "Thomas Hartley’s card with the Focus button above it highlighted."
+                    },
+                    "step5": {
+                        "title": "Keep going until you meet Alice",
+                        "text": "Do the same with Robert, then Arthur. Alice Hartley, born in 1882, is waiting at the top. You’ll see her again in an old photograph.",
+                        "alt": "Alice Hartley’s card highlighted above her son Arthur."
                     }
-                }
+                },
+                "question": "Which of Silver’s families would you explore first?"
             },
             "evidence": {
-                "title": "Who are the cats in this photograph?",
-                "summary": "Everyone in the house knows Alice. Nobody has asked about the cats.",
-                "question": "Are you sure it’s them? Silver isn’t, yet.",
+                "title": "Follow the evidence",
+                "summary": "Discover the stories hidden within family archives. Bring photographs, historical records and research notes together to build a deeper understanding of the past.",
+                "lead": "Everyone in the house knows Alice. Nobody has asked about the cats.",
                 "steps": {
                     "step1": {
-                        "text": "Open “Albums”, then “The box under the stairs”. The back of Alice’s photograph says “B. & H., Pawford”.",
-                        "alt": "Album with the photograph of Alice and its handwritten back."
+                        "title": "Open the box under the stairs",
+                        "text": "In the sample project, choose “Albums” at the top, then “The box under the stairs” on the left.",
+                        "alt": "Albums page with the Albums tab and The box under the stairs highlighted."
                     },
                     "step2": {
-                        "text": "Select “Alice at the shop door” and press “Open preview”. Only Alice is marked.",
-                        "alt": "Alice at the shop door in 1910, with a white cat in the window and a striped cat on the step."
+                        "title": "Read the back first",
+                        "text": "Select “The back of Alice’s photograph” and press “Open preview”. Someone added a second line: “B. & H., Pawford”. Press the arrow to see the front.",
+                        "alt": "Back of the photograph with the line “B. & H., Pawford” and the next arrow highlighted."
                     },
                     "step3": {
-                        "text": "Press “Tag person”, find Henrietta Whiskerfield and draw a box around the white cat’s face.",
+                        "title": "Look closer",
+                        "text": "Only Alice is marked. There’s a white cat in the window and a striped one on the step. Press “Tag person”.",
+                        "alt": "Alice at the shop door, with both cats and the Tag person button highlighted."
+                    },
+                    "step4": {
+                        "title": "Name the white cat",
+                        "text": "Find Henrietta Whiskerfield in the list, then draw a box around the white cat’s face and press “Done”.",
                         "alt": "Box around the white cat, labelled Henrietta Whiskerfield."
                     },
-                    "step4": {
-                        "text": "Do the same for Bartholomew and the striped cat. Two letters, two names.",
+                    "step5": {
+                        "title": "Name the striped cat",
+                        "text": "Do the same for Bartholomew Whiskerfield. Two letters, two names.",
                         "alt": "Box around the striped cat, labelled Bartholomew Whiskerfield."
                     }
-                }
+                },
+                "question": "Are you sure it’s them? Silver isn’t, yet."
             },
             "perspective": {
-                "title": "Did the families know each other?",
-                "summary": "Silver has laid out everything he found. Look at it all at once.",
-                "question": "What would convince you?",
+                "title": "See things differently",
+                "summary": "Step beyond the family tree and explore history from a different perspective. Arrange the fragments of the past into a visual landscape that reflects your own understanding.",
+                "lead": "Did the two families know each other? Silver has laid out everything he found.",
                 "steps": {
                     "step1": {
-                        "text": "Open “Geneograph”, then “The names on the back”.",
-                        "alt": "List of canvases starting with The names on the back."
+                        "title": "Open the canvas",
+                        "text": "In the sample project, choose “Geneograph” at the top and open “The names on the back”.",
+                        "alt": "List of canvases with the Open button of The names on the back highlighted."
                     },
                     "step2": {
-                        "text": "Start at the photograph and follow the line to both families. One city, two names.",
-                        "alt": "Canvas with a line leading from the photograph to the Hartleys and the Whiskerfields."
+                        "title": "Follow the lines",
+                        "text": "Start at the back of the photograph. One line leads to the Hartleys, the other to the Whiskerfields. They share one city with two names.",
+                        "alt": "Canvas with the back of the photograph and both couples highlighted and joined by arrows."
                     },
                     "step3": {
-                        "text": "Read Silver’s notes below the records: what fits, and what doesn’t.",
-                        "alt": "Two records with Silver’s notes about what fits and what doesn’t."
+                        "title": "Weigh what Silver found",
+                        "text": "Below the records he notes what fits and what doesn’t.",
+                        "alt": "Silver’s two notes, What fits and What doesn’t, highlighted below the records."
                     },
                     "step4": {
-                        "text": "Press “Note”, click an empty spot and write your own idea.",
-                        "alt": "New note on the canvas: “Same yard, same year. Were they friends?”"
+                        "title": "Add your own idea",
+                        "text": "Press “Note” at the top, click an empty spot and write what you think happened.",
+                        "alt": "Note button highlighted, with an arrow to a new note: “Same yard, same year. Were they friends?”"
                     }
-                }
+                },
+                "question": "What would convince you?"
             },
             "personal": {
-                "title": "Now try it with your own family",
-                "summary": "If you keep a tree in another program, you can bring it with you.",
-                "question": "Who would you look for first?",
+                "title": "Bring your own history",
+                "summary": "Every family has a story worth exploring. Bring your existing research into GeneoGraph and discover your own history from a fresh perspective.",
+                "lead": "If you keep a tree in another program, you can bring it with you.",
                 "steps": {
                     "step1": {
-                        "text": "On the projects page, press “Import GEDCOM”. Most family tree programs can save this kind of file.",
-                        "alt": "Import GEDCOM button on the projects page."
+                        "title": "Start with your file",
+                        "text": "Most family tree programs can save a GEDCOM file. On the projects page, press “Import GEDCOM” and select yours.",
+                        "alt": "Projects page with the Import GEDCOM button highlighted."
                     },
                     "step2": {
-                        "text": "Choose your file, check how many people were found and press “Import to new project”.",
-                        "alt": "Import window showing six people and two families found in the file."
+                        "title": "Check what was found",
+                        "text": "You’ll see how many people and families are in the file. Press “Import to new project”.",
+                        "alt": "Import window with the number of people and the Import to new project button highlighted."
                     },
                     "step3": {
+                        "title": "Meet your own family",
                         "text": "Press “Done” and your family opens as a tree. It disappears when you reload the page, so keep your original file.",
                         "alt": "Imported family tree with two parents and their two children."
                     }
-                }
+                },
+                "question": "Who would you look for first?"
             }
         },
         "introContinuation": "Discover how GeneoGraph brings these fragments together, and follow your curiosity through a series of practical explorations.",
         "tourPrefix": "In the demo:",
         "tourHelp": "Help",
-        "tourAction": "Take the tour"
+        "tourAction": "Take the tour",
+        "openWalkthrough": "Open the walkthrough",
+        "closeWalkthrough": "Close the walkthrough"
     },
     "helpCenter": {
         "title": "Help Center",

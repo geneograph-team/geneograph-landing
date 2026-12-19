@@ -462,20 +462,23 @@ fixed Ivory with Forest text in either appearance. Each of the four scenarios oc
 row with alternating art/text sides, diagonal crop, fixed scenario accents
 and stacked narrow layouts. Scenario cards have no sequence numbers. The approved generated WebP illustrations are not
 historical evidence or prototype captures.
-Each scenario holds one short guide (#58): numbered steps with a picture
-each, then a closing question. Together they continue Silver's story from the
-homepage: his two families in Family Tree, the two cats in Albums, the canvas
-“The names on the back” in Geneograph, and importing the visitor's own GEDCOM
-file. Keep each guide in one area of the demo, name buttons exactly as the demo
-shows them, and do not call the guides journeys.
+The scenario titles and descriptions are approved branding copy; keep them.
 
-Step pictures are real 4:3 crops of the demo, stored as 720 × 540 WebP in
-`src/images/getting-started/steps/`. They are light only, because this page is
-fixed Ivory, and have a Russian set (`-ru`) so that button names match the
-text. They and the steps were checked against prototype `2f1e8057` in both
+Each scenario card is a native disclosure (#58): the whole cover opens its
+walkthrough, closed by default and usable without JavaScript. Inside, numbered
+steps run vertically with the picture and text alternating sides like the
+covers, and stack on narrow screens. Together the walkthroughs continue
+Silver's story from the homepage: his two families in Family Tree, the two cats
+in Albums, the canvas “The names on the back” in Geneograph, and importing the
+visitor's own GEDCOM file. Keep each one in a single area of the demo and name
+buttons exactly as the demo shows them.
+
+Step pictures are real demo captures in `src/images/getting-started/steps/`:
+1440 × 900 WebP, cropped close enough to read the interface at page size, with
+orange outlines and arrows on what to press. They are light only, because this
+page is fixed Ivory, and have a Russian set (`-ru`) so that button names match
+the text. Pictures and steps were checked against prototype `2f1e8057` in both
 languages; check both again when the sample project or those screens change.
-Steps stand four in a row, then two, and on phones each picture sits beside its
-text.
 
 ## Help Center (#33)
 

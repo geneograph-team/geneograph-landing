@@ -1,4 +1,4 @@
-/* Getting started: editorial layout for the tour and walkthrough cards. */
+/* Getting started: editorial layout for the tour and the four guides. */
 .getting-started {
     background: var(--editorial-ivory);
     color: var(--editorial-forest);
@@ -102,11 +102,24 @@
 .start-card__copy p { color: var(--editorial-forest); font-size: clamp(16px, 1.5vw, 20px); line-height: 1.6; margin: 20px 0 0; max-width: 42ch; }
 .start-card:nth-child(even) .start-card__art { grid-column: 2; grid-row: 1; clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
 .start-card:nth-child(even) .start-card__copy { grid-column: 1; grid-row: 1; }
-.start-walkthrough { margin: 0; border-block-start: 1px solid var(--editorial-sand); padding: 14px 24px; color: var(--editorial-forest); font-weight: 650; }
+.start-guide { border-block-start: 1px solid var(--editorial-sand); padding: clamp(24px, 3.4vw, 44px); }
+.start-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 24px; margin: 0; padding: 0; list-style: none; counter-reset: start-step; }
+.start-steps--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.start-step { min-width: 0; counter-increment: start-step; }
+.start-step img { display: block; width: 100%; height: auto; border: 1px solid var(--editorial-sand); box-sizing: border-box; }
+.start-step p { position: relative; margin: 14px 0 0; padding-inline-start: 28px; color: var(--editorial-forest); font-size: 16px; line-height: 1.6; }
+.start-step p::before { content: counter(start-step); position: absolute; inset-inline-start: 0; inset-block-start: 0; color: var(--scenario-accent); font: 400 24px/1.05 Georgia, serif; }
+.start-question { margin: 28px 0 0; color: var(--editorial-forest); font: italic 400 clamp(19px, 1.7vw, 23px)/1.4 Georgia, serif; }
+@media (max-width: 1080px) {
+    .start-steps--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 760px) {
     .start-intro__grid, .start-journeys__heading { grid-template-columns: minmax(0, 1fr); }
     .start-card__lead { display: flex; flex-direction: column; min-height: 0; }
     .start-card:nth-child(n) .start-card__art { aspect-ratio: 16 / 9; min-height: 0; clip-path: none; }
     .start-card__copy { padding: 26px; }
-    .start-walkthrough { padding-inline: 20px; }
+    .start-guide { padding: 24px 20px; }
+    .start-steps:nth-child(n) { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .start-step { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 14px; align-items: start; }
+    .start-step p { margin: 0; padding-inline-start: 24px; font-size: 15px; line-height: 1.5; }
 }

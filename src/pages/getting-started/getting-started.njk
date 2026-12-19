@@ -48,15 +48,18 @@ permalink: "{{ locale.prefix }}getting-started/index.html"
                 <h2 id="start-journeys-title">{{ 'gettingStarted.journeysTitle' | tr(locale.id) }}</h2>
                 <p>{{ 'gettingStarted.journeysCopy' | tr(locale.id) }}</p>
             </div>
+            {# The step pictures show the demo's own buttons, so each language has its set. #}
+            {% set captureSuffix = '-ru' if locale.id == 'ru' else '' %}
             {% set scenarios = [
-                { slug: 'explore-a-family', key: 'explore', color: 'forest' },
-                { slug: 'follow-the-evidence', key: 'evidence', color: 'burgundy' },
-                { slug: 'see-things-differently', key: 'perspective', color: 'blue' },
-                { slug: 'bring-your-own-history', key: 'personal', color: 'terracotta' }
+                { slug: 'explore-a-family', key: 'explore', color: 'forest', capture: 'meet', steps: 4 },
+                { slug: 'follow-the-evidence', key: 'evidence', color: 'burgundy', capture: 'cats', steps: 4 },
+                { slug: 'see-things-differently', key: 'perspective', color: 'blue', capture: 'canvas', steps: 4 },
+                { slug: 'bring-your-own-history', key: 'personal', color: 'terracotta', capture: 'own', steps: 3 }
             ] %}
             <div class="start-scenarios">
                 {% for scenario in scenarios %}
-                {% set scenarioTitle = ('gettingStarted.scenarios.' + scenario.key + '.title') | tr(locale.id) %}
+                {% set scenarioKey = 'gettingStarted.scenarios.' + scenario.key %}
+                {% set scenarioTitle = (scenarioKey + '.title') | tr(locale.id) %}
                 <article class="start-card start-card--{{ scenario.color }}" id="{{ scenario.slug }}" aria-labelledby="{{ scenario.slug }}-title">
                     <div class="start-card__lead">
                         <div class="start-card__art">
@@ -64,10 +67,21 @@ permalink: "{{ locale.prefix }}getting-started/index.html"
                         </div>
                         <div class="start-card__copy">
                             <h3 id="{{ scenario.slug }}-title">{{ scenarioTitle }}</h3>
-                            <p>{{ ('gettingStarted.scenarios.' + scenario.key + '.summary') | tr(locale.id) }}</p>
+                            <p>{{ (scenarioKey + '.summary') | tr(locale.id) }}</p>
                         </div>
                     </div>
-                    <p class="start-walkthrough">{{ 'gettingStarted.walkthroughSoon' | tr(locale.id) }}</p>
+                    <div class="start-guide">
+                        <ol class="start-steps start-steps--{{ scenario.steps }}">
+                            {% for number in range(1, scenario.steps + 1) %}
+                            {% set stepKey = scenarioKey + '.steps.step' + number %}
+                            <li class="start-step">
+                                <img src="/assets/images/getting-started/steps/{{ scenario.capture }}-{{ number }}{{ captureSuffix }}.webp" width="720" height="540" alt="{{ (stepKey + '.alt') | tr(locale.id) }}" loading="lazy" decoding="async">
+                                <p>{{ (stepKey + '.text') | tr(locale.id) }}</p>
+                            </li>
+                            {% endfor %}
+                        </ol>
+                        <p class="start-question">{{ (scenarioKey + '.question') | tr(locale.id) }}</p>
+                    </div>
                 </article>
                 {% endfor %}
             </div>

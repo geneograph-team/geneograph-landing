@@ -447,24 +447,35 @@ Unfinished destinations remain unlisted.
 
 ## Getting started (#32)
 
-The founder deferred scenario writing and walkthrough validation. Both build
-modes expose the bilingual `/getting-started/` and `/ru/getting-started/`
+Both build modes expose the bilingual `/getting-started/` and `/ru/getting-started/`
 routes in the shared header and footer navigation. No additional draft gate.
 
 Use a compact Forest introduction with an accurate session-only notice and
 matching fixed Forest header with Ivory controls. Keep the hero demo action
-and shared navigation; omit duplicate demo links in the tour and walkthroughs.
+and shared navigation; omit duplicate demo links in the tour and guides.
 Remove the Quick Start eyebrow. The approved hero copy uses two paragraphs
 on the left, with the optional tour and session notice grouped on the right.
 Vertically center the columns and reduce hero padding. The tour path uses the
 actual prototype Help and compass icons (app-shell.js and icons.js at a9d0d96).
 Continue directly into the Ivory scenario section. The reading surface is
-fixed Ivory with Forest text in either appearance. Each of the four journeys occupies its own full-width editorial
+fixed Ivory with Forest text in either appearance. Each of the four scenarios occupies its own full-width editorial
 row with alternating art/text sides, diagonal crop, fixed scenario accents
 and stacked narrow layouts. Scenario cards have no sequence numbers. The approved generated WebP illustrations are not
-historical evidence or prototype captures. The approved EN/RU scenario descriptions introduce independent journeys.
-Each journey ends with a static “Walkthrough coming soon” label; exact
-steps and their prototype captures belong to #58 and do not block release.
+historical evidence or prototype captures.
+Each scenario holds one short guide (#58): numbered steps with a picture
+each, then a closing question. Together they continue Silver's story from the
+homepage: his two families in Family Tree, the two cats in Albums, the canvas
+“The names on the back” in Geneograph, and importing the visitor's own GEDCOM
+file. Keep each guide in one area of the demo, name buttons exactly as the demo
+shows them, and do not call the guides journeys.
+
+Step pictures are real 4:3 crops of the demo, stored as 720 × 540 WebP in
+`src/images/getting-started/steps/`. They are light only, because this page is
+fixed Ivory, and have a Russian set (`-ru`) so that button names match the
+text. They and the steps were checked against prototype `2f1e8057` in both
+languages; check both again when the sample project or those screens change.
+Steps stand four in a row, then two, and on phones each picture sits beside its
+text.
 
 ## Help Center (#33)
 

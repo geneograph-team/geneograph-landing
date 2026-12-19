@@ -475,7 +475,8 @@ buttons exactly as the demo shows them.
 
 Step pictures are real demo captures in `src/images/getting-started/steps/`:
 1440 × 900 WebP, cropped close enough to read the interface at page size, with
-orange outlines and arrows on what to press. They are light only, because this
+orange outlines and arrows on what to press. Hide the Stress Test project when
+capturing the projects page, and keep project names whole. They are light only, because this
 page is fixed Ivory, and have a Russian set (`-ru`) so that button names match
 the text. Pictures and steps were checked against prototype `2f1e8057` in both
 languages; check both again when the sample project or those screens change.

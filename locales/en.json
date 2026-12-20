@@ -321,7 +321,7 @@
         "home": "Return to the homepage"
     },
     "analytics": {
-        "notice": "We use Cloudflare Web Analytics on the website and the demo to count visits and measure loading speed. It sets no cookies and stores nothing on your device. Cloudflare receives the page address, the referring site, browser and device type, loading times and the request IP address; we see only aggregate statistics. In the demo, PostHog (hosted in the EU) also records a fixed set of usage events, such as opening the sample project, and click and pointer positions for heatmaps. It uses no cookies, does not store IP addresses, and does not receive names, notes, file contents or anything you type. This data is kept for up to one year. The legal basis is our legitimate interest in understanding and improving the website and demo (GDPR Article 6(1)(f))."
+        "notice": "We use Cloudflare Web Analytics on the website and the demo to count visits and measure loading speed. It sets no cookies and stores nothing on your device. Cloudflare receives the page address, the referring site, browser and device type, loading times and the request IP address; we see only aggregate statistics. In the demo, PostHog (hosted in the EU) also records a fixed set of usage events, such as opening the sample project or switching views. It uses no cookies, does not store IP addresses, and does not receive names, notes, file contents or anything you type. This data is kept for up to one year. The legal basis is our legitimate interest in understanding and improving the website and demo (GDPR Article 6(1)(f))."
     },
     "shared": {
         "skipToContent": "Skip to content",

@@ -195,8 +195,8 @@ It never covers the page with an overlay or takes focus, follows the active
 theme, and sits along the bottom edge on phones.
 
 - Home, About, Getting started and Help only; not Contact, Legal or 404.
-- Appears after two minutes of active use, counted across pages in the tab.
-  Time in a hidden tab or after 30 seconds without input does not count.
+- Appears after two minutes with the site on screen, counted across pages in
+  the tab, with or without input. Time in a hidden tab does not count.
 - Waits for a three-second pause, and for open menus, dialogs, form fields, the
   language suggestion and the early access section. It gives way when the
   visitor reaches that section.

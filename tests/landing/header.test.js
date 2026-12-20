@@ -243,7 +243,7 @@ console.log('Homepage section navigation targets, repeated links, focus and redu
 }
 console.log('Footer language and appearance menus passed');
 
-// Support card: two minutes of active use across pages, only at a pause, once
+// Support card: two minutes on screen across pages, only at a pause, once
 // per tab; closing lasts for that tab and either action hides it for good.
 {
     const supportSource = await readFile('src/shared/support.js', 'utf8');
@@ -270,8 +270,8 @@ console.log('Footer language and appearance menus passed');
             window: { innerHeight: 800, addEventListener(name, fn) { events[name] = fn; } },
             setInterval(fn) { tick = fn; return 1; }, clearInterval() { tick = null; }
         });
-        // `active` seconds have input every second; the rest are quiet.
-        const run = (seconds, active) => { for (let i = 0; i < seconds; i += 1) { now += 1000; if (active) events.scroll(); tick?.(); } };
+        // `moving` seconds have input every second; the rest are quiet.
+        const run = (seconds, moving) => { for (let i = 0; i < seconds; i += 1) { now += 1000; if (moving) events.scroll(); tick?.(); } };
         return { state, card: element, page, run, press: part => clicks.click({ target: { closest: s => s === `[data-support-${part}]` ? {} : null } }), escape: () => clicks.keydown({ key: 'Escape' }) };
     }
     const tab = memory();
@@ -295,8 +295,10 @@ console.log('Footer language and appearance menus passed');
     view = openPage(tab); view.run(300, true); view.run(5, false);
     assert.equal(view.card.hidden, true, 'It appears once per tab');
 
-    const idle = openPage(memory()); idle.run(600, false);
-    assert.equal(idle.card.hidden, true, 'Idle time does not count');
+    const still = openPage(memory()); still.run(119, false);
+    assert.equal(still.card.hidden, true);
+    still.run(1, false);
+    assert.equal(still.card.hidden, false, 'Time without input counts');
 
     const ready = (session = memory()) => { const next = openPage(session); next.run(125, true); next.run(4, false); return next; };
     for (const dismiss of [page => page.press('close'), page => page.escape()])

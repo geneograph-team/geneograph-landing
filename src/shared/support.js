@@ -1,5 +1,5 @@
-// Shows the support card once per tab after two minutes of active use,
-// counted across pages. Closing it hides it for the rest of the tab session;
+// Shows the support card once per tab after two minutes with the site on
+// screen, counted across pages. Closing it hides it for the rest of the tab session;
 // following one of its actions, or joining early access, hides it for good.
 // Nothing is sent anywhere.
 (function ()
@@ -7,10 +7,9 @@
     const card = document.querySelector('[data-support-card]');
     if (!card) return;
     const doneKey = 'geneograph-landing-support-done';
-    const activeKey = 'geneograph-landing-support-active';
+    const secondsKey = 'geneograph-landing-support-seconds';
     const shownKey = 'geneograph-landing-support-shown';
-    const activeSeconds = 120;
-    const idleAfter = 30000;
+    const showAfter = 120;
     const pause = 3000;
     let lastInput = Date.now();
     let timer = 0;
@@ -43,14 +42,13 @@
             return;
         }
         if (document.visibilityState !== 'visible') return;
-        const quiet = Date.now() - lastInput;
         // Without working storage the card would return on every page, so it stays hidden.
         try
         {
             if (sessionStorage.getItem(shownKey) || localStorage.getItem(doneKey)) return;
-            let active = Number(sessionStorage.getItem(activeKey)) || 0;
-            if (quiet < idleAfter) sessionStorage.setItem(activeKey, String(active += 1));
-            if (active < activeSeconds || quiet < pause || busy()) return;
+            const seconds = (Number(sessionStorage.getItem(secondsKey)) || 0) + 1;
+            sessionStorage.setItem(secondsKey, String(seconds));
+            if (seconds < showAfter || Date.now() - lastInput < pause || busy()) return;
             sessionStorage.setItem(shownKey, '1');
         }
         catch { clearInterval(timer); return; }

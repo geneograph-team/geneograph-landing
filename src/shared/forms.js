@@ -104,8 +104,23 @@ function attachForm(formId, { success, sentLabel })
         }
     });
 
-    form.addEventListener('input', () =>
+    // The browser words its own hints in the browser's language, not the page's.
+    form.addEventListener('invalid', ({ target }) =>
     {
+        target.setCustomValidity('');
+        if (target.validity.valueMissing)
+        {
+            target.setCustomValidity(form.dataset.requiredMessage);
+        }
+        else if (target.validity.typeMismatch)
+        {
+            target.setCustomValidity(form.dataset.emailMessage);
+        }
+    }, true);
+
+    form.addEventListener('input', ({ target }) =>
+    {
+        target.setCustomValidity('');
         if (form.dataset.state === 'sending')
         {
             return;

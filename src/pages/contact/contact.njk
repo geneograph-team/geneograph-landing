@@ -25,7 +25,7 @@ permalink: "{{ locale.prefix }}contact/index.html"
                 </div>
             </section>
             <div class="wrap contact-wrap">
-                <form class="contact-form" id="contact-form" {% if buildMode == "production" %}action="/api/contact" method="POST"{% else %}action="#" method="GET" data-simulated{% endif %}>
+                <form class="contact-form" id="contact-form" data-required-message="{{ 'form.fieldRequired' | tr(locale.id) }}" data-email-message="{{ 'form.emailInvalid' | tr(locale.id) }}" {% if buildMode == "production" %}action="/api/contact" method="POST"{% else %}action="#" method="GET" data-simulated{% endif %}>
                     <input type="hidden" name="language" value="{{ locale.id }}">
                     <div class="research-botcheck" aria-hidden="true"><label for="contact-website">{{ 'contact.form.botcheckLabel' | tr(locale.id) }}</label><input id="contact-website" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
                     <p class="contact-required-note" aria-hidden="true">{{ 'contact.form.requiredNote' | tr(locale.id) }}{{ required | safe }}</p>

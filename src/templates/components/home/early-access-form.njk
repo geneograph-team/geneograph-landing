@@ -1,5 +1,5 @@
 {# Only production builds post to the form Worker; local-test builds render a simulated form. -#}
-<form class="research-form" id="research-form" {% if buildMode == "production" %}action="/api/early-access" method="POST"{% else %}action="#" method="GET" data-simulated{% endif %}>
+<form class="research-form" id="research-form" data-required-message="{{ 'form.fieldRequired' | tr(locale.id) }}" data-email-message="{{ 'form.emailInvalid' | tr(locale.id) }}" {% if buildMode == "production" %}action="/api/early-access" method="POST"{% else %}action="#" method="GET" data-simulated{% endif %}>
                         <input type="hidden" name="research_notice_version" value="2026-12-20.2">
                         <input type="hidden" name="language" value="{{ locale.id }}">
                         <div class="research-botcheck" aria-hidden="true"><label for="research-website">{{ 'home.earlyAccess.form.botcheckLabel' | tr(locale.id) }}</label><input id="research-website" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>

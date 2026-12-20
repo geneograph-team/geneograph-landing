@@ -3,7 +3,9 @@
         "sending": "Sending…",
         "researchSuccess": "You’re on the list. We’ll write when there’s something to show.",
         "contactSent": "Sent",
-        "contactSuccess": "Thanks, your message was sent. We’ll reply by email."
+        "contactSuccess": "Thanks, your message was sent. We’ll reply by email.",
+        "fieldRequired": "Please fill in this field.",
+        "emailInvalid": "Please check the address. It should look like you@example.com."
     },
     "home": {
         "product": {

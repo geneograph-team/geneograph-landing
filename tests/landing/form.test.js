@@ -19,7 +19,7 @@ for (const formKind of ['contact', 'research'])
     const status = { textContent: '', focused: false, focus() { this.focused = true; } };
     const error = { hidden: true };
     const form = {
-        dataset: {},
+        dataset: { requiredMessage: 'Required', emailMessage: 'Email' },
         action: 'https://forms.example/submit',
         elements: { email: { value: 'tester@example.org' } },
         hasAttribute: name => simulated && name === 'data-simulated',
@@ -41,6 +41,14 @@ for (const formKind of ['contact', 'research'])
     class FormData { constructor() { return []; } }
     vm.runInNewContext(source, { document, fetch, FormData, setTimeout: callback => timers.push(callback), clearTimeout() {} });
     assert.equal(button.disabled, false, 'Submit is enabled once the script runs');
+    const field = { validity: { valueMissing: true }, setCustomValidity(text) { this.message = text; } };
+    handlers.invalid({ target: field });
+    assert.equal(field.message, 'Required', 'Empty fields use the page language');
+    field.validity = { typeMismatch: true };
+    handlers.invalid({ target: field });
+    assert.equal(field.message, 'Email', 'Mistyped addresses use the page language');
+    handlers.input({ target: field });
+    assert.equal(field.message, '', 'Editing a field clears its message');
     await handlers.submit({ preventDefault() {} });
     assert.ok(status.textContent);
     assert.equal(error.hidden, true);
@@ -60,7 +68,7 @@ for (const formKind of ['contact', 'research'])
         // The message replaces the button until the address is edited.
         assert.equal(status.focused, true);
         assert.equal(timers.length + resets, 0);
-        handlers.input();
+        handlers.input({ target: { setCustomValidity() {} } });
         assert.equal(status.textContent, '');
     }
     assert.equal(button.textContent, 'Submit');

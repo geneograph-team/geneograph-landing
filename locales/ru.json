@@ -312,6 +312,10 @@
             "style": "Для отображения карт используется стиль Liberty сервиса <openfreemap>OpenFreeMap</openfreemap>, в том числе изменённый тёмный вариант. <licenses>Лицензии и сведения об авторстве стилей карты</licenses>.",
             "attribution": "© <openmaptiles>OpenMapTiles</openmaptiles> · © <openstreetmap>участники OpenStreetMap</openstreetmap>. Поиск мест предоставляют <geoapify>Geoapify</geoapify> и <locationiq>LocationIQ</locationiq>."
         },
+        "images": {
+            "title": "Изображения",
+            "description": "История семьи Вискерфильд вымышлена. Некоторые изображения на сайте и в демоверсии, в том числе реалистичные фотографии, созданы с помощью ИИ."
+        },
         "thirdParty": {
             "title": "Сторонние материалы",
             "icons": "На сайте используются значки из <svgrepo>SVG Repo</svgrepo> на условиях соответствующих <terms>лицензий</terms>."

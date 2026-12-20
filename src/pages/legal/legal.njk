@@ -88,6 +88,10 @@ permalink: "{{ locale.prefix }}legal/index.html"
                             <p>{{ 'legal.maps.attribution' | trLinks(locale.id, { openmaptiles: 'https://openmaptiles.org/', openstreetmap: 'https://www.openstreetmap.org/copyright', geoapify: 'https://www.geoapify.com/', locationiq: 'https://locationiq.com/' }) | safe }}</p>
                         </section>
                         <section>
+                            <h3>{{ 'legal.images.title' | tr(locale.id) }}</h3>
+                            <p>{{ 'legal.images.description' | tr(locale.id) }}</p>
+                        </section>
+                        <section>
                             <h3>{{ 'legal.thirdParty.title' | tr(locale.id) }}</h3>
                             <p>{{ 'legal.thirdParty.icons' | trLinks(locale.id, { svgrepo: 'https://www.svgrepo.com/', terms: 'https://www.svgrepo.com/page/licensing/' }) | safe }}</p>
                         </section>

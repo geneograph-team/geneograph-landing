@@ -526,4 +526,5 @@ Sand dividers and underlined links; contents navigation stacks on small
 screens and is not sticky on short viewports. Retain the privacy and license anchors, localized notices,
 and form contracts. No artwork or runtime script.
 Concise legal text links to the prototype's build-generated notices. Keep
-the software-license notice and map credits.
+the software-license notice, the note on AI-generated images and map
+credits.

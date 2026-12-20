@@ -312,6 +312,10 @@
             "style": "Maps use the Liberty style from <openfreemap>OpenFreeMap</openfreemap> including a modified dark variant. <licenses>Map style licenses and credits</licenses>.",
             "attribution": "© <openmaptiles>OpenMapTiles</openmaptiles> · © <openstreetmap>OpenStreetMap contributors</openstreetmap>. Place search is provided by <geoapify>Geoapify</geoapify> and <locationiq>LocationIQ</locationiq>."
         },
+        "images": {
+            "title": "Images",
+            "description": "The Whiskerfield family story is fictional. Some images on this website and in the interactive demo, including realistic photographs, were created with AI."
+        },
         "thirdParty": {
             "title": "Third-party materials",
             "icons": "This website uses icons from <svgrepo>SVG Repo</svgrepo> under their respective <terms>licenses</terms>."

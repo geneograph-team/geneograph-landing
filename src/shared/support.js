@@ -1,4 +1,4 @@
-// Shows the support card after two minutes with the site on screen, counted
+// Shows the support card after 90 seconds with the site on screen, counted
 // across pages in the tab. Until it is closed it returns on the next page;
 // closing it hides it for the rest of the tab session. Following one of its
 // actions, or joining early access, hides it for good. Nothing is sent anywhere.
@@ -9,7 +9,7 @@
     const doneKey = 'geneograph-landing-support-done';
     const secondsKey = 'geneograph-landing-support-seconds';
     const closedKey = 'geneograph-landing-support-closed';
-    const showAfter = 120;
+    const showAfter = 90;
     const pause = 3000;
     let lastInput = Date.now();
     let timer = 0;

@@ -243,7 +243,7 @@ console.log('Homepage section navigation targets, repeated links, focus and redu
 }
 console.log('Footer language and appearance menus passed');
 
-// Support card: two minutes on screen across pages, only at a pause; closing
+// Support card: 90 seconds on screen across pages, only at a pause; closing
 // lasts for that tab and either action hides it for good.
 {
     const supportSource = await readFile('src/shared/support.js', 'utf8');
@@ -276,7 +276,7 @@ console.log('Footer language and appearance menus passed');
     }
     const tab = memory();
     let view = openPage(tab);
-    view.run(70, true);
+    view.run(40, true);
     view = openPage(tab);
     view.page.visibilityState = 'hidden'; view.run(60, true);
     view.page.visibilityState = 'visible'; view.run(45, true);
@@ -297,12 +297,12 @@ console.log('Footer language and appearance menus passed');
     view = openPage(tab); view.run(3, false);
     assert.equal(view.card.hidden, false, 'It returns on the next page until it is closed');
 
-    const still = openPage(memory()); still.run(119, false);
+    const still = openPage(memory()); still.run(89, false);
     assert.equal(still.card.hidden, true);
     still.run(1, false);
     assert.equal(still.card.hidden, false, 'Time without input counts');
 
-    const ready = (session = memory()) => { const next = openPage(session); next.run(125, true); next.run(4, false); return next; };
+    const ready = (session = memory()) => { const next = openPage(session); next.run(95, true); next.run(4, false); return next; };
     for (const dismiss of [page => page.press('close'), page => page.escape()])
     {
         const session = memory();

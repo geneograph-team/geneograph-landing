@@ -19,7 +19,6 @@
 .editorial-footer__column a, .editorial-footer__planned { color: #D7E5D7; font-size: 14px; line-height: 1.55; padding: 5px 0; text-decoration: none; overflow-wrap: anywhere; }
 .editorial-footer__column a:hover { color: #FFF8EB; text-decoration: underline; text-underline-offset: 4px; }
 .editorial-footer__column a span { font-size: 12px; margin-inline-start: 2px; }
-.editorial-footer { --heart: var(--heart-on-dark); }
 .editorial-footer__column .support-heart { width: 15px; height: 15px; margin-inline-start: 3px; vertical-align: -2px; }
 .editorial-footer__planned small { display: block; color: var(--editorial-sand); font-size: 12px; line-height: 1.4; }
 .editorial-footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 20px; border-top: 1px solid #BDA88A66; padding-top: 13px; }

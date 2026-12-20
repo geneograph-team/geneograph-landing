@@ -140,10 +140,10 @@ artwork captions.
 The 76px desktop bar transitions to a compact 64px mobile bar
 at 1120px to accommodate localized labels. The header's only utility
 disclosure is the compact language menu, whose globe icon has an accessible
-name. A pink heart to its left links to the donation page: icon only with a
+name. A red-pink heart (`--heart`, #FF0043) to its left links to the donation page: icon only with a
 hidden label on desktop, with its visible label in the mobile menu. The footer
-link and the support card use the same heart (`heart.njk`), with one pink for
-light surfaces and one for dark in `core/base.css`. Ivory utility dropdowns, in the header and the footer, use Forest text
+link and the support card use the same heart (`heart.njk`) and color on every
+surface. Ivory utility dropdowns, in the header and the footer, use Forest text
 independently of the resolved appearance. Hover uses an underline without a background fill; only the
 selected option has the pale green fill and selection check. Keyboard focus
 retains a visible outline.

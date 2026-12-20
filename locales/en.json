@@ -211,7 +211,7 @@
             "prototypeStart": "Interactive prototype.",
             "prototypeText": "No account required. A desktop or laptop is recommended.",
             "exploreStart": "Make yourself at home.",
-            "exploreText": "Open the sample project and choose any view. Changes are temporary and reset when you reload. Use sample data rather than private family records."
+            "exploreText": "Experiment with the sample project, or import your own tree from a GEDCOM file. Changes aren’t saved: they disappear when you reload or close the page, so keep your original file."
         },
         "earlyAccess": {
             "form": {
@@ -421,7 +421,7 @@
         "secondary": "Take a closer look",
         "threadDescription": "One discovery leads to another.",
         "artOfDiscovery": "The Art of Discovery",
-        "seoDescription": "Discover your family history with GeneoGraph — an intuitive, creative workspace for exploring people, memories and connections.",
+        "seoDescription": "Family history is more than a tree. Explore it freely, through photographs, documents, places and ideas of your own.",
         "note": "Interactive prototype · No account required",
         "deviceNote": "Best on a desktop or laptop",
         "footer": "People, evidence and ideas — together.",

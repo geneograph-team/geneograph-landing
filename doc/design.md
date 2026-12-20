@@ -200,9 +200,9 @@ theme, and sits along the bottom edge on phones.
 - Waits for a three-second pause, and for open menus, dialogs, form fields, the
   language suggestion and the early access section. It gives way when the
   visitor reaches that section.
-- Shown once per tab. Closing it or pressing Escape inside it hides it for 30
-  days. Following either action, any donation link or joining early access
-  hides it for good.
+- Shown once per tab; closing it or pressing Escape inside it only hides it for
+  that session. Following one of its actions or joining early access hides it
+  for good. The header and footer donation links do not affect it.
 - Uses browser storage only, sends nothing, and stays hidden without
   JavaScript or when storage is blocked.
 

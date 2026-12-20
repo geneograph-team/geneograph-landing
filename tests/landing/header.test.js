@@ -244,24 +244,21 @@ console.log('Homepage section navigation targets, repeated links, focus and redu
 console.log('Footer language and appearance menus passed');
 
 // Support card: two minutes of active use across pages, only at a pause, once
-// per tab; closing hides it for 30 days and either action hides it for good.
+// per tab; closing lasts for that tab and either action hides it for good.
 {
     const supportSource = await readFile('src/shared/support.js', 'utf8');
     const memory = () => ({ values: {}, getItem(k) { return this.values[k] ?? null; }, setItem(k, v) { this.values[k] = v; } });
-    const day = 24 * 60 * 60 * 1000;
     let now = 1e12;
     let local = memory();
-    function openPage(session, { card = true, storage = local } = {})
+    function openPage(session, { storage = local } = {})
     {
         const events = {}, clicks = {}, state = { busy: false, sent: false, invitation: null };
-        const close = { addEventListener(_name, fn) { state.close = fn; } };
-        const element = { hidden: true, querySelector: () => close, addEventListener(_name, fn) { state.key = fn; } };
+        const element = { hidden: true, addEventListener(name, fn) { clicks[name] = fn; } };
         const page = {
             visibilityState: 'visible', activeElement: { matches: () => Boolean(state.typing) },
-            addEventListener(name, fn) { clicks[name] = fn; },
             querySelector(s)
             {
-                if (s === '[data-support-card]') return card ? element : null;
+                if (s === '[data-support-card]') return element;
                 if (s.includes('data-state="sent"')) return state.sent ? {} : null;
                 if (s.includes('details[open]')) return state.busy ? {} : null;
                 return s === '.invitation' ? state.invitation : null;
@@ -275,7 +272,7 @@ console.log('Footer language and appearance menus passed');
         });
         // `active` seconds have input every second; the rest are quiet.
         const run = (seconds, active) => { for (let i = 0; i < seconds; i += 1) { now += 1000; if (active) events.scroll(); tick?.(); } };
-        return { state, card: element, page, run, follow: () => clicks.click({ target: { closest: () => ({}) } }) };
+        return { state, card: element, page, run, press: part => clicks.click({ target: { closest: s => s === `[data-support-${part}]` ? {} : null } }), escape: () => clicks.keydown({ key: 'Escape' }) };
     }
     const tab = memory();
     let view = openPage(tab);
@@ -301,21 +298,25 @@ console.log('Footer language and appearance menus passed');
     const idle = openPage(memory()); idle.run(600, false);
     assert.equal(idle.card.hidden, true, 'Idle time does not count');
 
-    const ready = () => { const next = openPage(memory()); next.run(125, true); next.run(4, false); return next; };
-    view = ready(); assert.equal(view.card.hidden, false);
-    view.state.close(); assert.equal(view.card.hidden, true);
-    now += 29 * day; assert.equal(ready().card.hidden, true);
-    now += 2 * day; view = ready(); assert.equal(view.card.hidden, false);
-    view.follow(); assert.equal(view.card.hidden, true);
-    now += 400 * day; assert.equal(ready().card.hidden, true, 'Following an action is permanent');
-    local = memory(); openPage(memory(), { card: false }).follow();
-    assert.equal(ready().card.hidden, true, 'Links on pages without the card count too');
+    const ready = (session = memory()) => { const next = openPage(session); next.run(125, true); next.run(4, false); return next; };
+    for (const dismiss of [page => page.press('close'), page => page.escape()])
+    {
+        const session = memory();
+        view = ready(session); assert.equal(view.card.hidden, false);
+        dismiss(view); assert.equal(view.card.hidden, true);
+        view.run(130, true); view.run(5, false);
+        assert.equal(view.card.hidden, true);
+        assert.equal(ready(session).card.hidden, true, 'Closing lasts for the tab session');
+    }
+    view = ready(); assert.equal(view.card.hidden, false, 'A new session shows the card again');
+    view.press('action'); assert.equal(view.card.hidden, true);
+    assert.equal(ready().card.hidden, true, 'Following an action is permanent');
     local = memory(); view = openPage(memory()); view.state.sent = true; view.run(1, false);
     assert.equal(ready().card.hidden, true, 'Joining early access counts too');
     const blocked = { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } };
     view = openPage(blocked, { storage: blocked }); view.run(130, true); view.run(5, false);
     assert.equal(view.card.hidden, true, 'Blocked storage keeps the card hidden');
-    view.follow();
+    view.press('action');
 }
 for (const language of ['', 'ru/'])
 for (const [route, shown] of [['', true], ['about/', true], ['help/', true], ['getting-started/', true], ['contact/', false], ['legal/', false]])
@@ -323,5 +324,6 @@ for (const [route, shown] of [['', true], ['about/', true], ['help/', true], ['g
     const html = await readFile(`bin/${language}${route}index.html`, 'utf8');
     assert.equal(html.includes('data-support-card hidden'), shown, `${language}${route} support card`);
     assert.match(html, /class="editorial-support" href="https:\/\/ko-fi\.com\/geneograph"/);
+    assert.equal((html.match(/data-support-action/g) || []).length, shown ? 2 : 0, 'Only the card links affect the card');
 }
 console.log('Support card timing, dismissal and pages passed');

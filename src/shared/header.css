@@ -219,11 +219,10 @@
 }
 .editorial-dropdown__links > a { display: block; padding: 10px 0; border-bottom: 1px solid #BDA88A77; overflow-wrap: anywhere; }
 .editorial-dropdown__links > :first-child { grid-column: 1 / -1; }
-.editorial-dropdown__overview, .editorial-dropdown__demo { grid-column: 1 / -1; }
+.editorial-dropdown__overview { grid-column: 1 / -1; }
 .editorial-dropdown__overview strong { font-size: inherit; }
 .editorial-dropdown strong, .editorial-dropdown small { display: block; }
 .editorial-dropdown small { margin-top: 4px; font-size: 13px; font-weight: 400; color: #515E63; }
-.editorial-dropdown__links > .editorial-dropdown__demo { display: flex; align-items: center; gap: 8px; border: 0; font-weight: 650; }
 .editorial-dropdown .editorial-dropdown__art {
     position: relative;
     align-self: center;

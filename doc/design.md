@@ -151,7 +151,8 @@ The full-width ivory desktop menu has a shared inner grid, prominent
 overview, two-column outcome
 links and editorial artwork. Show the desktop menu image in their natural
 1672 × 941 proportions with the caption in a separate Cover Green band below;
-center the artwork card alongside the links. Preserve the full image in
+center the artwork card alongside the links. The card opens the demo and is
+the menu's only demo link. Preserve the full image in
 the mobile artwork strip too. The mobile overlay restores focus and background interaction on
 dismissal; no-JavaScript navigation remains visible. The mobile artwork strip
 uses its own image (`menu-mobile.webp`); the Product menu shows

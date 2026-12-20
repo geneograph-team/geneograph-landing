@@ -405,8 +405,7 @@
         "buildDescription": "Family Tree and People",
         "organizeDescription": "Archive, Albums and Notes",
         "connectDescription": "People, evidence and places",
-        "visualizeDescription": "The Geneograph canvas",
-        "demoInvitation": "Explore the sample in the demo"
+        "visualizeDescription": "The Geneograph canvas"
     },
     "footer": {
         "product": "Product",

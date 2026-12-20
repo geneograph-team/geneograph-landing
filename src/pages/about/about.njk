@@ -121,8 +121,9 @@ permalink: "{{ locale.prefix }}about/index.html"
                 <p class="about-lead">{{ 'about.originLead' | tr(locale.id) }}</p>
                 <p>{{ 'about.originOne' | tr(locale.id) }}</p>
                 <p>{{ 'about.originTwo' | tr(locale.id) }}</p>
+                <p>{{ 'about.originThree' | tr(locale.id) }}</p>
             </div>
-            <p class="about-pullquote">{{ 'about.originThree' | tr(locale.id) }}</p>
+            <p class="about-pullquote">{{ 'about.originQuote' | tr(locale.id) }}</p>
         </section>
         <section class="about-principles about-wrap" id="philosophy" aria-labelledby="about-principle-title">
             <div class="about-principles__intro">
@@ -149,7 +150,10 @@ permalink: "{{ locale.prefix }}about/index.html"
                 </div>
                 <div class="about-vision__copy">
                     <p class="about-lead">{{ 'about.visionText' | tr(locale.id) }}</p>
+                    <p>{{ 'about.visionHope' | tr(locale.id) }}</p>
+                    <p>{{ 'about.visionPromise' | tr(locale.id) }}</p>
                     <p>{{ 'about.visionInvite' | tr(locale.id) }}</p>
+                    <p class="about-signature"><strong>{{ 'about.signatureName' | tr(locale.id) }}</strong>{{ 'about.signatureRole' | tr(locale.id) }}</p>
                 </div>
                 <div class="about-vision__actions">
                     <a class="about-vision__primary" href="{{ 'demo' | link(locale.id) }}">{{ 'about.demo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>

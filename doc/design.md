@@ -439,8 +439,10 @@ vertically centered beside the principles on wider screens.
 Place the vision CTAs beneath the closing headline on desktop. In stacked
 layouts the question and actions follow the supporting prose in reading order.
 Ground direct industry criticism in personal research experience and
-rhetoric rather than quantitative competitor claims; no biography,
-roadmap, pricing promises or claims of released software.
+rhetoric rather than quantitative competitor claims. The origins and vision
+chapters are the founder's own first-person story, signed at the end of the
+vision; change them only with the founder's wording. No roadmap, pricing
+model or claims of released software.
 
 About is a real localized route. Canonical URLs, hreflang,
 sitemap and shared language/navigation derive from the existing registry.

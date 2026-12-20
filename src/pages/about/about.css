@@ -139,6 +139,8 @@ html[data-long-headlines] .about-page h1 { font-size: clamp(40px, 4.4vw, 66px); 
 .about-vision .about-kicker { color: var(--editorial-sand); }
 .about-vision h2 em { color: inherit; }
 .about-vision__copy p + p { margin-top: 18px; max-width: 58ch; }
+.about-page .about-signature { margin-top: 28px; line-height: 1.5; }
+.about-signature strong { display: block; font: italic 400 28px/1.2 Georgia, serif; }
 .about-vision__actions { grid-area: actions; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .about-vision__actions a {
     display: inline-flex;

@@ -620,7 +620,7 @@
         "categories": "Explore topics",
         "visionIntro": "The following describes the direction of GeneoGraph beyond the current interactive demo.",
         "closingTitle": "Still have questions?",
-        "closingCopy": "We would love to hear from you, whether you have a question about GeneoGraph, an idea to share or a story about your own research.",
+        "closingCopy": "If you didn’t find your answer about GeneoGraph here, write to us.",
         "contact": "Contact us",
         "about": {
             "title": "About GeneoGraph",
@@ -637,15 +637,15 @@
                 "answer": "Rather than treating the family tree as the center of everything, GeneoGraph makes it one of several perspectives on your family history. Each type of research material has its own dedicated space while remaining connected to the rest of your project."
             },
             "records": {
-                "question": "Is GeneoGraph a historical records database?",
-                "answer": "No. GeneoGraph is a workspace for your own research, rather than a provider of historical records. It is designed to help you organize and explore information gathered from different sources."
+                "question": "Does GeneoGraph include a historical records database?",
+                "answer": "Not at the moment. For now, GeneoGraph helps you organize and explore what you’ve found in other sources. We hope to offer one some day."
             }
         },
         "availability": {
             "title": "Availability and getting started",
             "demo": {
                 "question": "Can I try GeneoGraph today?",
-                "answer": "GeneoGraph is still in development. You can explore its interactive demo today to discover the workspace and experiment with its features. The demo does not save your projects or changes between sessions."
+                "answer": "GeneoGraph is still in development, but you can already try its features in the interactive demo. It doesn’t save your projects or changes, but you can download any canvas you create in Geneograph."
             },
             "sample": {
                 "question": "Do I need my own family tree to get started?",
@@ -668,7 +668,7 @@
             },
             "offline": {
                 "question": "Will GeneoGraph work offline?",
-                "answer": "Local-first functionality is a fundamental product principle. You should be able to organize, edit, explore and visualize your family history without depending on an internet connection or an online account."
+                "answer": "Working locally is one of GeneoGraph’s core principles. We want you to be able to organize, explore and visualize your family history without constant internet access."
             },
             "collaboration": {
                 "question": "Will GeneoGraph support online collaboration?",
@@ -693,7 +693,7 @@
             },
             "save": {
                 "question": "Can I save or export my research?",
-                "answer": "The current demo does not support saving or exporting a complete family project. All projects and changes are temporary and will be lost when you reload or close the demo.",
+                "answer": "The demo can’t save or export a complete family project. All projects and changes are temporary and will be lost when you reload or close it. The exception is Geneograph, the section where you arrange people, photographs and notes freely on a canvas and connect them. You can export a finished canvas as a PNG, SVG or PDF, or as an editable file to import again later.",
                 "future": "The final product will offer a broader range of import, export and backup options extending beyond traditional genealogy formats."
             },
             "privacy": {
@@ -710,11 +710,11 @@
             },
             "participate": {
                 "question": "How can I influence the development of GeneoGraph?",
-                "answer": "By sharing your research workflows, challenges and expectations, you can help us understand what matters to genealogists and family historians. People on the early access list may also be invited to explore and test new features."
+                "answer": "Join early access. We’ll invite participants to try new features, and their feedback will help us decide what to improve."
             },
             "feedback": {
                 "question": "How can I share feedback or report an issue?",
-                "answer": "We welcome observations, suggestions and feedback about your experience with GeneoGraph. You can reach us through the Contact page."
+                "answer": "We welcome observations, suggestions and feedback about your experience with GeneoGraph. You can reach us through the <contact>Contact page</contact>."
             },
             "updates": {
                 "question": "Where can I follow the project's progress?",

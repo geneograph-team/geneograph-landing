@@ -163,8 +163,7 @@ permalink: "{{ locale.prefix }}help/index.html"
                     <details class="help-question">
                         <summary><span>{{ 'helpCenter.community.feedback.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
-                            <p>{{ 'helpCenter.community.feedback.answer' | tr(locale.id) }}</p>
-                            <p><a href="/{{ locale.prefix }}contact/index.html">{{ 'footer.contact' | tr(locale.id) }} <span aria-hidden="true">→</span></a></p>
+                            <p>{{ 'helpCenter.community.feedback.answer' | trLinks(locale.id, { contact: '/' ~ locale.prefix ~ 'contact/index.html' }) | safe }}</p>
                         </div>
                     </details>
                     <details class="help-question">

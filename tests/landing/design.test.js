@@ -119,7 +119,7 @@ const motionStyles=await readFile('src/core/base.css','utf8');
 assert.match(motionStyles, /prefers-reduced-motion: reduce/);
 assert.match(motionStyles, /html:not\(\[data-theme\]\) \.appearance-bar/);
 // Form controls keep their component selectors so they outrank generic control styles.
-assert.match(motionStyles, /\.research-form-row input, \.contact-field input, \.contact-field textarea\s*\{[^}]*border:\s*1px solid var\(--gg-outline\)/);
+assert.match(motionStyles, /\.research-form-row input, \.contact-field input, \.contact-field select, \.contact-field textarea\s*\{[^}]*border:\s*1px solid var\(--gg-outline\)/);
 assert.match(motionStyles, /\.research-status\s*\{\s*color:\s*var\(--gg-status-success-accent\)/);
 assert.match(motionStyles, /\[data-motion="reduce"\] \.button:hover\s*\{\s*transform:\s*none/);
 assert.match(motionStyles, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.button:hover\s*\{\s*transform:\s*none/);

@@ -22,8 +22,11 @@ const forms = {
                 return null;
             }
 
+            // The time keeps messages on the same topic from merging into one
+            // conversation in the mailbox.
+            const time = new Date().toISOString().slice(0, 16).replace('T', ' ');
             return {
-                subject: '[Contact] ' + subject,
+                subject: '[Contact] ' + subject + ' · ' + time,
                 text: message + '\n\n-- \nFrom: ' + fields.email + '\nPage language: ' + language
             };
         }

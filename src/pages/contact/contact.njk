@@ -13,6 +13,7 @@ permalink: "{{ locale.prefix }}contact/index.html"
     <script src="/assets/shared/forms.js" defer></script>
 {% endblock %}
 {% block body %}
+{% set required %}<span class="contact-required" aria-hidden="true">*</span>{% endset %}
 
 {% set headerPage = 'contact' %}{% include 'components/header.njk' %}
 
@@ -27,14 +28,24 @@ permalink: "{{ locale.prefix }}contact/index.html"
                 <form class="contact-form" id="contact-form" {% if buildMode == "production" %}action="/api/contact" method="POST"{% else %}action="#" method="GET" data-simulated{% endif %}>
                     <input type="hidden" name="language" value="{{ locale.id }}">
                     <div class="research-botcheck" aria-hidden="true"><label for="contact-website">{{ 'contact.form.botcheckLabel' | tr(locale.id) }}</label><input id="contact-website" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
-                    <div class="contact-field"><label for="contact-email">{{ 'contact.form.emailLabel' | tr(locale.id) }}</label><input id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required=""></div>
-                    <div class="contact-field"><label for="contact-subject">{{ 'contact.form.subjectLabel' | tr(locale.id) }}</label><input id="contact-subject" name="subject" type="text" maxlength="120" required=""></div>
-                    <div class="contact-field"><label for="contact-question">{{ 'contact.form.questionLabel' | tr(locale.id) }}</label><textarea id="contact-question" name="message" rows="7" maxlength="5000" required=""></textarea></div>
-                    <button class="button contact-submit" type="submit"{% if buildMode != "production" %} disabled{% endif %}>{{ 'contact.form.submit' | tr(locale.id) }}</button>
-                    <p class="contact-privacy">{{ 'contact.form.privacyNote' | trLinks(locale.id, { privacy: '/' ~ locale.prefix ~ 'legal/index.html#privacy' }) | safe }}</p>
-                    <p class="research-status" id="contact-status" role="status" aria-live="polite"></p>
-                    <p class="research-status form-sent" id="contact-sent">{{ 'form.contactSuccess' | tr(locale.id) }}</p>
+                    <p class="contact-required-note" aria-hidden="true">{{ 'contact.form.requiredNote' | tr(locale.id) }}{{ required | safe }}</p>
+                    <div class="contact-field"><label for="contact-email">{{ 'contact.form.emailLabel' | tr(locale.id) }}{{ required | safe }}</label><input id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required=""></div>
+                    <div class="contact-field"><label for="contact-subject">{{ 'contact.form.subjectLabel' | tr(locale.id) }}{{ required | safe }}</label>
+                        <select id="contact-subject" name="subject" required="">
+                            <option value="" disabled selected>{{ 'contact.form.subjectPlaceholder' | tr(locale.id) }}</option>
+                            {% for subject in ['demo', 'earlyAccess', 'problem', 'feedback', 'collaboration', 'other'] %}
+                            <option>{{ ('contact.form.subjects.' + subject) | tr(locale.id) }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="contact-field"><label for="contact-message">{{ 'contact.form.messageLabel' | tr(locale.id) }}{{ required | safe }}</label><textarea id="contact-message" name="message" rows="7" maxlength="5000" required=""></textarea></div>
+                    <div class="contact-actions">
+                        <button class="button contact-submit" type="submit"{% if buildMode != "production" %} disabled{% endif %}>{{ 'contact.form.submit' | tr(locale.id) }}</button>
+                        <p class="research-status" id="contact-status" role="status"></p>
+                        <p class="research-status form-sent" id="contact-sent">{{ 'form.contactSuccess' | tr(locale.id) }}</p>
+                    </div>
                     <p class="research-error" id="contact-error" role="alert" hidden="">{{ 'contact.form.error' | tr(locale.id) }}</p>
+                    <p class="contact-privacy">{{ 'contact.form.privacyNote' | trLinks(locale.id, { privacy: '/' ~ locale.prefix ~ 'legal/index.html#privacy' }) | safe }}</p>
                 </form>
             </div>
         </main>

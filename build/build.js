@@ -130,7 +130,7 @@ try
 
     // Generated payloads are inserted with callbacks so `$&` and similar
     // sequences in translations stay literal.
-    const fields = ['sending', 'researchPending', 'researchSuccess', 'contactPending', 'contactSuccess'];
+    const fields = ['sending', 'researchSuccess', 'contactSent', 'contactSuccess'];
     const messages = Object.fromEntries(Object.keys(translators).map((locale) =>
         [locale, Object.fromEntries(fields.map((field) => [field, translators[locale](`form.${field}`)]))]));
     const handlerFile = 'bin/assets/shared/forms.js';

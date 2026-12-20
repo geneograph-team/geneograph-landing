@@ -300,6 +300,8 @@ for (const mode of ['production', 'local-test'])
             const contactForm = html.match(/<form\b[^>]*id="contact-form"[\s\S]*?<\/form>/)?.[0];
             assert.ok(contactForm);
             assert.doesNotMatch(contactForm, /<p role="status">/);
+            assert.match(contactForm, /<select id="contact-subject" name="subject" required/);
+            assert.equal((contactForm.match(/<option>[^<]+<\/option>/g) || []).length, 6);
             if (mode === 'local-test')
             {
                 assert.match(contactForm, /action="#" method="GET" data-simulated/);

@@ -22,9 +22,9 @@ p { line-height: 1.68; }
 .research-form-row { display: grid; }
 .research-submit { cursor: pointer; transition: background .2s ease, color .2s ease; }
 .research-submit:focus-visible { outline: 3px solid var(--gg-primary); outline-offset: 4px; }
-.research-submit:disabled { opacity: .65; cursor: wait; }
+.research-submit:is(:disabled, [aria-disabled="true"]) { opacity: .65; cursor: wait; }
 .research-botcheck { display: none; }
-.research-form .research-status, .research-form .research-error { margin-top: 15px; }
+.research-form .research-error { margin-top: 15px; }
 @media (max-width: 700px) {
     .wrap { width: min(calc(100% - 36px), var(--max)); }
     .section { padding-block: 75px; }
@@ -52,7 +52,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .site-header, .site-footer { background: var(--gg-panel); color: var(--gg-text); }
 .button { background: var(--gg-primary); color: var(--gg-on-primary); box-shadow: none; }
 .button:hover { background: var(--gg-primary); color: var(--gg-on-primary); text-decoration: underline; }
-input, textarea, select, .research-form-row input, .contact-field input, .contact-field textarea { background: var(--gg-field); color: var(--gg-text); border: 1px solid var(--gg-outline); }
+input, textarea, select, .research-form-row input, .contact-field input, .contact-field select, .contact-field textarea { background: var(--gg-field); color: var(--gg-text); border: 1px solid var(--gg-outline); }
 input::placeholder, textarea::placeholder { color: var(--gg-text-secondary); }
 .research-status { color: var(--gg-status-success-accent); }
 .research-error { color: var(--gg-status-error-accent); }

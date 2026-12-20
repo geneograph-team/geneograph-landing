@@ -371,7 +371,8 @@ the filled ivory demo action is primary, and the early access signup, with three
 secondary with a full-width outlined submit action. Set body text to 16px,
 demo expectations and privacy/consent to 14px with generous line height,
 input text to 16px and action labels to 15px. The form stacks email and submit
-in both desktop and mobile layouts. Below 850px the two paths stack.
+in both desktop and mobile layouts. After a signup the confirmation, Ivory
+with a check mark, takes the button's place until the address is edited. Below 850px the two paths stack.
 Preserve existing field names, notice version, consent, localized status/error
 and direct-contact fallback, no-JS production behavior, and non-submitting
 local-test simulation. Do not copy the concept's design-preview notice;
@@ -506,8 +507,11 @@ because the page answers missing addresses at any depth.
 
 Contact uses the footer’s fixed Cover Green (#143B2E)/Ivory field in both appearances,
 including the header, compact introduction and form. Sand field outlines, Ivory
-text and submit button follow the editorial signup treatment; status
-messages retain their semantic success/error colors. Contact and the
+text and submit button follow the editorial signup treatment. Required fields
+carry an asterisk explained above the form, and a list of topics replaces a
+free-text subject; the chosen topic becomes the email subject. After sending,
+the button reads “Sent” in outline for five seconds and the confirmation stays
+beside it. Error messages retain their semantic color. Contact and the
 homepage omit the local-test notice while preserving mock submission
 behavior.
 Legal uses a fixed Ivory reading surface and Forest typography/header in

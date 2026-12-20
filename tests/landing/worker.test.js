@@ -45,7 +45,7 @@ async function rejects(status, ...args)
     assert.equal(sent.length, 1);
     assert.equal(sent[0].to, addresses.CONTACT_ADDRESS);
     assert.equal(sent[0].replyTo, contact.email, 'Replies go to the visitor');
-    assert.equal(sent[0].subject, '[Contact] Question');
+    assert.match(sent[0].subject, /^\[Contact\] Question · \d{4}-\d{2}-\d{2} \d{2}:\d{2}$/);
     assert.match(sent[0].text, /^Hello\n/);
 }
 {
@@ -72,7 +72,7 @@ assert.equal((await post('/api/contact', longest, { native: true })).sent.length
 await rejects(400, '/api/contact', { ...contact, message: 'x'.repeat(5001) });
 await rejects(400, '/api/contact', { ...contact, subject: 'x'.repeat(121) });
 await rejects(400, '/api/contact', { ...contact, message: '  ' });
-assert.equal((await post('/api/contact', { ...contact, subject: 'A\r\nBcc: b@example.org' })).sent[0].subject, '[Contact] A Bcc: b@example.org');
+assert.match((await post('/api/contact', { ...contact, subject: 'A\r\nBcc: b@example.org' })).sent[0].subject, /^\[Contact\] A Bcc: b@example\.org · [\d: -]+$/);
 for (const email of ['', 'anna', 'anna@example', 'a@example.org\nBcc: b@example.org', 'a@example.org,b@example.org', 'A <a@example.org>', 'x'.repeat(250) + '@example.org', null, {}])
 {
     await rejects(400, '/api/contact', { ...contact, email });

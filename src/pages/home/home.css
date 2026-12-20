@@ -772,7 +772,9 @@ html[data-header-ready] .invitation { min-height: calc(100dvh - var(--homepage-f
 .invitation .research-form-row input::placeholder { color: #D7E5D7; opacity: 1; }
 .invitation .research-submit { width: 100%; border: 1px solid var(--editorial-ivory); background: transparent; color: var(--editorial-ivory); }
 .invitation .research-submit::after { content: '↗' / ''; flex: 0 0 auto; }
-.invitation .research-submit:hover:not(:disabled) { background: var(--editorial-ivory); color: var(--editorial-forest); }
+.invitation .research-submit:hover:not(:disabled, [aria-disabled="true"]) { background: var(--editorial-ivory); color: var(--editorial-forest); }
+/* The confirmation takes the button's place, with or without JavaScript. */
+.research-form[data-state="sent"] .research-submit, .research-form:has(.form-sent:target) .research-submit { display: none; }
 .invitation .research-submit[data-attention] { animation: research-attention 1.6s ease-out; }
 @keyframes research-attention {
     0%, 100% { box-shadow: 0 0 0 0 transparent; }
@@ -787,9 +789,22 @@ html[data-header-ready] .invitation { min-height: calc(100dvh - var(--homepage-f
 }
 .invitation .research-form .research-privacy { margin-top: 12px; font-size: 14px; line-height: 1.6; color: #E3E5D7; }
 .invitation .research-privacy a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.invitation .research-form .research-status, .invitation .research-form .research-error { font-size: 14px; line-height: 1.6; }
+.invitation .research-form .research-error { font-size: 14px; line-height: 1.6; }
 .invitation .research-status:empty { display: none; }
-.invitation .research-status:not(:empty) { background: var(--gg-status-success-container); color: var(--gg-status-success-on-container); padding: .75rem; }
+.invitation .research-form .research-status:not(:empty, .form-sent:not(:target)) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 50px;
+    padding: 12px 20px;
+    border-radius: 4px;
+    margin: 0;
+    background: var(--editorial-ivory);
+    color: var(--editorial-forest);
+    font: 650 15px/1.4 system-ui, sans-serif;
+}
+.invitation .research-status::before { content: '✓' / ''; flex: 0 0 auto; }
+.invitation .research-status:focus { outline: none; }
 .invitation .research-error:is(:not([hidden]), :target) { background: var(--gg-status-error-container); color: var(--gg-status-error-on-container); padding: .75rem; }
 .invitation .research-error a { color: inherit; text-decoration: underline; text-decoration-color: currentColor; }
 .invitation :is(a, button, input):focus-visible { outline: 3px solid #FFF8EB; outline-offset: 4px; }

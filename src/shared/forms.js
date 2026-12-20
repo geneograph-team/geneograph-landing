@@ -21,37 +21,53 @@ async function submitForm(form)
     return response.ok && result.success === true;
 }
 
-function attachForm(formId, statusId, errorId, pendingMessage, successMessage)
+// Both forms keep one button state in data-state: "sending", then "sent". The
+// button uses aria-disabled rather than disabled so it keeps keyboard focus.
+function attachForm(formId, { success, sentLabel })
 {
-    const form = document.getElementById(formId);
+    const form = document.getElementById(formId + '-form');
     if (!form)
     {
         return;
     }
 
     const submitButton = form.querySelector('button[type="submit"]');
-    const status = document.getElementById(statusId);
-    const error = document.getElementById(errorId);
+    const status = document.getElementById(formId + '-status');
+    const error = document.getElementById(formId + '-error');
     const buttonLabel = submitButton.textContent;
-    const sendingLabel = formMessages.sending;
+    let sentTimer = 0;
 
     if (form.hasAttribute('data-simulated'))
     {
         submitButton.disabled = false;
     }
 
+    function showButton(state, label)
+    {
+        clearTimeout(sentTimer);
+        submitButton.textContent = label;
+        if (state)
+        {
+            form.dataset.state = state;
+            submitButton.setAttribute('aria-disabled', 'true');
+        }
+        else
+        {
+            delete form.dataset.state;
+            submitButton.removeAttribute('aria-disabled');
+        }
+    }
+
     form.addEventListener('submit', async (event) =>
     {
         event.preventDefault();
-        if (!form.reportValidity() || submitButton.disabled)
+        if (form.dataset.state || !form.reportValidity())
         {
             return;
         }
 
-        submitButton.disabled = true;
-        submitButton.textContent = sendingLabel;
-        form.setAttribute('aria-busy', 'true');
-        status.textContent = pendingMessage;
+        showButton('sending', formMessages.sending);
+        status.textContent = '';
         error.hidden = true;
 
         try
@@ -60,25 +76,47 @@ function attachForm(formId, statusId, errorId, pendingMessage, successMessage)
             {
                 throw new Error('Submission failed');
             }
-
-            form.reset();
-            status.textContent = successMessage;
         }
         catch
         {
-            status.textContent = '';
+            showButton('', buttonLabel);
             error.hidden = false;
+            return;
         }
-        finally
+
+        status.textContent = success;
+        if (sentLabel)
         {
-            submitButton.disabled = false;
-            submitButton.textContent = buttonLabel;
-            form.removeAttribute('aria-busy');
+            // The button confirms briefly; the message next to it stays.
+            form.reset();
+            showButton('sent', sentLabel);
+            sentTimer = setTimeout(() => showButton('', buttonLabel), 5000);
         }
+        else
+        {
+            // The message takes the button's place until the address is edited.
+            const focused = document.activeElement === submitButton;
+            showButton('sent', buttonLabel);
+            if (focused)
+            {
+                status.focus({ preventScroll: true });
+            }
+        }
+    });
+
+    form.addEventListener('input', () =>
+    {
+        if (form.dataset.state === 'sending')
+        {
+            return;
+        }
+
+        showButton('', buttonLabel);
+        status.textContent = '';
     });
 }
 
 const formMessages = __GENEO_FORM_MESSAGES__;
 
-attachForm('research-form', 'research-status', 'research-error', formMessages.researchPending, formMessages.researchSuccess);
-attachForm('contact-form', 'contact-status', 'contact-error', formMessages.contactPending, formMessages.contactSuccess);
+attachForm('research', { success: formMessages.researchSuccess });
+attachForm('contact', { success: formMessages.contactSuccess, sentLabel: formMessages.contactSent });

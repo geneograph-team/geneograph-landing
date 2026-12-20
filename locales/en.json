@@ -1,10 +1,9 @@
 {
     "form": {
         "sending": "Sending…",
-        "researchPending": "Sending your interest…",
         "researchSuccess": "You’re on the list. We’ll write when there’s something to show.",
-        "contactPending": "Sending your question…",
-        "contactSuccess": "Thanks — your question has been sent."
+        "contactSent": "Sent",
+        "contactSuccess": "Thanks, your message was sent. We’ll reply by email."
     },
     "home": {
         "product": {
@@ -235,10 +234,20 @@
         },
         "form": {
             "botcheckLabel": "Leave this field empty",
+            "requiredNote": "Required fields are marked with",
             "emailLabel": "Your email address",
-            "subjectLabel": "Subject",
-            "questionLabel": "Question",
-            "submit": "Send question",
+            "subjectLabel": "What is it about?",
+            "subjectPlaceholder": "Choose a topic",
+            "subjects": {
+                "demo": "Question about the demo",
+                "earlyAccess": "Early access",
+                "problem": "Problem report",
+                "feedback": "Feedback or idea",
+                "collaboration": "Collaboration or press",
+                "other": "Something else"
+            },
+            "messageLabel": "Message",
+            "submit": "Send message",
             "privacyNote": "We’ll use your email and message to respond. Please do not include sensitive research or personal records. Read our <privacy>privacy notice</privacy>.",
             "error": "Your message wasn’t sent. Please try again."
         }

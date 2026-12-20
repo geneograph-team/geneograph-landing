@@ -4,9 +4,10 @@
                         <input type="hidden" name="language" value="{{ locale.id }}">
                         <div class="research-botcheck" aria-hidden="true"><label for="research-website">{{ 'home.earlyAccess.form.botcheckLabel' | tr(locale.id) }}</label><input id="research-website" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
                         <label for="research-email">{{ 'home.earlyAccess.form.emailLabel' | tr(locale.id) }}</label>
-                        <div class="research-form-row"><input id="research-email" name="email" type="email" aria-describedby="research-privacy" autocomplete="email" inputmode="email" placeholder="you@example.com" required=""><button class="research-submit" type="submit"{% if buildMode != "production" %} disabled{% endif %} aria-describedby="research-privacy">{{ 'home.earlyAccess.form.submit' | tr(locale.id) }}</button></div>
-                        <p class="research-privacy" id="research-privacy">{{ 'home.earlyAccess.form.consent' | trLinks(locale.id, { privacy: '/' ~ locale.prefix ~ 'legal/index.html#privacy' }) | safe }}</p>
-                        <p class="research-status" id="research-status" role="status" aria-live="polite"></p>
-                        <p class="research-status form-sent" id="research-sent">{{ 'form.researchSuccess' | tr(locale.id) }}</p>
+                        <div class="research-form-row"><input id="research-email" name="email" type="email" aria-describedby="research-privacy" autocomplete="email" inputmode="email" placeholder="you@example.com" required=""><button class="research-submit" type="submit"{% if buildMode != "production" %} disabled{% endif %} aria-describedby="research-privacy">{{ 'home.earlyAccess.form.submit' | tr(locale.id) }}</button>
+                            <p class="research-status" id="research-status" role="status" tabindex="-1"></p>
+                            <p class="research-status form-sent" id="research-sent">{{ 'form.researchSuccess' | tr(locale.id) }}</p>
+                        </div>
                         <p class="research-error" id="research-error" role="alert" hidden="">{{ 'home.earlyAccess.form.error' | trLinks(locale.id, { contact: '/' ~ locale.prefix ~ 'contact/index.html' }) | safe }}</p>
+                        <p class="research-privacy" id="research-privacy">{{ 'home.earlyAccess.form.consent' | trLinks(locale.id, { privacy: '/' ~ locale.prefix ~ 'legal/index.html#privacy' }) | safe }}</p>
                     </form>

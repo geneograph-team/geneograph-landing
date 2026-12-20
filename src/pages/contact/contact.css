@@ -2,13 +2,18 @@
 .contact-intro { max-width: 60ch; }
 .contact-field { margin-bottom: 23px; }
 .contact-field label { display: block; margin-bottom: 10px; font-size: 14px; font-weight: 700; }
-.contact-field input, .contact-field textarea { display: block; width: 100%; padding: 13px 15px; font-family: inherit; line-height: 1.5; }
-.contact-field input { min-height: 52px; }
+.contact-field :is(input, select, textarea) { display: block; width: 100%; padding: 13px 15px; font-family: inherit; line-height: 1.5; }
+.contact-field :is(input, select) { min-height: 52px; }
+.contact-required { margin-inline-start: .25em; color: #F0B9A2; }
+.contact-required-note { margin-bottom: 20px; font-size: 14px; color: #E3E5D7; }
 .contact-field textarea { min-height: 160px; resize: vertical; }
-.contact-submit { border: 0; cursor: pointer; }
-.contact-submit:disabled { opacity: .65; cursor: wait; transform: none; }
+.contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.contact-submit { min-width: 13.5em; border: 1px solid transparent; cursor: pointer; }
+.contact-submit:is(:disabled, [aria-disabled="true"]) { cursor: default; transform: none; text-decoration: none; }
+[data-state="sending"] .contact-submit { opacity: .65; cursor: wait; }
 .contact-privacy { margin-top: 16px; }
-.contact-form .research-status, .contact-form .research-error { margin-top: 16px; font-size: 14px; line-height: 1.5; }
+.contact-form .research-status { flex: 1 1 16em; font-size: 15px; line-height: 1.5; }
+.contact-form .research-error { margin-top: 16px; font-size: 14px; line-height: 1.5; }
 .support-wrap {
     box-sizing: border-box;
     max-width: 1320px;
@@ -46,12 +51,21 @@ body:has(.contact-main--editorial),
     .contact-heading { padding-block-end: 14px; }
     .contact-main--editorial .contact-form { margin-top: 12px; }
 }
-.contact-main--editorial .contact-field :is(input, textarea) {
+.contact-main--editorial .contact-field :is(input, select, textarea) {
     font-size: 16px;
     background: var(--editorial-cover);
     color: var(--editorial-ivory);
     border: 1px solid var(--editorial-sand);
     border-radius: 4px;
+}
+.contact-main--editorial .contact-field select {
+    appearance: none;
+    padding-inline-end: 44px;
+    background-repeat: no-repeat;
+    background-size: 6px 6px;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: right 22px center, right 16.5px center;
+    cursor: pointer;
 }
 .contact-main--editorial .contact-privacy { max-width: 64ch; font-size: 14px; color: #E3E5D7; }
 .contact-main--editorial .contact-privacy a { color: inherit; text-decoration-color: currentColor; }
@@ -61,17 +75,14 @@ body:has(.contact-main--editorial),
     color: var(--editorial-forest);
     border-radius: 4px;
 }
-.contact-main--editorial .contact-submit:hover:not(:disabled) { background: #FFF8EB; color: var(--editorial-forest); }
-.contact-main--editorial :is(a, button, input, textarea):focus-visible {
+.contact-main--editorial .contact-submit:hover:not(:disabled, [aria-disabled="true"]) { background: #FFF8EB; color: var(--editorial-forest); }
+.contact-main--editorial [data-state="sent"] .contact-submit { border-color: var(--editorial-ivory); background: transparent; color: var(--editorial-ivory); }
+[data-state="sent"] .contact-submit::before { content: '✓' / ''; margin-inline-end: .5em; }
+.contact-main--editorial :is(a, button, input, select, textarea):focus-visible {
     outline: 3px solid #FFF8EB;
     outline-offset: 3px;
 }
-.contact-main--editorial .research-status:empty { display: none; }
-.contact-main--editorial .research-status:not(:empty) {
-    background: var(--gg-status-success-container);
-    color: var(--gg-status-success-on-container);
-    padding: .75rem;
-}
+.contact-main--editorial .research-status { color: var(--editorial-ivory); }
 .contact-main--editorial .research-error:is(:not([hidden]), :target) {
     background: var(--gg-status-error-container);
     color: var(--gg-status-error-on-container);

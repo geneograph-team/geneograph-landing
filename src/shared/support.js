@@ -1,14 +1,14 @@
-// Shows the support card once per tab after two minutes with the site on
-// screen, counted across pages. Closing it hides it for the rest of the tab session;
-// following one of its actions, or joining early access, hides it for good.
-// Nothing is sent anywhere.
+// Shows the support card after two minutes with the site on screen, counted
+// across pages in the tab. Until it is closed it returns on the next page;
+// closing it hides it for the rest of the tab session. Following one of its
+// actions, or joining early access, hides it for good. Nothing is sent anywhere.
 (function ()
 {
     const card = document.querySelector('[data-support-card]');
     if (!card) return;
     const doneKey = 'geneograph-landing-support-done';
     const secondsKey = 'geneograph-landing-support-seconds';
-    const shownKey = 'geneograph-landing-support-shown';
+    const closedKey = 'geneograph-landing-support-closed';
     const showAfter = 120;
     const pause = 3000;
     let lastInput = Date.now();
@@ -17,6 +17,12 @@
     function finish()
     {
         try { localStorage.setItem(doneKey, '1'); } catch { /* Optional preference storage. */ }
+        clearInterval(timer);
+        card.hidden = true;
+    }
+    function close()
+    {
+        try { sessionStorage.setItem(closedKey, '1'); } catch { /* Optional preference storage. */ }
         clearInterval(timer);
         card.hidden = true;
     }
@@ -29,13 +35,12 @@
     {
         return Boolean(document.querySelector('[data-header][data-open="true"], [data-header] details[open], .editorial-footer details[open], dialog[open]')) ||
             Boolean(document.activeElement?.matches('input, textarea, select')) ||
-            onScreen(document.querySelector('.language-suggestion')) ||
             onScreen(document.querySelector('.invitation'));
     }
     function tick()
     {
         if (document.querySelector('#research-form[data-state="sent"]')) { finish(); return; }
-        // The card gives way once the visitor reaches the early access form.
+        // The card gives way while the early access form is on screen.
         if (!card.hidden)
         {
             if (onScreen(document.querySelector('.invitation'))) card.hidden = true;
@@ -45,11 +50,10 @@
         // Without working storage the card would return on every page, so it stays hidden.
         try
         {
-            if (sessionStorage.getItem(shownKey) || localStorage.getItem(doneKey)) return;
+            if (sessionStorage.getItem(closedKey) || localStorage.getItem(doneKey)) return;
             const seconds = (Number(sessionStorage.getItem(secondsKey)) || 0) + 1;
             sessionStorage.setItem(secondsKey, String(seconds));
             if (seconds < showAfter || Date.now() - lastInput < pause || busy()) return;
-            sessionStorage.setItem(shownKey, '1');
         }
         catch { clearInterval(timer); return; }
         card.hidden = false;
@@ -57,12 +61,11 @@
 
     for (const name of ['pointermove', 'pointerdown', 'wheel', 'keydown', 'scroll'])
         window.addEventListener(name, () => { lastInput = Date.now(); }, { passive: true });
-    // Having been shown already keeps the card from returning in this tab.
     card.addEventListener('click', event =>
     {
         if (event.target.closest('[data-support-action]')) finish();
-        else if (event.target.closest('[data-support-close]')) card.hidden = true;
+        else if (event.target.closest('[data-support-close]')) close();
     });
-    card.addEventListener('keydown', event => { if (event.key === 'Escape') card.hidden = true; });
+    card.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
     timer = setInterval(tick, 1000);
 })();

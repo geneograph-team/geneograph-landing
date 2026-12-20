@@ -197,11 +197,10 @@ theme, and sits along the bottom edge on phones.
 - Home, About, Getting started and Help only; not Contact, Legal or 404.
 - Appears after two minutes with the site on screen, counted across pages in
   the tab, with or without input. Time in a hidden tab does not count.
-- Waits for a three-second pause, and for open menus, dialogs, form fields, the
-  language suggestion and the early access section. It gives way when the
-  visitor reaches that section.
-- Shown once per tab; closing it or pressing Escape inside it only hides it for
-  that session. Following one of its actions or joining early access hides it
+- Waits for a three-second pause, and for open menus, dialogs, form fields and
+  the early access section. It gives way while that section is on screen.
+- Returns on the next page or reload until it is closed. Closing it or pressing
+  Escape inside it hides it for that tab session. Following one of its actions or joining early access hides it
   for good. The header and footer donation links do not affect it.
 - Uses browser storage only, sends nothing, and stays hidden without
   JavaScript or when storage is blocked.

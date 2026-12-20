@@ -243,8 +243,8 @@ console.log('Homepage section navigation targets, repeated links, focus and redu
 }
 console.log('Footer language and appearance menus passed');
 
-// Support card: two minutes on screen across pages, only at a pause, once
-// per tab; closing lasts for that tab and either action hides it for good.
+// Support card: two minutes on screen across pages, only at a pause; closing
+// lasts for that tab and either action hides it for good.
 {
     const supportSource = await readFile('src/shared/support.js', 'utf8');
     const memory = () => ({ values: {}, getItem(k) { return this.values[k] ?? null; }, setItem(k, v) { this.values[k] = v; } });
@@ -292,8 +292,10 @@ console.log('Footer language and appearance menus passed');
     view.state.invitation = { getBoundingClientRect: () => ({ top: 100, bottom: 700, height: 600 }) };
     view.run(1, false);
     assert.equal(view.card.hidden, true, 'It gives way to the early access form');
-    view = openPage(tab); view.run(300, true); view.run(5, false);
-    assert.equal(view.card.hidden, true, 'It appears once per tab');
+    view.state.invitation = null; view.run(1, false);
+    assert.equal(view.card.hidden, false);
+    view = openPage(tab); view.run(3, false);
+    assert.equal(view.card.hidden, false, 'It returns on the next page until it is closed');
 
     const still = openPage(memory()); still.run(119, false);
     assert.equal(still.card.hidden, true);
@@ -307,7 +309,7 @@ console.log('Footer language and appearance menus passed');
         view = ready(session); assert.equal(view.card.hidden, false);
         dismiss(view); assert.equal(view.card.hidden, true);
         view.run(130, true); view.run(5, false);
-        assert.equal(view.card.hidden, true);
+        assert.equal(view.card.hidden, true, 'It stays closed');
         assert.equal(ready(session).card.hidden, true, 'Closing lasts for the tab session');
     }
     view = ready(); assert.equal(view.card.hidden, false, 'A new session shows the card again');

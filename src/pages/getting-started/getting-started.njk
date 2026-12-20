@@ -92,6 +92,9 @@ permalink: "{{ locale.prefix }}getting-started/index.html"
                                 {% endfor %}
                             </ol>
                             <p class="start-question">{{ (scenarioKey + '.question') | tr(locale.id) }}</p>
+                            {% if scenario.key == 'personal' %}
+                            <p class="start-signup">{{ 'gettingStarted.earlyAccess' | trLinks(locale.id, { signup: '/' ~ locale.prefix ~ 'index.html#' ~ navigation.earlyAccess }) | safe }}</p>
+                            {% endif %}
                         </div>
                     </details>
                 </article>

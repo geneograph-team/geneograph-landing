@@ -284,7 +284,7 @@ for (const mode of ['production', 'local-test'])
             assert.match(html, /id="vision"/);
             assert.match(html, /assets\/about\/about\.js/);
             assert.match(html, /class="about-vision__primary" href="https:\/\/demo\.geneograph\.com\/\?lang=/);
-            assert.match(html, /class="about-vision__secondary" href="[^"]*index\.html#research-group"/);
+            assert.match(html, /class="about-vision__secondary" href="[^"]*index\.html#early-access"/);
             assert.match(html, /class="editorial-direct" href="index\.html" aria-current="page"/);
             assert.doesNotMatch(html, /<form\b/);
             const localeLinks = [...html.matchAll(/href="([^"]*)" (?:data-language-link )?lang="(?:en|ru)"/g)];
@@ -334,9 +334,9 @@ for (const mode of ['production', 'local-test'])
                 assert.ok(header.includes('href="#' + id + '"'), 'Missing header fragment ' + id);
             assert.match(header, /class="editorial-direct" href="#discover"/);
             assert.match(header, /class="editorial-direct" href="(?:ru\/)?getting-started\/index\.html"/);
-            for (const id of ['top', 'workspace', 'discover', 'research-group'])
+            for (const id of ['top', 'workspace', 'discover', 'early-access'])
                 assert.ok(footer.includes('href="#' + id + '"'), 'Missing footer fragment ' + id);
-            assert.doesNotMatch(header + footer, /href="[^"]+index\.html#(?:top|workspace|build|organize|connect|geneograph|discover|research-group)"/);
+            assert.doesNotMatch(header + footer, /href="[^"]+index\.html#(?:top|workspace|build|organize|connect|geneograph|discover|early-access)"/);
             assert.match(html, /class="hero cover"/);
             assert.match(html, /class="cover__glass"/);
             assert.match(html, /class="thread"/);
@@ -388,7 +388,7 @@ for (const mode of ['production', 'local-test'])
             assert.match(invitation, /class="invitation__paths"/);
             assert.match(invitation, /class="invitation__expectations"/);
             assert.match(invitation, /class="invite-primary" href="https:\/\/demo\.geneograph\.com\/\?lang=/);
-            assert.match(invitation, /<section class="invitation" id="research-group"[^>]*tabindex="-1"/);
+            assert.match(invitation, /<section class="invitation" id="early-access"[^>]*tabindex="-1"/);
             assert.match(invitation, /class="invitation__inner" id="demo"/);
             assert.match(invitation, /class="invitation__group"/);
             assert.match(html, /<section class="product" id="workspace"[^>]*tabindex="-1"/);

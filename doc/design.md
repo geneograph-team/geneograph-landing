@@ -112,7 +112,7 @@ scrolling to homepage sections uses their document positions with the
 header hidden in either direction, rather than the measured sticky-header
 offset. Discover and Overview align to their section starts; outcome links
 select the requested panel and align to the product section start. Gallery
-tabs still switch in place. Research Group targets the start of the final
+tabs still switch in place. Early access targets the start of the final
 invitation and gives its signup button a brief one-time emphasis once
 visible (static outline with reduced motion). Section targets receive
 focus without a section-wide outline; reload or direct fragment entry
@@ -367,7 +367,7 @@ not historical evidence, and are named explicitly in the asset allowlist.
 Reuse the reference's Cover Green field, geometric corner art, shared 1320px
 grid, wide heading with italic second line and two unequal invitation paths.
 The small tilted Silver portrait welcomes visitors to the fictional sample;
-the filled ivory demo action is primary, and the Research Group form is
+the filled ivory demo action is primary, and the early access signup, with three short benefits, is
 secondary with a full-width outlined submit action. Set body text to 16px,
 demo expectations and privacy/consent to 14px with generous line height,
 input text to 16px and action labels to 15px. The form stacks email and submit
@@ -423,7 +423,7 @@ loop, private records or simulated product UI.
 
 Use Georgia/system-ui as in the homepage, an Ivory reading surface with
 Forest text in both themes, Burgundy accents, and a Cover Green closing
-“Make research an art again.” with localized demo and Research Group links.
+“Make research an art again.” with localized demo and early access links.
 The About header uses Ivory/Forest chrome from the start through the essay,
 then Cover Green/Ivory when the vision section reaches the header boundary
 and throughout the footer. Reuse shared color transitions, logo/CTA contrast,

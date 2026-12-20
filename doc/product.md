@@ -12,7 +12,7 @@ Primary early users are serious amateur genealogists and advanced hobbyists orga
 
 ## Product Purpose
 
-GeneoGraph is an early-stage genealogy research workspace. It brings a family tree, people profiles, photographs, files, sources, notes, places and visual research into one connected project. The website's primary conversion is opening the interactive demo; the secondary one is joining the Research Group for updates and testing invitations. The broader product direction is owned by the prototype's [product vision](https://github.com/geneograph-team/geneograph-prototype/blob/default/doc/product-vision.md).
+GeneoGraph is an early-stage genealogy research workspace. It brings a family tree, people profiles, photographs, files, sources, notes, places and visual research into one connected project. The website's primary conversion is opening the interactive demo; the secondary one is joining early access: first use of the full version, testing invitations and news. The broader product direction is owned by the prototype's [product vision](https://github.com/geneograph-team/geneograph-prototype/blob/default/doc/product-vision.md).
 
 ## Positioning
 

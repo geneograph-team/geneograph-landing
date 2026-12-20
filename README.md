@@ -13,8 +13,8 @@ This repository holds the GeneoGraph website.
 - **Website:** [geneograph.com](https://geneograph.com/)
 - **Try it:** the [interactive demo](https://geneograph-team.github.io/geneograph-prototype/)
   runs in your browser, with no account required.
-- **Stay in touch:** join the
-  [Research Group](https://geneograph.com/#research-group) or
+- **Stay in touch:** join
+  [early access](https://geneograph.com/#early-access) or
   [contact us](https://geneograph.com/contact/).
 
 ## Status

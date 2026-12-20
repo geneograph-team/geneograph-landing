@@ -29,7 +29,7 @@ What the website and demo do, as disclosed on the Legal page:
 | Website hosting | IP address, request metadata | Cloudflare (Workers Static Assets) | Legitimate interest: availability and security | Provider policies and legal obligations |
 | Demo hosting | IP address, request metadata | GitHub Pages | Legitimate interest | Provider policies and legal obligations |
 | Contact form | Email, subject, message | Web3Forms, then the project's Gmail inbox | Legitimate interest: answering inquiries | As needed to respond; Web3Forms keeps submissions 30 days |
-| Research Group signup | Email, notice version, interface language | Web3Forms, then the project's Gmail inbox | Consent | Until consent is withdrawn or the group ends |
+| Early access signup | Email, notice version, interface language | Web3Forms, then the project's Gmail inbox | Consent | Until consent is withdrawn or the early access list is closed |
 | Demo maps and place search | Viewed map area, typed place names, IP address | OpenFreeMap; Geoapify, then LocationIQ if needed | — | Provider policies |
 | Demo photo import | Supported photo links from an imported GEDCOM file, at the user's request | The linked photo service | — | Provider policies |
 | Web Analytics (website and demo visits) | Page address, referring site, browser and device information, loading times; request IP address, which Cloudflare says it discards at the nearest data center | Cloudflare | Legitimate interest: understanding use and keeping the website fast | Aggregated statistics under Cloudflare's policies |
@@ -74,8 +74,8 @@ What the website and demo do, as disclosed on the Legal page:
 - **No unsupported promises.** Do not claim EU-only processing, fixed provider
   log retention or compliance that has not been verified.
 - **Forms.** Only production output contains the live Web3Forms
-  configuration; local-test and stage output never submit. When the Research
-  Group signup notice changes, update `research_notice_version` in the signup
+  configuration; local-test and stage output never submit. When the early
+  access signup notice changes, update `research_notice_version` in the signup
   form so each signup records the notice it was given.
 - **Credits.** Keep the icon, map and demo notices current. Answer attribution
   or rights reports by correcting the credit, or replacing or removing the

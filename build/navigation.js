@@ -14,7 +14,7 @@ export const navigation = {
         { key: 'visualize', anchor: 'geneograph' }
     ],
     discover: 'discover',
-    researchGroup: 'research-group',
+    earlyAccess: 'early-access',
     plannedResources: resources,
     resources: resources.filter(item => item.available),
     gettingStarted: resources.find(item => item.key === 'gettingStarted' && item.available)?.route ?? null,

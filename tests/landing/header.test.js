@@ -96,10 +96,10 @@ console.log('Header overlay, focus, scroll visibility, section tones and resize 
 
 // Homepage destinations use the section start, not the native header offset.
 const sections = {};
-for (const [id, y] of [['thread-footer', 700], ['workspace', 800], ['practice', 1800], ['discover', 2500], ['research-group', 3000]])
+for (const [id, y] of [['thread-footer', 700], ['workspace', 800], ['practice', 1800], ['discover', 2500], ['early-access', 3000]])
     sections[id] = { focus() { document.activeElement = this; }, getBoundingClientRect() { return { top: y - window.scrollY }; } };
 const attention = { active: false, setAttribute() { this.active = true; }, removeAttribute() { this.active = false; } };
-document.querySelector = s => s === '[data-header]' ? header : s === '.product' ? sections.workspace : s === '.thread__footer' ? sections['thread-footer'] : s === '.discover' ? sections.discover : s === '.perspective' ? sections.practice : s === '.invitation' ? sections['research-group'] : s === '.editorial-footer' ? { getBoundingClientRect: () => ({ height: 240 }) } : s === '.invitation .research-submit' ? attention : null;
+document.querySelector = s => s === '[data-header]' ? header : s === '.product' ? sections.workspace : s === '.thread__footer' ? sections['thread-footer'] : s === '.discover' ? sections.discover : s === '.perspective' ? sections.practice : s === '.invitation' ? sections['early-access'] : s === '.editorial-footer' ? { getBoundingClientRect: () => ({ height: 240 }) } : s === '.invitation .research-submit' ? attention : null;
 document.getElementById = id => sections[id];
 document.documentElement.scrollHeight = 4200;
 window.innerHeight = 800;
@@ -172,13 +172,15 @@ for (const hash of ['#workspace', '#build', '#organize', '#connect', '#geneograp
     scrollTo(1000); scrollTo(800);
     assert.equal(header.dataset.hidden, 'true');
 }
-assert.equal(follow('#research-group'), true);
+assert.equal(follow('#early-access'), true);
 assert.equal(scrollCalls.at(-1).top, 3000);
 assert.equal(attention.active, false);
 scrollTo(3000);
 assert.equal(attention.active, true);
-assert.equal(follow('#research-group'), true);
+assert.equal(follow('#early-access'), true);
 assert.equal(attention.active, true);
+assert.equal(follow('#research-group'), true);
+assert.equal(scrollCalls.at(-1).top, 3000);
 assert.equal(follow('#discover', { ctrlKey: true }), false);
 assert.equal(scrollCalls.at(-1).top, 3000);
 reduced.matches = true;

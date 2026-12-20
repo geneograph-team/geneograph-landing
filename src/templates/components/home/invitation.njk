@@ -1,4 +1,4 @@
-<section class="invitation" id="research-group" aria-labelledby="invitation-title" tabindex="-1">
+<section class="invitation" id="early-access" aria-labelledby="invitation-title" tabindex="-1">
     <div class="invitation__art" aria-hidden="true">
         <svg viewBox="0 0 360 280" preserveAspectRatio="xMaxYMin meet" focusable="false">
             <path d="M360 0H120L360 200Z" fill="#703545"/>
@@ -32,9 +32,14 @@
                 </div>
             </div>
             <div class="invitation__group">
-                <h3>{{ 'home.invitation.groupTitle' | tr(locale.id) }} <em>{{ 'home.invitation.groupEmphasis' | tr(locale.id) }}</em></h3>
-                <p>{{ 'home.invitation.groupText' | tr(locale.id) }}</p>
-                {% include 'components/home/research-form.njk' %}
+                <h3>{{ 'home.invitation.signupTitle' | tr(locale.id) }} <em>{{ 'home.invitation.signupEmphasis' | tr(locale.id) }}</em></h3>
+                <p>{{ 'home.invitation.signupText' | tr(locale.id) }}</p>
+                <ul class="invitation__benefits">
+                    {% for benefit in ['access', 'testing', 'news'] %}
+                    <li><strong>{{ ('home.invitation.benefits.' + benefit + '.start') | tr(locale.id) }}</strong> {{ ('home.invitation.benefits.' + benefit + '.text') | tr(locale.id) }}</li>
+                    {% endfor %}
+                </ul>
+                {% include 'components/home/early-access-form.njk' %}
             </div>
         </div>
     </div>

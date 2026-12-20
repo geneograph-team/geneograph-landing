@@ -25,7 +25,7 @@
                     <h2>{{ 'footer.about' | tr(locale.id) }}</h2>
                     {% if navigation.about %}<a href="/{{ locale.prefix }}{{ navigation.about }}/index.html"{% if footerPage == navigation.about %} aria-current="page"{% endif %}>{{ 'navigation.vision' | tr(locale.id) }}</a>
                     {% elif buildMode == 'local-test' %}<span class="editorial-footer__planned" aria-disabled="true">{{ 'navigation.vision' | tr(locale.id) }} <small>{{ 'footer.planned' | tr(locale.id) }}</small></span>{% endif %}
-                    <a href="{% if footerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ navigation.researchGroup }}">{{ 'footer.researchGroup' | tr(locale.id) }}</a>
+                    <a href="{% if footerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ navigation.earlyAccess }}">{{ 'footer.earlyAccess' | tr(locale.id) }}</a>
                     <a href="/{{ locale.prefix }}contact/index.html">{{ 'footer.contact' | tr(locale.id) }}</a>
                 </div>
                 <div class="editorial-footer__column">

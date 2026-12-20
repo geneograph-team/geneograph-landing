@@ -2,7 +2,7 @@
     "form": {
         "sending": "Sending…",
         "researchPending": "Sending your interest…",
-        "researchSuccess": "Thanks — we’ll be in touch about the Research Group.",
+        "researchSuccess": "You’re on the list. We’ll write when there’s something to show.",
         "contactPending": "Sending your question…",
         "contactSuccess": "Thanks — your question has been sent."
     },
@@ -190,9 +190,23 @@
             "text": "Silver’s began with a photograph, a record, a map and a note. Where will yours begin?",
             "sample": "Meet the rest of the Whiskerfields.",
             "sampleText": "Step into a cat family’s research project. Browse generations, open documents and photos, or follow your own ideas on the Geneograph canvas.",
-            "groupTitle": "Help shape",
-            "groupEmphasis": "what comes next.",
-            "groupText": "GeneoGraph grew from real family-history research. Join our Research Group to follow development, test new features when available and share what matters in your own research.",
+            "signupTitle": "Be first to bring",
+            "signupEmphasis": "your research home.",
+            "signupText": "The prototype shows where GeneoGraph is heading. Now we’re building the full version. Join early access and be among the first to use it.",
+            "benefits": {
+                "access": {
+                    "start": "First access",
+                    "text": "to the full version, before the public release."
+                },
+                "testing": {
+                    "start": "Testing invitations",
+                    "text": "to try new features early."
+                },
+                "news": {
+                    "start": "News",
+                    "text": "about the release and what we’re building."
+                }
+            },
             "sampleAlt": "Silver Whiskerfield, a ginger cat",
             "silverName": "Silver",
             "prototypeStart": "Interactive prototype.",
@@ -200,14 +214,14 @@
             "exploreStart": "Make yourself at home.",
             "exploreText": "Open the sample project and choose any view. Changes are temporary and reset when you reload. Use sample data rather than private family records."
         },
-        "researchGroup": {
+        "earlyAccess": {
             "form": {
-                "subject": "GeneoGraph Research Group signup",
+                "subject": "GeneoGraph early access signup",
                 "languageCode": "en",
                 "botcheckLabel": "Leave this field empty",
                 "emailLabel": "Email address",
-                "submit": "Join the Research Group",
-                "consent": "By joining, you agree to receive Research Group updates and testing invitations by email. You can withdraw at any time. Read our <privacy>privacy notice</privacy>.",
+                "submit": "Join early access",
+                "consent": "By joining, you agree to receive early access invitations, testing invitations and GeneoGraph news by email. You can withdraw at any time. Read our <privacy>privacy notice</privacy>.",
                 "error": "We couldn’t send your email. Please try again or <email>email us directly</email>."
             }
         }
@@ -239,16 +253,16 @@
         "overview": {
             "title": "Legal",
             "navigationLabel": "Legal information sections",
-            "description": "This notice explains how personal information is handled when you use the GeneoGraph website, contact form, Research Group signup or interactive demo.",
-            "updated": "Updated 11 December 2026"
+            "description": "This notice explains how personal information is handled when you use the GeneoGraph website, contact form, early access signup or interactive demo.",
+            "updated": "Updated 20 December 2026"
         },
         "controller": {
             "title": "Who handles your information",
             "description": "GeneoGraph is currently operated by a private individual who manages the website and its contact records. For privacy requests, contact <email>geneograph@gmail.com</email>."
         },
-        "researchGroup": {
-            "title": "Research Group signup",
-            "description": "Joining is optional. By submitting your email, you consent to Research Group updates and invitations to testing (GDPR Article 6(1)(a)). Web3Forms forwards your signup to our inbox. We keep the contact address for this purpose until you withdraw consent or the group ends. You can withdraw by emailing us at any time; this does not affect processing before withdrawal. You can try the demo without joining."
+        "earlyAccess": {
+            "title": "Early access signup",
+            "description": "Joining is optional. By submitting your email, you consent to early access invitations, testing invitations and GeneoGraph news (GDPR Article 6(1)(a)). Web3Forms forwards your signup to our inbox. We keep the contact address for this purpose until you withdraw consent or the early access list is closed. You can withdraw by emailing us at any time; this does not affect processing before withdrawal. You can try the demo without joining."
         },
         "contact": {
             "title": "Contact messages",
@@ -271,7 +285,7 @@
         },
         "rights": {
             "title": "Your rights and choices",
-            "description": "Where applicable, you may request access, correction, deletion, restriction, portability or object to processing, and withdraw consent. To exercise these rights, unsubscribe from Research Group messages or ask about our handling of data, email <email>geneograph@gmail.com</email>. You may also complain to your competent data protection authority, including the <authority>Polish Personal Data Protection Office (UODO)</authority>."
+            "description": "Where applicable, you may request access, correction, deletion, restriction, portability or object to processing, and withdraw consent. To exercise these rights, unsubscribe from early access messages or ask about our handling of data, email <email>geneograph@gmail.com</email>. You may also complain to your competent data protection authority, including the <authority>Polish Personal Data Protection Office (UODO)</authority>."
         },
         "softwareLicense": {
             "title": "Software license",
@@ -378,7 +392,7 @@
         "about": "About",
         "project": "Project",
         "workspace": "Workspace",
-        "researchGroup": "Research Group",
+        "earlyAccess": "Early access",
         "contact": "Contact",
         "privacy": "Privacy",
         "licenses": "Licenses",
@@ -441,9 +455,9 @@
         "visionTitle": "Make research",
         "visionEmphasis": "an art again.",
         "visionText": "Our vision is a connected, intuitive workspace where organizing research and exploring it are part of the same experience. We want the tools to feel so natural that the question becomes: why did we ever work any other way?",
-        "visionInvite": "GeneoGraph is still taking shape. Explore the interactive prototype or join our Research Group and help us understand what a better research experience should be.",
+        "visionInvite": "GeneoGraph is still taking shape. Explore the interactive prototype, or join early access and help us understand what a better research experience should be.",
         "demo": "Experience GeneoGraph",
-        "join": "Join the Research Group"
+        "join": "Join early access"
     },
     "gettingStarted": {
         "title": "Getting started",
@@ -580,7 +594,8 @@
         "tourHelp": "Help",
         "tourAction": "Take the tour",
         "openWalkthrough": "Open the walkthrough",
-        "closeWalkthrough": "Close the walkthrough"
+        "closeWalkthrough": "Close the walkthrough",
+        "earlyAccess": "Want to bring your research to the full version? <signup>Join early access</signup>"
     },
     "helpCenter": {
         "title": "Help Center",
@@ -673,13 +688,13 @@
         },
         "community": {
             "title": "Community and participation",
-            "group": {
-                "question": "What is the Research Group?",
-                "answer": "The Research Group brings together people interested in shaping the future of GeneoGraph through their experience, ideas and practical family history research."
+            "earlyAccess": {
+                "question": "What is early access?",
+                "answer": "Join the early access list to be among the first to use the full version of GeneoGraph, before its public release. You’ll also receive invitations to test new features and news about the project."
             },
             "participate": {
                 "question": "How can I influence the development of GeneoGraph?",
-                "answer": "By sharing your research workflows, challenges and expectations, you can help us understand what matters to genealogists and family historians. Research Group participants may also be invited to explore and test new features."
+                "answer": "By sharing your research workflows, challenges and expectations, you can help us understand what matters to genealogists and family historians. People on the early access list may also be invited to explore and test new features."
             },
             "feedback": {
                 "question": "How can I share feedback or report an issue?",

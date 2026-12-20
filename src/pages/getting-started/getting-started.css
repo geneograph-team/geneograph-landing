@@ -125,6 +125,8 @@
 .start-step h4 { font-size: clamp(23px, 2.1vw, 30px); line-height: 1.15; }
 .start-step p { margin: 14px 0 0; color: var(--editorial-forest); font-size: 17px; line-height: 1.65; }
 .start-question { margin: clamp(40px, 5vw, 64px) 0 0; color: var(--editorial-forest); font: italic 400 clamp(24px, 2.4vw, 34px)/1.25 Georgia, serif; }
+.start-signup { margin: 18px 0 0; color: var(--editorial-forest); font-size: 17px; line-height: 1.65; }
+.start-signup a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
 @media (max-width: 760px) {
     .start-intro__grid, .start-journeys__heading { grid-template-columns: minmax(0, 1fr); }
     .start-card__lead { display: flex; flex-direction: column; min-height: 0; }

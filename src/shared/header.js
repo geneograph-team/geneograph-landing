@@ -101,7 +101,8 @@
         if (!homepage) return null;
         if (['#workspace', '#build', '#organize', '#connect', '#geneograph'].includes(hash)) return homepage;
         if (hash === '#discover') return document.getElementById('discover');
-        if (hash === '#research-group' || hash === '#demo') return document.getElementById('research-group');
+        // #research-group is the section's former address, still linked elsewhere.
+        if (['#early-access', '#research-group', '#demo'].includes(hash)) return document.getElementById('early-access');
         return null;
     }
     function clearAttention()
@@ -110,7 +111,7 @@
         attentionObserver = null;
         document.querySelector('.invitation .research-submit')?.removeAttribute('data-attention');
     }
-    function highlightResearchGroup()
+    function highlightSignup()
     {
         const button = document.querySelector('.invitation .research-submit');
         if (!button) return;
@@ -135,10 +136,10 @@
     function finishNavigation()
     {
         if (!navigation) return;
-        const research = navigation.research;
+        const signup = navigation.signup;
         navigation = null;
         scrollAnchor = Math.max(0, window.scrollY);
-        if (research) highlightResearchGroup();
+        if (signup) highlightSignup();
     }
     function navigateHome(target, hash, instant = false, moveFocus = true)
     {
@@ -153,7 +154,7 @@
             root.scrollHeight - window.innerHeight
         ));
         const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        navigation = { top, research: hash === '#research-group' };
+        navigation = { top, signup: hash === '#early-access' };
         setHidden(true);
         scrollAnchor = Math.max(0, window.scrollY);
         // Use the section's document position, not scrollIntoView's global

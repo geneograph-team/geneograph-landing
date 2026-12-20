@@ -192,7 +192,10 @@ visible columns and one row of utilities, with 44px minimum target height.
 A small corner card (`support-card.njk`, `shared/support.css` and
 `shared/support.js`) invites engaged visitors to join early access or donate.
 It never covers the page with an overlay or takes focus, follows the active
-theme, and sits along the bottom edge on phones.
+theme, and sits along the bottom edge on phones. Its envelope artwork is
+decorative inline SVG on a green ground that stays the same in both themes;
+the letter rises once when the card appears, unless motion is reduced.
+Windows up to 520px tall leave the artwork out.
 
 - Home, About, Getting started and Help only; not Contact, Legal or 404.
 - Appears after 90 seconds with the site on screen, counted across pages in

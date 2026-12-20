@@ -1,9 +1,21 @@
 <aside class="support-card" aria-labelledby="support-card-title" data-support-card hidden>
+    <svg class="support-card__art" aria-hidden="true" focusable="false" width="390" height="124" viewBox="0 0 390 124">
+        <g class="support-card__lines"><path d="m92 68 34 6M104 80l18 3M268 44l18-6"/></g>
+        <g class="support-card__sparks"><path d="M130 37v14M123 44h14M255 22v8M251 26h8M271 66v11M265.5 71.5h11"/></g>
+        <g transform="rotate(-5 195 70)">
+            <path class="support-card__envelope-back" d="m147 56 48-38 48 38v54h-96Z"/>
+            <g class="support-card__letter"><rect x="156" y="25" width="78" height="70" rx="3"/><path d="M195 67s-15-8.5-15-19a8 8 0 0 1 15-4.5 8 8 0 0 1 15 4.5c0 10.5-15 19-15 19Z"/></g>
+            <path class="support-card__envelope-sides" d="m147 56 48 32 48-32v54h-96Z"/>
+            <path class="support-card__envelope-front" d="m147 110 42-35q6-4.5 12 0l42 35Z"/>
+        </g>
+    </svg>
     <button class="support-card__close" type="button" aria-label="{{ 'support.close' | tr(locale.id) }}" data-support-close><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-    <h2 id="support-card-title">{{ 'support.title' | tr(locale.id) }}</h2>
-    <p>{{ 'support.text' | tr(locale.id) }}</p>
-    <div class="support-card__actions">
-        <a class="support-card__primary" href="{% if page.fileSlug != 'home' %}/{{ locale.prefix }}index.html{% endif %}#{{ navigation.earlyAccess }}" data-support-action>{{ 'support.earlyAccess' | tr(locale.id) }}</a>
-        <a class="support-card__secondary" href="{{ 'support' | link(locale.id) }}" data-support-action>{{ 'footer.support' | tr(locale.id) }} {% include "components/heart.njk" %}</a>
+    <div class="support-card__body">
+        <h2 id="support-card-title">{{ 'support.title' | tr(locale.id) }}</h2>
+        <p>{{ 'support.text' | tr(locale.id) }}</p>
+        <div class="support-card__actions">
+            <a class="support-card__primary" href="{% if page.fileSlug != 'home' %}/{{ locale.prefix }}index.html{% endif %}#{{ navigation.earlyAccess }}" data-support-action>{{ 'support.earlyAccess' | tr(locale.id) }}</a>
+            <a class="support-card__secondary" href="{{ 'support' | link(locale.id) }}" data-support-action>{{ 'footer.support' | tr(locale.id) }} {% include "components/heart.njk" %}</a>
+        </div>
     </div>
 </aside>

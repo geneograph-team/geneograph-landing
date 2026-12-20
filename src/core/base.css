@@ -42,7 +42,14 @@ p { line-height: 1.68; }
     --editorial-burgundy: #703545;
     --editorial-blue: #334E76;
     --editorial-sand: #BDA88A;
+    /* The support heart: one pink for light surfaces, one for dark. */
+    --heart-on-light: #D6336C;
+    --heart-on-dark: #FF8FB3;
+    --heart: var(--heart-on-light);
 }
+[data-theme="dark"] { --heart: var(--heart-on-dark); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --heart: var(--heart-on-dark); } }
+.support-heart { flex-shrink: 0; width: 18px; height: 18px; color: var(--heart); }
 body { background: var(--gg-background); color: var(--gg-text); }
 h1, h2, h3 { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.025em; }
 a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {

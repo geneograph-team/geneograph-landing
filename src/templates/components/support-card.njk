@@ -1,0 +1,9 @@
+<aside class="support-card" aria-labelledby="support-card-title" data-support-card hidden>
+    <button class="support-card__close" type="button" aria-label="{{ 'support.close' | tr(locale.id) }}" data-support-close><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <h2 id="support-card-title">{{ 'support.title' | tr(locale.id) }}</h2>
+    <p>{{ 'support.text' | tr(locale.id) }}</p>
+    <div class="support-card__actions">
+        <a class="support-card__primary" href="{% if page.fileSlug != 'home' %}/{{ locale.prefix }}index.html{% endif %}#{{ navigation.earlyAccess }}" data-support-action>{{ 'support.earlyAccess' | tr(locale.id) }}</a>
+        <a class="support-card__secondary" href="{{ 'support' | link(locale.id) }}" data-support-action>{{ 'footer.support' | tr(locale.id) }} {% include "components/heart.njk" %}</a>
+    </div>
+</aside>

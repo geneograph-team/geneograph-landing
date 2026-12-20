@@ -286,7 +286,7 @@
             "providers": "The website is hosted by <cloudflare>Cloudflare</cloudflare> and the interactive demo by <github>GitHub Pages</github>. They process IP addresses and technical request data to deliver and protect the pages, and keep logs as set out in their policies. The legal basis is our legitimate interest in a reliable and secure service (GDPR Article 6(1)(f)).",
             "forms": "Forms reach our mailbox through Cloudflare; the website keeps no copy. To prevent abuse, submissions are briefly counted per IP address, based on our legitimate interest in protecting the forms (GDPR Article 6(1)(f)).",
             "email": "Form messages and emails you send us are stored in <zoho>Zoho Mail</zoho>, in its European data center.",
-            "cookies": "The website uses no advertising or tracking cookies. Cloudflare may set <cookies>cookies needed for security</cookies>. Your language and appearance choices are saved in your browser only to show the site as you selected."
+            "cookies": "The website uses no advertising or tracking cookies. Cloudflare may set <cookies>cookies needed for security</cookies>. Your language and appearance choices are saved in your browser only to show the site as you selected. To avoid showing the support card too often, your browser also keeps how long you have used the site in the current tab and whether you closed or used the card. This information is not sent to us."
         },
         "internationalTransfers": {
             "title": "Transfers outside the EEA",
@@ -422,6 +422,12 @@
         "taglineStart": "A new perspective",
         "taglineEnd": "on the past.",
         "planned": "Coming soon"
+    },
+    "support": {
+        "title": "Help GeneoGraph grow",
+        "text": "Enjoying the look around? Join early access to help shape what comes next, or support the work with a donation.",
+        "earlyAccess": "Join early access",
+        "close": "Close"
     },
     "cover": {
         "category": "The genealogy research workspace",

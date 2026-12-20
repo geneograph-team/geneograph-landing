@@ -242,3 +242,86 @@ console.log('Homepage section navigation targets, repeated links, focus and redu
     assert.equal(footerDocument.activeElement, language.summary);
 }
 console.log('Footer language and appearance menus passed');
+
+// Support card: two minutes of active use across pages, only at a pause, once
+// per tab; closing hides it for 30 days and either action hides it for good.
+{
+    const supportSource = await readFile('src/shared/support.js', 'utf8');
+    const memory = () => ({ values: {}, getItem(k) { return this.values[k] ?? null; }, setItem(k, v) { this.values[k] = v; } });
+    const day = 24 * 60 * 60 * 1000;
+    let now = 1e12;
+    let local = memory();
+    function openPage(session, { card = true, storage = local } = {})
+    {
+        const events = {}, clicks = {}, state = { busy: false, sent: false, invitation: null };
+        const close = { addEventListener(_name, fn) { state.close = fn; } };
+        const element = { hidden: true, querySelector: () => close, addEventListener(_name, fn) { state.key = fn; } };
+        const page = {
+            visibilityState: 'visible', activeElement: { matches: () => Boolean(state.typing) },
+            addEventListener(name, fn) { clicks[name] = fn; },
+            querySelector(s)
+            {
+                if (s === '[data-support-card]') return card ? element : null;
+                if (s.includes('data-state="sent"')) return state.sent ? {} : null;
+                if (s.includes('details[open]')) return state.busy ? {} : null;
+                return s === '.invitation' ? state.invitation : null;
+            }
+        };
+        let tick = null;
+        vm.runInNewContext(supportSource, {
+            document: page, sessionStorage: session, localStorage: storage, Date: { now: () => now },
+            window: { innerHeight: 800, addEventListener(name, fn) { events[name] = fn; } },
+            setInterval(fn) { tick = fn; return 1; }, clearInterval() { tick = null; }
+        });
+        // `active` seconds have input every second; the rest are quiet.
+        const run = (seconds, active) => { for (let i = 0; i < seconds; i += 1) { now += 1000; if (active) events.scroll(); tick?.(); } };
+        return { state, card: element, page, run, follow: () => clicks.click({ target: { closest: () => ({}) } }) };
+    }
+    const tab = memory();
+    let view = openPage(tab);
+    view.run(70, true);
+    view = openPage(tab);
+    view.page.visibilityState = 'hidden'; view.run(60, true);
+    view.page.visibilityState = 'visible'; view.run(45, true);
+    view.run(3, false);
+    assert.equal(view.card.hidden, true, 'Hidden-tab time does not count');
+    view.run(10, true);
+    assert.equal(view.card.hidden, true, 'The card waits for a pause');
+    view.state.busy = true; view.run(5, false);
+    view.state.busy = false; view.state.typing = true; view.run(2, false);
+    assert.equal(view.card.hidden, true, 'Open menus, dialogs and typing hold it back');
+    view.state.typing = false; view.run(1, false);
+    assert.equal(view.card.hidden, false);
+    view.state.invitation = { getBoundingClientRect: () => ({ top: 100, bottom: 700, height: 600 }) };
+    view.run(1, false);
+    assert.equal(view.card.hidden, true, 'It gives way to the early access form');
+    view = openPage(tab); view.run(300, true); view.run(5, false);
+    assert.equal(view.card.hidden, true, 'It appears once per tab');
+
+    const idle = openPage(memory()); idle.run(600, false);
+    assert.equal(idle.card.hidden, true, 'Idle time does not count');
+
+    const ready = () => { const next = openPage(memory()); next.run(125, true); next.run(4, false); return next; };
+    view = ready(); assert.equal(view.card.hidden, false);
+    view.state.close(); assert.equal(view.card.hidden, true);
+    now += 29 * day; assert.equal(ready().card.hidden, true);
+    now += 2 * day; view = ready(); assert.equal(view.card.hidden, false);
+    view.follow(); assert.equal(view.card.hidden, true);
+    now += 400 * day; assert.equal(ready().card.hidden, true, 'Following an action is permanent');
+    local = memory(); openPage(memory(), { card: false }).follow();
+    assert.equal(ready().card.hidden, true, 'Links on pages without the card count too');
+    local = memory(); view = openPage(memory()); view.state.sent = true; view.run(1, false);
+    assert.equal(ready().card.hidden, true, 'Joining early access counts too');
+    const blocked = { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } };
+    view = openPage(blocked, { storage: blocked }); view.run(130, true); view.run(5, false);
+    assert.equal(view.card.hidden, true, 'Blocked storage keeps the card hidden');
+    view.follow();
+}
+for (const language of ['', 'ru/'])
+for (const [route, shown] of [['', true], ['about/', true], ['help/', true], ['getting-started/', true], ['contact/', false], ['legal/', false]])
+{
+    const html = await readFile(`bin/${language}${route}index.html`, 'utf8');
+    assert.equal(html.includes('data-support-card hidden'), shown, `${language}${route} support card`);
+    assert.match(html, /class="editorial-support" href="https:\/\/ko-fi\.com\/geneograph"/);
+}
+console.log('Support card timing, dismissal and pages passed');

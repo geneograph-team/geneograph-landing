@@ -140,7 +140,10 @@ artwork captions.
 The 76px desktop bar transitions to a compact 64px mobile bar
 at 1120px to accommodate localized labels. The header's only utility
 disclosure is the compact language menu, whose globe icon has an accessible
-name. Ivory utility dropdowns, in the header and the footer, use Forest text
+name. A pink heart to its left links to the donation page: icon only with a
+hidden label on desktop, with its visible label in the mobile menu. The footer
+link and the support card use the same heart (`heart.njk`), with one pink for
+light surfaces and one for dark in `core/base.css`. Ivory utility dropdowns, in the header and the footer, use Forest text
 independently of the resolved appearance. Hover uses an underline without a background fill; only the
 selected option has the pale green fill and selection check. Keyboard focus
 retains a visible outline.
@@ -182,6 +185,25 @@ check the active row, and close the menu returning focus to it. Without
 JavaScript the appearance control is hidden and System applies. One footer
 menu is open at a time; an outside click or Escape closes it. Mobile keeps two
 visible columns and one row of utilities, with 44px minimum target height.
+
+## Support card
+
+A small corner card (`support-card.njk`, `shared/support.css` and
+`shared/support.js`) invites engaged visitors to join early access or donate.
+It never covers the page with an overlay or takes focus, follows the active
+theme, and sits along the bottom edge on phones.
+
+- Home, About, Getting started and Help only; not Contact, Legal or 404.
+- Appears after two minutes of active use, counted across pages in the tab.
+  Time in a hidden tab or after 30 seconds without input does not count.
+- Waits for a three-second pause, and for open menus, dialogs, form fields, the
+  language suggestion and the early access section. It gives way when the
+  visitor reaches that section.
+- Shown once per tab. Closing it or pressing Escape inside it hides it for 30
+  days. Following either action, any donation link or joining early access
+  hides it for good.
+- Uses browser storage only, sends nothing, and stays hidden without
+  JavaScript or when storage is blocked.
 
 ## Cover and Thread
 

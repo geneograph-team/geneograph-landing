@@ -127,5 +127,7 @@
     "shared/forms.js",
     "shared/header.css",
     "shared/header.js",
+    "shared/support.css",
+    "shared/support.js",
     "third-party-licenses/map-styles-LICENSE.md"
 ]

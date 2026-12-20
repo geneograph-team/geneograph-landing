@@ -151,16 +151,15 @@ try
 
 
 
-    // Templates render the live form service only in production. Fail closed if
+    // Templates post to the form Worker only in production. Fail closed if
     // either mode's form pages come out differently.
-    const endpoint = 'action="https://api.web3forms.com/submit" method="POST"';
     for (const locale of locales)
     {
-        for (const page of ['index.html', 'contact/index.html'])
+        for (const [page, address] of [['index.html', '/api/early-access'], ['contact/index.html', '/api/contact']])
         {
             const html = await readFile(path.join('bin', locale.prefix, page), 'utf8');
             const forms = html.match(/<form\b[^>]*>/g) || [];
-            const live = forms.length > 0 && forms.every(form => form.includes(endpoint)) && /name="access_key" value="[^"]+"/.test(html);
+            const live = forms.length > 0 && forms.every(form => form.includes(`action="${address}" method="POST"`));
             const simulated = forms.length > 0 && forms.every(form => /\saction="#" method="GET" data-simulated\b/.test(form))
                 && (html.match(/type="submit" disabled/g) || []).length === forms.length;
             if (mode === 'production' ? !live || html.includes('data-simulated') : !simulated)
@@ -194,7 +193,7 @@ try
                     }
                 }
 
-                if (content.includes('node_modules/') || (mode === 'local-test' && /api\.web3forms\.com\/submit|name="access_key"/.test(content)))
+                if (content.includes('node_modules/') || (mode === 'local-test' && /action="\/api\//.test(content)))
                 {
                     throw new Error(`Unsafe output: ${filename}`);
                 }

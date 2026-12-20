@@ -216,13 +216,11 @@
         },
         "earlyAccess": {
             "form": {
-                "subject": "GeneoGraph early access signup",
-                "languageCode": "en",
                 "botcheckLabel": "Leave this field empty",
                 "emailLabel": "Email address",
                 "submit": "Join early access",
                 "consent": "By joining, you agree to receive early access invitations, testing invitations and GeneoGraph news by email. You can withdraw at any time. Read our <privacy>privacy notice</privacy>.",
-                "error": "We couldn’t send your email. Please try again or <email>email us directly</email>."
+                "error": "We couldn’t send your email. Please try again or <contact>use the contact form</contact>."
             }
         }
     },
@@ -253,43 +251,46 @@
         "overview": {
             "title": "Legal",
             "navigationLabel": "Legal information sections",
-            "description": "This notice explains how personal information is handled when you use the GeneoGraph website, contact form, early access signup or interactive demo.",
+            "description": "How personal data is handled on the GeneoGraph website, its forms and the interactive demo.",
             "updated": "Updated 20 December 2026"
         },
         "controller": {
-            "title": "Who handles your information",
-            "description": "GeneoGraph is currently operated by a private individual who manages the website and its contact records. For privacy requests, contact <email>geneograph@gmail.com</email>."
+            "title": "Data controller",
+            "description": "GeneoGraph is run by a private individual, who is the data controller. Contact: <email>privacy@geneograph.com</email>."
         },
         "earlyAccess": {
             "title": "Early access signup",
-            "description": "Joining is optional. By submitting your email, you consent to early access invitations, testing invitations and GeneoGraph news (GDPR Article 6(1)(a)). Web3Forms forwards your signup to our inbox. We keep the contact address for this purpose until you withdraw consent or the early access list is closed. You can withdraw by emailing us at any time; this does not affect processing before withdrawal. You can try the demo without joining."
+            "description": "Signing up is voluntary. If you submit your email address, we use it to send you early access and testing invitations and GeneoGraph news, on the basis of your consent (GDPR Article 6(1)(a)). We record when you signed up and which notice you saw. We keep your address until you withdraw consent or the early access list is closed. You can withdraw at any time by writing to the address above; this does not affect the lawfulness of processing before the withdrawal."
         },
         "contact": {
             "title": "Contact messages",
-            "description": "The contact form collects your email, subject and message. We use them to respond and follow up, based on our legitimate interest in handling inquiries (GDPR Article 6(1)(f)). We retain correspondence as needed for that purpose, subject to applicable legal obligations. Providing these fields is necessary to send the form, but you are not required to contact us. Do not send sensitive personal or family research records through this form."
+            "description": "We use your email address, subject and message to answer you, based on our legitimate interest in handling inquiries (GDPR Article 6(1)(f)). You do not have to provide this data, but we cannot reply without it. We delete correspondence 12 months after the last message, unless the law requires us to keep it longer. Please do not send sensitive information about yourself or other people."
         },
         "hosting": {
-            "title": "Hosting and form services",
-            "providers": "The website is hosted by <cloudflare>Cloudflare</cloudflare>. The interactive demo is hosted by <github>GitHub Pages</github>. These providers process IP addresses and technical request information to provide and protect their services. Our legal basis for using hosting services is our legitimate interest in keeping the website and demo available, reliable and secure (GDPR Article 6(1)(f)). Providers retain this information according to their privacy policies, service and security needs, and legal obligations.",
-            "cookies": "We do not use advertising or tracking cookies on the website. Cloudflare may use <cookies>security-related cookies</cookies> to protect the website. Your language choice or dismissal of the language suggestion is remembered in the current browser tab for the session, not for tracking.",
-            "web3Forms": "<web3forms>Web3Forms</web3forms>, operated by Web3Creative, processes form submissions and technical request information to deliver messages to our inbox. Its <agreement>data processing agreement</agreement> describes its processing, infrastructure providers and spam prevention. It may share the sender’s IP address and email with spam-prevention providers. The submission retention period in Web3Forms is 30 days. Messages are delivered to our Gmail inbox (<google>Google privacy policy</google>). Email correspondence, service logs and residual backups are subject to separate retention periods."
+            "title": "Service providers",
+            "providers": "The website is hosted by <cloudflare>Cloudflare</cloudflare> and the interactive demo by <github>GitHub Pages</github>. They process IP addresses and technical request data to deliver and protect the pages, and keep logs as set out in their policies. The legal basis is our legitimate interest in a reliable and secure service (GDPR Article 6(1)(f)).",
+            "forms": "Forms reach our mailbox through Cloudflare; the website keeps no copy. To prevent abuse, submissions are briefly counted per IP address, based on our legitimate interest in protecting the forms (GDPR Article 6(1)(f)).",
+            "email": "Form messages and emails you send us are stored in <zoho>Zoho Mail</zoho>, in its European data center.",
+            "cookies": "The website uses no advertising or tracking cookies. Cloudflare may set <cookies>cookies needed for security</cookies>. Your language and appearance choices are saved in your browser only to show the site as you selected."
         },
         "internationalTransfers": {
-            "title": "International processing",
-            "description": "Hosting, email, form and demo providers may process data outside the European Economic Area, including in the United States. Cloudflare's published <addendum>data processing addendum</addendum> describes transfers under the EU–U.S. Data Privacy Framework where applicable and EU standard contractual clauses for restricted transfers. Web3Forms operates from India and its published data processing agreement includes EU standard contractual clauses for applicable international transfers. See these agreements and the provider notices for details; contact us for information about applicable safeguards or a copy of them."
+            "title": "Transfers outside the EEA",
+            "description": "Some of these providers may process data outside the European Economic Area, including in the United States. Where required, transfers are covered by the EU–U.S. Data Privacy Framework or the European Commission's standard contractual clauses, as described in the providers' terms; see, for example, Cloudflare's <addendum>data processing addendum</addendum>. You can ask us for details or a copy of the safeguards."
         },
         "demo": {
             "title": "Interactive demo",
-            "mapServices": "Map resources are provided by <openfreemap>OpenFreeMap</openfreemap>. Requests for map tiles reflect the area you are viewing. External requests may reveal IP addresses and technical browser information. Place autocomplete sends the entered place name and interface language to <geoapify>Geoapify</geoapify> and, when needed, <locationiq>LocationIQ</locationiq>. You can enter places manually without autocomplete. At your request, the demo may retrieve photographs from external services using supported links in an imported GEDCOM file.",
-            "description": "<demo>The interactive demo</demo> processes project records and imported files in your browser. GeneoGraph does not store your projects on a server. Research changes last only for the current session and are lost when you reload or close the demo; any files you download remain on your device. Your browser may remember language, appearance, last-project information, tree display settings and tour progress. You can clear these in your browser settings."
+            "description": "<demo>The interactive demo</demo> runs in your browser. Project records and imported files are not sent to us or stored on a server. Your browser keeps interface settings such as language and appearance; you can clear them in the browser settings.",
+            "mapServices": "Maps are loaded from <openfreemap>OpenFreeMap</openfreemap>, and place suggestions come from <geoapify>Geoapify</geoapify> or <locationiq>LocationIQ</locationiq>. These services receive your IP address, technical browser data and the map area you view or the place names you type. You can enter places without suggestions. Photos from external services are requested only when you ask. The legal basis is our legitimate interest in providing these demo features (GDPR Article 6(1)(f))."
         },
         "rights": {
-            "title": "Your rights and choices",
-            "description": "Where applicable, you may request access, correction, deletion, restriction, portability or object to processing, and withdraw consent. To exercise these rights, unsubscribe from early access messages or ask about our handling of data, email <email>geneograph@gmail.com</email>. You may also complain to your competent data protection authority, including the <authority>Polish Personal Data Protection Office (UODO)</authority>."
+            "title": "Your rights",
+            "description": "You have the right to access, correct, delete or restrict your data, to data portability, and to withdraw consent at any time. To use these rights or unsubscribe, write to <email>privacy@geneograph.com</email>. You may also complain to a data protection authority; in Poland this is the <authority>President of the Personal Data Protection Office (UODO)</authority>.",
+            "objectionTitle": "Right to object",
+            "objection": "You may object at any time, on grounds relating to your particular situation, to processing based on our legitimate interests: contact messages, security, statistics and demo features. Write to the same address."
         },
         "softwareLicense": {
             "title": "Software license",
-            "description": "The GeneoGraph website and the interactive demo software are proprietary; all rights reserved. The demo's source code is public so it can be read, but its <license>license</license> grants no right to copy, modify, redistribute or host it."
+            "description": "The GeneoGraph website and the interactive demo are proprietary; all rights reserved. The demo's source code is publicly viewable, but its <license>license</license> does not permit copying, modifying, redistributing or hosting it."
         },
         "libraries": {
             "title": "Third-party software",
@@ -302,8 +303,10 @@
         },
         "thirdParty": {
             "title": "Third-party materials",
-            "icons": "This website includes icons from <svgrepo>SVG Repo</svgrepo>, subject to their applicable <terms>license terms</terms>. Third-party materials remain subject to their respective licenses and copyright notices.",
-            "attribution": "For questions concerning attribution or the use of copyrighted materials, please <contact>contact us</contact>."
+            "icons": "This website uses icons from <svgrepo>SVG Repo</svgrepo> under their respective <terms>licenses</terms>."
+        },
+        "statistics": {
+            "title": "Statistics"
         }
     },
     "language": {
@@ -318,7 +321,7 @@
         "home": "Return to the homepage"
     },
     "analytics": {
-        "notice": "The public website uses Cloudflare Web Analytics to count visits and measure page performance. It uses no cookies and stores nothing on your device, and Cloudflare says it does not fingerprint or track individual visitors. For each page view, Cloudflare receives the page address, the referring site, browser and device information, and loading times. Cloudflare receives the request IP address and says it discards it at the nearest data center. We only see aggregated statistics. Our legal basis is our legitimate interest in understanding how the website is used and keeping it fast and useful (GDPR Article 6(1)(f)). Pages opened with extra parameters in their address are not measured. The interactive demo counts visits the same way, without cookies or browser storage. It does not measure what you do or enter in the workspace. In the interactive demo, PostHog (EU Cloud, Frankfurt) also records a short list of named usage events, such as opening the sample project, switching between views, importing a file or seeing an error, without cookies or browser storage. These events never include names, notes, places, file contents or anything you type. PostHog stores no IP address and counts visitors with a daily rotating hash instead of an identifier on your device. PostHog also collects heatmap data in the demo: where on the page people click and move the pointer, combined across visitors, without the text on screen. Event data is kept for up to one year. The legal basis is our legitimate interest in understanding how the demo is used and improving it (GDPR Article 6(1)(f))."
+        "notice": "We use Cloudflare Web Analytics on the website and the demo to count visits and measure loading speed. It sets no cookies and stores nothing on your device. Cloudflare receives the page address, the referring site, browser and device type, loading times and the request IP address; we see only aggregate statistics. In the demo, PostHog (hosted in the EU) also records a fixed set of usage events, such as opening the sample project, and click and pointer positions for heatmaps. It uses no cookies, does not store IP addresses, and does not receive names, notes, file contents or anything you type. This data is kept for up to one year. The legal basis is our legitimate interest in understanding and improving the website and demo (GDPR Article 6(1)(f))."
     },
     "shared": {
         "skipToContent": "Skip to content",
@@ -333,8 +336,7 @@
         "appearance": "Appearance",
         "system": "System",
         "light": "Light",
-        "dark": "Dark",
-        "privacyNotice": "If you choose an appearance setting, this browser saves that choice until you clear its site data. This setting is not used for tracking."
+        "dark": "Dark"
     },
     "showcase": {
         "title": "GeneoGraph design system",

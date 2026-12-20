@@ -18,7 +18,7 @@ try
     assert.match(output, /\[expanded\]/);
     assert.match(output, /Product \[expanded\]/);
     assert.doesNotMatch(output, /href="[^"]*\/whats-new\/index\.html"/);
-    assert.doesNotMatch(output, /api\.web3forms\.com\/submit|name="access_key"/);
+    assert.doesNotMatch(output, /action="\/api\//);
     assert.match(await readFile(path.join(fixture, 'bin/sitemap.xml'), 'utf8'), /\/qa\//);
     const about = await readFile(path.join(fixture, 'bin/qa/about/index.html'), 'utf8');
     assert.match(about, /lang="ar" dir="rtl"/);

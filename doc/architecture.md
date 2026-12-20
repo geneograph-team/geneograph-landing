@@ -27,8 +27,10 @@ application with its own releases, Rollup build and direct-file compatibility.
 | Review | Founder-led local testing and the `stage` branch preview | Independent release permissions |
 | Production | Automatic validated deployment from `default` after cutover | Same release-ready default-branch principle |
 
-Use asset-only Workers; no application Worker script, server runtime, new paid
-service, analytics or new data collection is implied. Do not introduce a shared
+The only server code is the production form Worker, `worker/index.js`
+(approved 20 December 2026); every page stays static and the preview Worker is
+asset-only. No other Worker script, server runtime, new paid service, analytics
+or new data collection is implied. Do not introduce a shared
 npm package or monorepo merely to align conventions.
 
 ## Source and build organization
@@ -47,6 +49,7 @@ build/links.json             External links: the demo and prototype licence page
 build/localization.js        Strict catalog checks and locale-bound translators
 build/assets.js              Maps source files to their published paths
 build/build.js               Eleventy build, asset allowlist and artifact checks
+worker/index.js              Form Worker: emails form submissions
 tests/landing/               Build, localization and interaction checks
 project.inlang/               Fink (inlang) project settings for translators
 bin/                         Generated, ignored deployment artifact
@@ -54,11 +57,22 @@ bin/                         Generated, ignored deployment artifact
 
 Eleventy renders shared Nunjucks templates using build-time i18next. The
 browser receives first-party JavaScript and generated messages, not i18next or
-a browser framework. Form templates render the live endpoint and keys only in
+a browser framework. Form templates post to the form Worker only in
 production builds; local-test builds render simulated forms (`data-simulated`,
-no endpoint or key) that the same `forms.js` handles without sending, and the
-build fails if either mode's form pages differ from that;
-the production build retains the existing Web3Forms and consent behavior.
+no form address) that the same `forms.js` handles without sending, and the
+build fails if either mode's form pages differ from that.
+
+`worker/index.js` runs for `/api/contact`, `/api/early-access` and requests no
+static file matches, which it returns to the static 404 page. It accepts only
+posts from the site itself, repeats the page's field limits, allows five
+submissions a minute per IP address, and emails the content through Cloudflare
+Email Service from `website@geneograph.com` to the project's mailbox, with the
+visitor as the reply address. It stores
+nothing and logs only error codes. JavaScript receives a JSON result; without
+JavaScript the visitor returns to the page, where the result message is shown
+by its anchor. `wrangler.jsonc` limits the sender. The receiving addresses are the
+Worker secrets `CONTACT_ADDRESS` and `EARLY_ACCESS_ADDRESS`; this repository is
+public, so never commit them.
 Runtime message data is generated from the same catalogs. A language suggestion
 is optional and dismissible; explicit choice and dismissal are stored in the
 current browser tab session where available and never cause automatic navigation.
@@ -87,7 +101,7 @@ workflow is no longer part of the active deployment pipeline.
 - Clean the output on full builds and prune stale files on watch rebuilds.
   Verify the generated artifact: local links/assets, locale completeness,
   no `node_modules` references or draft/private files, and
-  no live form endpoint or key in local-test output. Preserve applicable
+  no live form address in local-test output. Preserve applicable
   notices for distributed dependencies and assets.
   Build-time dependencies are not automatically distributed browser libraries.
 - Eleventy, i18next and Nunjucks are build-only (MIT, MIT and BSD-2-Clause,
@@ -243,7 +257,7 @@ Follow the prototype's single-authoritative-home principle.
 | This document | Approved architecture, durable toolchain and cross-repository conventions |
 | [product.md](product.md) | Product positioning and capability boundaries |
 | [design.md](design.md) and `.impeccable/design.json` | Design guidance and machine-readable tokens |
-| [compliance.md](compliance.md) | Licensing and privacy position and compliance rules |
+| `compliance.md` (private, not in the repository) | Licensing and privacy position and compliance rules |
 | [Deployment runbook](deployment-runbook.md) | Routine deployment, credentials, rollback and the stage preview |
 | [Git branching model](git-branching-model.md) and [commit style](git-commit-style.md) | Branch policy for local commits and cloud agent PRs, required repository settings, commit conventions (not agent Git permissions, owned by AGENTS.md) |
 | `tests/README.md` (once introduced) | Test ownership and commands |

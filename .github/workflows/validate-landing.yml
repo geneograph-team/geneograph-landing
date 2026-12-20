@@ -90,7 +90,7 @@ jobs:
               shell: bash
               run: |
                   set -euo pipefail
-                  node --input-type=module -e 'import assert from "node:assert/strict"; import fs from "node:fs"; const config = JSON.parse(fs.readFileSync("wrangler.jsonc", "utf8")); assert.equal(config.name, "geneograph-landing"); assert.equal(config.workers_dev, false); assert.equal(config.preview_urls, false); assert.equal(config.assets.directory, "./bin"); for (const key of ["route", "routes", "main", "env", "previews"]) assert.ok(!Object.hasOwn(config, key), "Unexpected deployment setting: " + key)'
+                  node --input-type=module -e 'import assert from "node:assert/strict"; import fs from "node:fs"; const config = JSON.parse(fs.readFileSync("wrangler.jsonc", "utf8")); assert.equal(config.name, "geneograph-landing"); assert.equal(config.workers_dev, false); assert.equal(config.preview_urls, false); assert.equal(config.main, "worker/index.js"); assert.equal(config.assets.directory, "./bin"); for (const key of ["route", "routes", "env", "previews"]) assert.ok(!Object.hasOwn(config, key), "Unexpected deployment setting: " + key)'
                   WRANGLER_SEND_METRICS=false ./node_modules/.bin/wrangler deploy --dry-run
             - name: Reject stale default revision
               env:

@@ -53,9 +53,9 @@ try
     const contact = () => readFile(path.join(artifact, 'contact/index.html'), 'utf8');
     run('local-test');
     assert.equal(await readFile(path.join(artifact, 'assets/shared/asset-fixture.txt'), 'utf8'), 'listed asset');
-    assert.doesNotMatch(await contact(), /api\.web3forms\.com\/submit|name="access_key"/);
+    assert.doesNotMatch(await contact(), /action="\/api\//);
     run('production');
-    assert.match(await contact(), /api\.web3forms\.com\/submit/);
+    assert.match(await contact(), /action="\/api\/contact" method="POST"/);
     await writeFile(path.join(assetsDir, 'unlisted.txt'), 'not allowlisted');
     assert.throws(() => run('local-test'), /Source files differ from the build allowlist/);
     await assert.rejects(access(artifact));
@@ -77,7 +77,6 @@ const homepages = new Set(prefixes.map(prefix => prefix + 'index.html'));
 const translators = await createTranslators(Object.fromEntries(await Promise.all(languages.map(async ({ id }) =>
     [id, JSON.parse(await readFile('locales/' + id + '.json', 'utf8'))]))));
 const escapeHtml = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
-const productionKeys = new Set();
 for (const mode of ['production', 'local-test'])
 {
     execFileSync(process.execPath, ['build/build.js', mode]);
@@ -110,7 +109,7 @@ for (const mode of ['production', 'local-test'])
             const showcase = await readFile('bin/' + locale + 'design-system/index.html', 'utf8');
             assert.match(showcase, /data-appearance-control/);
             assert.doesNotMatch(showcase, /data-motion-control/);
-            assert.doesNotMatch(showcase, /<form\b|api\.web3forms\.com|name="access_key"/);
+            assert.doesNotMatch(showcase, /<form\b|action="\/api\//);
         }
     }
     else
@@ -407,9 +406,7 @@ for (const mode of ['production', 'local-test'])
         }
 
         if (mode === 'local-test')
-            assert.doesNotMatch(html, /api\.web3forms\.com\/submit|name="access_key"/);
-        else
-            for (const match of html.matchAll(/name="access_key" value="([^"]+)"/g)) productionKeys.add(match[1]);
+            assert.doesNotMatch(html, /action="\/api\//);
         for (const match of [...html.matchAll(/\b(?:href|src)="([^"]+)"/g), ...[...html.matchAll(/\bsrcset="([^"]+)"/g)].flatMap(set => set[1].split(',').map(candidate => [, candidate.trim().split(/\s+/)[0]]))])
         {
             const value = match[1].replaceAll('&amp;', '&');
@@ -431,15 +428,6 @@ for (const mode of ['production', 'local-test'])
                 assert.ok(destination.toString('utf8').includes('id="' + decodeURIComponent(hash) + '"'), 'Missing anchor ' + hash);
         }
     }
-    if (mode === 'production') assert.ok(productionKeys.size, 'Expected production form configuration');
-    if (mode === 'local-test')
-    {
-        for (const file of output.filter(name => /\.(?:html|css|js)$/.test(name)))
-        {
-            const content = await readFile(path.join('bin', file), 'utf8');
-            for (const key of productionKeys) assert.ok(!content.includes(key), 'Production form key found in local output');
-        }
-    }
     const handler = await readFile('bin/assets/shared/forms.js', 'utf8');
     if (mode === 'local-test')
     {
@@ -450,7 +438,8 @@ for (const mode of ['production', 'local-test'])
     else
     {
         assert.match(handler, /fetch\s*\(/);
-        assert.match(await readFile('bin/contact/index.html', 'utf8'), /api\.web3forms\.com\/submit/);
+        assert.match(await readFile('bin/contact/index.html', 'utf8'), /action="\/api\/contact" method="POST"/);
+        assert.match(await readFile('bin/index.html', 'utf8'), /action="\/api\/early-access" method="POST"/);
         for (const name of output.filter(file => file.endsWith('.html')))
             assert.doesNotMatch(await readFile(path.join('bin', name), 'utf8'), /data-simulated|type="submit" disabled/, name + ' has no simulated form');
         assert.ok(!output.includes('_headers'));

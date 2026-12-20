@@ -790,7 +790,7 @@ html[data-header-ready] .invitation { min-height: calc(100dvh - var(--homepage-f
 .invitation .research-form .research-status, .invitation .research-form .research-error { font-size: 14px; line-height: 1.6; }
 .invitation .research-status:empty { display: none; }
 .invitation .research-status:not(:empty) { background: var(--gg-status-success-container); color: var(--gg-status-success-on-container); padding: .75rem; }
-.invitation .research-error:not([hidden]) { background: var(--gg-status-error-container); color: var(--gg-status-error-on-container); padding: .75rem; }
+.invitation .research-error:is(:not([hidden]), :target) { background: var(--gg-status-error-container); color: var(--gg-status-error-on-container); padding: .75rem; }
 .invitation .research-error a { color: inherit; text-decoration: underline; text-decoration-color: currentColor; }
 .invitation :is(a, button, input):focus-visible { outline: 3px solid #FFF8EB; outline-offset: 4px; }
 .invitation::after { content: ''; position: absolute; bottom: 0; inset-inline: max(28px, calc((100% - 1264px) / 2)); border-top: 1px solid #F3E9D74D; }

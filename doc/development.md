@@ -5,7 +5,8 @@ is in the [README](../README.md); working rules are in [AGENTS.md](../AGENTS.md)
 
 The site is static: Eleventy and Nunjucks templates with build-time i18next
 generate plain HTML, CSS and vanilla JavaScript, served by Cloudflare Workers
-Static Assets. There is no client-side framework or server runtime.
+Static Assets. There is no client-side framework; the only server code is
+the form Worker in `worker/`.
 
 ## Quick start
 
@@ -48,6 +49,7 @@ build/
   assets-manifest.json  Allowlist of every file published from src/
   assets.js         Where each source file is published (mostly /assets/)
   build.js          Rendering, validation and output for both build modes
+worker/             Form Worker that emails form submissions
 scripts/            Build identity and palette sync tools
 tests/landing/      Regression checks run by npm test
 doc/                Architecture, deployment and Git conventions
@@ -64,7 +66,7 @@ languages under their prefix, such as `/ru/`.
 
 | | Production | Local-test |
 | --- | --- | --- |
-| Forms | Submit to the live form service | Simulated, never submit |
+| Forms | Submit to the form Worker | Simulated, never submit |
 | Search indexing | Allowed | Blocked with `noindex` headers |
 | Design-system showcase | Excluded | Included |
 | Deployed to | geneograph.com | The stage preview |
@@ -104,4 +106,3 @@ the [deployment runbook](deployment-runbook.md).
 | [design.md](design.md) | Design system, styling and accessibility |
 | [architecture.md](architecture.md) | Build, localization and hosting architecture |
 | [deployment-runbook.md](deployment-runbook.md) | Deployment, stage preview and rollback |
-| [compliance.md](compliance.md) | Licensing and privacy record |

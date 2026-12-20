@@ -1,5 +1,5 @@
-// Local-test builds render forms with data-simulated and no live endpoint or
-// key: they never send anything, and an address ending in @example.invalid
+// Local-test builds render forms with data-simulated and no form address:
+// they never send anything, and an address ending in @example.invalid
 // shows the error state. Their submit button stays disabled until this runs.
 async function submitForm(form)
 {
@@ -21,7 +21,7 @@ async function submitForm(form)
     return response.ok && result.success === true;
 }
 
-function attachWeb3Form(formId, statusId, errorId, pendingMessage, successMessage)
+function attachForm(formId, statusId, errorId, pendingMessage, successMessage)
 {
     const form = document.getElementById(formId);
     if (!form)
@@ -80,5 +80,5 @@ function attachWeb3Form(formId, statusId, errorId, pendingMessage, successMessag
 
 const formMessages = __GENEO_FORM_MESSAGES__;
 
-attachWeb3Form('research-form', 'research-status', 'research-error', formMessages.researchPending, formMessages.researchSuccess);
-attachWeb3Form('contact-form', 'contact-status', 'contact-error', formMessages.contactPending, formMessages.contactSuccess);
+attachForm('research-form', 'research-status', 'research-error', formMessages.researchPending, formMessages.researchSuccess);
+attachForm('contact-form', 'contact-status', 'contact-error', formMessages.contactPending, formMessages.contactSuccess);

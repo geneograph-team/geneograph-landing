@@ -14,7 +14,7 @@ Read this file first, then the related issue, PR and relevant sections below. Cu
 | Design, styling and accessibility | [design.md](doc/design.md); `.impeccable/design.json` (machine-readable tokens) |
 | Build, localization, hosting and deployment | [Architecture](doc/architecture.md); [deployment runbook](doc/deployment-runbook.md) |
 | Prototype captures | [design.md](doc/design.md#homepage-implementation) |
-| Licensing, privacy and notices | [compliance.md](doc/compliance.md) |
+| Licensing, privacy and notices | `doc/compliance.md` (private, kept outside Git; if it is missing, ask the founder and never commit it) |
 | Documentation | [Documentation ownership](doc/architecture.md#documentation-ownership-and-verification) |
 | Connected GitHub PR | [Branching](doc/git-branching-model.md); [commit style](doc/git-commit-style.md) |
 
@@ -28,6 +28,7 @@ Retrieve targeted sections, not every document; expand as correctness requires. 
 - `locales/<language>.json` — landing translation catalogs (one per language, used through the `tr` filter), separate from the prototype and edited by translators in Fink through `project.inlang/settings.json`. Update every locale and preserve interpolation and plural contracts.
 - `build/build.js`, `build/assets.js`, `build/localization.js` — Eleventy rendering, asset publishing paths, strict locale validation, asset allowlist and production/local-test artifact creation.
 - `build/palette-source/` — pinned prototype palette snapshots; `src/pages/showcase/showcase.css` styles the local-only design-system showcase.
+- `worker/index.js` — the production form Worker, which emails form submissions; see [architecture](doc/architecture.md). This repository is public: its receiving addresses are Worker secrets and must never be committed.
 - `scripts/` — pipeline-critical tools (build identity, palette sync).
 - `tests/landing/` — maintained regression checks run by `npm test`; `tests/temp/` is ignored and disposable.
 - `.github/workflows/validate-landing.yml` — validation, immutable artifact retention, automatic Cloudflare deployment from `default` through `cloudflare-production` with a manual retry on `default`, and a permanent GitHub Release of each deployed archive.
@@ -93,7 +94,7 @@ The project must stay a decomposed static site at all times — during refactors
 
 - **No inline CSS or JavaScript in HTML.** All styles live in `.css` files and all behavior lives in `.js` files, linked via `<link rel="stylesheet">` and `<script src="..." defer>`. Do not add `<style>` blocks, inline `style="..."` attributes, or `onclick`/inline event handlers in markup.
 - **Keep markup structural.** HTML carries content and semantics only; presentation belongs in CSS, logic in JS.
-- **Keep the project static.** No client-side framework or server runtime. Deployed output is generated static `bin/`. No unnecessary bundler or runtime dependency.
+- **Keep the project static.** No client-side framework. The only server code is the form Worker in `worker/`; do not extend it without founder approval. Deployed pages are generated static `bin/`. No unnecessary bundler or runtime dependency.
 - Maintain shared templates, both locale catalogs and the static asset allowlists. Do not move unrelated assets merely for consistency.
 
 ### Coding conventions and file formats

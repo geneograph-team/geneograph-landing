@@ -72,7 +72,7 @@ body:has(.contact-main--editorial),
     color: var(--gg-status-success-on-container);
     padding: .75rem;
 }
-.contact-main--editorial .research-error:not([hidden]) {
+.contact-main--editorial .research-error:is(:not([hidden]), :target) {
     background: var(--gg-status-error-container);
     color: var(--gg-status-error-on-container);
     padding: .75rem;

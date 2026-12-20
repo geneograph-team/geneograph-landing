@@ -89,7 +89,7 @@ placement (#14) and the product exhibition screenshots (#16) are accepted.
 
 Do not present illustrative artwork as real product UI or fictional records as
 historical evidence. The founder created all landing screenshots and
-illustrations; the sample project in the screenshots also contains CC0 and public-domain photographs (see [compliance.md](compliance.md)). Preserve license, privacy and existing form
+illustrations; the sample project in the screenshots also contains CC0 and public-domain photographs. Preserve license, privacy and existing form
 behavior.
 
 ## Shared header
@@ -517,4 +517,4 @@ Sand dividers and underlined links; contents navigation stacks on small
 screens and is not sticky on short viewports. Retain the privacy and license anchors, localized notices,
 and form contracts. No artwork or runtime script.
 Concise legal text links to the prototype's build-generated notices. Keep
-the software-license notice and map credits. See [compliance.md](compliance.md).
+the software-license notice and map credits.

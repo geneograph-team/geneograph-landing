@@ -4,13 +4,24 @@ The landing is served by the `geneograph-landing` Worker (Cloudflare Workers Sta
 
 ## Routine deployment
 
-Push reviewed changes to `default`. The [Cloudflare workflow](../.github/workflows/validate-landing.yml) validates the same immutable artifact used for upload, including Git revision and tar checksum, with serial workflow execution. Manual dispatch from `default` retries deployment; do not dispatch an old revision. Other refs skip the build and deploy jobs. The `cloudflare-production` environment must allow `default`; remove mandatory reviewers for routine automatic deployment only with founder approval. The production token remains scoped to this Worker, with no DNS or route writes. The configuration deliberately omits both `route` and `routes`, preserving dashboard-managed custom domains (see [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/) and [Worker roles](https://developers.cloudflare.com/workers/authorization/workers/)). Keep workers.dev and preview URLs disabled. Do not introduce routes in CI.
+Push reviewed changes to `default`. The [Cloudflare workflow](../.github/workflows/validate-landing.yml) validates the same immutable artifact used for upload, including Git revision and tar checksum, with serial workflow execution. Manual dispatch from `default` retries deployment; do not dispatch an old revision. Other refs skip the build and deploy jobs. The `cloudflare-production` environment must allow `default`; remove mandatory reviewers for routine automatic deployment only with founder approval. The production token remains scoped to this Worker, with no DNS or route writes. The form Worker in `worker/` is bundled from the same checked-out revision, so a release archive is restored together with that revision's `worker/`, `build/languages.js` and `wrangler.jsonc`. The configuration deliberately omits both `route` and `routes`, preserving dashboard-managed custom domains (see [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/) and [Worker roles](https://developers.cloudflare.com/workers/authorization/workers/)). Keep workers.dev and preview URLs disabled. Do not introduce routes in CI.
 
 Check each production run after merge, including build, artifact verification, deploy and metadata. Compare the active Worker version, domain, DNS and live pages; preserve the preceding known-good version. A successful upload is not a browser or form test. Failure after upload can mean a new version is already serving; inspect remote state before retrying. The stale-head check is not atomic; pushes during upload can advance default. Check the newest default run actually deployed; if concurrency or reruns leave it pending or skipped, dispatch the current revision again. Do not broaden CI credentials just to fix an unexplained permission error.
 
 ## Production environment and credentials
 
 The founder configured `cloudflare-production` and its secrets; the manual deployment succeeded. Independently verifying GitHub environment settings and secret names is still blocked by connector access. Restrict to `default`, keep administrator bypass disabled, and remove required reviewers when routine automatic deployment is approved. Verify token scope and expiration; rotate before expiry without printing or sharing values. Keep Cloudflare infrastructure-administration credentials separate from CI. No DNS Write or Workers Routes Write is needed by routine CI. Shared Zero Trust settings remain unchanged.
+
+## Form email
+
+The production Worker emails form submissions through Cloudflare Email Service (see [architecture](architecture.md)). It depends on settings kept outside the repository:
+
+- **Email Sending** is onboarded for `geneograph.com`, with Cloudflare's `cf-bounce` MX, SPF and DKIM records. Do not enable **Email Routing**: it would replace the Zoho MX records.
+- The two receiving addresses are the Worker secrets `CONTACT_ADDRESS` and `EARLY_ACCESS_ADDRESS`, added in the Worker's **Settings > Variables and Secrets** with the type **Secret**; deployments keep them. Both are verified destination addresses, and sending to those is free. This repository is public: never commit the addresses.
+- Until both secrets exist, the forms show their error message. Cloudflare accepts them only once the Worker has a script, so add them after its first deployment.
+- Zoho Mail hosts the mailbox. Its MX, SPF and `zmail._domainkey` records and the strict DMARC record must stay.
+
+After a deployment that changes the forms, the founder sends one contact message and one signup from the live site and confirms both arrive outside spam. If submissions fail, `npx wrangler tail geneograph-landing` shows the error code. A rollback to a version from before 20 December 2026 restores the previous form service, which works only while its keys remain active.
 
 ## Web Analytics
 

@@ -31,7 +31,7 @@ permalink: "{{ locale.prefix }}legal/index.html"
                     <div class="privacy-copy">
                         <section>
                             <h3>{{ 'legal.controller.title' | tr(locale.id) }}</h3>
-                            <p>{{ 'legal.controller.description' | trLinks(locale.id, { email: 'mailto:geneograph@gmail.com' }) | safe }}</p>
+                            <p>{{ 'legal.controller.description' | trLinks(locale.id, { email: 'mailto:privacy@geneograph.com' }) | safe }}</p>
                         </section>
                         <section>
                             <h3>{{ 'legal.earlyAccess.title' | tr(locale.id) }}</h3>
@@ -44,9 +44,13 @@ permalink: "{{ locale.prefix }}legal/index.html"
                         <section>
                             <h3>{{ 'legal.hosting.title' | tr(locale.id) }}</h3>
                             <p>{{ 'legal.hosting.providers' | trLinks(locale.id, { cloudflare: 'https://www.cloudflare.com/privacypolicy/', github: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement' }) | safe }}</p>
-                            <p>{{ 'legal.hosting.cookies' | trLinks(locale.id, { cookies: 'https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/' }) | safe }}</p><p>{{ 'appearance.privacyNotice' | tr(locale.id) }}</p>
+                            <p>{{ 'legal.hosting.forms' | tr(locale.id) }}</p>
+                            <p>{{ 'legal.hosting.email' | trLinks(locale.id, { zoho: 'https://www.zoho.com/privacy.html' }) | safe }}</p>
+                            <p>{{ 'legal.hosting.cookies' | trLinks(locale.id, { cookies: 'https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/' }) | safe }}</p>
+                        </section>
+                        <section>
+                            <h3>{{ 'legal.statistics.title' | tr(locale.id) }}</h3>
                             <p>{{ 'analytics.notice' | tr(locale.id) }}</p>
-                            <p>{{ 'legal.hosting.web3Forms' | trLinks(locale.id, { web3forms: 'https://web3forms.com/privacy', agreement: 'https://web3forms.com/dpa', google: 'https://policies.google.com/privacy' }) | safe }}</p>
                         </section>
                         <section>
                             <h3>{{ 'legal.internationalTransfers.title' | tr(locale.id) }}</h3>
@@ -59,7 +63,11 @@ permalink: "{{ locale.prefix }}legal/index.html"
                         </section>
                         <section>
                             <h3>{{ 'legal.rights.title' | tr(locale.id) }}</h3>
-                            <p>{{ 'legal.rights.description' | trLinks(locale.id, { email: 'mailto:geneograph@gmail.com?subject=Privacy%20request', authority: 'https://uodo.gov.pl/en/681/1404' }) | safe }}</p>
+                            <p>{{ 'legal.rights.description' | trLinks(locale.id, { email: 'mailto:privacy@geneograph.com?subject=Privacy%20request', authority: 'https://uodo.gov.pl/en/681/1404' }) | safe }}</p>
+                        </section>
+                        <section>
+                            <h3>{{ 'legal.rights.objectionTitle' | tr(locale.id) }}</h3>
+                            <p>{{ 'legal.rights.objection' | tr(locale.id) }}</p>
                         </section>
                     </div>
                 </section>
@@ -82,7 +90,6 @@ permalink: "{{ locale.prefix }}legal/index.html"
                         <section>
                             <h3>{{ 'legal.thirdParty.title' | tr(locale.id) }}</h3>
                             <p>{{ 'legal.thirdParty.icons' | trLinks(locale.id, { svgrepo: 'https://www.svgrepo.com/', terms: 'https://www.svgrepo.com/page/licensing/' }) | safe }}</p>
-                            <p>{{ 'legal.thirdParty.attribution' | trLinks(locale.id, { contact: '/' ~ locale.prefix ~ 'contact/index.html' }) | safe }}</p>
                         </section>
                     </div>
                 </section>

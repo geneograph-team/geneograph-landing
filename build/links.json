@@ -1,5 +1,6 @@
 {
     "demo": "https://demo.geneograph.com/?lang={locale}",
+    "support": "https://ko-fi.com/geneograph",
     "prototypeLicense": "https://geneograph-team.github.io/geneograph-prototype/LICENSE.txt",
     "prototypeNotices": "https://geneograph-team.github.io/geneograph-prototype/THIRD-PARTY-NOTICES.txt"
 }

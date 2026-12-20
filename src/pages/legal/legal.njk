@@ -42,6 +42,10 @@ permalink: "{{ locale.prefix }}legal/index.html"
                             <p>{{ 'legal.contact.description' | tr(locale.id) }}</p>
                         </section>
                         <section>
+                            <h3>{{ 'legal.donations.title' | tr(locale.id) }}</h3>
+                            <p>{{ 'legal.donations.description' | trLinks(locale.id, { kofi: 'https://more.ko-fi.com/privacy', paypal: 'https://www.paypal.com/webapps/mpp/ua/privacy-full' }) | safe }}</p>
+                        </section>
+                        <section>
                             <h3>{{ 'legal.hosting.title' | tr(locale.id) }}</h3>
                             <p>{{ 'legal.hosting.providers' | trLinks(locale.id, { cloudflare: 'https://www.cloudflare.com/privacypolicy/', github: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement' }) | safe }}</p>
                             <p>{{ 'legal.hosting.forms' | tr(locale.id) }}</p>

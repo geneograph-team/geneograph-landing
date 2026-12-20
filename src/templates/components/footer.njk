@@ -27,6 +27,7 @@
                     {% elif buildMode == 'local-test' %}<span class="editorial-footer__planned" aria-disabled="true">{{ 'navigation.vision' | tr(locale.id) }} <small>{{ 'footer.planned' | tr(locale.id) }}</small></span>{% endif %}
                     <a href="{% if footerPage != 'index' %}/{{ locale.prefix }}index.html{% endif %}#{{ navigation.earlyAccess }}">{{ 'footer.earlyAccess' | tr(locale.id) }}</a>
                     <a href="/{{ locale.prefix }}contact/index.html">{{ 'footer.contact' | tr(locale.id) }}</a>
+                    <a href="{{ 'support' | link(locale.id) }}">{{ 'footer.support' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
                 </div>
                 <div class="editorial-footer__column">
                     <h2>{{ 'footer.project' | tr(locale.id) }}</h2>

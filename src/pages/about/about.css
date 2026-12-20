@@ -5,7 +5,7 @@
     --about-rule: #70354555;
     background: var(--about-paper);
     color: var(--about-ink);
-    font: 17px/1.7 system-ui, sans-serif;
+    font: 16px/1.65 system-ui, sans-serif;
 }
 .about-wrap {
     box-sizing: border-box;
@@ -22,9 +22,9 @@
     font-weight: 400;
     overflow-wrap: break-word;
 }
-.about-page h1, .about-page h2 { letter-spacing: -.045em; line-height: 1.03; }
+.about-page h1, .about-page h2 { letter-spacing: -.04em; line-height: 1.03; }
 .about-page h1 { font-size: clamp(42px, 5.2vw, 79px); text-wrap: balance; }
-.about-page h2 { font-size: clamp(38px, 4.7vw, 66px); }
+.about-page h2 { font-size: clamp(38px, 4.2vw, 64px); }
 .about-page h1 em, .about-page h2 em { display: block; font-weight: 400; color: var(--editorial-burgundy); }
 .about-page h3 { font-size: clamp(25px, 2.45vw, 34px); line-height: 1.16; letter-spacing: -.02em; }
 .about-page p { color: inherit; margin: 0; max-width: none; }
@@ -67,7 +67,7 @@
         pointer-events: none;
     }
 }
-.about-page .about-hero__intro { margin-top: 24px; font-size: clamp(18px, 1.55vw, 22px); max-width: 35ch; line-height: 1.6; }
+.about-page .about-hero__intro { margin-top: 24px; font-size: clamp(18px, 1.5vw, 21px); max-width: 35ch; line-height: 1.6; }
 html[data-long-headlines] .about-page h1 { font-size: clamp(40px, 4.4vw, 66px); }
 .about-origin {
     display: grid;
@@ -82,13 +82,13 @@ html[data-long-headlines] .about-page h1 { font-size: clamp(40px, 4.4vw, 66px); 
 }
 .about-origin__title { grid-area: title; }
 .about-essay { grid-area: essay; max-width: 62ch; }
-.about-page .about-lead { font: 400 clamp(23px, 2.2vw, 31px)/1.4 Georgia, serif; letter-spacing: -.012em; }
+.about-page .about-lead { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; }
 .about-essay p + p { margin-top: 23px; }
 .about-page .about-pullquote {
     color: var(--editorial-burgundy);
     grid-area: question;
     max-width: 29ch;
-    font: italic 400 clamp(24px, 2.25vw, 32px)/1.35 Georgia, serif;
+    font: italic 400 clamp(20px, 1.6vw, 27px)/1.35 Georgia, serif;
     border-inline-start: 2px solid var(--editorial-burgundy);
     padding-inline-start: 22px;
     margin-top: 0;
@@ -104,7 +104,7 @@ html[data-long-headlines] .about-page h1 { font-size: clamp(40px, 4.4vw, 66px); 
 .about-page .about-principles__lead {
     max-width: 43ch;
     padding-top: 36px;
-    font-size: clamp(18px, 1.65vw, 22px);
+    font-size: clamp(18px, 1.5vw, 21px);
     line-height: 1.55;
 }
 .about-principles__spread {
@@ -166,7 +166,6 @@ html[data-long-headlines] .about-page h1 { font-size: clamp(40px, 4.4vw, 66px); 
     .about-origin, .about-principles__intro, .about-principles__spread, .about-vision__inner { gap: 28px; }
 }
 @media (max-width: 700px) {
-    .about-page { font-size: 16px; }
     .about-hero { padding-block: 32px 46px; }
     .about-hero__inner, .about-origin, .about-principles__intro, .about-principles__spread, .about-vision__inner { grid-template-columns: 1fr; }
     .about-origin { grid-template-areas: "title" "essay" "question"; grid-template-rows: auto; }

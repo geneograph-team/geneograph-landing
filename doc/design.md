@@ -430,6 +430,9 @@ then Cover Green/Ivory when the vision section reaches the header boundary
 and throughout the footer. Reuse shared color transitions, logo/CTA contrast,
 menu and scroll visibility; other pages are unaffected.
 
+Keep type sizes in step with the homepage: 16px body text, system-ui chapter
+leads up to 21px, and Georgia only for headings, the quote and the signature.
+
 Align the three reading chapters to a consistent two-column grid. The
 origins question sits beneath its headline on desktop with reduced section
 padding; the philosophy introduction uses shorter copy and smaller sans-serif

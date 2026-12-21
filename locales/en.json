@@ -221,7 +221,7 @@
                 "emailLabel": "Email address",
                 "submit": "Join early access",
                 "consent": "By joining, you agree to receive early access invitations, testing invitations and GeneoGraph news by email. You can withdraw at any time. Read our <privacy>privacy notice</privacy>.",
-                "error": "We couldn’t send your email. Please try again or <contact>use the contact form</contact>."
+                "error": "We couldn’t sign you up. Please try again or <contact>use the contact form</contact>."
             }
         }
     },
@@ -496,7 +496,7 @@
         "title": "Getting started",
         "seoDescription": "Start exploring GeneoGraph: take a guided tour of the workspace and learn how the interactive demo works.",
         "sessionTitle": "Before you begin",
-        "sessionNotice": "The interactive preview is session-only. Imported projects and research edits are lost when you reload or close the preview. Keep your original files.",
+        "sessionNotice": "The demo doesn’t save anything. Imported projects and changes disappear when you reload or close the page, so keep your original files.",
         "deviceNotice": "For the best experience, use a desktop or laptop.",
         "tourTitle": "Take a guided tour",
         "journeysTitle": "Four ways to explore",
@@ -633,9 +633,9 @@
     "helpCenter": {
         "title": "Help Center",
         "seoDescription": "Answers to common questions about GeneoGraph: what the demo can do today, how your data is handled and where the project is heading.",
-        "intro": "Discover more about GeneoGraph, our vision for family history research and the possibilities of a connected workspace.",
+        "intro": "Find out what GeneoGraph is, what the demo can do and what we plan next.",
         "categories": "Explore topics",
-        "visionIntro": "The following describes the direction of GeneoGraph beyond the current interactive demo.",
+        "visionIntro": "This is what we want GeneoGraph to become. None of it is in the demo yet.",
         "closingTitle": "Still have questions?",
         "closingCopy": "If you didn’t find your answer about GeneoGraph here, write to us.",
         "contact": "Contact us",
@@ -669,7 +669,7 @@
                 "answer": "No. The demo includes the fictional Whiskerfield family project, complete with family relationships, photographs, documents and other research materials."
             },
             "start": {
-                "question": "How can I familiarize myself with GeneoGraph?",
+                "question": "How do I get to know GeneoGraph?",
                 "answer": "Explore our Getting started page or follow the guided tour within the demo. For the best experience, we recommend using a desktop or laptop."
             }
         },
@@ -677,7 +677,7 @@
             "title": "Product vision",
             "desktop": {
                 "question": "Will GeneoGraph be a desktop application?",
-                "answer": "GeneoGraph is being developed with a desktop-first approach, targeting Windows, macOS and Linux."
+                "answer": "Yes. We’re building the desktop version first, for Windows, macOS and Linux."
             },
             "mobile": {
                 "question": "Will GeneoGraph be available on mobile devices?",
@@ -711,7 +711,7 @@
             "save": {
                 "question": "Can I save or export my research?",
                 "answer": "The demo can’t save or export a complete family project. All projects and changes are temporary and will be lost when you reload or close it. The exception is Geneograph, the section where you arrange people, photographs and notes freely on a canvas and connect them. You can export a finished canvas as a PNG, SVG or PDF, or as an editable file to import again later.",
-                "future": "The final product will offer a broader range of import, export and backup options extending beyond traditional genealogy formats."
+                "future": "The full version will have more ways to import, export and back up your work, and not only in genealogy formats."
             },
             "privacy": {
                 "question": "Is my family history uploaded to a server?",
@@ -731,7 +731,7 @@
             },
             "feedback": {
                 "question": "How can I share feedback or report an issue?",
-                "answer": "We welcome observations, suggestions and feedback about your experience with GeneoGraph. You can reach us through the <contact>Contact page</contact>."
+                "answer": "Tell us what you noticed, what you liked and what could be better. You can reach us through the <contact>Contact page</contact>."
             },
             "updates": {
                 "question": "Where can I follow the project’s progress?",

@@ -4,7 +4,7 @@ Guidelines for AI agents working on the GeneoGraph landing repository. These rul
 
 ## 1. Project and authoritative references
 
-GeneoGraph landing is a static multi-page site (English + Russian) for the GeneoGraph genealogy research workspace, built with Node/npm tooling into plain HTML, CSS and vanilla JavaScript. Eleventy, Nunjucks and build-time i18next generate the localized pages into `bin/`, which Cloudflare Workers Static Assets serves. The primary conversion is the "Try Demo" CTA pointing to `https://geneograph-team.github.io/geneograph-prototype/`. Run `npm ci`, `npm run build:local`, then `npm run serve:bin` and open `http://127.0.0.1:8787/`. See [development](doc/development.md).
+GeneoGraph landing is a static multi-page site (English, Russian and Ukrainian) for the GeneoGraph genealogy research workspace, built with Node/npm tooling into plain HTML, CSS and vanilla JavaScript. Eleventy, Nunjucks and build-time i18next generate the localized pages into `bin/`, which Cloudflare Workers Static Assets serves. The primary conversion is the "Try Demo" CTA pointing to `https://geneograph-team.github.io/geneograph-prototype/`. Run `npm ci`, `npm run build:local`, then `npm run serve:bin` and open `http://127.0.0.1:8787/`. See [development](doc/development.md).
 
 Read this file first, then the related issue, PR and relevant sections below. Current source and approved product decisions take precedence over stale descriptions; report discrepancies rather than choosing silently.
 
@@ -23,7 +23,7 @@ Retrieve targeted sections, not every document; expand as correctness requires. 
 ### Repository structure
 
 - `src/` — site source, grouped like the prototype: `core/` (palette, base styles, appearance and language scripts), `shared/` (header, footer and forms used on several pages), `pages/<page>/` (each page's template with its own styles and scripts), `templates/` (the shared layout and components) and `images/<group>/`. Every published file is listed in `build/assets-manifest.json`; `build/assets.js` maps it to its public path under `/assets/` (the logo and third-party notices keep root paths). `core/language.js` and `shared/forms.js` contain build-time message placeholders.
-- Page templates in `src/pages/` render English routes at `/` and Russian routes under `/ru/`. Former `.html` URLs are not redirected.
+- Page templates in `src/pages/` render English routes at `/` and Russian and Ukrainian routes under `/ru/` and `/uk/`. Former `.html` URLs are not redirected.
 - `build/languages.js` owns language IDs, native names, direction and route prefixes; `build/links.json` owns external links (the demo, Ko-fi donation page and prototype licence pages); `build/navigation.js` owns header/footer destinations and their availability.
 - `locales/<language>.json` — landing translation catalogs (one per language, used through the `tr` filter), separate from the prototype and edited by translators in Fink through `project.inlang/settings.json`. Update every locale and preserve interpolation and plural contracts.
 - `build/build.js`, `build/assets.js`, `build/localization.js` — Eleventy rendering, asset publishing paths, strict locale validation, asset allowlist and production/local-test artifact creation.
@@ -85,7 +85,7 @@ Search targeted symbols and bounded ranges first, expanding for dependencies and
 - **Simplicity first (KISS, YAGNI, pragmatic reuse).** Keep solutions proportionate to the current project and actual users. Do not invent speculative safeguards, extra build modes, feature gates, layers or abstractions for hypothetical risks. Use the `stage` branch preview to review unfinished work before it reaches `default`; make implemented pages directly accessible in the site navigation. Ask before adding restrictions or infrastructure beyond the agreed scope. Preserve established protections for real data, forms and deployment.
 - Follow [doc/architecture.md](doc/architecture.md) for prototype-aligned build conventions and documentation ownership. Build-time dependencies and source restructuring are allowed only within approved, separately assigned stages documented there. Wrangler is a pinned build and deployment dependency.
 - Use pinned npm dependencies. Avoid new dependencies, permanent tooling, test frameworks or fixtures without demonstrated need and founder authorization; use Node built-ins. Keep disposable work in ignored `tests/temp/`. Never commit credentials or private genealogy material.
-- Language switching navigates to equivalent localized pages. Build-time i18next generates text and interactive messages from the language catalogs (currently EN/RU). Preserve explicit language preference and never automatically redirect.
+- Language switching navigates to equivalent localized pages. Build-time i18next generates text and interactive messages from the language catalogs (currently EN/RU/UK). Preserve explicit language preference and never automatically redirect.
 - Production and local-test builds render the same pages; they differ only in live form configuration, `noindex` headers and local-only design-system showcases. Never publish drafts, placeholders or local-only pages in production output.
 
 ### Mandatory decomposition rule

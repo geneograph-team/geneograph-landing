@@ -322,7 +322,7 @@ console.log('Footer language and appearance menus passed');
     assert.equal(view.card.hidden, true, 'Blocked storage keeps the card hidden');
     view.press('action');
 }
-for (const language of ['', 'ru/'])
+for (const language of ['', 'ru/', 'uk/'])
 for (const [route, shown] of [['', true], ['about/', true], ['help/', true], ['getting-started/', true], ['contact/', false], ['legal/', false]])
 {
     const html = await readFile(`bin/${language}${route}index.html`, 'utf8');

@@ -137,9 +137,9 @@ for (const mode of ['production', 'local-test'])
         assert.equal((draft.match(/<p class="start-question">/g) || []).length, 4);
         assert.doesNotMatch(draft, /<details[^>]* open|getting-started\/steps\/[^"]+\.webp"[^>]* alt=""/);
         for (const theme of ['light', 'dark'])
-            assert.equal((draft.match(new RegExp('<img class="capture--' + theme + '" src="[^"]+' + (theme === 'dark' ? '-dark' : '\\d(?:-ru)?') + '\\.webp"', 'g')) || []).length, 17);
-        for (const [, russian] of draft.matchAll(/getting-started\/steps\/[a-z]+-\d(-ru)?(?:-dark)?\.webp/g))
-            assert.equal(Boolean(russian), language === 'ru');
+            assert.equal((draft.match(new RegExp('<img class="capture--' + theme + '" src="[^"]+' + (theme === 'dark' ? '-dark' : '\\d(?:-(?:ru|uk))?') + '\\.webp"', 'g')) || []).length, 17);
+        for (const [, captures] of draft.matchAll(/getting-started\/steps\/[a-z]+-\d(?:-(ru|uk))?(?:-dark)?\.webp/g))
+            assert.equal(captures || 'en', language);
         for (const slug of ['explore-a-family', 'follow-the-evidence', 'see-things-differently', 'bring-your-own-history'])
             assert.ok(draft.includes('assets/images/getting-started/' + slug + '.webp'));
         assert.doesNotMatch(draft, /Lorem ipsum/i);
@@ -263,7 +263,7 @@ for (const mode of ['production', 'local-test'])
             assert.match(faq, /getting-started\/index\.html/);
             assert.match(faq, /contact\/index\.html/);
             assert.doesNotMatch(faq, /Lorem ipsum|<form\b|<script\b/);
-            const localeLinks = [...html.matchAll(/href="([^"]*)" (?:data-language-link )?lang="(?:en|ru)"/g)];
+            const localeLinks = [...html.matchAll(/href="([^"]*)" (?:data-language-link )?lang="(?:en|ru|uk)"/g)];
             assert.ok(localeLinks.length >= 4);
             for (const link of localeLinks) assert.match(link[1], /help\/index\.html|^index\.html$/);
         }
@@ -286,7 +286,7 @@ for (const mode of ['production', 'local-test'])
             assert.match(html, /class="about-vision__secondary" href="[^"]*index\.html#early-access"/);
             assert.match(html, /class="editorial-direct" href="index\.html" aria-current="page"/);
             assert.doesNotMatch(html, /<form\b/);
-            const localeLinks = [...html.matchAll(/href="([^"]*)" (?:data-language-link )?lang="(?:en|ru)"/g)];
+            const localeLinks = [...html.matchAll(/href="([^"]*)" (?:data-language-link )?lang="(?:en|ru|uk)"/g)];
             assert.ok(localeLinks.length >= 4);
             for (const link of localeLinks) assert.match(link[1], /about\/index\.html|^index\.html$/);
         }
@@ -326,7 +326,7 @@ for (const mode of ['production', 'local-test'])
             assert.match(html, /href="[^"]*index\.html#discover"/);
         if (homepages.has(file))
         {
-            // The homepage must use fragment-only navigation: / and /ru/
+            // The homepage must use fragment-only navigation: / and the prefixed homepages
             // must not reload via an index.html alias before scrolling.
             const header = html.match(/<header class="site-header editorial-header[^>]*>[\s\S]*?<\/header>/)?.[0];
             const footer = html.match(/<footer class="editorial-footer"[^>]*>[\s\S]*?<\/footer>/)?.[0];
@@ -334,7 +334,7 @@ for (const mode of ['production', 'local-test'])
             for (const id of ['top', 'workspace', 'build', 'organize', 'connect', 'geneograph'])
                 assert.ok(header.includes('href="#' + id + '"'), 'Missing header fragment ' + id);
             assert.match(header, /class="editorial-direct" href="#discover"/);
-            assert.match(header, /class="editorial-direct" href="(?:ru\/)?getting-started\/index\.html"/);
+            assert.match(header, /class="editorial-direct" href="(?:(?:ru|uk)\/)?getting-started\/index\.html"/);
             for (const id of ['top', 'workspace', 'discover', 'early-access'])
                 assert.ok(footer.includes('href="#' + id + '"'), 'Missing footer fragment ' + id);
             assert.doesNotMatch(header + footer, /href="[^"]+index\.html#(?:top|workspace|build|organize|connect|geneograph|discover|early-access)"/);
@@ -361,9 +361,9 @@ for (const mode of ['production', 'local-test'])
             assert.match(html, /<dialog class="capture-dialog"/);
             const discover = html.match(/<section class="discover"[^>]*>[\s\S]*?<\/section>/)?.[0];
             assert.ok(discover);
-            assert.deepEqual(output.filter(name => name.includes('images/discovery/')).sort(), ['installation-base', 'map-mount', 'marriage-record', 'marriage-record-ru', 'note-paper', 'photo-back', 'photo-back-ru', 'photo-mount', 'shop-photo', 'yard-map'].map(name => 'assets/images/discovery/' + name + '.webp').sort());
+            assert.deepEqual(output.filter(name => name.includes('images/discovery/')).sort(), ['installation-base', 'map-mount', 'marriage-record', 'marriage-record-ru', 'marriage-record-uk', 'note-paper', 'photo-back', 'photo-back-ru', 'photo-back-uk', 'photo-mount', 'shop-photo', 'yard-map'].map(name => 'assets/images/discovery/' + name + '.webp').sort());
             const papers = [...discover.matchAll(/discovery\/((?:marriage-record|photo-back)[^"]*)\.webp/g)].map(match => match[1]);
-            assert.deepEqual(papers, ['marriage-record', 'photo-back'].map(name => language === 'ru' ? name + '-ru' : name), 'The handwriting follows the page language');
+            assert.deepEqual(papers, ['marriage-record', 'photo-back'].map(name => language === 'en' ? name : name + '-' + language), 'The handwriting follows the page language');
             for (const [image] of discover.matchAll(/<img[^>]*>/g))
                 assert.match(image, /src="(?:\.\.\/)*assets\/images\/[^"]+" width="\d+" height="\d+" alt="[^"]*".*loading="lazy" decoding="async"/);
             // Until the script runs, the items are inert and every clue is readable in flow.

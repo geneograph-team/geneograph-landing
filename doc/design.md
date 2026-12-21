@@ -46,8 +46,8 @@ regular weight (italic for emphasis); body text, navigation, labels and forms
 use system-ui. `core/base.css` sets system-ui on `body` and Georgia on `h1`–`h3`;
 components set their own sizes. Both are system fonts: the site ships no web
 fonts, so nothing is downloaded and no font license is distributed. Georgia
-and the common system sans-serif fonts cover the English and Russian
-alphabets. Form controls inherit the
+and the common system sans-serif fonts cover the English,
+Russian and Ukrainian alphabets. Form controls inherit the
 surrounding font family through a base rule in `core/base.css`, because browsers
 do not do so by default.
 
@@ -79,9 +79,9 @@ URL contract. Its existing `?lang=` handoff remains unchanged.
 
 ## Local review
 
-Run `npm run build:local` followed by `npm run serve:bin`. The English and
-Russian local-only showcases are at `http://127.0.0.1:8787/design-system/`
-and `http://127.0.0.1:8787/ru/design-system/`. The showcase is non-submitting
+Run `npm run build:local` followed by `npm run serve:bin`. The local-only
+showcases are at `http://127.0.0.1:8787/design-system/`,
+`http://127.0.0.1:8787/ru/design-system/` and `http://127.0.0.1:8787/uk/design-system/`. The showcase is non-submitting
 and excluded from production output and the sitemap. Header
 placement (#14) and the product exhibition screenshots (#16) are accepted.
 
@@ -216,7 +216,7 @@ standalone concept's font fallback, and the later homepage chapters and About
 use the same pairing. Both chapters use
 the header's 1320px border-box grid and matching gutters. The sticky header
 occupies normal flow, so cover height subtracts its measured height. Preserve
-the two-line editorial headline where space permits. Russian uses a wider
+the two-line editorial headline where space permits. Russian and Ukrainian use a wider
 headline measure and locale-scoped responsive type sizing, with normal word
 boundaries and a slightly stronger artwork fade for contrast. Frame the
 2172 × 724 hero panorama at 94% of normal cover scale, approximately 11%
@@ -349,8 +349,9 @@ replaced the Anna Keller example.
   and column headings are localized text set in the item's own ink, so they
   read as part of the object. The handwriting on the record and on the back of
   the photograph is part of the image and is repeated in its alternative text,
-  so Russian has its own copies of both (`marriage-record-ru.webp`,
-  `photo-back-ru.webp`).
+  so Russian and Ukrainian have their own copies of both (such as
+  `marriage-record-ru.webp` and `photo-back-uk.webp`), written in Segoe Script
+  and, for the second line on the photograph, Segoe Print Bold.
 - One golden thread runs photograph, record, yard, note and back to the
   photograph. Pointing at or focusing an item shows the two stretches that
   touch it, and the neighbours' captions change to what connects them. Each
@@ -478,8 +479,7 @@ Unfinished destinations remain unlisted.
 
 ## Getting started (#32)
 
-Both build modes expose the bilingual `/getting-started/` and `/ru/getting-started/`
-routes in the shared header and footer navigation. No additional draft gate.
+Both build modes expose `/getting-started/` in every language, such as `/ru/getting-started/`, in the shared header and footer navigation. No additional draft gate.
 
 Use a compact Forest introduction with an accurate session-only notice and
 matching fixed Forest header with Ivory controls. Keep the hero demo action
@@ -509,9 +509,10 @@ Step pictures are real demo captures in `src/images/getting-started/steps/`:
 orange outlines and arrows on what to press. Hide the Stress Test project when
 capturing the projects page, and keep project names whole. Each has a
 light and a dark (`-dark`) version that follows the resolved appearance, like the
-homepage captures, although the page itself stays Ivory. A Russian set (`-ru`)
-keeps button names matching the text. Pictures and steps were checked against prototype `2f1e8057` in both
-languages; check both again when the sample project or those screens change.
+homepage captures, although the page itself stays Ivory. The Russian (`-ru`) and
+Ukrainian (`-uk`) sets keep button names matching the text. The English and
+Russian pictures and steps were checked against prototype `2f1e8057`, the
+Ukrainian ones against `c6c9f115`; check every language again when the sample project or those screens change.
 
 ## Help Center (#33)
 
@@ -520,7 +521,7 @@ and compact hero, Ivory/Forest reading field, five linked categories and
 20 native independent disclosures. Desktop category navigation sits beside
 answers; narrow or short viewports use natural flow. Forest closing with a
 single Contact action. No artwork, search, new script, service or dependency.
-Use existing bilingual routes and registry, including equivalent locale
+Use existing localized routes and registry, including equivalent locale
 links. Keep What's new unlinked until its actual routes are implemented.
 Current-demo limitations and future plans are distinct; #33 owns approved
 FAQ content and scope. Release browser QA was accepted under #22.

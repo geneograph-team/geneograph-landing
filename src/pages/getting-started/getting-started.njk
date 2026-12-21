@@ -49,7 +49,7 @@ permalink: "{{ locale.prefix }}getting-started/index.html"
                 <p>{{ 'gettingStarted.journeysCopy' | tr(locale.id) }}</p>
             </div>
             {# The step pictures show the demo's own buttons, so each language has its set. #}
-            {% set captureSuffix = '-ru' if locale.id == 'ru' else '' %}
+            {% set captureSuffix = '-' ~ locale.id if locale.id in ['ru', 'uk'] else '' %}
             {% set scenarios = [
                 { slug: 'explore-a-family', key: 'explore', color: 'forest', capture: 'meet', steps: 5 },
                 { slug: 'follow-the-evidence', key: 'evidence', color: 'burgundy', capture: 'cats', steps: 5 },

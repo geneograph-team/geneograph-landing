@@ -20,7 +20,8 @@ npm run serve:bin      # serve bin/ at http://127.0.0.1:8787/
 
 Local-test output never submits forms: they show simulated results, and an
 email ending in `@example.invalid` shows the error state. It also includes a
-design-system showcase at `/design-system/` and `/ru/design-system/`.
+design-system showcase at `/design-system/` and under each language prefix, such
+as `/ru/design-system/`.
 
 ## Scripts
 
@@ -41,7 +42,7 @@ src/
   pages/<page>/     Each page's template with its own styles and scripts
   templates/        Shared document layout and components
   images/<group>/   Images grouped by where they appear
-locales/            One translation catalog per language (en.json, ru.json)
+locales/            One translation catalog per language (en.json, ru.json, uk.json)
 build/
   languages.js      Language registry: IDs, names, route prefixes, direction
   navigation.js     Header and footer destinations
@@ -62,7 +63,7 @@ project.inlang/     Fink translation project settings
 
 Both modes render the same pages: Home, About, Getting started, Help, Contact,
 Legal and 404, in every published language. English lives at `/`, other
-languages under their prefix, such as `/ru/`.
+languages under their prefix, such as `/ru/` and `/uk/`.
 
 | | Production | Local-test |
 | --- | --- | --- |

@@ -10,7 +10,7 @@
     const token = loader.dataset.analytics;
     if (!/^[a-f0-9]{32}$/i.test(token)) return;
 
-    const publicPath = /^\/(?:ru\/)?(?:(?:about|contact|getting-started|help|legal)\/)?(?:index\.html)?$/;
+    const publicPath = /^\/(?:(?:ru|uk)\/)?(?:(?:about|contact|getting-started|help|legal)\/)?(?:index\.html)?$/;
     let referrer = null;
     try { referrer = document.referrer ? new URL(document.referrer) : null; } catch { return; }
     const safeReferrer = !referrer || (

@@ -2,7 +2,8 @@
 // cover and About headlines use their compact sizing to stay unbroken.
 export const languages = [
     { id: 'en', name: 'English', prefix: '', dir: 'ltr', demoLanguage: 'en', sampleProjectBadge: true, longHeadlines: false },
-    { id: 'ru', name: 'Русский', prefix: 'ru/', dir: 'ltr', demoLanguage: 'ru', sampleProjectBadge: false, longHeadlines: true }
+    { id: 'ru', name: 'Русский', prefix: 'ru/', dir: 'ltr', demoLanguage: 'ru', sampleProjectBadge: false, longHeadlines: true },
+    { id: 'uk', name: 'Українська', prefix: 'uk/', dir: 'ltr', demoLanguage: 'uk', sampleProjectBadge: false, longHeadlines: true }
 ];
 export const defaultLanguage = 'en';
 

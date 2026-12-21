@@ -176,7 +176,9 @@ To add a language:
    project badge shows, and `longHeadlines` (true when headline words run long,
    as in Russian, so the cover and About headlines use their compact sizing).
 2. Add the same ID, in the same order, to `project.inlang/settings.json`.
-3. Translate the full catalog `locales/<id>.json` in Fink on a branch.
+3. Translate the full catalog `locales/<id>.json` in Fink on a branch, and add
+   the pictures that carry words: the step captures and the two handwritten
+   papers (see [design.md](design.md)).
    Keep keys, placeholders and link markers aligned with English, and use the
    language's CLDR plural categories.
 4. Run `npm test`; routes, sitemap, hreflang, menus, 404 pages and the tests
@@ -187,7 +189,7 @@ To add a language:
 5. Check the Try Demo handoff, and update the prototype's website links
    separately once the prototype supports the language.
 
-The current prototype accepts `?lang=en` and `?lang=ru`; a supported explicit
+The current prototype accepts `?lang=en`, `?lang=ru` and `?lang=uk`; a supported explicit
 request takes priority and persists the selection before the parameter is
 removed. Preserve this handoff in demo links. Do not rely on cross-origin
 local storage to share language or appearance. Coordinate future i18next
@@ -299,9 +301,10 @@ architecture.
 ## Future curated updates content
 
 When the updates page is separately implemented, use one stable entry ID and
-ISO date per update, an explicit draft flag, and matching EN/RU title, summary
-and Markdown body. Optional screenshots require a source and credit. Reserve
-`/updates/<id>/` and `/ru/updates/<id>/` for published entries. Use a
+ISO date per update, an explicit draft flag, and matching title, summary
+and Markdown body in every published language. Optional screenshots require a source and credit. Reserve
+`/updates/<id>/` and its prefixed copies, such as `/ru/updates/<id>/`, for
+published entries. Use a
 pinned Markdown parser such as markdown-it with raw HTML disabled and permit
-only safe link protocols; validate IDs, dates, draft exclusion and both locales
+only safe link protocols; validate IDs, dates, draft exclusion and every locale
 before publication. The parser, page and content are not part of this change.

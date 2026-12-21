@@ -47,7 +47,7 @@
             "visualizeModules": "Geneograph canvas",
             "visualizeStart": "See beyond",
             "visualizeEnd": "the tree.",
-            "visualizeDetail": "Choose a card layout, then customize photo size and placement, text alignment, name and date formats, visible details, and typography.",
+            "visualizeDetail": "Choose a card layout, then customize photo size and placement, text alignment, name and date formats, visible details and typography.",
             "visualizeAction": "Explore the Geneograph canvas",
             "visualizeNote": "Open the sample workspace and choose Geneograph.",
             "treeCaptureAlt": "Family Tree showing Silver Whiskerfield selected across four generations, with his details on the right.",
@@ -190,7 +190,7 @@
             "emphasis": "starts here.",
             "text": "Silver’s began with a photograph, a record, a map and a note. Where will yours begin?",
             "sample": "Meet the rest of the Whiskerfields.",
-            "sampleText": "Step into a cat family’s research project. Browse generations, open documents and photos, or follow your own ideas on the Geneograph canvas.",
+            "sampleText": "Step into a cat family’s research project. Browse generations, open documents and photos or follow your own ideas on the Geneograph canvas.",
             "signupTitle": "Be first to bring",
             "signupEmphasis": "your research home.",
             "signupText": "The prototype shows where GeneoGraph is heading. Now we’re building the full version. Join early access and be among the first to use it.",
@@ -290,7 +290,7 @@
         },
         "internationalTransfers": {
             "title": "Transfers outside the EEA",
-            "description": "Some of these providers may process data outside the European Economic Area, including in the United States. Where required, transfers are covered by the EU–U.S. Data Privacy Framework or the European Commission's standard contractual clauses, as described in the providers' terms; see, for example, Cloudflare's <addendum>data processing addendum</addendum>. You can ask us for details or a copy of the safeguards."
+            "description": "Some of these providers may process data outside the European Economic Area, including in the United States. Where required, transfers are covered by the EU–U.S. Data Privacy Framework or the European Commission’s standard contractual clauses, as described in the providers’ terms; see, for example, Cloudflare’s <addendum>data processing addendum</addendum>. You can ask us for details or a copy of the safeguards."
         },
         "demo": {
             "title": "Interactive demo",
@@ -305,7 +305,7 @@
         },
         "softwareLicense": {
             "title": "Software license",
-            "description": "The GeneoGraph website and the interactive demo are proprietary; all rights reserved. The demo's source code is publicly viewable, but its <license>license</license> does not permit copying, modifying, redistributing or hosting it."
+            "description": "The GeneoGraph website and the interactive demo are proprietary; all rights reserved. The demo’s source code is publicly viewable, but its <license>license</license> does not permit copying, modifying, redistributing or hosting it."
         },
         "libraries": {
             "title": "Third-party software",
@@ -466,7 +466,7 @@
         "originEmphasis": "Not enough discovery.",
         "originLead": "I started exploring my family history in 2014. Many of the apps I tried looked older than me. Some of them were.",
         "originOne": "When I needed a beautifully designed family tree for a university contest, my genealogy apps had nothing to offer. I had to draw it from scratch in professional design software.",
-        "originTwo": "My tree kept growing, until one day it required a subscription I couldn’t afford as a student. It was frustrating: I could pay, find a new hobby, or learn yet another cumbersome program just to move my research into it.",
+        "originTwo": "My tree kept growing, until one day it required a subscription I couldn’t afford as a student. It was frustrating: I could pay, find a new hobby or learn yet another cumbersome program just to move my research into it.",
         "originArchive": "Years later, my personal archive passed 500 GB, and I was buried in files, images and spreadsheets, all disconnected from the tree itself. By then I had been paying for a family tree app for many years, yet it did nothing to help me keep any of it in order.",
         "originThree": "On 25 May 2023, I made a very basic sketch, and GeneoGraph was born. For three years I worked on it in my free time, drawing concepts and designing features. Then, in 2026, when a wave of layoffs hit, I suddenly had the one thing I’d always been short of: time. Technology had caught up too: one person could now build what used to take a whole team. The sketch became a working prototype.",
         "originQuote": "I wanted space for my own creativity, but I was limited to the creativity of the developer.",
@@ -511,7 +511,7 @@
                 "steps": {
                     "step1": {
                         "title": "Open the sample project",
-                        "text": "Try the demo, choose “Explore on my own”, and press “Open” under “Whiskerfield Family Tree”.",
+                        "text": "Try the demo, choose “Explore on my own” and press “Open” under “Whiskerfield Family Tree”.",
                         "alt": "Projects page with the Open button of the Whiskerfield Family Tree highlighted."
                     },
                     "step2": {
@@ -560,12 +560,12 @@
                     "step4": {
                         "title": "Name the white cat",
                         "text": "Find Henrietta Whiskerfield in the list, then draw a box around the white cat’s face and press “Done”.",
-                        "alt": "Box around the white cat, labelled Henrietta Whiskerfield."
+                        "alt": "Box around the white cat, labeled Henrietta Whiskerfield."
                     },
                     "step5": {
                         "title": "Name the striped cat",
                         "text": "Do the same for Bartholomew Whiskerfield. Two letters, two names.",
-                        "alt": "Box around the striped cat, labelled Bartholomew Whiskerfield."
+                        "alt": "Box around the striped cat, labeled Bartholomew Whiskerfield."
                     }
                 },
                 "question": "Are you sure it’s them? Silver isn’t, yet."
@@ -734,9 +734,9 @@
                 "answer": "We welcome observations, suggestions and feedback about your experience with GeneoGraph. You can reach us through the <contact>Contact page</contact>."
             },
             "updates": {
-                "question": "Where can I follow the project's progress?",
-                "answer": "Visit our What's new page for updates on development, new capabilities and the evolving vision behind GeneoGraph.",
-                "planned": "Our upcoming What's new page will bring together updates on development, new capabilities and the evolving vision behind GeneoGraph."
+                "question": "Where can I follow the project’s progress?",
+                "answer": "Visit our What’s new page for updates on development, new capabilities and the evolving vision behind GeneoGraph.",
+                "planned": "Our upcoming What’s new page will bring together updates on development, new capabilities and the evolving vision behind GeneoGraph."
             }
         }
     }

@@ -177,6 +177,13 @@ for (const mode of ['production', 'local-test'])
         for (const { name, shortName } of languages)
             assert.equal(html.split(name + ' · ' + shortName).length - 1, 2, file + ' header and footer menus show ' + shortName);
         assert.ok(html.includes('<span>' + languages.find(item => item.id === language).shortName + '</span>'), file + ' current language code');
+        if (html.includes('data-exhibition'))
+        {
+            const captures = html.match(/<img src="[^"]*assets\/images\/screenshots\/[^"]+/g);
+            assert.equal(captures.length, 16, file + ' screenshots');
+            const suffix = language === 'en' ? /\/[a-z]+-[a-z]+-(?:light|dark)\.webp$/ : new RegExp('-' + language + '-(?:light|dark)\\.webp$');
+            for (const capture of captures) assert.match(capture, suffix, file + ' shows screenshots in its language');
+        }
         assert.doesNotMatch(html, /{{|{%|node_modules\/|__GENEO_/);
         assert.doesNotMatch(html, /<style\b|\son[a-z]+\s*=|\sstyle\s*=/i);
         assert.doesNotMatch(html, /<script\b(?![^>]*\bsrc=)[^>]*>/i);

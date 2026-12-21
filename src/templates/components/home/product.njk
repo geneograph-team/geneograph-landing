@@ -12,13 +12,14 @@
         main: { file: 'visualize-board', alt: 'boardCaptureAlt', light: [1776, 1163], dark: [1776, 1163] },
         detail: { file: 'visualize-settings', alt: 'settingsCaptureAlt', light: [1350, 1110], dark: [1350, 1110] } }
 ] %}
+{% set captureLanguage = '-' ~ locale.id if locale.id in ['ru', 'uk'] else '' %}
 {# One light/dark screenshot pair; the active appearance shows one of them. #}
-{% macro capturePair(openClass, shot, alt, enlarge) -%}
-<a class="{{ openClass }} capture--light" href="/assets/images/screenshots/{{ shot.file }}-light.webp" data-view-capture aria-label="{{ enlarge }}: {{ alt }}">
-                            <img src="/assets/images/screenshots/{{ shot.file }}-light.webp" width="{{ shot.light[0] }}" height="{{ shot.light[1] }}" alt="{{ alt }}" loading="lazy" decoding="async">
+{% macro capturePair(openClass, shot, language, alt, enlarge) -%}
+<a class="{{ openClass }} capture--light" href="/assets/images/screenshots/{{ shot.file }}{{ language }}-light.webp" data-view-capture aria-label="{{ enlarge }}: {{ alt }}">
+                            <img src="/assets/images/screenshots/{{ shot.file }}{{ language }}-light.webp" width="{{ shot.light[0] }}" height="{{ shot.light[1] }}" alt="{{ alt }}" loading="lazy" decoding="async">
                         </a>
-<a class="{{ openClass }} capture--dark" href="/assets/images/screenshots/{{ shot.file }}-dark.webp" data-view-capture aria-label="{{ enlarge }}: {{ alt }}">
-                            <img src="/assets/images/screenshots/{{ shot.file }}-dark.webp" width="{{ shot.dark[0] }}" height="{{ shot.dark[1] }}" alt="{{ alt }}" loading="lazy" decoding="async">
+<a class="{{ openClass }} capture--dark" href="/assets/images/screenshots/{{ shot.file }}{{ language }}-dark.webp" data-view-capture aria-label="{{ enlarge }}: {{ alt }}">
+                            <img src="/assets/images/screenshots/{{ shot.file }}{{ language }}-dark.webp" width="{{ shot.dark[0] }}" height="{{ shot.dark[1] }}" alt="{{ alt }}" loading="lazy" decoding="async">
                         </a>
 {%- endmacro %}
 <section class="product" id="workspace" aria-labelledby="product-title" tabindex="-1">
@@ -41,7 +42,7 @@
                     <div class="capture-frame">
                         <span class="capture-orbit" aria-hidden="true"></span>
                         <span class="capture-rule" aria-hidden="true"></span>
-                        {{ capturePair('capture-open', item.main, ('home.product.' + item.main.alt) | tr(locale.id), 'home.product.enlarge' | tr(locale.id)) }}
+                        {{ capturePair('capture-open', item.main, captureLanguage, ('home.product.' + item.main.alt) | tr(locale.id), 'home.product.enlarge' | tr(locale.id)) }}
                     </div>
                     <figcaption class="spread-caption"><span class="capture-touch-hint">{{ 'home.product.touchHint' | tr(locale.id) }}</span>{{ 'home.product.sampleCaption' | tr(locale.id) }}</figcaption>
                 </figure>
@@ -52,7 +53,7 @@
                         <p>{{ ('home.product.' + item.key + 'Text') | tr(locale.id) }}</p>
                     </div>
                     <figure class="story-detail">
-                        {{ capturePair('detail-open', item.detail, ('home.product.' + item.detail.alt) | tr(locale.id), 'home.product.enlarge' | tr(locale.id)) }}
+                        {{ capturePair('detail-open', item.detail, captureLanguage, ('home.product.' + item.detail.alt) | tr(locale.id), 'home.product.enlarge' | tr(locale.id)) }}
                         <figcaption><span class="capture-touch-hint">{{ 'home.product.touchHint' | tr(locale.id) }}</span>{{ ('home.product.' + item.key + 'Detail') | tr(locale.id) }}{% if item.key == 'connect' %}<br><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a>{% endif %}</figcaption>
                     </figure>
                     <div class="story-actions">

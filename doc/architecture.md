@@ -178,7 +178,7 @@ To add a language:
    as in Russian, so the cover and About headlines use their compact sizing).
 2. Add the same ID, in the same order, to `project.inlang/settings.json`.
 3. Translate the full catalog `locales/<id>.json` in Fink on a branch, and add
-   the pictures that carry words: the step captures and the two handwritten
+   the pictures that carry words: the homepage and step captures and the two handwritten
    papers (see [design.md](design.md)).
    Keep keys, placeholders and link markers aligned with English, and use the
    language's CLDR plural categories.

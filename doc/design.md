@@ -282,10 +282,13 @@ the reference's numbered horizontal index, theme-aware neutral surface, printed
 accent planes, large screenshot and adjacent story/detail/CTA column. It uses
 Georgia and system-ui to match the reference rendering. Each outcome shows
 founder-accepted paired Light/Dark captures of the prototype's Whiskerfield
-sample with the interface in English (`<outcome>-<view>-light.webp` and
-`-dark.webp` in `src/images/screenshots/`); the resolved appearance selects
-the pair. Both locales use the same images with localized captions and
-alternative text. Connect uses Relationships as its main view and Places as
+sample (`<outcome>-<view>-light.webp` and `-dark.webp` in
+`src/images/screenshots/`); the resolved appearance selects the pair. The
+Russian and Ukrainian pages have their own set (`<outcome>-<view>-ru-light.webp`,
+`-uk-dark.webp`) with the same framing and pixel sizes as the English one, taken
+from prototype `f2a132c9`; documents and handwriting inside the sample stay
+English in every language. Capture at a real 150% display scale: the canvas draws
+too large when DevTools only emulates it. Connect uses Relationships as its main view and Places as
 its detail. Silver’s link to Sandra Mackerelton in the Relationships capture was
 added for the screenshot only: in the demo, Fiona and her daughters are an
 unconfirmed branch on the canvas. The main-image caption identifies the sample project

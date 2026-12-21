@@ -170,8 +170,9 @@ on its branch.
 
 To add a language:
 
-1. Add an entry to `build/languages.js`: locale ID, native name, route prefix
-   (`<id>/`), text direction, the prototype language for Try Demo links (`null`
+1. Add an entry to `build/languages.js`: locale ID, native name, menu code
+   (`shortName`, such as UA for `uk`), route prefix (`<id>/`), text direction,
+   the prototype language for Try Demo links (`null`
    falls back to English while the prototype lacks it), whether the sample
    project badge shows, and `longHeadlines` (true when headline words run long,
    as in Russian, so the cover and About headlines use their compact sizing).

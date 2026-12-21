@@ -35,7 +35,7 @@ try
     // Register a third real locale in the isolated checkout without changing page templates.
     const registry = path.join(fixture, 'build/languages.js');
     const registryText = await readFile(registry, 'utf8');
-    await writeFile(registry, registryText.replace('\n];', `,\n    { id: 'fr', name: 'Français', prefix: 'fr/', dir: 'ltr', demoLanguage: null, sampleProjectBadge: true, longHeadlines: false }\n];`));
+    await writeFile(registry, registryText.replace('\n];', `,\n    { id: 'fr', name: 'Français', shortName: 'FR', prefix: 'fr/', dir: 'ltr', demoLanguage: null, sampleProjectBadge: true, longHeadlines: false }\n];`));
     await cp(path.join(fixture, 'locales/en.json'), path.join(fixture, 'locales/fr.json'));
     execFileSync(process.execPath, ['build/build.js', 'local-test'], { cwd: fixture, stdio: 'pipe' });
     const third = await readFile(path.join(fixture, 'bin/fr/index.html'), 'utf8');

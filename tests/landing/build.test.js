@@ -174,6 +174,9 @@ for (const mode of ['production', 'local-test'])
         assert.match(html, new RegExp('<html[^>]+lang="' + language + '"'));
         assert.ok(html.includes('rel="canonical" href="https://geneograph.com' + route + '"'));
         for (const { id } of languages) assert.ok(html.includes('hreflang="' + id + '"'), file + ' links ' + id);
+        for (const { name, shortName } of languages)
+            assert.equal(html.split(name + ' · ' + shortName).length - 1, 2, file + ' header and footer menus show ' + shortName);
+        assert.ok(html.includes('<span>' + languages.find(item => item.id === language).shortName + '</span>'), file + ' current language code');
         assert.doesNotMatch(html, /{{|{%|node_modules\/|__GENEO_/);
         assert.doesNotMatch(html, /<style\b|\son[a-z]+\s*=|\sstyle\s*=/i);
         assert.doesNotMatch(html, /<script\b(?![^>]*\bsrc=)[^>]*>/i);

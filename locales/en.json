@@ -5,7 +5,9 @@
         "contactSent": "Sent",
         "contactSuccess": "Thanks, your message was sent. We’ll reply by email.",
         "fieldRequired": "Please fill in this field.",
-        "emailInvalid": "Please check the address. It should look like you@example.com."
+        "emailInvalid": "Please check the address. It should look like you@example.com.",
+        "checkFailed": "The spam check didn’t load or didn’t pass. Turn off any ad blocker for this page and try again.",
+        "scriptRequired": "This form needs JavaScript to check for spam. Please turn it on in your browser."
     },
     "home": {
         "product": {
@@ -263,7 +265,7 @@
             "title": "Legal",
             "navigationLabel": "Legal information sections",
             "description": "How personal data is handled on the GeneoGraph website, its forms and the interactive demo.",
-            "updated": "Updated 20 December 2026"
+            "updated": "Updated 22 December 2026"
         },
         "controller": {
             "title": "Data controller",
@@ -284,7 +286,7 @@
         "hosting": {
             "title": "Service providers",
             "providers": "The website is hosted by <cloudflare>Cloudflare</cloudflare> and the interactive demo by <github>GitHub Pages</github>. They process IP addresses and technical request data to deliver and protect the pages, and keep logs as set out in their policies. The legal basis is our legitimate interest in a reliable and secure service (GDPR Article 6(1)(f)).",
-            "forms": "Forms reach our mailbox through Cloudflare; the website keeps no copy. To prevent abuse, submissions are briefly counted per IP address, based on our legitimate interest in protecting the forms (GDPR Article 6(1)(f)).",
+            "forms": "Forms reach our mailbox through Cloudflare; the website keeps no copy. To prevent abuse, submissions are briefly counted per IP address, based on our legitimate interest in protecting the forms (GDPR Article 6(1)(f)). The forms also use <turnstile>Cloudflare Turnstile</turnstile> to block spam. It loads when you start filling in a form and gives Cloudflare your IP address and technical details of your browser and device, which Cloudflare also uses to improve its bot detection. The legal basis is the same.",
             "email": "Form messages and emails you send us are stored in <zoho>Zoho Mail</zoho>, in its European data center.",
             "cookies": "The website uses no advertising or tracking cookies. Cloudflare may set <cookies>cookies needed for security</cookies>. Your language and appearance choices are saved in your browser only to show the site as you selected. To avoid showing the support card too often, your browser also keeps how long you have used the site in the current tab and whether you closed or used the card. This information is not sent to us."
         },

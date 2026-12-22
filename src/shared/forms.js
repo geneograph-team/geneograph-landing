@@ -1,13 +1,14 @@
 // Local-test builds render forms with data-simulated and no form address:
 // they never send anything, and an address ending in @example.invalid
 // shows the error state. Their submit button stays disabled until this runs.
-async function submitForm(form)
+async function submitForm(form, check)
 {
     if (form.hasAttribute('data-simulated'))
     {
         return !form.elements.email.value.endsWith('@example.invalid');
     }
 
+    const turnstile = await check.token();
     const response = await fetch(form.action,
     {
         method: 'POST',
@@ -15,10 +16,100 @@ async function submitForm(form)
             'Content-Type': 'application/json',
             Accept: 'application/json'
         },
-        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), turnstile })
     });
     const result = await response.json();
     return response.ok && result.success === true;
+}
+
+class CheckError extends Error {}
+
+let turnstileScript;
+function loadTurnstile()
+{
+    turnstileScript ??= new Promise((resolve, reject) =>
+    {
+        const script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.onload = () => resolve(window.turnstile);
+        script.onerror = () =>
+        {
+            script.remove();
+            turnstileScript = undefined;
+            reject(new CheckError());
+        };
+        document.head.append(script);
+    });
+    return turnstileScript;
+}
+
+// Cloudflare Turnstile tells visitors from bots. It loads only once a visitor
+// starts a live form, and stays hidden unless it needs them to confirm.
+function createCheck(form)
+{
+    const box = form.querySelector('[data-form-check]');
+    let widget;
+    let token = '';
+    let stale = false;
+    let waiting = null;
+
+    function settle(value)
+    {
+        token = value;
+        stale = !value;
+        if (value) waiting?.resolve();
+        else waiting?.reject(new CheckError());
+        waiting = null;
+        return true;
+    }
+
+    async function start()
+    {
+        const turnstile = await loadTurnstile();
+        widget ??= turnstile.render(box,
+        {
+            sitekey: box.dataset.formCheck,
+            language: document.documentElement.lang,
+            theme: 'light',
+            size: box.clientWidth < 300 ? 'compact' : 'normal',
+            appearance: 'interaction-only',
+            'response-field': false,
+            callback: settle,
+            'error-callback': () => settle(''),
+            'timeout-callback': () => settle(''),
+            'unsupported-callback': () => settle(''),
+            'expired-callback': () => { token = ''; },
+            'before-interactive-callback': () => { box.dataset.active = ''; },
+            'after-interactive-callback': () => { delete box.dataset.active; }
+        });
+        return turnstile;
+    }
+
+    return {
+        start: () => { start().catch(() => {}); },
+
+        // Each token works once, so an attempt after a used or failed check
+        // starts a new one.
+        async token()
+        {
+            const turnstile = await start();
+            if (stale)
+            {
+                stale = false;
+                turnstile.reset(widget);
+            }
+
+            if (!token)
+            {
+                await new Promise((resolve, reject) => { waiting = { resolve, reject }; });
+            }
+
+            const value = token;
+            token = '';
+            stale = true;
+            return value;
+        }
+    };
 }
 
 // Both forms keep one button state in data-state: "sending", then "sent". The
@@ -34,12 +125,18 @@ function attachForm(formId, { success, sentLabel })
     const submitButton = form.querySelector('button[type="submit"]');
     const status = document.getElementById(formId + '-status');
     const error = document.getElementById(formId + '-error');
+    const checkError = form.querySelector('[data-form-check-error]');
+    const check = form.hasAttribute('data-simulated') ? null : createCheck(form);
     const buttonLabel = submitButton.textContent;
     let sentTimer = 0;
 
     if (form.hasAttribute('data-simulated'))
     {
         submitButton.disabled = false;
+    }
+    else
+    {
+        form.addEventListener('focusin', check.start, { once: true });
     }
 
     function showButton(state, label)
@@ -69,18 +166,19 @@ function attachForm(formId, { success, sentLabel })
         showButton('sending', formMessages.sending);
         status.textContent = '';
         error.hidden = true;
+        checkError.hidden = true;
 
         try
         {
-            if (!await submitForm(form))
+            if (!await submitForm(form, check))
             {
                 throw new Error('Submission failed');
             }
         }
-        catch
+        catch (failure)
         {
             showButton('', buttonLabel);
-            error.hidden = false;
+            (failure instanceof CheckError ? checkError : error).hidden = false;
             return;
         }
 

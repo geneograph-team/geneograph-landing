@@ -106,6 +106,29 @@ async function readFields(request)
     }
 }
 
+// Confirms the page's Turnstile token with Cloudflare; each token works once.
+async function passesCheck(env, token, ip)
+{
+    if (typeof token !== 'string' || !token || token.length > 2048)
+    {
+        return false;
+    }
+
+    const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',
+    {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ secret: env.TURNSTILE_SECRET, response: token, remoteip: ip })
+    });
+    const result = await response.json();
+    if (!result.success)
+    {
+        console.warn('Form check failed:', (result['error-codes'] || []).join(' '));
+    }
+
+    return result.success === true;
+}
+
 async function submit(request, env, form, fields, language)
 {
     // Browsers always name the sending site on a POST; other sites cannot use the forms.
@@ -131,7 +154,8 @@ async function submit(request, env, form, fields, language)
         return 400;
     }
 
-    const { success } = await env.FORM_LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') || 'unknown' });
+    const ip = request.headers.get('CF-Connecting-IP') || undefined;
+    const { success } = await env.FORM_LIMIT.limit({ key: ip || 'unknown' });
     if (!success)
     {
         return 429;
@@ -139,6 +163,11 @@ async function submit(request, env, form, fields, language)
 
     try
     {
+        if (!await passesCheck(env, fields.turnstile, ip))
+        {
+            return 403;
+        }
+
         await env.EMAIL.send({ ...message, to: env[form.recipient], from: sender, replyTo: email });
         return 200;
     }
@@ -174,8 +203,8 @@ export default {
             return Response.json({ success: status === 200 }, { status, headers });
         }
 
-        // Without JavaScript, return to the page and reveal its result message.
-        const result = form.id + (status === 200 ? '-sent' : '-error');
-        return new Response(null, { status: 303, headers: { ...headers, Location: '/' + locale.prefix + form.page + '#' + result } });
+        // The spam check needs the page's script, so a plain form post always
+        // fails: return to the page and reveal its error message.
+        return new Response(null, { status: 303, headers: { ...headers, Location: '/' + locale.prefix + form.page + '#' + form.id + '-error' } });
     }
 };

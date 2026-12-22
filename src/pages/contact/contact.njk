@@ -39,10 +39,10 @@ permalink: "{{ locale.prefix }}contact/index.html"
                         </select>
                     </div>
                     <div class="contact-field"><label for="contact-message">{{ 'contact.form.messageLabel' | tr(locale.id) }}{{ required | safe }}</label><textarea id="contact-message" name="message" rows="7" maxlength="5000" required=""></textarea></div>
+                    {% include "components/form-check.njk" %}
                     <div class="contact-actions">
                         <button class="button contact-submit" type="submit"{% if buildMode != "production" %} disabled{% endif %}>{{ 'contact.form.submit' | tr(locale.id) }}</button>
                         <p class="research-status" id="contact-status" role="status"></p>
-                        <p class="research-status form-sent" id="contact-sent">{{ 'form.contactSuccess' | tr(locale.id) }}</p>
                     </div>
                     <p class="research-error" id="contact-error" role="alert" hidden="">{{ 'contact.form.error' | tr(locale.id) }}</p>
                     <p class="contact-privacy">{{ 'contact.form.privacyNote' | trLinks(locale.id, { privacy: '/' ~ locale.prefix ~ 'legal/index.html#privacy' }) | safe }}</p>

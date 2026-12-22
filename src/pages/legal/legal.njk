@@ -48,7 +48,7 @@ permalink: "{{ locale.prefix }}legal/index.html"
                         <section>
                             <h3>{{ 'legal.hosting.title' | tr(locale.id) }}</h3>
                             <p>{{ 'legal.hosting.providers' | trLinks(locale.id, { cloudflare: 'https://www.cloudflare.com/privacypolicy/', github: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement' }) | safe }}</p>
-                            <p>{{ 'legal.hosting.forms' | tr(locale.id) }}</p>
+                            <p>{{ 'legal.hosting.forms' | trLinks(locale.id, { turnstile: 'https://www.cloudflare.com/turnstile-privacy-policy/' }) | safe }}</p>
                             <p>{{ 'legal.hosting.email' | trLinks(locale.id, { zoho: 'https://www.zoho.com/privacy.html' }) | safe }}</p>
                             <p>{{ 'legal.hosting.cookies' | trLinks(locale.id, { cookies: 'https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/' }) | safe }}</p>
                         </section>

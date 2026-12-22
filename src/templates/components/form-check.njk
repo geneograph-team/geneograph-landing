@@ -1,0 +1,4 @@
+{# The Turnstile spam check. Its site key is public; its secret belongs to the form Worker. forms.js loads it when a visitor starts a live form. -#}
+{% if buildMode == "production" %}<div class="form-check" data-form-check="0x4AAAAAAG8BiT3vfq_Q-FJT"></div>{% endif %}
+<p class="research-error" data-form-check-error role="alert" hidden="">{{ 'form.checkFailed' | tr(locale.id) }}</p>
+<noscript><p class="research-error">{{ 'form.scriptRequired' | tr(locale.id) }}</p></noscript>

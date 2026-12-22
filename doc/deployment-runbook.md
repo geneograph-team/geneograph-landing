@@ -18,7 +18,8 @@ The production Worker emails form submissions through Cloudflare Email Service (
 
 - **Email Sending** is onboarded for `geneograph.com`, with Cloudflare's `cf-bounce` MX, SPF and DKIM records. Do not enable **Email Routing**: it would replace the Zoho MX records.
 - The two receiving addresses are the Worker secrets `CONTACT_ADDRESS` and `EARLY_ACCESS_ADDRESS`, added in the Worker's **Settings > Variables and Secrets** with the type **Secret**; deployments keep them. Both are verified destination addresses, and sending to those is free. This repository is public: never commit the addresses.
-- Until both secrets exist, the forms show their error message. Cloudflare accepts them only once the Worker has a script, so add them after its first deployment.
+- Cloudflare Turnstile checks both forms for spam. The widget **GeneoGraph website forms** (Managed mode, hostname `geneograph.com`, no pre-clearance) is in the dashboard under **Turnstile**. Its secret key is the Worker secret `TURNSTILE_SECRET`, added the same way; after rotating the key, update the secret.
+- Until all three secrets exist, the forms show their error message. Cloudflare accepts them only once the Worker has a script, so add them after its first deployment.
 - Zoho Mail hosts the mailbox. Its MX, SPF and `zmail._domainkey` records and the strict DMARC record must stay.
 
 After a deployment that changes the forms, the founder sends one contact message and one signup from the live site and confirms both arrive outside spam. If submissions fail, `npx wrangler tail geneograph-landing` shows the error code. A rollback to a version from before 20 December 2026 restores the previous form service, which works only while its keys remain active.

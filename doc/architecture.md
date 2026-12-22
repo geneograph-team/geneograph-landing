@@ -56,7 +56,8 @@ bin/                         Generated, ignored deployment artifact
 ```
 
 Eleventy renders shared Nunjucks templates using build-time i18next. The
-browser receives first-party JavaScript and generated messages, not i18next or
+browser receives first-party JavaScript, generated messages and, once a visitor
+starts a live form, Cloudflare Turnstile, not i18next or
 a browser framework. Form templates post to the form Worker only in
 production builds; local-test builds render simulated forms (`data-simulated`,
 no form address) that the same `forms.js` handles without sending, and the
@@ -65,12 +66,17 @@ build fails if either mode's form pages differ from that.
 `worker/index.js` runs for `/api/contact`, `/api/early-access` and requests no
 static file matches, which it returns to the static 404 page. It accepts only
 posts from the site itself, repeats the page's field limits, allows five
-submissions a minute per IP address, and emails the content through Cloudflare
+submissions a minute per IP address, confirms the page's Cloudflare Turnstile
+token, and emails the content through Cloudflare
 Email Service from `website@geneograph.com` to the project's mailbox, with the
 visitor as the reply address. It stores
-nothing and logs only error codes. JavaScript receives a JSON result; without
-JavaScript the visitor returns to the page, where the result message is shown
-by its anchor. `wrangler.jsonc` limits the sender. The receiving addresses are the
+nothing and logs only error codes. JavaScript receives a JSON result. The forms
+need JavaScript for the spam check, which a `noscript` note says; a plain form
+post always fails and returns to the page's error message by its anchor.
+`forms.js` loads Turnstile from Cloudflare only when a visitor starts a live
+form, and the widget stays hidden unless it needs them to confirm. Its public
+site key is in `form-check.njk`; its secret is the Worker secret
+`TURNSTILE_SECRET`. `wrangler.jsonc` limits the sender. The receiving addresses are the
 Worker secrets `CONTACT_ADDRESS` and `EARLY_ACCESS_ADDRESS`; this repository is
 public, so never commit them.
 Runtime message data is generated from the same catalogs. A language suggestion

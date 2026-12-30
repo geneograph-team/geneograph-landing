@@ -271,7 +271,7 @@
             "title": "Summary",
             "projects": "Your family trees, photos and files are stored on your computer. The app does not send them to us, and we cannot see them.",
             "tracking": "The app requires no account. It contains no third-party advertising and sends no usage statistics or automatic crash reports.",
-            "license": "If you use a license key, we process the data needed to provide the license, such as your name, your email address if you gave one, and the computers you activated.",
+            "license": "If you use a license key, we process the data needed to provide the license, such as your name, email address and the computers you activated.",
             "agents": "If you connect an AI agent, the data it reads in your projects goes to the provider of that agent, not to us.",
             "sale": "We do not sell personal data."
         },
@@ -284,28 +284,23 @@
             "projects": "The app stores your projects, including the information you record about other people, on your computer. Backups are stored there or in another folder that you choose. If a cloud service synchronizes that folder, it receives a copy under its own terms. Project folders and backups can contain the name of your computer.",
             "responsibility": "We have no access to this data. You decide which information about other people you record and share. If you publish or share information about living people, data protection law may apply to you.",
             "localFeatures": "Place search and the detection of faces in photos run entirely on your computer. Face detection finds where a face is in a picture. It does not identify the person.",
-            "log": "The app keeps a technical log of its operation and errors on your computer. We receive it only if you save a copy and send it to us. The saved copy is designed to leave out names, file names and folders, but an error message may still contain such details. Please look through it before you send it.",
-            "uninstall": "Uninstalling the app does not delete your projects, backups, settings or log. You can delete them yourself."
+            "uninstall": "Uninstalling the app does not delete your projects, backups or settings. You can delete them yourself."
         },
         "license": {
             "title": "3. License and trial data",
             "trial": {
                 "title": "Trial",
-                "description": "The trial requires no registration, and we receive no data about it. The app stores on your computer the date on which the trial began, or the fact that a license key was used. This entry remains after you uninstall the app, to prevent repeated trials."
+                "description": "The trial requires no registration, and we receive no data about it. The app stores the start of the trial only on your computer."
             },
             "details": {
                 "title": "License",
-                "description": "To provide a license, we process your name, your email address if you gave one, the license key, its type, its end date and the number of computers it allows. We also process the campaign or reseller it was issued through, notes about the license and a history of changes to it. We receive your name and email address from you, or from the person or organization that ordered the license for you."
+                "description": "To provide a license, we process your name, email address, the license key, its type, its end date and the number of computers it allows. We also process the campaign or reseller it was issued through, notes about the license and a history of changes to it. We receive your name and email address from you, or from the person or organization that ordered the license for you."
             },
             "activation": {
                 "title": "Activation",
                 "description": "When you activate the app, we receive the license key, the name and operating system of the computer, the app version and a random code created for that computer. We record when each computer was activated, last checked its license and was deactivated. If you activate without an internet connection, you send us the key and the code by email and receive a license file."
             },
-            "visibility": {
-                "title": "Visibility to other key holders",
-                "description": "Anyone who activates the app with your key can see the email address of the license. When all places of the license are in use, they can also see the names of the activated computers and when each was last online."
-            },
-            "required": "The license key and the data sent at activation are required to use a license. Your name and email address are optional, but without an email address we cannot contact you about the license. The trial and the free version can be used without providing any of this data."
+            "required": "We need this data to provide and activate your license. The trial and the free version can be used without it."
         },
         "connections": {
             "title": "4. Internet connections made by the app",
@@ -332,7 +327,7 @@
             },
             "spam": {
                 "title": "Spam protection",
-                "description": "The website forms use <turnstile>Cloudflare Turnstile</turnstile>. It loads when you start filling in a form and gives Cloudflare your IP address and technical details of your browser and device. Cloudflare also uses this data to improve its bot detection."
+                "description": "The website forms are protected against spam by <turnstile>Cloudflare Turnstile</turnstile>. When you fill in a form, Cloudflare receives your IP address and technical details of your browser and device, and also uses them to improve its bot detection."
             },
             "storage": {
                 "title": "Cookies and browser storage",

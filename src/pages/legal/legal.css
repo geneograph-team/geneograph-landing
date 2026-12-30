@@ -66,5 +66,18 @@
 .privacy-main--editorial .privacy-copy section { padding-block: 24px; border-color: var(--editorial-sand); }
 .privacy-main--editorial .privacy-copy h3 { font: 400 clamp(24px, 3vw, 32px)/1.2 Georgia, serif; }
 .privacy-main--editorial .privacy-copy p { color: inherit; font-size: 16px; line-height: 1.75; }
+.privacy-main--editorial .privacy-copy h4 { margin: 24px 0 0; font-size: 17px; line-height: 1.4; }
+.privacy-main--editorial .privacy-copy h4 + p { margin-top: 4px; }
+.privacy-main--editorial .privacy-copy ul { display: grid; gap: 8px; max-width: 64ch; margin: 12px 0 0; padding-inline-start: 22px; font-size: 16px; line-height: 1.65; }
+.legal-table { width: 100%; margin-block: 20px 8px; border-collapse: collapse; font-size: 15px; line-height: 1.55; overflow-wrap: break-word; }
+.legal-table :is(th, td) { padding: 12px 16px 12px 0; border-block-end: 1px solid var(--editorial-sand); text-align: start; vertical-align: top; }
+.legal-table th { font-weight: 600; }
+@media (max-width: 800px) {
+    .legal-table, .legal-table tbody, .legal-table tr, .legal-table tbody :is(th, td) { display: block; }
+    .legal-table thead { display: none; }
+    .legal-table tr { padding-block: 14px; border-block-end: 1px solid var(--editorial-sand); }
+    .legal-table tbody :is(th, td) { padding: 4px 0; border: 0; }
+    .legal-table td::before { content: attr(data-label) ": "; font-weight: 600; }
+}
 .privacy-main--editorial a { color: var(--editorial-forest); text-decoration: underline; text-underline-offset: 3px; }
 .privacy-main--editorial a:focus-visible { outline: 3px solid var(--editorial-forest); outline-offset: 3px; }

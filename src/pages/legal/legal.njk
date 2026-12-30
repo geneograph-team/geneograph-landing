@@ -30,48 +30,197 @@ permalink: "{{ locale.prefix }}legal/index.html"
                     <p class="privacy-date">{{ 'legal.overview.updated' | tr(locale.id) }}</p>
                     <div class="privacy-copy">
                         <section>
+                            <h3>{{ 'legal.summary.title' | tr(locale.id) }}</h3>
+                            <ul>
+                                <li>{{ 'legal.summary.projects' | tr(locale.id) }}</li>
+                                <li>{{ 'legal.summary.tracking' | tr(locale.id) }}</li>
+                                <li>{{ 'legal.summary.license' | tr(locale.id) }}</li>
+                                <li>{{ 'legal.summary.agents' | tr(locale.id) }}</li>
+                                <li>{{ 'legal.summary.sale' | tr(locale.id) }}</li>
+                            </ul>
+                        </section>
+                        <section>
                             <h3>{{ 'legal.controller.title' | tr(locale.id) }}</h3>
                             <p>{{ 'legal.controller.description' | trLinks(locale.id, { email: 'mailto:privacy@geneograph.com' }) | safe }}</p>
                         </section>
                         <section>
-                            <h3>{{ 'legal.earlyAccess.title' | tr(locale.id) }}</h3>
-                            <p>{{ 'legal.earlyAccess.description' | tr(locale.id) }}</p>
+                            <h3>{{ 'legal.localData.title' | tr(locale.id) }}</h3>
+                            <p>{{ 'legal.localData.projects' | tr(locale.id) }}</p>
+                            <p>{{ 'legal.localData.responsibility' | tr(locale.id) }}</p>
+                            <p>{{ 'legal.localData.localFeatures' | tr(locale.id) }}</p>
+                            <p>{{ 'legal.localData.log' | tr(locale.id) }}</p>
+                            <p>{{ 'legal.localData.uninstall' | tr(locale.id) }}</p>
                         </section>
                         <section>
-                            <h3>{{ 'legal.contact.title' | tr(locale.id) }}</h3>
-                            <p>{{ 'legal.contact.description' | tr(locale.id) }}</p>
+                            <h3>{{ 'legal.license.title' | tr(locale.id) }}</h3>
+                            <h4>{{ 'legal.license.trial.title' | tr(locale.id) }}</h4>
+                            <p>{{ 'legal.license.trial.description' | tr(locale.id) }}</p>
+                            <h4>{{ 'legal.license.details.title' | tr(locale.id) }}</h4>
+                            <p>{{ 'legal.license.details.description' | tr(locale.id) }}</p>
+                            <h4>{{ 'legal.license.activation.title' | tr(locale.id) }}</h4>
+                            <p>{{ 'legal.license.activation.description' | tr(locale.id) }}</p>
+                            <h4>{{ 'legal.license.visibility.title' | tr(locale.id) }}</h4>
+                            <p>{{ 'legal.license.visibility.description' | tr(locale.id) }}</p>
+                            <p>{{ 'legal.license.required' | tr(locale.id) }}</p>
                         </section>
                         <section>
-                            <h3>{{ 'legal.donations.title' | tr(locale.id) }}</h3>
-                            <p>{{ 'legal.donations.description' | trLinks(locale.id, { kofi: 'https://more.ko-fi.com/privacy', paypal: 'https://www.paypal.com/webapps/mpp/ua/privacy-full' }) | safe }}</p>
+                            <h3>{{ 'legal.connections.title' | tr(locale.id) }}</h3>
+                            <p>{{ 'legal.connections.intro' | tr(locale.id) }}</p>
+                            <ul>
+                                <li>{{ 'legal.connections.license' | tr(locale.id) }}</li>
+                                <li>{{ 'legal.connections.updates' | tr(locale.id) }}</li>
+                                <li>{{ 'legal.connections.news' | tr(locale.id) }}</li>
+                                <li>{{ 'legal.connections.maps' | trLinks(locale.id, { openfreemap: 'https://openfreemap.org/privacy/' }) | safe }}</li>
+                                <li>{{ 'legal.connections.downloads' | tr(locale.id) }}</li>
+                            </ul>
+                            <p>{{ 'legal.connections.transmitted' | tr(locale.id) }}</p>
                         </section>
                         <section>
-                            <h3>{{ 'legal.hosting.title' | tr(locale.id) }}</h3>
-                            <p>{{ 'legal.hosting.providers' | trLinks(locale.id, { cloudflare: 'https://www.cloudflare.com/privacypolicy/', github: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement' }) | safe }}</p>
-                            <p>{{ 'legal.hosting.forms' | trLinks(locale.id, { turnstile: 'https://www.cloudflare.com/turnstile-privacy-policy/' }) | safe }}</p>
-                            <p>{{ 'legal.hosting.email' | trLinks(locale.id, { zoho: 'https://www.zoho.com/privacy.html' }) | safe }}</p>
-                            <p>{{ 'legal.hosting.cookies' | trLinks(locale.id, { cookies: 'https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/' }) | safe }}</p>
+                            <h3>{{ 'legal.agents.title' | tr(locale.id) }}</h3>
+                            <p>{{ 'legal.agents.access' | tr(locale.id) }}</p>
+                            <p>{{ 'legal.agents.living' | tr(locale.id) }}</p>
+                            <p>{{ 'legal.agents.files' | tr(locale.id) }}</p>
+                            <p>{{ 'legal.agents.withdrawal' | tr(locale.id) }}</p>
                         </section>
                         <section>
-                            <h3>{{ 'legal.statistics.title' | tr(locale.id) }}</h3>
-                            <p>{{ 'analytics.notice' | tr(locale.id) }}</p>
+                            <h3>{{ 'legal.website.title' | tr(locale.id) }}</h3>
+                            <h4>{{ 'legal.website.statistics.title' | tr(locale.id) }}</h4>
+                            <p>{{ 'legal.website.statistics.description' | tr(locale.id) }}</p>
+                            <h4>{{ 'legal.website.spam.title' | tr(locale.id) }}</h4>
+                            <p>{{ 'legal.website.spam.description' | trLinks(locale.id, { turnstile: 'https://www.cloudflare.com/turnstile-privacy-policy/' }) | safe }}</p>
+                            <h4>{{ 'legal.website.storage.title' | tr(locale.id) }}</h4>
+                            <p>{{ 'legal.website.storage.description' | trLinks(locale.id, { cookies: 'https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/' }) | safe }}</p>
+                            <h4>{{ 'legal.website.demo.title' | tr(locale.id) }}</h4>
+                            <p>{{ 'legal.website.demo.description' | trLinks(locale.id, { demo: 'demo' | link(locale.id), openfreemap: 'https://openfreemap.org/privacy/', geoapify: 'https://www.geoapify.com/privacy-policy/', locationiq: 'https://locationiq.com/privacy' }) | safe }}</p>
                         </section>
                         <section>
-                            <h3>{{ 'legal.internationalTransfers.title' | tr(locale.id) }}</h3>
-                            <p>{{ 'legal.internationalTransfers.description' | trLinks(locale.id, { addendum: 'https://www.cloudflare.com/cloudflare-customer-dpa/' }) | safe }}</p>
+                            <h3>{{ 'legal.correspondence.title' | tr(locale.id) }}</h3>
+                            <h4>{{ 'legal.correspondence.earlyAccess.title' | tr(locale.id) }}</h4>
+                            <p>{{ 'legal.correspondence.earlyAccess.description' | trLinks(locale.id, { email: 'mailto:privacy@geneograph.com' }) | safe }}</p>
+                            <h4>{{ 'legal.correspondence.messages.title' | tr(locale.id) }}</h4>
+                            <p>{{ 'legal.correspondence.messages.description' | tr(locale.id) }}</p>
+                            <h4>{{ 'legal.correspondence.donations.title' | tr(locale.id) }}</h4>
+                            <p>{{ 'legal.correspondence.donations.description' | trLinks(locale.id, { kofi: 'https://more.ko-fi.com/privacy', paypal: 'https://www.paypal.com/webapps/mpp/ua/privacy-full' }) | safe }}</p>
                         </section>
                         <section>
-                            <h3>{{ 'legal.demo.title' | tr(locale.id) }}</h3>
-                            <p>{{ 'legal.demo.description' | trLinks(locale.id, { demo: 'demo' | link(locale.id) }) | safe }}</p>
-                            <p>{{ 'legal.demo.mapServices' | trLinks(locale.id, { openfreemap: 'https://openfreemap.org/privacy/', geoapify: 'https://www.geoapify.com/privacy-policy/', locationiq: 'https://locationiq.com/privacy' }) | safe }}</p>
+                            <h3>{{ 'legal.purposes.title' | tr(locale.id) }}</h3>
+                            <p>{{ 'legal.purposes.intro' | tr(locale.id) }}</p>
+                            <table class="legal-table">
+                                <thead>
+                                    <tr><th scope="col">{{ 'legal.purposes.columns.data' | tr(locale.id) }}</th><th scope="col">{{ 'legal.purposes.columns.purpose' | tr(locale.id) }}</th><th scope="col">{{ 'legal.purposes.columns.basis' | tr(locale.id) }}</th><th scope="col">{{ 'legal.purposes.columns.retention' | tr(locale.id) }}</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row" data-label="{{ 'legal.purposes.columns.data' | tr(locale.id) }}">{{ 'legal.purposes.license.data' | tr(locale.id) }}</th>
+                                        <td data-label="{{ 'legal.purposes.columns.purpose' | tr(locale.id) }}">{{ 'legal.purposes.license.purpose' | tr(locale.id) }}</td>
+                                        <td data-label="{{ 'legal.purposes.columns.basis' | tr(locale.id) }}">{{ 'legal.purposes.license.basis' | tr(locale.id) }}</td>
+                                        <td data-label="{{ 'legal.purposes.columns.retention' | tr(locale.id) }}">{{ 'legal.purposes.license.retention' | tr(locale.id) }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" data-label="{{ 'legal.purposes.columns.data' | tr(locale.id) }}">{{ 'legal.purposes.protection.data' | tr(locale.id) }}</th>
+                                        <td data-label="{{ 'legal.purposes.columns.purpose' | tr(locale.id) }}">{{ 'legal.purposes.protection.purpose' | tr(locale.id) }}</td>
+                                        <td data-label="{{ 'legal.purposes.columns.basis' | tr(locale.id) }}">{{ 'legal.purposes.protection.basis' | tr(locale.id) }}</td>
+                                        <td data-label="{{ 'legal.purposes.columns.retention' | tr(locale.id) }}">{{ 'legal.purposes.protection.retention' | tr(locale.id) }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" data-label="{{ 'legal.purposes.columns.data' | tr(locale.id) }}">{{ 'legal.purposes.earlyAccess.data' | tr(locale.id) }}</th>
+                                        <td data-label="{{ 'legal.purposes.columns.purpose' | tr(locale.id) }}">{{ 'legal.purposes.earlyAccess.purpose' | tr(locale.id) }}</td>
+                                        <td data-label="{{ 'legal.purposes.columns.basis' | tr(locale.id) }}">{{ 'legal.purposes.earlyAccess.basis' | tr(locale.id) }}</td>
+                                        <td data-label="{{ 'legal.purposes.columns.retention' | tr(locale.id) }}">{{ 'legal.purposes.earlyAccess.retention' | tr(locale.id) }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" data-label="{{ 'legal.purposes.columns.data' | tr(locale.id) }}">{{ 'legal.purposes.messages.data' | tr(locale.id) }}</th>
+                                        <td data-label="{{ 'legal.purposes.columns.purpose' | tr(locale.id) }}">{{ 'legal.purposes.messages.purpose' | tr(locale.id) }}</td>
+                                        <td data-label="{{ 'legal.purposes.columns.basis' | tr(locale.id) }}">{{ 'legal.purposes.messages.basis' | tr(locale.id) }}</td>
+                                        <td data-label="{{ 'legal.purposes.columns.retention' | tr(locale.id) }}">{{ 'legal.purposes.messages.retention' | tr(locale.id) }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" data-label="{{ 'legal.purposes.columns.data' | tr(locale.id) }}">{{ 'legal.purposes.donations.data' | tr(locale.id) }}</th>
+                                        <td data-label="{{ 'legal.purposes.columns.purpose' | tr(locale.id) }}">{{ 'legal.purposes.donations.purpose' | tr(locale.id) }}</td>
+                                        <td data-label="{{ 'legal.purposes.columns.basis' | tr(locale.id) }}">{{ 'legal.purposes.donations.basis' | tr(locale.id) }}</td>
+                                        <td data-label="{{ 'legal.purposes.columns.retention' | tr(locale.id) }}">{{ 'legal.purposes.donations.retention' | tr(locale.id) }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" data-label="{{ 'legal.purposes.columns.data' | tr(locale.id) }}">{{ 'legal.purposes.technical.data' | tr(locale.id) }}</th>
+                                        <td data-label="{{ 'legal.purposes.columns.purpose' | tr(locale.id) }}">{{ 'legal.purposes.technical.purpose' | tr(locale.id) }}</td>
+                                        <td data-label="{{ 'legal.purposes.columns.basis' | tr(locale.id) }}">{{ 'legal.purposes.technical.basis' | tr(locale.id) }}</td>
+                                        <td data-label="{{ 'legal.purposes.columns.retention' | tr(locale.id) }}">{{ 'legal.purposes.technical.retention' | tr(locale.id) }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" data-label="{{ 'legal.purposes.columns.data' | tr(locale.id) }}">{{ 'legal.purposes.news.data' | tr(locale.id) }}</th>
+                                        <td data-label="{{ 'legal.purposes.columns.purpose' | tr(locale.id) }}">{{ 'legal.purposes.news.purpose' | tr(locale.id) }}</td>
+                                        <td data-label="{{ 'legal.purposes.columns.basis' | tr(locale.id) }}">{{ 'legal.purposes.news.basis' | tr(locale.id) }}</td>
+                                        <td data-label="{{ 'legal.purposes.columns.retention' | tr(locale.id) }}">{{ 'legal.purposes.news.retention' | tr(locale.id) }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" data-label="{{ 'legal.purposes.columns.data' | tr(locale.id) }}">{{ 'legal.purposes.statistics.data' | tr(locale.id) }}</th>
+                                        <td data-label="{{ 'legal.purposes.columns.purpose' | tr(locale.id) }}">{{ 'legal.purposes.statistics.purpose' | tr(locale.id) }}</td>
+                                        <td data-label="{{ 'legal.purposes.columns.basis' | tr(locale.id) }}">{{ 'legal.purposes.statistics.basis' | tr(locale.id) }}</td>
+                                        <td data-label="{{ 'legal.purposes.columns.retention' | tr(locale.id) }}">{{ 'legal.purposes.statistics.retention' | tr(locale.id) }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p>{{ 'legal.purposes.licenseRetention' | tr(locale.id) }}</p>
+                            <p>{{ 'legal.purposes.exceptions' | tr(locale.id) }}</p>
+                            <p>{{ 'legal.purposes.earlierDeletion' | tr(locale.id) }}</p>
+                            <p>{{ 'legal.purposes.automatedDecisions' | tr(locale.id) }}</p>
+                        </section>
+                        <section>
+                            <h3>{{ 'legal.recipients.title' | tr(locale.id) }}</h3>
+                            <p>{{ 'legal.recipients.intro' | tr(locale.id) }}</p>
+                            <table class="legal-table">
+                                <thead>
+                                    <tr><th scope="col">{{ 'legal.recipients.columns.provider' | tr(locale.id) }}</th><th scope="col">{{ 'legal.recipients.columns.task' | tr(locale.id) }}</th><th scope="col">{{ 'legal.recipients.columns.location' | tr(locale.id) }}</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row" data-label="{{ 'legal.recipients.columns.provider' | tr(locale.id) }}"><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a></th>
+                                        <td data-label="{{ 'legal.recipients.columns.task' | tr(locale.id) }}">{{ 'legal.recipients.cloudflare.task' | tr(locale.id) }}</td>
+                                        <td data-label="{{ 'legal.recipients.columns.location' | tr(locale.id) }}">{{ 'legal.recipients.cloudflare.location' | tr(locale.id) }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" data-label="{{ 'legal.recipients.columns.provider' | tr(locale.id) }}"><a href="https://www.zoho.com/privacy.html">Zoho</a></th>
+                                        <td data-label="{{ 'legal.recipients.columns.task' | tr(locale.id) }}">{{ 'legal.recipients.zoho.task' | tr(locale.id) }}</td>
+                                        <td data-label="{{ 'legal.recipients.columns.location' | tr(locale.id) }}">{{ 'legal.recipients.zoho.location' | tr(locale.id) }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" data-label="{{ 'legal.recipients.columns.provider' | tr(locale.id) }}"><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a></th>
+                                        <td data-label="{{ 'legal.recipients.columns.task' | tr(locale.id) }}">{{ 'legal.recipients.github.task' | tr(locale.id) }}</td>
+                                        <td data-label="{{ 'legal.recipients.columns.location' | tr(locale.id) }}">{{ 'legal.recipients.github.location' | tr(locale.id) }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" data-label="{{ 'legal.recipients.columns.provider' | tr(locale.id) }}"><a href="https://posthog.com/privacy">PostHog</a></th>
+                                        <td data-label="{{ 'legal.recipients.columns.task' | tr(locale.id) }}">{{ 'legal.recipients.posthog.task' | tr(locale.id) }}</td>
+                                        <td data-label="{{ 'legal.recipients.columns.location' | tr(locale.id) }}">{{ 'legal.recipients.posthog.location' | tr(locale.id) }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p>{{ 'legal.recipients.independent' | tr(locale.id) }}</p>
+                            <p>{{ 'legal.recipients.others' | tr(locale.id) }}</p>
+                        </section>
+                        <section>
+                            <h3>{{ 'legal.security.title' | tr(locale.id) }}</h3>
+                            <p>{{ 'legal.security.description' | tr(locale.id) }}</p>
                         </section>
                         <section>
                             <h3>{{ 'legal.rights.title' | tr(locale.id) }}</h3>
-                            <p>{{ 'legal.rights.description' | trLinks(locale.id, { email: 'mailto:privacy@geneograph.com?subject=Privacy%20request', authority: 'https://uodo.gov.pl/en/681/1404' }) | safe }}</p>
+                            <p>{{ 'legal.rights.intro' | tr(locale.id) }}</p>
+                            <ul>
+                                <li>{{ 'legal.rights.access' | tr(locale.id) }}</li>
+                                <li>{{ 'legal.rights.correction' | tr(locale.id) }}</li>
+                                <li>{{ 'legal.rights.restriction' | tr(locale.id) }}</li>
+                                <li>{{ 'legal.rights.portability' | tr(locale.id) }}</li>
+                                <li>{{ 'legal.rights.withdrawal' | tr(locale.id) }}</li>
+                            </ul>
+                            <p>{{ 'legal.rights.description' | trLinks(locale.id, { email: 'mailto:privacy@geneograph.com' }) | safe }}</p>
+                            <h4>{{ 'legal.rights.objection.title' | tr(locale.id) }}</h4>
+                            <p><strong>{{ 'legal.rights.objection.right' | tr(locale.id) }}</strong> {{ 'legal.rights.objection.effect' | tr(locale.id) }} <strong>{{ 'legal.rights.objection.marketing' | tr(locale.id) }}</strong></p>
+                            <h4>{{ 'legal.rights.complaints.title' | tr(locale.id) }}</h4>
+                            <p>{{ 'legal.rights.complaints.description' | trLinks(locale.id, { authority: 'https://uodo.gov.pl/en/681/1404' }) | safe }}</p>
                         </section>
                         <section>
-                            <h3>{{ 'legal.rights.objectionTitle' | tr(locale.id) }}</h3>
-                            <p>{{ 'legal.rights.objection' | tr(locale.id) }}</p>
+                            <h3>{{ 'legal.changes.title' | tr(locale.id) }}</h3>
+                            <p>{{ 'legal.changes.description' | tr(locale.id) }}</p>
                         </section>
                     </div>
                 </section>

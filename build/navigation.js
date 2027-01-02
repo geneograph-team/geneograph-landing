@@ -5,7 +5,7 @@ const resources = [
     { key: 'whatsNew', route: 'whats-new', available: false }
 ];
 
-// Feature stories: listed in the footer and linked to each other.
+// Feature stories: listed in the Product menu and the footer, and linked to each other.
 const stories = [
     { key: 'charts', route: 'family-tree-charts' },
     { key: 'research', route: 'organize-genealogy-research' },
@@ -13,13 +13,7 @@ const stories = [
 ];
 
 export const navigation = {
-    product: [
-        { key: 'overview', anchor: 'workspace' },
-        { key: 'build', anchor: 'build' },
-        { key: 'organize', anchor: 'organize' },
-        { key: 'connect', anchor: 'connect' },
-        { key: 'visualize', anchor: 'geneograph' }
-    ],
+    overview: 'workspace',
     discover: 'discover',
     earlyAccess: 'early-access',
     plannedResources: resources,

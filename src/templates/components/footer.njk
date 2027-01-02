@@ -8,7 +8,7 @@
             <nav class="editorial-footer__directory" aria-label="{{ 'shared.footerNavigation' | tr(locale.id) }}">
                 <div class="editorial-footer__column">
                     <h2>{{ 'footer.product' | tr(locale.id) }}</h2>
-                    <a href="{% if footerPage != 'index' %}/{{ locale.prefix }}{% endif %}#{{ navigation.product[0].anchor }}">{{ 'footer.workspace' | tr(locale.id) }}</a>
+                    <a href="{% if footerPage != 'index' %}/{{ locale.prefix }}{% endif %}#{{ navigation.overview }}">{{ 'footer.workspace' | tr(locale.id) }}</a>
                     {% if navigation.discover %}<a href="{% if footerPage != 'index' %}/{{ locale.prefix }}{% endif %}#{{ navigation.discover }}">{{ 'navigation.discover' | tr(locale.id) }}</a>{% endif %}
                     {% for story in navigation.stories %}<a href="/{{ locale.prefix }}{{ story.route }}/"{% if footerPage == story.route %} aria-current="page"{% endif %}>{{ ('navigation.' + story.key) | tr(locale.id) }}</a>
                     {% endfor %}<a href="{{ 'demo' | link(locale.id) }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>

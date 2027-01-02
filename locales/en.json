@@ -564,10 +564,9 @@
         "close": "Close menu",
         "navigation": "Navigation",
         "overviewDescription": "One connected research environment",
-        "buildDescription": "Family Tree and People",
-        "organizeDescription": "Archive, Albums and Notes",
-        "connectDescription": "People, evidence and places",
-        "visualizeDescription": "The Geneograph canvas"
+        "chartsDescription": "Ready-made designs and your own canvas",
+        "researchDescription": "Files, people and sources together",
+        "agentsDescription": "Research with the agent you choose"
     },
     "footer": {
         "product": "Product",

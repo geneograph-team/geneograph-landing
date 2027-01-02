@@ -564,10 +564,9 @@
         "close": "Закрыть меню",
         "navigation": "Навигация",
         "overviewDescription": "Всё исследование в одном месте",
-        "buildDescription": "Семейное древо и люди",
-        "organizeDescription": "Архив, альбомы и заметки",
-        "connectDescription": "Люди, источники и места",
-        "visualizeDescription": "Холст Генеографа"
+        "chartsDescription": "Готовые схемы и свой холст",
+        "researchDescription": "Файлы, люди и источники вместе",
+        "agentsDescription": "Исследование с агентом на ваш выбор"
     },
     "footer": {
         "product": "Продукт",

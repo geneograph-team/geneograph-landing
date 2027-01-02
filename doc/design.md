@@ -94,9 +94,10 @@ behavior.
 
 ## Shared header
 
-The localized header component owns the available Product destinations: Overview
-links to workspace and resets the exhibition to Build; Build, Organize,
-Connect and Visualize link to build, organize, connect and geneograph. The
+The Product menu has four links: Overview, which goes to the homepage
+workspace section and resets the exhibition to Build, and the three feature
+stories. The homepage's own build, organize, connect and geneograph addresses
+still open their panels but are not in the menu. The
 header row is Product, Discover, Getting started, About and Help: Discover
 links to the fictional interactive example (#discover), as in the footer, and
 the others to their localized routes. There is no Resources menu; pages are
@@ -148,9 +149,8 @@ surface. Ivory utility dropdowns, in the header and the footer, use Forest text
 independently of the resolved appearance. Hover uses an underline without a background fill; only the
 selected option has the pale green fill and selection check. Keyboard focus
 retains a visible outline.
-The full-width ivory desktop menu has a shared inner grid, prominent
-overview, two-column outcome
-links and editorial artwork. Show the desktop menu image in their natural
+The full-width ivory desktop menu has a shared inner grid, two
+columns of links and editorial artwork. Show the desktop menu image in their natural
 1672 × 941 proportions with the caption in a separate Cover Green band below;
 center the artwork card alongside the links. The card opens the demo and is
 the menu's only demo link. Preserve the full image in
@@ -534,8 +534,8 @@ FAQ content and scope. Release browser QA was accepted under #22.
 
 Three pages explain one idea each, for people arriving from a search:
 `/family-tree-charts/`, `/organize-genealogy-research/` and
-`/ai-genealogy-software/`, in every language. They are listed under Product in
-the footer and link to each other at the end, but are not in the header menu.
+`/ai-genealogy-software/`, in every language. They are in the Product menu and
+under Product in the footer, and link to each other at the end.
 
 They share `src/shared/story.css`, `src/shared/story.js` and the macros in
 `src/templates/components/story.njk`. Like About, they keep fixed editorial

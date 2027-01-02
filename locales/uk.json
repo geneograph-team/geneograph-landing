@@ -564,10 +564,9 @@
         "close": "Закрити меню",
         "navigation": "Навігація",
         "overviewDescription": "Усе дослідження в одному місці",
-        "buildDescription": "Родинне дерево та люди",
-        "organizeDescription": "Архів, альбоми й нотатки",
-        "connectDescription": "Люди, джерела та місця",
-        "visualizeDescription": "Полотно Генеографа"
+        "chartsDescription": "Готові схеми та власне полотно",
+        "researchDescription": "Файли, люди й джерела разом",
+        "agentsDescription": "Дослідження з агентом на ваш вибір"
     },
     "footer": {
         "product": "Продукт",

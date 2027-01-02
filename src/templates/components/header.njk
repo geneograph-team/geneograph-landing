@@ -10,7 +10,8 @@
                     <div class="editorial-dropdown editorial-dropdown--menu">
                         <div class="editorial-dropdown__inner">
                             <div class="editorial-dropdown__links">
-                                {% for item in navigation.product %}<a{% if item.key == 'overview' %} class="editorial-dropdown__overview"{% endif %} href="{% if headerPage != 'index' %}/{{ locale.prefix }}{% endif %}#{{ item.anchor }}"><strong>{{ ('header.' + item.key) | tr(locale.id) }}</strong><small>{{ ('header.' + item.key + 'Description') | tr(locale.id) }}</small></a>{% endfor %}
+                                <a href="{% if headerPage != 'index' %}/{{ locale.prefix }}{% endif %}#{{ navigation.overview }}"><strong>{{ 'header.overview' | tr(locale.id) }}</strong><small>{{ 'header.overviewDescription' | tr(locale.id) }}</small></a>
+                                {% for story in navigation.stories %}<a href="/{{ locale.prefix }}{{ story.route }}/"{% if headerPage == story.route %} aria-current="page"{% endif %}><strong>{{ ('navigation.' + story.key) | tr(locale.id) }}</strong><small>{{ ('header.' + story.key + 'Description') | tr(locale.id) }}</small></a>{% endfor %}
                             </div>
                             <a class="editorial-dropdown__art" href="{{ 'demo' | link(locale.id) }}" aria-label="{{ 'navigation.productArtwork' | tr(locale.id) }} {{ 'shared.tryDemo' | tr(locale.id) }}"><img src="/assets/images/menu/menu-product.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"><span>{{ 'navigation.productArtwork' | tr(locale.id) }}</span></a>
                         </div>

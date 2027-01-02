@@ -233,7 +233,10 @@ for (const mode of ['production', 'local-test'])
         assert.match(html, /class="editorial-dropdown language-options"/);
         assert.match(html, /class="editorial-navigation"/);
         assert.match(html, /class="editorial-mobile-art"/);
-        assert.match(html, /class="editorial-dropdown__overview"/);
+        const productMenu = html.match(/class="editorial-dropdown__links">([\s\S]*?)<\/div>/)?.[1];
+        assert.equal((productMenu.match(/<a /g) || []).length, 1 + navigation.stories.length, file + ' Product menu');
+        assert.match(productMenu, /href="[^"]*#workspace"/);
+        for (const route of navigation.storyRoutes) assert.ok(productMenu.includes(route + '/"') || file.endsWith(route + '/index.html'), file + ' Product menu links to ' + route);
         for (const preference of ['system', 'light', 'dark'])
             assert.ok(html.includes('data-appearance-option="' + preference + '"'));
         const preferences = html.match(/class="editorial-dropdown editorial-preferences">([\s\S]*?)<\/div>/)?.[1];
@@ -256,7 +259,6 @@ for (const mode of ['production', 'local-test'])
         {
             assert.doesNotMatch(html, /data-analytics=|core\/analytics\.js/);
         }
-        for (const anchor of ['workspace', 'build', 'organize', 'connect', 'geneograph']) assert.ok(html.includes('#' + anchor));
         if (file.endsWith('help/index.html'))
         {
             assert.match(html, /class="site-header editorial-header editorial-header--cover editorial-header--help"/);
@@ -358,8 +360,11 @@ for (const mode of ['production', 'local-test'])
             const header = html.match(/<header class="site-header editorial-header[^>]*>[\s\S]*?<\/header>/)?.[0];
             const footer = html.match(/<footer class="editorial-footer"[^>]*>[\s\S]*?<\/footer>/)?.[0];
             assert.ok(header && footer);
-            for (const id of ['top', 'workspace', 'build', 'organize', 'connect', 'geneograph'])
+            for (const id of ['top', 'workspace'])
                 assert.ok(header.includes('href="#' + id + '"'), 'Missing header fragment ' + id);
+            // Not in the menu, but existing links to these panels keep working.
+            for (const id of ['build', 'organize', 'connect', 'geneograph'])
+                assert.ok(html.includes('id="' + id + '"'), 'Missing homepage section ' + id);
             assert.match(header, /class="editorial-direct" href="#discover"/);
             assert.match(header, /class="editorial-direct" href="(?:(?:ru|uk)\/)?getting-started\/"/);
             for (const id of ['top', 'workspace', 'discover', 'early-access'])

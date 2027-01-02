@@ -818,8 +818,7 @@
             "best": {
                 "question": "What is the best family tree app?",
                 "answer": "There’s no single answer, because the apps are made for different people. Some give you billions of records to search. Some let the whole family build one tree together. Some have spent decades adding every field a genealogist could need.",
-                "fit": "We’re making GeneoGraph to be the best one for you if you’re tired of software that looks older than some of your relatives, if your research is spread over folders, boxes and browser tabs, or if you want to make something beautiful out of it.",
-                "notFit": "For now, it’s probably not for you if you need a phone app, a library of records to search, or one online tree shared with your relatives."
+                "fit": "We’re making GeneoGraph to be the best one for you if you’re tired of software that looks older than some of your relatives, if your research is spread over folders, boxes and browser tabs, or if you want to make something beautiful out of it."
             },
             "records": {
                 "question": "Does GeneoGraph include a historical records database?",

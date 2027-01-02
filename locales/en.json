@@ -265,7 +265,7 @@
         "overview": {
             "title": "Legal",
             "navigationLabel": "Legal information sections",
-            "updated": "Last updated: 30 December 2026",
+            "updated": "Last updated: 2 January 2027",
             "description": "This policy explains how personal data is processed when you use the GeneoGraph desktop app, its license service, the website geneograph.com and the interactive demo."
         },
         "summary": {
@@ -315,7 +315,7 @@
         },
         "agents": {
             "title": "5. Connected AI agents",
-            "access": "No AI agent can access your projects through GeneoGraph until you allow it. If you connect one, it can read the projects that you have not hidden from it and, if you allow this, suggest or make changes. The data it reads is sent to the provider of that agent and processed under that provider’s privacy policy. We do not receive it.",
+            "access": "No AI agent can access your projects through GeneoGraph until you allow it. If you connect one, it can read the projects that you have not hidden from it and, if you allow this, suggest or make changes. The data it reads is sent to the provider of that agent and processed under that provider’s privacy policy. We do not receive it. We do not provide our own AI model and do not use your projects to train AI.",
             "living": "By default, GeneoGraph hides the details of people who may be living and of records linked to them. It also withholds pictures, but not their titles, descriptions and transcripts. Whether a person may be living is determined from the information in your project, so the result may be incomplete. The agent can still see that a hidden person exists and how they are related to others. Project settings show a preview of what is shared.",
             "files": "These protections apply only to access through GeneoGraph. An AI agent that you allowed to read files on your computer may be able to open project files directly.",
             "withdrawal": "You can change or withdraw access at any time. This does not delete data that the provider has already received."
@@ -868,7 +868,7 @@
                 "question": "Does GeneoGraph work with AI assistants?",
                 "answer": "Yes. The desktop app already connects to AI assistants through MCP, an open standard that lets AI apps work with other programs.",
                 "examples": "An assistant can help you transcribe historical documents, translate records, check your tree for mistakes, suggest changes or explore connections within your project.",
-                "choice": "AI is entirely optional. No assistant can see your projects until you allow it, and you decide what it may read or change. Details of people who may be living are hidden by default."
+                "choice": "AI is entirely optional. No assistant can see your projects until you allow it, and you decide what it may read or change. Details of people who may be living are hidden by default. GeneoGraph has no AI of its own, and we don’t use your family history to train one."
             }
         },
         "data": {

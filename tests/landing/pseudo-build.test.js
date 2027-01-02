@@ -30,7 +30,7 @@ try
     assert.match(help, /lang="ar" dir="rtl"/);
     assert.match(help, /class="help-page"/);
     assert.match(help, /\[expanded\]/);
-    assert.equal((help.match(/<details class="help-question">/g) || []).length, 21);
+    assert.equal((help.match(/<details class="help-question">/g) || []).length, 22);
 
     // Register a third real locale in the isolated checkout without changing page templates.
     const registry = path.join(fixture, 'build/languages.js');

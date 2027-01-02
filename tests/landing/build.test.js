@@ -262,8 +262,8 @@ for (const mode of ['production', 'local-test'])
             const faq = html.match(/<main id="main" class="help-page">[\s\S]*?<\/main>/)?.[0];
             assert.ok(faq);
             assert.equal((faq.match(/class="help-category"/g) || []).length, 5);
-            assert.equal((faq.match(/<details class="help-question">/g) || []).length, 21);
-            assert.equal((faq.match(/<summary>/g) || []).length, 21);
+            assert.equal((faq.match(/<details class="help-question">/g) || []).length, 22);
+            assert.equal((faq.match(/<summary>/g) || []).length, 22);
             for (const id of ['about-geneograph', 'availability', 'product-vision', 'your-data', 'community'])
             {
                 assert.ok(faq.includes('href="#' + id + '"'));

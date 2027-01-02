@@ -305,7 +305,8 @@ html[data-long-headlines] .cover__art::after {
 .product__intro { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 76px); align-items: end; margin-bottom: 30px; }
 .product h2 { color: inherit; max-width: none; font: 400 clamp(38px, 4.2vw, 64px)/1.03 Georgia, serif; letter-spacing: -.04em; }
 .product h2 em { display: block; font-weight: 400; }
-.product__intro > p { max-width: 40ch; margin: 0 0 4px; color: var(--gg-text-secondary); font-size: 15px; line-height: 1.65; }
+.product__intro > p { max-width: 52ch; margin: 0 0 4px; color: var(--gg-text-secondary); font-size: 15px; line-height: 1.65; }
+.product__intro strong { color: var(--gg-text); font-weight: 650; }
 .exhibition { --ex-base: var(--editorial-forest); --ex-accent: #83BD9C; }
 .exhibition [data-exhibit="build"], .exhibition [data-exhibit-panel="build"] { --ex-base: var(--editorial-forest); --ex-accent: #83BD9C; }
 .exhibition [data-exhibit="organize"], .exhibition [data-exhibit-panel="organize"] { --ex-base: var(--editorial-terracotta); --ex-accent: #E5A084; }

@@ -13,7 +13,8 @@
         "product": {
             "complex": "Complex histories.",
             "simple": "Beautifully simple tools.",
-            "intro": "One connected workspace. Different ways to organize, understand and visualize your research.",
+            "introLead": "If you can use a web browser, you already know your way around.",
+            "intro": "Your family tree, photos, documents, notes and places are tabs at the top, always one click away. Switch between them and see the same family from another side.",
             "build": "Explore generations",
             "organize": "Gather evidence",
             "connect": "Discover relationships",
@@ -813,7 +814,8 @@
             },
             "difference": {
                 "question": "How is GeneoGraph different from traditional genealogy software?",
-                "answer": "Rather than treating the family tree as the center of everything, GeneoGraph makes it one of several perspectives on your family history. Each type of research material has its own dedicated space while remaining connected to the rest of your project."
+                "answer": "Rather than treating the family tree as the center of everything, GeneoGraph makes it one of several perspectives on your family history. Each type of research material has its own dedicated space while remaining connected to the rest of your project.",
+                "interface": "Nothing important is buried in menus. The main parts of GeneoGraph are tabs at the top, as in a web browser, and a person you add in one is there in all the others."
             },
             "best": {
                 "question": "What is the best family tree app?",

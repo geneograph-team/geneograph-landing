@@ -98,9 +98,9 @@ The Product menu has four links: Overview, which goes to the homepage
 workspace section and resets the exhibition to Build, and the three feature
 stories. The homepage's own build, organize, connect and geneograph addresses
 still open their panels but are not in the menu. The
-header row is Product, Discover, Getting started, About and Help: Discover
-links to the fictional interactive example (#discover), as in the footer, and
-the others to their localized routes. There is no Resources menu; pages are
+header row is Product, About, Getting started and Help, linked to their
+localized routes. The fictional interactive example (#discover) is linked only
+from the footer, as Silver’s story. There is no Resources menu; pages are
 listed in the header only once their routes exist in `build/navigation.js`.
 Do not generate or link blank pages.
 Desktop and mobile use the same definition. Language links retain the current
@@ -112,7 +112,7 @@ position instead of loading the page again. Links to other pages use their trail
 addresses (`/about/`), which the host serves without a redirect. Smooth
 scrolling to homepage sections uses their document positions with the
 header hidden in either direction, rather than the measured sticky-header
-offset. Discover and Overview align to their section starts; outcome links
+offset. Silver’s story and Overview align to their section starts; outcome links
 select the requested panel and align to the product section start. Gallery
 tabs still switch in place. Early access targets the start of the final
 invitation and gives its signup button a brief one-time emphasis once

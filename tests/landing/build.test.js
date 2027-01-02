@@ -244,7 +244,7 @@ for (const mode of ['production', 'local-test'])
         assert.doesNotMatch(preferences, /<select/);
         assert.match(html, /class="editorial-direct" href="(?:[^"]*about|\.)\/"/);
         assert.doesNotMatch(html, /editorial-preview-link|navigation\.resources/);
-        assert.match(html, /class="editorial-direct" href="[^"]*#discover"/);
+        assert.doesNotMatch(html, /class="editorial-direct" href="[^"]*#discover"/);
         assert.match(html, /class="editorial-direct" href="(?:[^"]*help|\.)\/"/);
         assert.doesNotMatch(html, /href="[^"]*whats-new\//);
         assert.doesNotMatch(html, /href="[^"]*index\.html/, file + ' links to page addresses that do not redirect');
@@ -365,8 +365,7 @@ for (const mode of ['production', 'local-test'])
             // Not in the menu, but existing links to these panels keep working.
             for (const id of ['build', 'organize', 'connect', 'geneograph'])
                 assert.ok(html.includes('id="' + id + '"'), 'Missing homepage section ' + id);
-            assert.match(header, /class="editorial-direct" href="#discover"/);
-            assert.match(header, /class="editorial-direct" href="(?:(?:ru|uk)\/)?getting-started\/"/);
+            assert.deepEqual([...header.matchAll(/class="editorial-direct" href="(?:(?:ru|uk)\/)?([^"]*)"/g)].map(match => match[1]), ['about/', 'getting-started/', 'help/']);
             for (const id of ['top', 'workspace', 'discover', 'early-access'])
                 assert.ok(footer.includes('href="#' + id + '"'), 'Missing footer fragment ' + id);
             assert.doesNotMatch(header + footer, /href="[^"#]+#(?:top|workspace|build|organize|connect|geneograph|discover|early-access)"/);

@@ -217,7 +217,7 @@
             "demoStart": "Interactive demo.",
             "demoText": "No account required. A desktop or laptop is recommended.",
             "exploreStart": "Make yourself at home.",
-            "exploreText": "Experiment with the sample project, or import your own tree from a GEDCOM file. Changes aren’t saved: they disappear when you reload or close the page, so keep your original file."
+            "exploreText": "Experiment with the sample project, or import your own tree from a GEDCOM file. Changes aren’t saved in the demo: they disappear when you reload or close the page, so keep your original file."
         },
         "earlyAccess": {
             "form": {

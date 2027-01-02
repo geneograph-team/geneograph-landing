@@ -564,7 +564,7 @@
         "menu": "Menu",
         "close": "Close menu",
         "navigation": "Navigation",
-        "overviewDescription": "One connected research environment",
+        "overviewDescription": "All your research in one place",
         "chartsDescription": "Ready-made designs and your own canvas",
         "researchDescription": "Files, people and sources together",
         "agentsDescription": "Research with the agent you choose"
@@ -594,7 +594,7 @@
         "category": "The genealogy research workspace. Coming spring 2027.",
         "headline": "The past is full",
         "emphasis": "of possibilities.",
-        "description": "Every life leaves a story. Every discovery opens a new perspective. Experience a more intuitive, creative way to explore your family history.",
+        "description": "Keep your family tree, photos, documents and notes together in one project, and turn what you find into charts you can print and share.",
         "primary": "Experience GeneoGraph",
         "secondary": "Take a closer look",
         "threadDescription": "One discovery leads to another.",
@@ -639,13 +639,13 @@
         "principleLabel": "02 / The art of research",
         "principleTitle": "Think freely.",
         "principleEmphasis": "Keep every connection.",
-        "principleIntro": "Research is an art: the freedom to follow unexpected clues, question assumptions, make connections and see familiar stories in a new light.",
+        "principleIntro": "To me, research is an art. You follow unexpected clues, question what seems obvious, find connections and see familiar stories in a new way.",
         "perspectiveTitle": "No more copies.",
-        "perspectiveText": "A person can belong in a family tree, a photograph, a document and a visual investigation. Why should each perspective require a separate copy or a separate workflow? I believe the same research should remain connected as you look at it in different ways.",
+        "perspectiveText": "The same person can appear in your family tree, in a photo, in a document and on a canvas with your ideas. Why make a copy each time, or switch to another program? I believe your materials should stay connected, whichever way you look at them.",
         "freedomTitle": "Room for curiosity.",
-        "freedomText": "Structure should support exploration, not prescribe it. Sometimes the answer is in a table; sometimes it is in a photograph, a map or an arrangement of ideas. The tool should adapt to your thinking, not the other way around.",
-        "simplicityTitle": "Clarity, not compromise.",
-        "simplicityText": "Simple does not mean less capable. It means making complex research easier to understand, leaving evidence and uncertainty visible, and making room for the creative part of the work.",
+        "freedomText": "Research needs some order, but it shouldn’t tie your hands. Sometimes the answer is in a table, sometimes in a photo or on a map, and sometimes you only see it once you’ve laid your ideas out in front of you.",
+        "simplicityTitle": "Beauty in simplicity.",
+        "simplicityText": "Even complex research should be easy to follow. You should be able to see what is confirmed and what is still in question, and have room for the creative part of the work.",
         "visionLabel": "03 / Looking ahead",
         "visionTitle": "Make research",
         "visionEmphasis": "an art again.",
@@ -665,14 +665,14 @@
         "sessionNotice": "The demo doesn’t save anything. Imported projects and changes disappear when you reload or close the page, so keep your original files.",
         "deviceNotice": "For the best experience, use a desktop or laptop.",
         "tourTitle": "Take a guided tour",
-        "journeysTitle": "Four ways to explore",
-        "intro": "Every discovery begins somewhere. Follow the threads of a family story, uncover connections between people and memories, and find new ways to explore the past.",
-        "tourCopy": "Explore the workspace at your own pace with the optional in-app product tour.",
-        "journeysCopy": "From familiar faces to forgotten stories, each journey opens a different window into the past. Choose the one that inspires you.",
+        "journeysTitle": "Four walkthroughs",
+        "intro": "Get to know GeneoGraph through a sample project about the Whiskerfields, a fictional family of cats.",
+        "tourCopy": "The tour runs inside the demo and shows you the main parts of the app.",
+        "journeysCopy": "Each one is a few steps in the demo. Start with the one that interests you most.",
         "scenarios": {
             "explore": {
                 "title": "Explore a family",
-                "summary": "A family tree is only the beginning. Explore the lives behind its branches, discover their relationships and see how individual stories become part of a greater whole.",
+                "summary": "Learn to move around the family tree, switch between Silver’s two families and find Alice Hartley, who was born in 1882.",
                 "lead": "Silver has two families. Find both.",
                 "steps": {
                     "step1": {
@@ -705,7 +705,7 @@
             },
             "evidence": {
                 "title": "Follow the evidence",
-                "summary": "Discover the stories hidden within family archives. Bring photographs, historical records and research notes together to build a deeper understanding of the past.",
+                "summary": "Look at an old photograph, read what is written on the back and mark who is in the picture.",
                 "lead": "Everyone in the house knows Alice. Nobody has asked about the cats.",
                 "steps": {
                     "step1": {
@@ -738,7 +738,7 @@
             },
             "perspective": {
                 "title": "See things differently",
-                "summary": "Step beyond the family tree and explore history from a different perspective. Arrange the fragments of the past into a visual landscape that reflects your own understanding.",
+                "summary": "Open the canvas where Silver compares what he knows about two families, and add a note of your own.",
                 "lead": "Did the two families know each other? Silver has laid out everything he found.",
                 "steps": {
                     "step1": {
@@ -766,7 +766,7 @@
             },
             "personal": {
                 "title": "Bring your own history",
-                "summary": "Every family has a story worth exploring. Bring your existing research into GeneoGraph and discover your own history from a fresh perspective.",
+                "summary": "Import your family tree from another program as a GEDCOM file and see what it looks like in GeneoGraph.",
                 "lead": "If you keep a tree in another program, you can bring it with you.",
                 "steps": {
                     "step1": {
@@ -788,7 +788,7 @@
                 "question": "Who would you look for first?"
             }
         },
-        "introContinuation": "Discover how GeneoGraph brings these fragments together, and follow your curiosity through a series of practical explorations.",
+        "introContinuation": "You can take the guided tour first or go straight to one of the four walkthroughs below. In the last one, you open your own family tree.",
         "tourPrefix": "In the demo:",
         "tourHelp": "Help",
         "tourAction": "Take the tour",
@@ -801,23 +801,23 @@
         "seoDescription": "Answers to common questions about GeneoGraph: what the demo can do today, how your data is handled and where the project is heading.",
         "intro": "Find out what GeneoGraph is, what the demo can do and what we plan next.",
         "categories": "Explore topics",
-        "visionIntro": "The desktop app, offline work and AI assistants are already here. Mobile and online features are our plans. None of this is in the demo.",
+        "visionIntro": "The desktop app is being actively developed, and the release is planned for spring 2027. Mobile and online features are part of our long-term plans.",
         "closingTitle": "Still have questions?",
-        "closingCopy": "If you didn’t find your answer about GeneoGraph here, write to us.",
+        "closingCopy": "If you didn’t find your answer here, write to us.",
         "contact": "Contact us",
         "about": {
             "title": "About GeneoGraph",
             "purpose": {
                 "question": "What is GeneoGraph?",
-                "answer": "GeneoGraph is a connected workspace for exploring, organizing, visualizing and preserving family history. It brings family trees, photographs, documents, personal memories, places and research together in one project."
+                "answer": "GeneoGraph is a program for researching family history. You can keep family trees, photos, documents, memories, places and notes in one project, organize them and see how everything is connected."
             },
             "audience": {
                 "question": "Who is GeneoGraph designed for?",
-                "answer": "Anyone interested in preserving and exploring their family history — from people organizing inherited photographs and memories to experienced genealogists conducting extensive research."
+                "answer": "Anyone who wants to preserve and explore their family history, from people sorting through inherited photos to experienced genealogists with large research projects."
             },
             "difference": {
                 "question": "How is GeneoGraph different from traditional genealogy software?",
-                "answer": "Rather than treating the family tree as the center of everything, GeneoGraph makes it one of several perspectives on your family history. Each type of research material has its own dedicated space while remaining connected to the rest of your project.",
+                "answer": "In GeneoGraph, the family tree is one of several ways to look at your family history. Photos, documents, places and notes have their own sections, and everything in the project stays connected.",
                 "interface": "Nothing important is buried in menus. The main parts of GeneoGraph are tabs at the top, as in a web browser, and a person you add in one is there in all the others."
             },
             "best": {
@@ -853,11 +853,11 @@
             "title": "The app and our plans",
             "desktop": {
                 "question": "Will GeneoGraph be a desktop application?",
-                "answer": "Yes. The first version will be a desktop app for Windows and macOS."
+                "answer": "Yes. We are actively developing a desktop app for Windows and macOS, and the release is planned for spring 2027."
             },
             "mobile": {
                 "question": "Will GeneoGraph be available on mobile devices?",
-                "answer": "Our initial focus is on the desktop experience. Mobile support is part of our long-term direction, allowing you to explore your family history, access your research and capture new memories wherever you are."
+                "answer": "We are making the desktop app first. A mobile version is part of our long-term plans: you’ll be able to open your research and write down new memories wherever you are."
             },
             "offline": {
                 "question": "Will GeneoGraph work offline?",
@@ -865,13 +865,13 @@
             },
             "collaboration": {
                 "question": "Will GeneoGraph support online collaboration?",
-                "answer": "Optional online services are part of our long-term plans, including collaboration, sharing, synchronization and backup. Working locally will remain an equally valid choice."
+                "answer": "Optional online services are part of our long-term plans, including collaboration, sharing, sync and backup. You won’t have to use them: you’ll still be able to work only on your own computer."
             },
             "ai": {
-                "question": "Does GeneoGraph work with AI assistants?",
-                "answer": "Yes. The desktop app already connects to AI assistants through MCP, an open standard that lets AI apps work with other programs.",
-                "examples": "An assistant can help you transcribe historical documents, translate records, check your tree for mistakes, suggest changes or explore connections within your project.",
-                "choice": "AI is entirely optional. No assistant can see your projects until you allow it, and you decide what it may read or change. Details of people who may be living are hidden by default. GeneoGraph has no AI of its own, and we don’t use your family history to train one."
+                "question": "Does GeneoGraph work with AI agents?",
+                "answer": "Yes. The desktop app connects to AI agents through MCP, an open standard that lets AI apps work with other programs. The demo doesn’t include this.",
+                "examples": "An agent can help you transcribe old documents, translate records, check your tree for mistakes, suggest changes or find connections within your project.",
+                "choice": "You don’t have to use AI. No agent can see your projects until you allow it, and you decide what it may read or change. Details of people who may be living are hidden by default. GeneoGraph has no AI of its own, and we don’t use your family history to train one."
             }
         },
         "data": {
@@ -911,8 +911,8 @@
             },
             "updates": {
                 "question": "Where can I follow the project’s progress?",
-                "answer": "Visit our What’s new page for updates on development, new capabilities and the evolving vision behind GeneoGraph.",
-                "planned": "Our upcoming What’s new page will bring together updates on development, new capabilities and the evolving vision behind GeneoGraph."
+                "answer": "On our What’s new page, we write about how development is going, what has been added and how our plans are changing.",
+                "planned": "A What’s new page is coming soon. We’ll write there about how development is going, what has been added and how our plans are changing."
             }
         }
     },

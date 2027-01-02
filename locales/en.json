@@ -797,7 +797,7 @@
         "seoDescription": "Answers to common questions about GeneoGraph: what the demo can do today, how your data is handled and where the project is heading.",
         "intro": "Find out what GeneoGraph is, what the demo can do and what we plan next.",
         "categories": "Explore topics",
-        "visionIntro": "This is what we want GeneoGraph to become. None of it is in the demo yet.",
+        "visionIntro": "The desktop app, offline work and AI assistants are already here. Mobile and online features are our plans. None of this is in the demo.",
         "closingTitle": "Still have questions?",
         "closingCopy": "If you didn’t find your answer about GeneoGraph here, write to us.",
         "contact": "Contact us",
@@ -840,7 +840,7 @@
             }
         },
         "vision": {
-            "title": "Product vision",
+            "title": "The app and our plans",
             "desktop": {
                 "question": "Will GeneoGraph be a desktop application?",
                 "answer": "Yes. The first version will be a desktop app for Windows and macOS."
@@ -858,10 +858,10 @@
                 "answer": "Optional online services are part of our long-term plans, including collaboration, sharing, synchronization and backup. Working locally will remain an equally valid choice."
             },
             "ai": {
-                "question": "Will GeneoGraph work with AI assistants?",
-                "answer": "GeneoGraph aims to become a workspace that your chosen AI assistant can use to work with your family history.",
-                "examples": "An assistant could help transcribe historical documents, translate records, interpret photographs, organize research materials or explore connections within your project.",
-                "choice": "These integrations will be entirely optional, with you deciding whether to use AI, which assistant to use and what information it can access."
+                "question": "Does GeneoGraph work with AI assistants?",
+                "answer": "Yes. The desktop app already connects to AI assistants through MCP, an open standard that lets AI apps work with other programs.",
+                "examples": "An assistant can help you transcribe historical documents, translate records, check your tree for mistakes, suggest changes or explore connections within your project.",
+                "choice": "AI is entirely optional. No assistant can see your projects until you allow it, and you decide what it may read or change. Details of people who may be living are hidden by default."
             }
         },
         "data": {

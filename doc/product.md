@@ -29,7 +29,7 @@ Researchers often work across a family tree, scans, photographs, notes, spreadsh
 - The release date appears in four places: the cover, early access, Help and About. Update all of them, in every language, if it changes.
 - The website and the demo are separate projects. Every Try Demo link opens the demo in the visitor's language where the demo supports it.
 - The first version is a desktop app for Windows and macOS that keeps projects on the computer and works offline. Do not promise Linux. Import/export beyond GEDCOM and optional online services are product direction, not a claim of completed functionality. Mobile support is a longer-term direction.
-- Optional future AI integrations should enable the user's chosen assistant to work with research under user-controlled access; GeneoGraph remains usable without AI. No specific integration, provider or delivery-date promise. Public FAQ excludes pricing, business model and open-source strategy.
+- The desktop app connects to the user's chosen AI assistant through MCP, only once the user allows it; GeneoGraph remains usable without AI. Do not promise a specific AI provider. Public FAQ excludes pricing, business model and open-source strategy.
 - Family Tree and People, Archive and Albums and Notes, connected records, and Geneograph are the four primary landing outcomes: Build, Organize, Connect, Visualize.
 - Geneograph supports flexible presentation and advanced investigation. Hypothesis work is a differentiator, not the main acquisition message.
 

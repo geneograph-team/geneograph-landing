@@ -19,9 +19,9 @@ This repository holds the GeneoGraph website.
 
 ## Status
 
-GeneoGraph is in early development. The demo is an interactive prototype
-built around a fictional sample family; it shows where the product is
-heading, not a finished release.
+GeneoGraph is a desktop app for Windows and macOS. The first full version
+is planned for spring 2027. The online demo lets you try it in your browser
+with a fictional sample family.
 
 ## License
 

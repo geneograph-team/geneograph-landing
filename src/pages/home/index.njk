@@ -5,7 +5,7 @@ pagination:
     alias: locale
 permalink: "{{ locale.prefix }}index.html"
 ---
-{% set pageTitle = 'GeneoGraph — ' ~ ('cover.artOfDiscovery' | tr(locale.id)) %}
+{% set pageTitle = 'cover.seoTitle' | tr(locale.id) %}
 {% set pageDescription = 'cover.seoDescription' | tr(locale.id) %}
 {% extends "layouts/base.njk" %}
 {% block assets %}<link rel="stylesheet" href="/assets/home/home.css"><script src="/assets/home/home.js" defer></script>{% endblock %}

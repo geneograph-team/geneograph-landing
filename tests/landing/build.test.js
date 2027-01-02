@@ -195,7 +195,7 @@ for (const mode of ['production', 'local-test'])
         if (homepages.has(file))
         {
             const translate = translators[language];
-            assert.ok(html.includes('<title>GeneoGraph — ' + escapeHtml(translate('cover.artOfDiscovery')) + '</title>'));
+            assert.ok(html.includes('<title>' + escapeHtml(translate('cover.seoTitle')) + '</title>'));
             assert.ok(html.includes('<meta name="description" content="' + escapeHtml(translate('cover.seoDescription')) + '">'));
             const longHeadlines = languages.find(item => item.id === language).longHeadlines;
             assert.equal(/<html[^>]* data-long-headlines/.test(html), longHeadlines, file + ' long-headline setting');
@@ -261,15 +261,16 @@ for (const mode of ['production', 'local-test'])
             const faq = html.match(/<main id="main" class="help-page">[\s\S]*?<\/main>/)?.[0];
             assert.ok(faq);
             assert.equal((faq.match(/class="help-category"/g) || []).length, 5);
-            assert.equal((faq.match(/<details class="help-question">/g) || []).length, 20);
-            assert.equal((faq.match(/<summary>/g) || []).length, 20);
+            assert.equal((faq.match(/<details class="help-question">/g) || []).length, 21);
+            assert.equal((faq.match(/<summary>/g) || []).length, 21);
             for (const id of ['about-geneograph', 'availability', 'product-vision', 'your-data', 'community'])
             {
                 assert.ok(faq.includes('href="#' + id + '"'));
                 assert.ok(faq.includes('id="' + id + '"'));
             }
             assert.match(faq, /GEDCOM 5\.5\.1/);
-            assert.match(faq, /Windows, macOS/);
+            assert.match(faq, /Windows (?:and|и|і) macOS/);
+            assert.doesNotMatch(faq, /Linux/);
             assert.match(faq, /getting-started\/index\.html/);
             assert.match(faq, /contact\/index\.html/);
             assert.doesNotMatch(faq, /Lorem ipsum|<form\b|<script\b/);

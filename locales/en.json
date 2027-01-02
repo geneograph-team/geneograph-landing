@@ -25,8 +25,8 @@
             "outcomes": "Research outcomes",
             "sampleCaption": "Silver Whiskerfield’s family · Sample project",
             "touchHint": "Tap to enlarge",
-            "enlarge": "Enlarge prototype capture",
-            "viewer": "Prototype screenshot",
+            "enlarge": "Enlarge screenshot",
+            "viewer": "App screenshot",
             "close": "Close",
             "buildModules": "Family Tree · People",
             "buildStart": "Every person.",
@@ -195,7 +195,7 @@
             "sampleText": "Step into a cat family’s research project. Browse generations, open documents and photos or follow your own ideas on the Geneograph canvas.",
             "signupTitle": "Be first to bring",
             "signupEmphasis": "your research home.",
-            "signupText": "The prototype shows where GeneoGraph is heading. Now we’re building the full version. Join early access and be among the first to use it.",
+            "signupText": "The full version is coming in spring 2027. Join early access and be among the first to use it.",
             "benefits": {
                 "access": {
                     "start": "First access",
@@ -212,8 +212,8 @@
             },
             "sampleAlt": "Silver Whiskerfield, a ginger cat",
             "silverName": "Silver",
-            "prototypeStart": "Interactive prototype.",
-            "prototypeText": "No account required. A desktop or laptop is recommended.",
+            "demoStart": "Interactive demo.",
+            "demoText": "No account required. A desktop or laptop is recommended.",
             "exploreStart": "Make yourself at home.",
             "exploreText": "Experiment with the sample project, or import your own tree from a GEDCOM file. Changes aren’t saved: they disappear when you reload or close the page, so keep your original file."
         },
@@ -590,7 +590,7 @@
         "close": "Close"
     },
     "cover": {
-        "category": "The genealogy research workspace",
+        "category": "The genealogy research workspace. Coming spring 2027.",
         "headline": "The past is full",
         "emphasis": "of possibilities.",
         "description": "Every life leaves a story. Every discovery opens a new perspective. Experience a more intuitive, creative way to explore your family history.",
@@ -598,9 +598,10 @@
         "secondary": "Take a closer look",
         "threadDescription": "One discovery leads to another.",
         "artOfDiscovery": "The Art of Discovery",
-        "seoDescription": "Family history is more than a tree. Explore it freely, through photographs, documents, places and ideas of your own.",
-        "note": "Interactive prototype · No account required",
-        "deviceNote": "Best on a desktop or laptop",
+        "seoTitle": "GeneoGraph: Genealogy Software for Family History Research",
+        "seoDescription": "Keep your family tree, photos, documents, notes and places connected in one project. For Windows and Mac. Works offline.",
+        "note": "Interactive demo. No account required.",
+        "deviceNote": "Best on a desktop or laptop.",
         "footer": "People, evidence and ideas — together.",
         "threadStart": "Follow",
         "threadEnd": "the thread."
@@ -629,7 +630,7 @@
         "originOne": "When I needed a beautifully designed family tree for a university contest, my genealogy apps had nothing to offer. I had to draw it from scratch in professional design software.",
         "originTwo": "My tree kept growing, until one day it required a subscription I couldn’t afford as a student. It was frustrating: I could pay, find a new hobby or learn yet another cumbersome program just to move my research into it.",
         "originArchive": "Years later, my personal archive passed 500 GB, and I was buried in files, images and spreadsheets, all disconnected from the tree itself. By then I had been paying for a family tree app for many years, yet it did nothing to help me keep any of it in order.",
-        "originThree": "On 25 May 2023, I made a very basic sketch, and GeneoGraph was born. For three years I worked on it in my free time, drawing concepts and designing features. Then, in 2026, when a wave of layoffs hit, I suddenly had the one thing I’d always been short of: time. Technology had caught up too: one person could now build what used to take a whole team. The sketch became a working prototype.",
+        "originThree": "On 25 May 2023, I made a very basic sketch, and GeneoGraph was born. For three years I worked on it in my free time, drawing concepts and designing features. Then, in 2026, when a wave of layoffs hit, I suddenly had the one thing I’d always been short of: time. Technology had caught up too: one person could now build what used to take a whole team. The sketch became a working app.",
         "originQuote": "I wanted space for my own creativity, but I was limited to the creativity of the developer.",
         "principleLabel": "02 / The art of research",
         "principleTitle": "Think freely.",
@@ -644,10 +645,10 @@
         "visionLabel": "03 / Looking ahead",
         "visionTitle": "Make research",
         "visionEmphasis": "an art again.",
-        "visionText": "Right now, GeneoGraph is a prototype. It doesn’t save your changes, but it shows my vision.",
+        "visionText": "Today, GeneoGraph is a working app, and the first full version is planned for spring 2027. The online demo doesn’t save your changes, but it lets you see the app for yourself.",
         "visionHope": "In a few years, I want it to be a trusted space for everyone who is tired of old software, of constraints, of not being able to research their own way. Modern, powerful and flexible, on different platforms, and available to anyone who needs it.",
         "visionPromise": "And your research should stay yours. You should never lose access to it because you stopped paying.",
-        "visionInvite": "Try the prototype, or join early access and help shape what comes next.",
+        "visionInvite": "Try the demo, or join early access and help shape what comes next.",
         "signatureName": "Nick",
         "signatureRole": "Founder of GeneoGraph",
         "demo": "Experience GeneoGraph",
@@ -821,9 +822,13 @@
         },
         "availability": {
             "title": "Availability and getting started",
+            "release": {
+                "question": "When will GeneoGraph be released?",
+                "answer": "We plan to release the first full version in spring 2027, for Windows and macOS. Until then, you can explore the interactive demo."
+            },
             "demo": {
                 "question": "Can I try GeneoGraph today?",
-                "answer": "GeneoGraph is still in development, but you can already try its features in the interactive demo. It doesn’t save your projects or changes, but you can download any canvas you create in Geneograph."
+                "answer": "Yes. The interactive demo lets you try GeneoGraph’s features right in your browser. It doesn’t save your projects or changes, but you can download any canvas you create in Geneograph."
             },
             "sample": {
                 "question": "Do I need my own family tree to get started?",
@@ -838,7 +843,7 @@
             "title": "Product vision",
             "desktop": {
                 "question": "Will GeneoGraph be a desktop application?",
-                "answer": "Yes. We’re building the desktop version first, for Windows, macOS and Linux."
+                "answer": "Yes. The first version will be a desktop app for Windows and macOS."
             },
             "mobile": {
                 "question": "Will GeneoGraph be available on mobile devices?",
@@ -846,7 +851,7 @@
             },
             "offline": {
                 "question": "Will GeneoGraph work offline?",
-                "answer": "Working locally is one of GeneoGraph’s core principles. We want you to be able to organize, explore and visualize your family history without constant internet access."
+                "answer": "Yes. Your projects are stored on your computer, so you can organize, explore and visualize your family history without an internet connection."
             },
             "collaboration": {
                 "question": "Will GeneoGraph support online collaboration?",

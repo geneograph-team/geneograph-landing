@@ -12,7 +12,7 @@ Primary early users are serious amateur genealogists and advanced hobbyists orga
 
 ## Product Purpose
 
-GeneoGraph is an early-stage genealogy research workspace. It brings a family tree, people profiles, photographs, files, sources, notes, places and visual research into one connected project. The website's primary conversion is opening the interactive demo; the secondary one is joining early access: first use of the full version, testing invitations and news. The broader product direction is owned by the prototype's [product vision](https://github.com/geneograph-team/geneograph-prototype/blob/default/doc/product-vision.md).
+GeneoGraph is a genealogy research workspace. It is a working desktop app; the first full version is planned for spring 2027. It brings a family tree, people profiles, photographs, files, sources, notes, places and visual research into one connected project. The website's primary conversion is opening the interactive demo; the secondary one is joining early access: first use of the full version, testing invitations and news. The broader product direction is owned by the prototype's [product vision](https://github.com/geneograph-team/geneograph-prototype/blob/default/doc/product-vision.md).
 
 ## Positioning
 
@@ -25,9 +25,10 @@ Researchers often work across a family tree, scans, photographs, notes, spreadsh
 ## Capabilities and Constraints
 
 - Product/company capitalization: **GeneoGraph**. Board/workspace capitalization: **Geneograph**.
-- The interactive application is a prototype, not a finished production product. The landing should not present planned capabilities as shipped.
+- GeneoGraph is a working app, and the website presents the online version as its demo. Do not call either a prototype in public text. The landing should not present planned capabilities as shipped.
+- The release date appears in four places: the cover, early access, Help and About. Update all of them, in every language, if it changes.
 - The website and the demo are separate projects. Every Try Demo link opens the demo in the visitor's language where the demo supports it.
-- Local-first desktop projects (Windows, macOS and Linux), offline/account-independent core functionality, portable data with import/export beyond GEDCOM, and optional online services are product direction, not a claim of completed functionality. Mobile support is a longer-term direction.
+- The first version is a desktop app for Windows and macOS that keeps projects on the computer and works offline. Do not promise Linux. Import/export beyond GEDCOM and optional online services are product direction, not a claim of completed functionality. Mobile support is a longer-term direction.
 - Optional future AI integrations should enable the user's chosen assistant to work with research under user-controlled access; GeneoGraph remains usable without AI. No specific integration, provider or delivery-date promise. Public FAQ excludes pricing, business model and open-source strategy.
 - Family Tree and People, Archive and Albums and Notes, connected records, and Geneograph are the four primary landing outcomes: Build, Organize, Connect, Visualize.
 - Geneograph supports flexible presentation and advanced investigation. Hypothesis work is a differentiator, not the main acquisition message.
@@ -47,7 +48,7 @@ Call the project the Whiskerfield sample and let the cats speak for themselves. 
 1. Show the whole genealogy workspace before zooming into individual modules.
 2. Give different research material dedicated places while keeping it connected to people and places.
 3. Reuse linked genealogy information in visual work, with hypotheses visibly distinct from conclusions.
-4. Distinguish current prototype behavior from product direction.
+4. Distinguish what the app and demo do today from product direction.
 
 ## Accessibility & Inclusion
 

@@ -53,6 +53,6 @@ pagination:
         <p class="gg-status" role="status">{{ 'showcase.success' | tr(locale.id) }}</p>
         <p class="gg-status gg-status--error">{{ 'showcase.error' | tr(locale.id) }}</p>
     </section>
-    <footer class="gg-section gg-wrap"><a href="../index.html">{{ 'showcase.home' | tr(locale.id) }}</a> · {% for target in locales %}<a href="/{{ target.prefix }}design-system/" lang="{{ target.id }}">{{ target.name }}</a> {% endfor %}</footer>
+    <footer class="gg-section gg-wrap"><a href="../">{{ 'showcase.home' | tr(locale.id) }}</a> · {% for target in locales %}<a href="/{{ target.prefix }}design-system/" lang="{{ target.id }}">{{ target.name }}</a> {% endfor %}</footer>
 </main>
 {% endif %}{% endblock %}

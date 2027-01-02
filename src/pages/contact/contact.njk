@@ -45,7 +45,7 @@ permalink: "{{ locale.prefix }}contact/index.html"
                         <p class="research-status" id="contact-status" role="status"></p>
                     </div>
                     <p class="research-error" id="contact-error" role="alert" hidden="">{{ 'contact.form.error' | tr(locale.id) }}</p>
-                    <p class="contact-privacy">{{ 'contact.form.privacyNote' | trLinks(locale.id, { privacy: '/' ~ locale.prefix ~ 'legal/index.html#privacy' }) | safe }}</p>
+                    <p class="contact-privacy">{{ 'contact.form.privacyNote' | trLinks(locale.id, { privacy: '/' ~ locale.prefix ~ 'legal/#privacy' }) | safe }}</p>
                 </form>
             </div>
         </main>

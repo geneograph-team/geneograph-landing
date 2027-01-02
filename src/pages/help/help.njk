@@ -82,7 +82,7 @@ permalink: "{{ locale.prefix }}help/index.html"
                         <summary><span>{{ 'helpCenter.availability.start.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
                             <p>{{ 'helpCenter.availability.start.answer' | tr(locale.id) }}</p>
-                            <p><a href="/{{ locale.prefix }}getting-started/index.html">{{ 'navigation.gettingStarted' | tr(locale.id) }} <span aria-hidden="true">→</span></a></p>
+                            <p><a href="/{{ locale.prefix }}getting-started/">{{ 'navigation.gettingStarted' | tr(locale.id) }} <span aria-hidden="true">→</span></a></p>
                         </div>
                     </details>
                 </section>
@@ -157,7 +157,7 @@ permalink: "{{ locale.prefix }}help/index.html"
                         <summary><span>{{ 'helpCenter.community.earlyAccess.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
                             <p>{{ 'helpCenter.community.earlyAccess.answer' | tr(locale.id) }}</p>
-                            <p><a href="/{{ locale.prefix }}index.html#{{ navigation.earlyAccess }}">{{ 'footer.earlyAccess' | tr(locale.id) }} <span aria-hidden="true">→</span></a></p>
+                            <p><a href="/{{ locale.prefix }}#{{ navigation.earlyAccess }}">{{ 'footer.earlyAccess' | tr(locale.id) }} <span aria-hidden="true">→</span></a></p>
                         </div>
                     </details>
                     <details class="help-question">
@@ -169,13 +169,13 @@ permalink: "{{ locale.prefix }}help/index.html"
                     <details class="help-question">
                         <summary><span>{{ 'helpCenter.community.feedback.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
-                            <p>{{ 'helpCenter.community.feedback.answer' | trLinks(locale.id, { contact: '/' ~ locale.prefix ~ 'contact/index.html' }) | safe }}</p>
+                            <p>{{ 'helpCenter.community.feedback.answer' | trLinks(locale.id, { contact: '/' ~ locale.prefix ~ 'contact/' }) | safe }}</p>
                         </div>
                     </details>
                     <details class="help-question">
                         <summary><span>{{ 'helpCenter.community.updates.question' | tr(locale.id) }}</span><span class="help-question__indicator" aria-hidden="true"></span></summary>
                         <div class="help-answer">
-                            {% for resource in navigation.plannedResources %}{% if resource.key == 'whatsNew' %}{% if resource.available %}<p>{{ 'helpCenter.community.updates.answer' | tr(locale.id) }}</p><p><a href="/{{ locale.prefix }}{{ resource.route }}/index.html">{{ 'navigation.whatsNew' | tr(locale.id) }} <span aria-hidden="true">→</span></a></p>{% else %}<p>{{ 'helpCenter.community.updates.planned' | tr(locale.id) }}</p>{% endif %}{% endif %}{% endfor %}
+                            {% for resource in navigation.plannedResources %}{% if resource.key == 'whatsNew' %}{% if resource.available %}<p>{{ 'helpCenter.community.updates.answer' | tr(locale.id) }}</p><p><a href="/{{ locale.prefix }}{{ resource.route }}/">{{ 'navigation.whatsNew' | tr(locale.id) }} <span aria-hidden="true">→</span></a></p>{% else %}<p>{{ 'helpCenter.community.updates.planned' | tr(locale.id) }}</p>{% endif %}{% endif %}{% endfor %}
                         </div>
                     </details>
                 </section>
@@ -187,7 +187,7 @@ permalink: "{{ locale.prefix }}help/index.html"
                     <h2 id="help-closing-title">{{ 'helpCenter.closingTitle' | tr(locale.id) }}</h2>
                     <p>{{ 'helpCenter.closingCopy' | tr(locale.id) }}</p>
                 </div>
-                <a class="help-contact" href="/{{ locale.prefix }}contact/index.html">{{ 'helpCenter.contact' | tr(locale.id) }} <span aria-hidden="true">→</span></a>
+                <a class="help-contact" href="/{{ locale.prefix }}contact/">{{ 'helpCenter.contact' | tr(locale.id) }} <span aria-hidden="true">→</span></a>
             </div>
         </section>
     </main>

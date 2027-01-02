@@ -99,15 +99,14 @@ try
             const outputFile = path.join('bin', outputDirectory, 'index.html');
             let html = await readFile(outputFile, 'utf8');
             const oldBase = publicOrigin + '/' + (locale.sourcePrefix ?? locale.prefix);
-            // Root-relative links become relative to the page, with directory links
-            // pointing at their index.html.
+            // Root-relative links become relative to the page. Links to pages keep
+            // their trailing slash, the address the site serves without a redirect.
             const relativeUrl = value =>
             {
                 if (!value || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(value)) return value;
                 const parsed = new URL(value.replaceAll('&amp;', '&'), oldBase);
-                let target = parsed.pathname;
-                if (target.endsWith('/')) target += 'index.html';
-                const relative = path.posix.relative('/' + outputDirectory, target) || 'index.html';
+                let relative = path.posix.relative('/' + outputDirectory, parsed.pathname);
+                if (parsed.pathname.endsWith('/')) relative = relative ? relative + '/' : './';
                 return (relative + parsed.search + parsed.hash).replaceAll('&', '&amp;').replaceAll('"', '&quot;');
             };
             html = html.replace(/\b(href|src)="([^"]*)"/g, (original, attribute, value) => attribute + '="' + relativeUrl(value) + '"');

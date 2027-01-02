@@ -14,7 +14,7 @@
         <h2 id="support-card-title">{{ 'support.title' | tr(locale.id) }}</h2>
         <p>{{ 'support.text' | tr(locale.id) }}</p>
         <div class="support-card__actions">
-            <a class="support-card__primary" href="{% if page.fileSlug != 'home' %}/{{ locale.prefix }}index.html{% endif %}#{{ navigation.earlyAccess }}" data-support-action>{{ 'support.earlyAccess' | tr(locale.id) }}</a>
+            <a class="support-card__primary" href="{% if page.fileSlug != 'home' %}/{{ locale.prefix }}{% endif %}#{{ navigation.earlyAccess }}" data-support-action>{{ 'support.earlyAccess' | tr(locale.id) }}</a>
             <a class="support-card__secondary" href="{{ 'support' | link(locale.id) }}" data-support-action>{{ 'footer.support' | tr(locale.id) }} {% include "components/heart.njk" %}</a>
         </div>
     </div>

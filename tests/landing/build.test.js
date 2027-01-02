@@ -144,14 +144,14 @@ for (const mode of ['production', 'local-test'])
             assert.ok(draft.includes('assets/images/getting-started/' + slug + '.webp'));
         assert.doesNotMatch(draft, /Lorem ipsum/i);
         assert.match(draft, /demo\.geneograph\.com\/\?lang=/);
-        assert.match(draft, /href="(?:\.\.\/)+.*getting-started\/index\.html"[^>]*lang=/);
+        assert.match(draft, /href="(?:\.\.\/)+.*getting-started\/"[^>]*lang=/);
         assert.ok(draft.includes('lang="' + language + '"'));
         for (const link of draft.matchAll(/\b(?:src|href)="([^"]+)"/g))
         {
             const value = link[1];
             if (/^(?:https:|mailto:|#)/.test(value)) continue;
             const target = value.split(/[?#]/)[0];
-            if (target) await access(path.resolve('bin', locale, 'getting-started', target));
+            if (target) await access(path.resolve('bin', locale, 'getting-started', target, target.endsWith('/') ? 'index.html' : ''));
         }
     }
 
@@ -163,7 +163,7 @@ for (const mode of ['production', 'local-test'])
         assert.ok(errorPage.includes('href="/assets/404/404.css"'));
         assert.match(errorPage, /<main class="not-found"[\s\S]*src="\/assets\/images\/getting-started\/see-things-differently\.webp"/);
         assert.match(errorPage, /class="editorial-navigation"/);
-        assert.doesNotMatch(errorPage, /href="[^"]*\/whats-new\/index\.html"/);
+        assert.doesNotMatch(errorPage, /href="[^"]*\/whats-new\//);
     }
 
     assert.ok(!output.some(name => /(?:^|\/)(?:node_modules|locales|pages)\//.test(name)));
@@ -238,11 +238,12 @@ for (const mode of ['production', 'local-test'])
         const preferences = html.match(/class="editorial-dropdown editorial-preferences">([\s\S]*?)<\/div>/)?.[1];
         assert.ok(preferences);
         assert.doesNotMatch(preferences, /<select/);
-        assert.match(html, /class="editorial-direct" href="(?:[^"]*about\/)?index\.html"/);
+        assert.match(html, /class="editorial-direct" href="(?:[^"]*about|\.)\/"/);
         assert.doesNotMatch(html, /editorial-preview-link|navigation\.resources/);
         assert.match(html, /class="editorial-direct" href="[^"]*#discover"/);
-        assert.match(html, /class="editorial-direct" href="(?:[^"]*help\/)?index\.html"/);
-        assert.doesNotMatch(html, /href="[^"]*\/whats-new\/index\.html"/);
+        assert.match(html, /class="editorial-direct" href="(?:[^"]*help|\.)\/"/);
+        assert.doesNotMatch(html, /href="[^"]*whats-new\//);
+        assert.doesNotMatch(html, /href="[^"]*index\.html/, file + ' links to page addresses that do not redirect');
         assert.match(html, /assets\/shared\/header\.js/);
         assert.match(html, /demo\.geneograph\.com\/\?lang=/);
         if (mode === 'production')
@@ -271,12 +272,12 @@ for (const mode of ['production', 'local-test'])
             assert.match(faq, /GEDCOM 5\.5\.1/);
             assert.match(faq, /Windows (?:and|и|і) macOS/);
             assert.doesNotMatch(faq, /Linux/);
-            assert.match(faq, /getting-started\/index\.html/);
-            assert.match(faq, /contact\/index\.html/);
+            assert.match(faq, /href="[^"]*getting-started\/"/);
+            assert.match(faq, /href="[^"]*contact\/"/);
             assert.doesNotMatch(faq, /Lorem ipsum|<form\b|<script\b/);
             const localeLinks = [...html.matchAll(/href="([^"]*)" (?:data-language-link )?lang="(?:en|ru|uk)"/g)];
             assert.ok(localeLinks.length >= 4);
-            for (const link of localeLinks) assert.match(link[1], /help\/index\.html|^index\.html$/);
+            for (const link of localeLinks) assert.match(link[1], /help\/$|^\.\/$/);
         }
         if (file.endsWith('about/index.html'))
         {
@@ -294,12 +295,12 @@ for (const mode of ['production', 'local-test'])
             assert.match(html, /id="vision"/);
             assert.match(html, /assets\/about\/about\.js/);
             assert.match(html, /class="about-vision__primary" href="https:\/\/demo\.geneograph\.com\/\?lang=/);
-            assert.match(html, /class="about-vision__secondary" href="[^"]*index\.html#early-access"/);
-            assert.match(html, /class="editorial-direct" href="index\.html" aria-current="page"/);
+            assert.match(html, /class="about-vision__secondary" href="[^"]*\/#early-access"/);
+            assert.match(html, /class="editorial-direct" href="\.\/" aria-current="page"/);
             assert.doesNotMatch(html, /<form\b/);
             const localeLinks = [...html.matchAll(/href="([^"]*)" (?:data-language-link )?lang="(?:en|ru|uk)"/g)];
             assert.ok(localeLinks.length >= 4);
-            for (const link of localeLinks) assert.match(link[1], /about\/index\.html|^index\.html$/);
+            for (const link of localeLinks) assert.match(link[1], /about\/$|^\.\/$/);
         }
         if (file.endsWith('contact/index.html'))
         {
@@ -334,21 +335,21 @@ for (const mode of ['production', 'local-test'])
             assert.ok(footer.includes('href="#licenses"'));
         }
         if (file.endsWith('legal/index.html') || file.endsWith('contact/index.html'))
-            assert.match(html, /href="[^"]*index\.html#discover"/);
+            assert.match(html, /href="[^"]*\/#discover"/);
         if (homepages.has(file))
         {
             // The homepage must use fragment-only navigation: / and the prefixed homepages
-            // must not reload via an index.html alias before scrolling.
+            // must not navigate to their own address before scrolling.
             const header = html.match(/<header class="site-header editorial-header[^>]*>[\s\S]*?<\/header>/)?.[0];
             const footer = html.match(/<footer class="editorial-footer"[^>]*>[\s\S]*?<\/footer>/)?.[0];
             assert.ok(header && footer);
             for (const id of ['top', 'workspace', 'build', 'organize', 'connect', 'geneograph'])
                 assert.ok(header.includes('href="#' + id + '"'), 'Missing header fragment ' + id);
             assert.match(header, /class="editorial-direct" href="#discover"/);
-            assert.match(header, /class="editorial-direct" href="(?:(?:ru|uk)\/)?getting-started\/index\.html"/);
+            assert.match(header, /class="editorial-direct" href="(?:(?:ru|uk)\/)?getting-started\/"/);
             for (const id of ['top', 'workspace', 'discover', 'early-access'])
                 assert.ok(footer.includes('href="#' + id + '"'), 'Missing footer fragment ' + id);
-            assert.doesNotMatch(header + footer, /href="[^"]+index\.html#(?:top|workspace|build|organize|connect|geneograph|discover|early-access)"/);
+            assert.doesNotMatch(header + footer, /href="[^"#]+#(?:top|workspace|build|organize|connect|geneograph|discover|early-access)"/);
             assert.match(html, /class="hero cover"/);
             assert.match(html, /class="cover__glass"/);
             assert.match(html, /class="thread"/);
@@ -424,7 +425,7 @@ for (const mode of ['production', 'local-test'])
         {
             const value = match[1].replaceAll('&amp;', '&');
             if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(value)) continue;
-            const relative = decodeURIComponent(value.split(/[?#]/)[0]);
+            const relative = decodeURIComponent(value.split(/[?#]/)[0]).replace(/\/$/, '/index.html');
             if (!relative)
             {
                 const hash = value.split('#')[1];

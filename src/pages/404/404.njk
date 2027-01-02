@@ -19,7 +19,7 @@ permalink: "{{ locale.prefix }}404.html"
                 <p>{{ 'notFound.message' | tr(locale.id) }}</p>
                 <div class="not-found__actions">
                     <a class="not-found__home" href="/{{ locale.prefix }}">{{ 'notFound.home' | tr(locale.id) }}</a>
-                    <a class="not-found__help" href="/{{ locale.prefix }}{{ navigation.help }}/index.html">{{ 'navigation.help' | tr(locale.id) }}</a>
+                    <a class="not-found__help" href="/{{ locale.prefix }}{{ navigation.help }}/">{{ 'navigation.help' | tr(locale.id) }}</a>
                 </div>
             </div>
             <img class="not-found__art" src="/assets/images/getting-started/see-things-differently.webp" width="1280" height="720" alt="" decoding="async">

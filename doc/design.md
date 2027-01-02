@@ -107,7 +107,8 @@ fragment when JavaScript is available and its target is still on screen; a
 fragment the visitor has scrolled away from is dropped. The demo retains its locale parameter.
 Homepage header and footer section links use fragment-only URLs, including
 the logo and back-to-top, so the browser scrolls directly from the current
-position instead of navigating to an index.html alias. Smooth
+position instead of loading the page again. Links to other pages use their trailing-slash
+addresses (`/about/`), which the host serves without a redirect. Smooth
 scrolling to homepage sections uses their document positions with the
 header hidden in either direction, rather than the measured sticky-header
 offset. Discover and Overview align to their section starts; outcome links

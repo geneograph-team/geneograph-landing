@@ -1,0 +1,102 @@
+---
+pagination:
+    data: locales
+    size: 1
+    alias: locale
+permalink: "{{ locale.prefix }}family-tree-charts/index.html"
+---
+{% set pageTitle = 'stories.charts.seoTitle' | tr(locale.id) %}
+{% set pageDescription = 'stories.charts.seoDescription' | tr(locale.id) %}
+{% extends "layouts/base.njk" %}
+{% block head %}
+    <link rel="stylesheet" href="/assets/shared/story.css">
+    <script src="/assets/shared/story.js" defer></script>
+{% endblock %}
+{% block body %}
+    {% from "components/story.njk" import shot, viewer, next %}
+    {% set headerPage = 'family-tree-charts' %}{% include 'components/header.njk' %}
+    <main id="main" class="story story--charts">
+        <section class="story-hero band">
+            <div class="story-wrap story-hero__inner">
+                <div>
+                    <h1>{{ 'stories.charts.title' | tr(locale.id) }} <em>{{ 'stories.charts.titleEnd' | tr(locale.id) }}</em></h1>
+                    <p class="lead">{{ 'stories.charts.intro' | tr(locale.id) }}</p>
+                </div>
+                {{ shot(locale.id, 'chart-fan', 2000, 1414, 'stories.charts.fanAlt', null, '', true) }}
+            </div>
+        </section>
+        <section class="story-section">
+            <div class="story-wrap">
+                <div class="split">
+                    <h2>{{ 'stories.charts.ready' | tr(locale.id) }} <em>{{ 'stories.charts.readyEnd' | tr(locale.id) }}</em></h2>
+                    <div>
+                        <p class="lead">{{ 'stories.charts.readyLead' | tr(locale.id) }}</p>
+                        <p>{{ 'stories.charts.readyText' | tr(locale.id) }}</p>
+                    </div>
+                </div>
+                <div class="shots">
+                    {{ shot(locale.id, 'chart-leaves', 2000, 1414, 'stories.charts.leavesAlt', 'stories.charts.leavesCaption', '', false) }}
+                    {{ shot(locale.id, 'chart-timeline', 2000, 1414, 'stories.charts.timelineAlt', 'stories.charts.timelineCaption', '', false) }}
+                </div>
+            </div>
+        </section>
+        <section class="story-section">
+            <div class="story-wrap">
+                <h2>{{ 'stories.charts.fit' | tr(locale.id) }}</h2>
+                <ul class="facts">
+                    <li><h3>{{ 'stories.charts.page' | tr(locale.id) }}</h3><p>{{ 'stories.charts.pageText' | tr(locale.id) }}</p></li>
+                    <li><h3>{{ 'stories.charts.roll' | tr(locale.id) }}</h3><p>{{ 'stories.charts.rollText' | tr(locale.id) }}</p></li>
+                    <li><h3>{{ 'stories.charts.sheets' | tr(locale.id) }}</h3><p>{{ 'stories.charts.sheetsText' | tr(locale.id) }}</p></li>
+                    <li><h3>{{ 'stories.charts.names' | tr(locale.id) }}</h3><p>{{ 'stories.charts.namesText' | tr(locale.id) }}</p></li>
+                </ul>
+                <p class="lead story-gap">{{ 'stories.charts.share' | tr(locale.id) }}</p>
+            </div>
+        </section>
+        <section class="story-section band band--burgundy">
+            <div class="story-wrap">
+                <div class="split split--center">
+                    <div>
+                        <h2>{{ 'stories.charts.own' | tr(locale.id) }} <em>{{ 'stories.charts.ownEnd' | tr(locale.id) }}</em></h2>
+                        <p class="lead story-gap">{{ 'stories.charts.ownLead' | tr(locale.id) }}</p>
+                        <p>{{ 'stories.charts.ownText' | tr(locale.id) }}</p>
+                    </div>
+                    {{ shot(locale.id, 'canvas-silver-luna', 1800, 1392, 'stories.shared.posterAlt', 'stories.charts.posterCaption', '', false) }}
+                </div>
+                {{ shot(locale.id, 'canvas-vintage', 3200, 1707, 'stories.shared.vintageAlt', 'stories.charts.vintageCaption', 'shot--wide', false) }}
+            </div>
+        </section>
+        <section class="story-section">
+            <div class="story-wrap">
+                <div class="split">
+                    <h2>{{ 'stories.charts.think' | tr(locale.id) }} <em>{{ 'stories.charts.thinkEnd' | tr(locale.id) }}</em></h2>
+                    <div>
+                        <h3>{{ 'stories.charts.sketch' | tr(locale.id) }}</h3>
+                        <p class="lead">{{ 'stories.charts.sketchLead' | tr(locale.id) }}</p>
+                        <p>{{ 'stories.charts.question' | tr(locale.id) }}</p>
+                        <p>{{ 'stories.charts.evidence' | tr(locale.id) }}</p>
+                        <p>{{ 'stories.charts.sync' | tr(locale.id) }}</p>
+                    </div>
+                </div>
+                {{ shot(locale.id, 'canvas-two-families', 1645, 886, 'stories.charts.familiesAlt', null, 'shot--wide', false) }}
+            </div>
+        </section>
+        <section class="story-section band story-end">
+            <div class="story-wrap split">
+                <div>
+                    <h2>{{ 'stories.charts.end' | tr(locale.id) }}</h2>
+                    <div class="story-end__actions">
+                        <a href="{{ 'demo' | link(locale.id) }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
+                        <a href="/{{ locale.prefix }}#{{ navigation.earlyAccess }}">{{ 'stories.shared.earlyAccess' | tr(locale.id) }} <span aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+                <div>
+                    <p class="lead">{{ 'stories.charts.endText' | tr(locale.id) }}</p>
+                    <p class="story-end__next">{{ 'stories.shared.next' | tr(locale.id) }}</p>
+                    {{ next(locale, navigation.stories, 'family-tree-charts') }}
+                </div>
+            </div>
+        </section>
+    </main>
+    {{ viewer(locale.id) }}
+    {% set footerPage = 'family-tree-charts' %}{% include 'components/footer.njk' %}
+{% endblock %}

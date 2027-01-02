@@ -530,6 +530,26 @@ links. Keep What's new unlinked until its actual routes are implemented.
 Current-demo limitations and future plans are distinct; #33 owns approved
 FAQ content and scope. Release browser QA was accepted under #22.
 
+## Feature stories
+
+Three pages explain one idea each, for people arriving from a search:
+`/family-tree-charts/`, `/organize-genealogy-research/` and
+`/ai-genealogy-software/`, in every language. They are listed under Product in
+the footer and link to each other at the end, but are not in the header menu.
+
+They share `src/shared/story.css`, `src/shared/story.js` and the macros in
+`src/templates/components/story.njk`. Like About, they keep fixed editorial
+colors in either appearance. Charts opens on Cover Green, research on Ivory
+and AI agents on Editorial Blue.
+
+- Write the idea and what it means for a family, not a technical description.
+  Captions do not repeat what the picture shows.
+- Do not name competitors or claim to be the best, first or only program.
+- Say that AI makes research faster, not simpler, and that the researcher
+  checks the facts. AI features are off until an agent is connected.
+- Pictures are in `src/images/stories/` and open in a viewer with a full-size
+  option. The app pictures are in English in every language.
+
 ## Not found
 
 One Editorial Blue field in both appearances, with a matching header: the

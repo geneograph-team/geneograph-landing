@@ -39,7 +39,7 @@ The localized build uses these ownership boundaries:
 
 ```text
 src/core/                    Palette, base styles, appearance and language scripts
-src/shared/                  Header, footer and form code used on several pages
+src/shared/                  Header, footer, form and feature story code used on several pages
 src/pages/<page>/            Each page's Nunjucks template, styles and scripts
 src/templates/               Shared document layout and components
 src/images/<group>/          Published images, grouped by where they appear

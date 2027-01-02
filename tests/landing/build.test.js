@@ -5,6 +5,7 @@ import path from 'node:path';
 import { languages } from '../../build/languages.js';
 import { createTranslators } from '../../build/localization.js';
 import { localTestOnly, publishedPath } from '../../build/assets.js';
+import { navigation } from '../../build/navigation.js';
 
 async function files(dir, prefix = '')
 {
@@ -70,7 +71,7 @@ finally
 }
 
 // Every registered language publishes the same pages under its prefix.
-const pages = ['', 'contact/', 'legal/', 'about/', 'getting-started/', 'help/'];
+const pages = ['', 'contact/', 'legal/', 'about/', 'getting-started/', 'help/', ...navigation.storyRoutes.map(route => route + '/')];
 const prefixes = languages.map(language => language.prefix);
 const routes = languages.flatMap(({ id, prefix }) => pages.map(page => [prefix + page + 'index.html', id, '/' + prefix + page]));
 const homepages = new Set(prefixes.map(prefix => prefix + 'index.html'));
@@ -301,6 +302,20 @@ for (const mode of ['production', 'local-test'])
             const localeLinks = [...html.matchAll(/href="([^"]*)" (?:data-language-link )?lang="(?:en|ru|uk)"/g)];
             assert.ok(localeLinks.length >= 4);
             for (const link of localeLinks) assert.match(link[1], /about\/$|^\.\/$/);
+        }
+        const story = navigation.storyRoutes.find(route => file.endsWith(route + '/index.html'));
+        if (story)
+        {
+            const main = html.match(/<main id="main" class="story story--[a-z]+">[\s\S]*?<\/main>/)?.[0];
+            assert.ok(main);
+            assert.equal((main.match(/<h1>/g) || []).length, 1);
+            assert.equal((main.match(/fetchpriority="high"/g) || []).length, story === 'organize-genealogy-research' ? 0 : 1);
+            for (const route of navigation.storyRoutes) assert.equal(main.includes(route + '/"'), route !== story, file + ' links to the other stories');
+            for (const [image] of main.matchAll(/<img [^>]*>/g)) assert.match(image, / width="\d+" height="\d+" alt="/);
+            assert.match(html, /<dialog class="viewer" data-viewer aria-label="[^"]+">/);
+            const localeLinks = [...html.matchAll(/href="([^"]*)" (?:data-language-link )?lang="(?:en|ru|uk)"/g)];
+            assert.ok(localeLinks.length >= 4);
+            for (const link of localeLinks) assert.ok(link[1].endsWith(story + '/') || link[1] === './', file + ' language links stay on the page');
         }
         if (file.endsWith('contact/index.html'))
         {

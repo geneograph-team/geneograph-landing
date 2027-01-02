@@ -1,0 +1,11 @@
+{# Pictures, viewer and links shared by the feature story pages. #}
+{% macro shot(language, name, width, height, alt, caption, modifier, eager) %}<figure class="shot{% if modifier %} {{ modifier }}{% endif %}"><button type="button" aria-haspopup="dialog" data-view-picture><img src="/assets/images/stories/{{ name }}.webp" width="{{ width }}" height="{{ height }}" alt="{{ alt | tr(language) }}"{% if eager %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}></button>{% if caption %}<figcaption>{{ caption | tr(language) }}</figcaption>{% endif %}</figure>{% endmacro %}
+{% macro viewer(language) %}<dialog class="viewer" data-viewer aria-label="{{ 'stories.shared.viewer' | tr(language) }}">
+        <div class="viewer__bar">
+            <p data-viewer-caption></p>
+            <button type="button" data-viewer-size data-full-label="{{ 'stories.shared.fullSize' | tr(language) }}" data-fit-label="{{ 'stories.shared.fitSize' | tr(language) }}">{{ 'stories.shared.fullSize' | tr(language) }}</button>
+            <button type="button" data-viewer-close aria-label="{{ 'stories.shared.close' | tr(language) }}"><span aria-hidden="true">×</span></button>
+        </div>
+        <div class="viewer__image" data-viewer-image tabindex="0" role="group" aria-label="{{ 'stories.shared.viewer' | tr(language) }}"></div>
+    </dialog>{% endmacro %}
+{% macro next(locale, stories, current) %}<ul class="rows">{% for story in stories %}{% if story.route != current %}<li><a href="/{{ locale.prefix }}{{ story.route }}/">{{ ('stories.shared.' + story.key) | tr(locale.id) }}<span aria-hidden="true">→</span></a></li>{% endif %}{% endfor %}</ul>{% endmacro %}

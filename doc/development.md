@@ -38,7 +38,7 @@ as `/ru/design-system/`.
 ```text
 src/
   core/             Palette, base styles, appearance and language scripts
-  shared/           Header, footer and form submission used on several pages
+  shared/           Header, footer, forms and feature stories used on several pages
   pages/<page>/     Each page's template with its own styles and scripts
   templates/        Shared document layout and components
   images/<group>/   Images grouped by where they appear
@@ -61,7 +61,8 @@ project.inlang/     Fink translation project settings
 
 ## Build modes
 
-Both modes render the same pages: Home, About, Getting started, Help, Contact,
+Both modes render the same pages: Home, About, Getting started, Help, the three
+feature stories (charts, organizing research and AI agents), Contact,
 Legal and 404, in every published language. English lives at `/`, other
 languages under their prefix, such as `/ru/` and `/uk/`.
 

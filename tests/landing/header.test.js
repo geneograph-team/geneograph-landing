@@ -323,7 +323,7 @@ console.log('Footer language and appearance menus passed');
     view.press('action');
 }
 for (const language of ['', 'ru/', 'uk/'])
-for (const [route, shown] of [['', true], ['about/', true], ['help/', true], ['getting-started/', true], ['contact/', false], ['legal/', false]])
+for (const [route, shown] of [['', true], ['about/', true], ['help/', true], ['getting-started/', true], ['contact/', false], ['legal/', false], ['family-tree-charts/', false], ['organize-genealogy-research/', false], ['ai-genealogy-software/', false]])
 {
     const html = await readFile(`bin/${language}${route}index.html`, 'utf8');
     assert.equal(html.includes('data-support-card hidden'), shown, `${language}${route} support card`);

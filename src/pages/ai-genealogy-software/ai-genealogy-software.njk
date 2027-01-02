@@ -1,0 +1,159 @@
+---
+pagination:
+    data: locales
+    size: 1
+    alias: locale
+permalink: "{{ locale.prefix }}ai-genealogy-software/index.html"
+---
+{% set pageTitle = 'stories.agents.seoTitle' | tr(locale.id) %}
+{% set pageDescription = 'stories.agents.seoDescription' | tr(locale.id) %}
+{% extends "layouts/base.njk" %}
+{% block head %}
+    <link rel="stylesheet" href="/assets/shared/story.css">
+    <script src="/assets/shared/story.js" defer></script>
+{% endblock %}
+{% block body %}
+    {% from "components/story.njk" import shot, viewer, next %}
+    {% set headerPage = 'ai-genealogy-software' %}{% include 'components/header.njk' %}
+    <main id="main" class="story story--ai">
+        <section class="story-hero band band--blue">
+            <div class="story-wrap story-hero__inner">
+                <div>
+                    <h1>{{ 'stories.agents.title' | tr(locale.id) }} <em>{{ 'stories.agents.titleEnd' | tr(locale.id) }}</em></h1>
+                    <p class="lead">{{ 'stories.agents.intro' | tr(locale.id) }}</p>
+                </div>
+                {{ shot(locale.id, 'canvas-vintage', 3200, 1707, 'stories.shared.vintageAlt', 'stories.agents.posterCaption', '', true) }}
+            </div>
+        </section>
+        <section class="story-section">
+            <div class="story-wrap">
+                <div class="split">
+                    <h2>{{ 'stories.agents.chat' | tr(locale.id) }} <em>{{ 'stories.agents.chatEnd' | tr(locale.id) }}</em></h2>
+                    <div>
+                        <p class="lead">{{ 'stories.agents.chatLead' | tr(locale.id) }}</p>
+                        <p>{{ 'stories.agents.chatText' | tr(locale.id) }}</p>
+                    </div>
+                </div>
+                <div class="versus">
+                    <div class="chat">
+                        <div class="chat__text" tabindex="0" role="group" aria-label="{{ 'stories.agents.chatLabel' | tr(locale.id) }}">
+                            <p class="chat__ask">{{ 'stories.agents.chatAsk' | tr(locale.id) }}</p>
+                            <p>{{ 'stories.agents.chatCouple' | tr(locale.id) }}</p>
+                            <p><strong>{{ 'stories.agents.silverParents' | tr(locale.id) }}</strong></p>
+                            <p>{{ 'stories.agents.silverParentsText' | tr(locale.id) }}</p>
+                            <p><strong>{{ 'stories.agents.silverGrandparents' | tr(locale.id) }}</strong></p>
+                            <p>{{ 'stories.agents.silverGrandparentsText' | tr(locale.id) }}</p>
+                            <p><strong>{{ 'stories.agents.lunaParents' | tr(locale.id) }}</strong></p>
+                            <p>{{ 'stories.agents.lunaParentsText' | tr(locale.id) }}</p>
+                            <p><strong>{{ 'stories.agents.lunaGrandparents' | tr(locale.id) }}</strong></p>
+                            <p>{{ 'stories.agents.lunaGrandparentsText' | tr(locale.id) }}</p>
+                        </div>
+                        <div class="chat__reply" aria-hidden="true">
+                            <span>{{ 'stories.agents.chatReply' | tr(locale.id) }}</span><span>↑</span>
+                        </div>
+                    </div>
+                    {{ shot(locale.id, 'canvas-silver-luna', 1800, 1392, 'stories.shared.posterAlt', null, '', false) }}
+                </div>
+            </div>
+        </section>
+        <section class="story-section">
+            <div class="story-wrap split split--text">
+                <div>
+                    <h2>{{ 'stories.agents.connect' | tr(locale.id) }} <em>{{ 'stories.agents.connectEnd' | tr(locale.id) }}</em></h2>
+                    <p class="lead story-gap">{{ 'stories.agents.connectLead' | tr(locale.id) }}</p>
+                    <p>{{ 'stories.agents.connectText' | tr(locale.id) }}</p>
+                </div>
+                <ul class="rows rows--verbs">
+                    <li><strong>{{ 'stories.agents.read' | tr(locale.id) }}</strong><span>{{ 'stories.agents.readText' | tr(locale.id) }}</span></li>
+                    <li><strong>{{ 'stories.agents.record' | tr(locale.id) }}</strong><span>{{ 'stories.agents.recordText' | tr(locale.id) }}</span></li>
+                    <li><strong>{{ 'stories.agents.organize' | tr(locale.id) }}</strong><span>{{ 'stories.agents.organizeText' | tr(locale.id) }}</span></li>
+                    <li><strong>{{ 'stories.agents.check' | tr(locale.id) }}</strong><span>{{ 'stories.agents.checkText' | tr(locale.id) }}</span></li>
+                    <li><strong>{{ 'stories.agents.draw' | tr(locale.id) }}</strong><span>{{ 'stories.agents.drawText' | tr(locale.id) }}</span></li>
+                </ul>
+            </div>
+        </section>
+        <section class="story-section">
+            <div class="story-wrap split">
+                <h2>{{ 'stories.agents.why' | tr(locale.id) }} <em>{{ 'stories.agents.whyEnd' | tr(locale.id) }}</em></h2>
+                <div>
+                    <p class="lead">{{ 'stories.agents.whyLead' | tr(locale.id) }}</p>
+                    <p>{{ 'stories.agents.whyText' | tr(locale.id) }}</p>
+                </div>
+            </div>
+        </section>
+        <section class="story-section band">
+            <div class="story-wrap split split--center split--text">
+                <div>
+                    <h2>{{ 'stories.agents.archive' | tr(locale.id) }} <em>{{ 'stories.agents.archiveEnd' | tr(locale.id) }}</em></h2>
+                    <p class="lead story-gap">{{ 'stories.agents.archiveLead' | tr(locale.id) }}</p>
+                    <p>{{ 'stories.agents.archiveText' | tr(locale.id) }}</p>
+                    <p>{{ 'stories.agents.archivePictures' | tr(locale.id) }}</p>
+                </div>
+                {{ shot(locale.id, 'ai-archive-marked', 1992, 1149, 'stories.agents.archiveAlt', 'stories.agents.archiveCaption', '', false) }}
+            </div>
+        </section>
+        <section class="story-section">
+            <div class="story-wrap">
+                <div class="split">
+                    <h2>{{ 'stories.agents.example' | tr(locale.id) }} <em>{{ 'stories.agents.exampleEnd' | tr(locale.id) }}</em></h2>
+                    <p class="lead">{{ 'stories.agents.exampleLead' | tr(locale.id) }}</p>
+                </div>
+                <div class="example">
+                    <div>
+                        <h3>{{ 'stories.agents.decide' | tr(locale.id) }}</h3>
+                        <p>{{ 'stories.agents.decideText' | tr(locale.id) }}</p>
+                    </div>
+                    {{ shot(locale.id, 'ai-review-suggestion', 1465, 967, 'stories.agents.decideAlt', null, '', false) }}
+                </div>
+                <div class="example example--tall">
+                    {{ shot(locale.id, 'ai-timeline-marks', 876, 1415, 'stories.agents.markAlt', null, '', false) }}
+                    <div>
+                        <h3>{{ 'stories.agents.mark' | tr(locale.id) }}</h3>
+                        <p>{{ 'stories.agents.markText' | tr(locale.id) }}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="story-section band band--burgundy">
+            <div class="story-wrap split">
+                <div>
+                    <h2>{{ 'stories.agents.researcher' | tr(locale.id) }} <em>{{ 'stories.agents.researcherEnd' | tr(locale.id) }}</em></h2>
+                    <p class="lead story-gap">{{ 'stories.agents.researcherLead' | tr(locale.id) }}</p>
+                </div>
+                <div>
+                    <p class="lead">{{ 'stories.agents.wrongFather' | tr(locale.id) }}</p>
+                    <p>{{ 'stories.agents.realWork' | tr(locale.id) }}</p>
+                    <p>{{ 'stories.agents.weighing' | tr(locale.id) }}</p>
+                </div>
+            </div>
+        </section>
+        <section class="story-section">
+            <div class="story-wrap split">
+                <h2>{{ 'stories.agents.off' | tr(locale.id) }} <em>{{ 'stories.agents.offEnd' | tr(locale.id) }}</em></h2>
+                <div>
+                    <p class="lead">{{ 'stories.agents.offLead' | tr(locale.id) }}</p>
+                    <p>{{ 'stories.agents.offText' | tr(locale.id) }}</p>
+                    <p>{{ 'stories.agents.ownAi' | tr(locale.id) }}</p>
+                </div>
+            </div>
+        </section>
+        <section class="story-section band story-end">
+            <div class="story-wrap split">
+                <div>
+                    <h2>{{ 'stories.agents.end' | tr(locale.id) }} <em>{{ 'stories.agents.endEnd' | tr(locale.id) }}</em></h2>
+                    <div class="story-end__actions">
+                        <a href="{{ 'demo' | link(locale.id) }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
+                        <a href="/{{ locale.prefix }}#{{ navigation.earlyAccess }}">{{ 'stories.shared.earlyAccess' | tr(locale.id) }} <span aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+                <div>
+                    <p class="lead">{{ 'stories.agents.endText' | tr(locale.id) }}</p>
+                    <p class="story-end__next">{{ 'stories.shared.next' | tr(locale.id) }} {{ 'stories.agents.demoNote' | tr(locale.id) }}</p>
+                    {{ next(locale, navigation.stories, 'ai-genealogy-software') }}
+                </div>
+            </div>
+        </section>
+    </main>
+    {{ viewer(locale.id) }}
+    {% set footerPage = 'ai-genealogy-software' %}{% include 'components/footer.njk' %}
+{% endblock %}

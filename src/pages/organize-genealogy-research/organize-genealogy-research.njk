@@ -1,0 +1,99 @@
+---
+pagination:
+    data: locales
+    size: 1
+    alias: locale
+permalink: "{{ locale.prefix }}organize-genealogy-research/index.html"
+---
+{% set pageTitle = 'stories.research.seoTitle' | tr(locale.id) %}
+{% set pageDescription = 'stories.research.seoDescription' | tr(locale.id) %}
+{% extends "layouts/base.njk" %}
+{% block head %}
+    <link rel="stylesheet" href="/assets/shared/story.css">
+    <script src="/assets/shared/story.js" defer></script>
+{% endblock %}
+{% block body %}
+    {% from "components/story.njk" import shot, viewer, next %}
+    {% set headerPage = 'organize-genealogy-research' %}{% include 'components/header.njk' %}
+    <main id="main" class="story story--research">
+        <section class="story-hero">
+            <div class="story-wrap story-hero__inner">
+                <div>
+                    <h1>{{ 'stories.research.title' | tr(locale.id) }} <em>{{ 'stories.research.titleEnd' | tr(locale.id) }}</em></h1>
+                    <p class="lead">{{ 'stories.research.intro' | tr(locale.id) }}</p>
+                    <p>{{ 'stories.research.introText' | tr(locale.id) }}</p>
+                </div>
+                <div class="pile" aria-hidden="true">
+                    <img src="/assets/images/stories/york-household-1911.webp" width="900" height="547" alt="">
+                    <img src="/assets/images/stories/rufus-mill-1950.webp" width="720" height="900" alt="">
+                    <img src="/assets/images/stories/felix-postcard-1980.webp" width="900" height="572" alt="">
+                    <img src="/assets/images/stories/helen-diary-2004.webp" width="900" height="812" alt="">
+                    <img src="/assets/images/stories/hartley-trade-card-1908.webp" width="900" height="597" alt="">
+                </div>
+            </div>
+        </section>
+        <section class="story-section">
+            <div class="story-wrap">
+                <div class="split">
+                    <h2>{{ 'stories.research.attach' | tr(locale.id) }} <em>{{ 'stories.research.attachEnd' | tr(locale.id) }}</em></h2>
+                    <div>
+                        <p class="lead">{{ 'stories.research.attachLead' | tr(locale.id) }}</p>
+                        <p>{{ 'stories.research.attachText' | tr(locale.id) }}</p>
+                        <p>{{ 'stories.research.together' | tr(locale.id) }}</p>
+                    </div>
+                </div>
+                <p class="points__intro">{{ 'stories.research.questions' | tr(locale.id) }}</p>
+                <ul class="points">
+                    <li>{{ 'stories.research.question1' | tr(locale.id) }}</li>
+                    <li>{{ 'stories.research.question2' | tr(locale.id) }}</li>
+                    <li>{{ 'stories.research.question3' | tr(locale.id) }}</li>
+                    <li>{{ 'stories.research.question4' | tr(locale.id) }}</li>
+                </ul>
+            </div>
+        </section>
+        <section class="story-section band">
+            <div class="story-wrap">
+                <div class="split">
+                    <h2>{{ 'stories.research.archive' | tr(locale.id) }} <em>{{ 'stories.research.archiveEnd' | tr(locale.id) }}</em></h2>
+                    <div>
+                        <p class="lead">{{ 'stories.research.archiveLead' | tr(locale.id) }}</p>
+                        <p>{{ 'stories.research.archiveText' | tr(locale.id) }}</p>
+                    </div>
+                </div>
+                {{ shot(locale.id, 'archive-folder', 1556, 395, 'stories.research.archiveAlt', 'stories.research.archiveCaption', 'shot--wide', false) }}
+            </div>
+        </section>
+        <section class="story-section">
+            <div class="story-wrap split">
+                <div>
+                    <h2>{{ 'stories.research.about' | tr(locale.id) }} <em>{{ 'stories.research.aboutEnd' | tr(locale.id) }}</em></h2>
+                    <p class="lead story-gap">{{ 'stories.research.aboutLead' | tr(locale.id) }}</p>
+                    <p>{{ 'stories.research.albums' | tr(locale.id) }}</p>
+                </div>
+                <div>
+                    <h2>{{ 'stories.research.fact' | tr(locale.id) }} <em>{{ 'stories.research.factEnd' | tr(locale.id) }}</em></h2>
+                    <p class="lead story-gap">{{ 'stories.research.factLead' | tr(locale.id) }}</p>
+                    <p>{{ 'stories.research.legend' | tr(locale.id) }}</p>
+                </div>
+            </div>
+        </section>
+        <section class="story-section band story-end">
+            <div class="story-wrap split">
+                <div>
+                    <h2>{{ 'stories.research.end' | tr(locale.id) }}</h2>
+                    <div class="story-end__actions">
+                        <a href="{{ 'demo' | link(locale.id) }}">{{ 'shared.tryDemo' | tr(locale.id) }} <span aria-hidden="true">↗</span></a>
+                        <a href="/{{ locale.prefix }}#{{ navigation.earlyAccess }}">{{ 'stories.shared.earlyAccess' | tr(locale.id) }} <span aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+                <div>
+                    <p class="lead">{{ 'stories.research.endText' | tr(locale.id) }}</p>
+                    <p class="story-end__next">{{ 'stories.shared.next' | tr(locale.id) }}</p>
+                    {{ next(locale, navigation.stories, 'organize-genealogy-research') }}
+                </div>
+            </div>
+        </section>
+    </main>
+    {{ viewer(locale.id) }}
+    {% set footerPage = 'organize-genealogy-research' %}{% include 'components/footer.njk' %}
+{% endblock %}

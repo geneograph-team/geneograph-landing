@@ -196,7 +196,8 @@
             "sampleText": "Step into a cat family’s research project. Browse generations, open documents and photos or follow your own ideas on the Geneograph canvas.",
             "signupTitle": "Be first to bring",
             "signupEmphasis": "your research home.",
-            "signupText": "The full version is coming in spring 2027. Join early access and be among the first to use it.",
+            "releaseStart": "Full version in spring 2027.",
+            "releaseText": "Join early access and be among the first to use it.",
             "benefits": {
                 "access": {
                     "start": "First access",

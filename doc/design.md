@@ -398,7 +398,8 @@ Reuse the reference's Cover Green field, geometric corner art, shared 1320px
 grid, wide heading with italic second line and two unequal invitation paths.
 The small tilted Silver portrait welcomes visitors to the fictional sample;
 the filled ivory demo action is primary, and the early access signup, with three short benefits, is
-secondary with a full-width outlined submit action. Set body text to 16px,
+secondary with a full-width outlined submit action. The release date sits under
+the demo notes, so the signup column stays short. Set body text to 16px,
 demo expectations and privacy/consent to 14px with generous line height,
 input text to 16px and action labels to 15px. The form stacks email and submit
 in both desktop and mobile layouts. After a signup the confirmation, Ivory

@@ -29,11 +29,11 @@
                 <div class="invitation__expectations">
                     <p><strong>{{ 'home.invitation.demoStart' | tr(locale.id) }}</strong> {{ 'home.invitation.demoText' | tr(locale.id) }}</p>
                     <p><strong>{{ 'home.invitation.exploreStart' | tr(locale.id) }}</strong> {{ 'home.invitation.exploreText' | tr(locale.id) }}</p>
+                    <p><strong>{{ 'home.invitation.releaseStart' | tr(locale.id) }}</strong> {{ 'home.invitation.releaseText' | tr(locale.id) }}</p>
                 </div>
             </div>
             <div class="invitation__group">
                 <h3>{{ 'home.invitation.signupTitle' | tr(locale.id) }} <em>{{ 'home.invitation.signupEmphasis' | tr(locale.id) }}</em></h3>
-                <p>{{ 'home.invitation.signupText' | tr(locale.id) }}</p>
                 <ul class="invitation__benefits">
                     {% for benefit in ['access', 'testing', 'news'] %}
                     <li><strong>{{ ('home.invitation.benefits.' + benefit + '.start') | tr(locale.id) }}</strong> {{ ('home.invitation.benefits.' + benefit + '.text') | tr(locale.id) }}</li>
